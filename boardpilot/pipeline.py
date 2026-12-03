@@ -1,0 +1,378 @@
+"""Design compilation pipeline: spec -> JLCEDA Pro project -> evidence."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from . import js
+from .eda import EdaError, LcedaCLI
+
+
+# --------------------------------------------------------------------------- model
+@dataclass
+class Part:
+    ref: str
+    lcsc: str
+    x: float
+    y: float
+    rotation: float = 0.0
+    name: str | None = None
+    library_uuid: str | None = None
+
+
+@dataclass
+class Net:
+    name: str
+    pins: list[str]
+    kind: str = "signal"  # signal | power | ground
+    trunk: str = "above"  # above | below | direct
+    margin: float = 60.0
+
+
+@dataclass
+class DesignSpec:
+    name: str
+    friendly_name: str
+    description: str
+    parts: list[Part]
+    nets: list[Net]
+    exports: dict[str, str] = field(default_factory=dict)
+    connectivity: str = "wires"  # wires | labels
+
+    @classmethod
+    def load(cls, path: Path) -> "DesignSpec":
+        data = json.loads(path.read_text(encoding="utf-8"))
+        parts = [Part(**item) for item in data["parts"]]
+        nets = [Net(**item) for item in data["nets"]]
+        exports = data.get("exports", {})
+        return cls(
+            name=data["name"],
+            friendly_name=data.get("friendly_name", data["name"]),
+            description=data.get("description", ""),
+            parts=parts,
+            nets=nets,
+            exports=exports,
+            connectivity=data.get("connectivity", "wires"),
+        )
+
+
+# --------------------------------------------------------------------------- router
+class Router:
+    """Simple orthogonal bus router using real pin geometry."""
+
+    def __init__(
+        self,
+        nets: list[Net],
+        pins: dict[str, list[dict[str, Any]]],
+        connectivity: str = "wires",
+    ) -> None:
+        self.nets = nets
+        self.pins = pins
+        self.connectivity = connectivity
+        self.lane: dict[str, int] = {"left": 0, "right": 0, "top": 0, "bottom": 0}
+        self.above_index = 0
+        self.below_index = 0
+
+    def _pin(self, ref: str, key: str) -> dict[str, Any]:
+        candidates = self.pins.get(ref, [])
+        for pin in candidates:
+            if str(pin.get("pinNumber")) == str(key) or str(pin.get("pinName")) == str(key):
+                return pin
+        raise EdaError(f"引脚不存在: {ref}.{key}（可用: {[p.get('pinNumber') for p in candidates]}）")
+
+    def _stub(self, pin: dict[str, Any]) -> tuple[float, float]:
+        side = pin.get("side") or "right"
+        side = side if side in self.lane else "right"
+        offset = 30 + 12 * self.lane[side]
+        self.lane[side] += 1
+        x, y = float(pin["x"]), float(pin["y"])
+        if side == "left":
+            return x - offset, y
+        if side == "right":
+            return x + offset, y
+        if side == "top":
+            return x, y - offset
+        return x, y + offset
+
+    def route(self) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+        wires: list[dict[str, Any]] = []
+        flags: list[dict[str, Any]] = []
+        labels: list[dict[str, Any]] = []
+
+        if self.connectivity == "labels":
+            for net in self.nets:
+                resolved = [self._pin(*pin_ref.split(".", 1)) for pin_ref in net.pins]
+                for pin in resolved:
+                    labels.append({
+                        "net": net.name,
+                        "x": pin["x"],
+                        "y": pin["y"],
+                        "rotation": 0,
+                    })
+                if net.kind in {"power", "ground"} and resolved:
+                    pin = resolved[0]
+                    flags.append({
+                        "net": net.name,
+                        "type": "Power" if net.kind == "power" else "Ground",
+                        "x": pin["x"],
+                        "y": pin["y"],
+                        "rotation": 0,
+                    })
+            return wires, flags, labels
+
+        for net in self.nets:
+            resolved = [self._pin(*pin_ref.split(".", 1)) for pin_ref in net.pins]
+            if not resolved:
+                continue
+
+            # A single-pin power net only needs a net flag on the pin.
+            if len(resolved) == 1:
+                if net.kind in {"power", "ground"}:
+                    pin = resolved[0]
+                    flags.append({
+                        "net": net.name,
+                        "type": "Power" if net.kind == "power" else "Ground",
+                        "x": pin["x"],
+                        "y": pin["y"],
+                        "rotation": 0,
+                    })
+                continue
+
+            # A two-pin net on the same horizontal line is a single segment.
+            ys = {round(float(p["y"]), 3) for p in resolved}
+            if len(resolved) == 2 and len(ys) == 1 and net.trunk != "direct":
+                a, b = sorted(resolved, key=lambda p: float(p["x"]))
+                wires.append({"net": net.name, "line": [[a["x"], a["y"]], [b["x"], b["y"]]]})
+                continue
+
+            if net.trunk == "direct":
+                for pin in resolved[1:]:
+                    wires.append({
+                        "net": net.name,
+                        "line": [[resolved[0]["x"], resolved[0]["y"]], [pin["x"], pin["y"]]],
+                    })
+                continue
+
+            points = [self._stub(p) for p in resolved]
+            if net.trunk == "above":
+                trunk_y = min(float(p["y"]) for p in resolved) - net.margin - 20 * self.above_index
+                self.above_index += 1
+            else:
+                trunk_y = max(float(p["y"]) for p in resolved) + net.margin + 15 * self.below_index
+                self.below_index += 1
+
+            for pin, (sx, sy) in zip(resolved, points):
+                branch = [[pin["x"], pin["y"]], [sx, sy]]
+                if round(sy, 3) != round(trunk_y, 3):
+                    branch.append([sx, trunk_y])
+                wires.append({"net": net.name, "line": branch})
+
+            xs = [p[0] for p in points]
+            wires.append({"net": net.name, "line": [[min(xs), trunk_y], [max(xs), trunk_y]]})
+
+            if net.kind in {"power", "ground"}:
+                flag_type = "Power" if net.kind == "power" else "Ground"
+                flags.append({
+                    "net": net.name,
+                    "type": flag_type,
+                    "x": min(xs),
+                    "y": trunk_y,
+                    "rotation": 0,
+                })
+
+        return wires, flags, labels
+
+
+# --------------------------------------------------------------------------- pipeline
+class Pipeline:
+    def __init__(self, cli: LcedaCLI | None = None) -> None:
+        self.cli = cli or LcedaCLI()
+
+    def run(self, spec_path: Path, evidence_dir: Path) -> dict[str, Any]:
+        spec = DesignSpec.load(spec_path)
+        evidence_dir.mkdir(parents=True, exist_ok=True)
+        started = time.time()
+
+        session = self.cli.open(headless=True)
+        result: dict[str, Any] = {
+            "case": spec.name,
+            "cli": self.cli.executable,
+            "cli_version": self.cli.version(),
+            "session": session,
+            "spec": spec_path.as_posix(),
+            "steps": {},
+        }
+        try:
+            projects_root = self._projects_root(session)
+            run_ts = int(time.time())
+            bootstrap = self.cli.invoke(
+                session,
+                js.BOOTSTRAP,
+                {
+                    "friendlyName": f"{spec.friendly_name} {run_ts}",
+                    "projectName": f"bp-{spec.name.replace('_', '-')}-{run_ts}",
+                    "description": spec.description,
+                    "projectsRoot": projects_root,
+                },
+            )
+            result["steps"]["bootstrap"] = bootstrap
+
+            resolved = self.cli.invoke(
+                session,
+                js.RESOLVE_PARTS,
+                {"lcscIds": sorted({p.lcsc for p in spec.parts})},
+            )
+            result["steps"]["resolve"] = resolved
+            library_uuid = resolved["systemLibraryUuid"]
+            for part in spec.parts:
+                meta = resolved["parts"].get(part.lcsc)
+                if not meta:
+                    raise EdaError(f"未找到器件 {part.ref} ({part.lcsc})")
+                part.name = meta["name"]
+                part.library_uuid = library_uuid
+
+            added = self.cli.invoke(
+                session,
+                js.ADD_PARTS,
+                {
+                    "projectId": bootstrap["projectId"],
+                    "schematicName": bootstrap["schematicName"],
+                    "pageName": bootstrap["pageName"],
+                    "libraryUuid": library_uuid,
+                    "parts": [
+                        {
+                            "ref": p.ref,
+                            "name": p.name,
+                            "x": p.x,
+                            "y": p.y,
+                            "rotation": p.rotation,
+                        }
+                        for p in spec.parts
+                    ],
+                },
+            )
+            result["steps"]["added"] = added
+
+            primitive_ids = {ref: value["primitiveId"] for ref, value in added.items()}
+            pins = self.cli.invoke(
+                session,
+                js.GET_PINS,
+                {
+                    "projectId": bootstrap["projectId"],
+                    "schematicName": bootstrap["schematicName"],
+                    "pageName": bootstrap["pageName"],
+                    "refs": list(primitive_ids),
+                    "primitiveIds": primitive_ids,
+                },
+            )
+            result["steps"]["pins"] = pins
+
+            wires, flags, labels = Router(spec.nets, pins, spec.connectivity).route()
+            result["routes"] = {"wires": wires, "flags": flags, "labels": labels}
+            result["steps"]["wires"] = self.cli.invoke(
+                session,
+                js.ADD_WIRES,
+                {
+                    "projectId": bootstrap["projectId"],
+                    "schematicName": bootstrap["schematicName"],
+                    "pageName": bootstrap["pageName"],
+                    "wires": wires,
+                },
+            )
+            result["steps"]["flags"] = self.cli.invoke(
+                session,
+                js.ADD_FLAGS,
+                {
+                    "projectId": bootstrap["projectId"],
+                    "schematicName": bootstrap["schematicName"],
+                    "pageName": bootstrap["pageName"],
+                    "flags": flags,
+                },
+            )
+            result["steps"]["labels"] = self.cli.invoke(
+                session,
+                js.ADD_LABELS,
+                {
+                    "projectId": bootstrap["projectId"],
+                    "schematicName": bootstrap["schematicName"],
+                    "pageName": bootstrap["pageName"],
+                    "labels": labels,
+                },
+            )
+
+            exports = spec.exports or {}
+            netlist_file = exports.get("netlist", f"{spec.name}.net")
+            bom_file = exports.get("bom", f"{spec.name}_bom.csv")
+            png_file = exports.get("png", f"{spec.name}_schematic.png")
+            export_result = self.cli.invoke(
+                session,
+                js.FINALIZE,
+                {
+                    "projectId": bootstrap["projectId"],
+                    "projectDir": bootstrap["projectDir"],
+                    "netlistName": spec.name,
+                    "bomName": spec.name + "_BOM",
+                    "pngName": spec.name + "_SCH",
+                    "netlistFile": netlist_file,
+                    "bomFile": bom_file,
+                    "pngFile": png_file,
+                },
+            )
+            result["steps"]["export"] = export_result
+
+            project_dir = Path(bootstrap["projectDir"])
+            copied = {}
+            for key, name in (("netlist", netlist_file), ("bom", bom_file), ("png", png_file)):
+                src = project_dir / name
+                if src.exists():
+                    dst = evidence_dir / name
+                    shutil.copy2(src, dst)
+                    copied[key] = dst.as_posix()
+                else:
+                    copied[key] = None
+            result["evidence"] = copied
+
+            netlist_text = ""
+            if copied.get("netlist"):
+                netlist_text = Path(copied["netlist"]).read_text(encoding="utf-8", errors="replace")
+            result["checks"] = self._checks(spec, netlist_text, copied)
+
+            result["ok"] = all(result["checks"].values())
+        finally:
+            self.cli.close(session)
+
+        result["duration_s"] = round(time.time() - started, 2)
+        (evidence_dir / "result.json").write_text(
+            json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        return result
+
+    def _projects_root(self, session: str) -> str:
+        paths = self.cli.invoke(
+            session,
+            "return await eda.sys_FileSystem.getProjectsPaths();",
+        )
+        if not paths:
+            raise EdaError("无法获取工程目录")
+        return str(paths[0]).replace("\\", "/").rstrip("/")
+
+    @staticmethod
+    def _checks(spec: DesignSpec, netlist: str, copied: dict[str, Any]) -> dict[str, bool]:
+        checks: dict[str, bool] = {
+            "netlist_saved": bool(copied.get("netlist")),
+            "bom_saved": bool(copied.get("bom")),
+            "png_saved": bool(copied.get("png")),
+        }
+        for part in spec.parts:
+            checks[f"designator:{part.ref}"] = part.ref in netlist
+        for net in spec.nets:
+            # Single-pin power nets are represented by flags and are omitted by
+            # the Protel exporter, which only lists nets with >= 2 component pins.
+            if len(net.pins) >= 2:
+                checks[f"net:{net.name}"] = net.name in netlist
+        return checks

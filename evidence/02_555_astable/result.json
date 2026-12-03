@@ -1,0 +1,712 @@
+{
+  "case": "02_555_astable",
+  "cli": "E:\\XZ\\lceda-pro\\lceda-pro.exe",
+  "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
+  "session": "d7f2c9ec-bce2-4f1e-91ef-a0726543c556",
+  "spec": "E:/XZ/temp_20261203_01/boardpilot/cases/02_555_astable/spec.json",
+  "steps": {
+    "bootstrap": {
+      "projectId": "4e3215e6d92431fb5a889b1fa6be651b6e8af92453cacb49472535375c385c7f",
+      "schematicUuid": "7067680e119cde35",
+      "schematicName": "Schematic1",
+      "pageName": "P1",
+      "tabId": "5e991352f7768e75@4e3215e6d92431fb5a889b1fa6be651b6e8af92453cacb49472535375c385c7f",
+      "docReady": true,
+      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/BoardPilot 02 NE555 Astable 1796307699/"
+    },
+    "resolve": {
+      "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "parts": {
+        "C15850": {
+          "name": "CL21A106KAYNNNE_C15850",
+          "uuid": "8c1f4a9e9d204b148b36ce719c891bd1",
+          "lcsc": "C15850",
+          "value": "10uF"
+        },
+        "C1711": {
+          "name": "CL21B104KBCNNNC",
+          "uuid": "aa6f916383374785be390c4ddc7bf610",
+          "lcsc": "C1711",
+          "value": "100nF"
+        },
+        "C17407": {
+          "name": "0805W8F1003T5E (SMT业务专用)",
+          "uuid": "cc23429f5a564cbea3eb53750a9d4ee2",
+          "lcsc": "C17407",
+          "value": "100kΩ"
+        },
+        "C17408": {
+          "name": "0805W8F1000T5E",
+          "uuid": "3140f4b435ed496db8557758bbe577c7",
+          "lcsc": "C17408",
+          "value": "100Ω"
+        },
+        "C25804": {
+          "name": "0603WAF1002T5E",
+          "uuid": "b948db94476e4027ac8953235755ec96",
+          "lcsc": "C25804",
+          "value": "10kΩ"
+        },
+        "C504549": {
+          "name": "NE555",
+          "uuid": "bb2944d37c55416a94f53e227fa1cdda",
+          "lcsc": "C504549"
+        },
+        "C9900015665": {
+          "name": "LED",
+          "uuid": "f3aa92d483f44cf084f787fd3d1d6d7c",
+          "lcsc": "C9900015665"
+        }
+      }
+    },
+    "added": {
+      "U1": {
+        "primitiveId": "dbe4236dc60120ce",
+        "designator": "U1"
+      },
+      "R1": {
+        "primitiveId": "1317c3c94888bfea",
+        "designator": "R1"
+      },
+      "R2": {
+        "primitiveId": "5b5b701e3191ab36",
+        "designator": "R2"
+      },
+      "C1": {
+        "primitiveId": "65fc824db23e8ed4",
+        "designator": "C1"
+      },
+      "C2": {
+        "primitiveId": "ea40aef61f268b38",
+        "designator": "C2"
+      },
+      "R3": {
+        "primitiveId": "19edc2e3133385a9",
+        "designator": "R3"
+      },
+      "D1": {
+        "primitiveId": "1e1d394a4e1a8299",
+        "designator": "D1"
+      }
+    },
+    "pins": {
+      "U1": [
+        {
+          "pinId": "dbe4236dc60120ce-e3",
+          "pinNumber": "8",
+          "pinName": "VCC",
+          "x": 650,
+          "y": 350,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "dbe4236dc60120ce-e7",
+          "pinNumber": "7",
+          "pinName": "DISCH",
+          "x": 650,
+          "y": 340,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "dbe4236dc60120ce-e11",
+          "pinNumber": "6",
+          "pinName": "THRES",
+          "x": 650,
+          "y": 330,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "dbe4236dc60120ce-e15",
+          "pinNumber": "5",
+          "pinName": "CONT",
+          "x": 650,
+          "y": 320,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "dbe4236dc60120ce-e19",
+          "pinNumber": "4",
+          "pinName": "RESET",
+          "x": 540,
+          "y": 320,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "dbe4236dc60120ce-e23",
+          "pinNumber": "3",
+          "pinName": "OUT",
+          "x": 540,
+          "y": 330,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "dbe4236dc60120ce-e27",
+          "pinNumber": "2",
+          "pinName": "TRIG",
+          "x": 540,
+          "y": 340,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "dbe4236dc60120ce-e31",
+          "pinNumber": "1",
+          "pinName": "GND",
+          "x": 540,
+          "y": 350,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        }
+      ],
+      "R1": [
+        {
+          "pinId": "1317c3c94888bfea-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 370,
+          "y": 180,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 340,
+            "minY": 176,
+            "maxX": 360,
+            "maxY": 184
+          }
+        },
+        {
+          "pinId": "1317c3c94888bfea-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 330,
+          "y": 180,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 340,
+            "minY": 176,
+            "maxX": 360,
+            "maxY": 184
+          }
+        }
+      ],
+      "R2": [
+        {
+          "pinId": "5b5b701e3191ab36-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 370,
+          "y": 280,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 340,
+            "minY": 276,
+            "maxX": 360,
+            "maxY": 284
+          }
+        },
+        {
+          "pinId": "5b5b701e3191ab36-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 330,
+          "y": 280,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 340,
+            "minY": 276,
+            "maxX": 360,
+            "maxY": 284
+          }
+        }
+      ],
+      "C1": [
+        {
+          "pinId": "65fc824db23e8ed4-e4",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 370,
+          "y": 400,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 339.5,
+            "minY": 391.5,
+            "maxX": 360.5,
+            "maxY": 408.5
+          }
+        },
+        {
+          "pinId": "65fc824db23e8ed4-e10",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 330,
+          "y": 400,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 339.5,
+            "minY": 391.5,
+            "maxX": 360.5,
+            "maxY": 408.5
+          }
+        }
+      ],
+      "C2": [
+        {
+          "pinId": "ea40aef61f268b38-e4",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 740,
+          "y": 450,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 709.5,
+            "minY": 441.5,
+            "maxX": 730.5,
+            "maxY": 458.5
+          }
+        },
+        {
+          "pinId": "ea40aef61f268b38-e10",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 700,
+          "y": 450,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 709.5,
+            "minY": 441.5,
+            "maxX": 730.5,
+            "maxY": 458.5
+          }
+        }
+      ],
+      "R3": [
+        {
+          "pinId": "19edc2e3133385a9-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 840,
+          "y": 250,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 810,
+            "minY": 246,
+            "maxX": 830,
+            "maxY": 254
+          }
+        },
+        {
+          "pinId": "19edc2e3133385a9-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 800,
+          "y": 250,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 810,
+            "minY": 246,
+            "maxX": 830,
+            "maxY": 254
+          }
+        }
+      ],
+      "D1": [
+        {
+          "pinId": "1e1d394a4e1a8299-e5",
+          "pinNumber": "2",
+          "pinName": "-",
+          "x": 970,
+          "y": 250,
+          "side": "right",
+          "length": 15,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 944.5,
+            "minY": 231.5,
+            "maxX": 958.5,
+            "maxY": 258.5
+          }
+        },
+        {
+          "pinId": "1e1d394a4e1a8299-e11",
+          "pinNumber": "1",
+          "pinName": "+",
+          "x": 930,
+          "y": 250,
+          "side": "left",
+          "length": 15,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 944.5,
+            "minY": 231.5,
+            "maxX": 958.5,
+            "maxY": 258.5
+          }
+        }
+      ]
+    },
+    "wires": [],
+    "flags": [
+      {
+        "primitiveId": "fe0efc0229a55c2f"
+      },
+      {
+        "primitiveId": "4f57be2c561568cc"
+      }
+    ],
+    "labels": [
+      {
+        "primitiveId": "00cf66d06a9f70f2",
+        "net": "VCC"
+      },
+      {
+        "primitiveId": "721ae9cf78a56a36",
+        "net": "VCC"
+      },
+      {
+        "primitiveId": "1ae25092671d51b5",
+        "net": "VCC"
+      },
+      {
+        "primitiveId": "5c2a3608df7a71e7",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "002bf02f15ece9de",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "048f20d837ddf649",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "adc6be619b284dee",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "e99d4dfbee6a3302",
+        "net": "DISCH"
+      },
+      {
+        "primitiveId": "f0ec23ba61479c55",
+        "net": "DISCH"
+      },
+      {
+        "primitiveId": "a82f9c7d36b1042b",
+        "net": "DISCH"
+      },
+      {
+        "primitiveId": "432355d2b500b4bb",
+        "net": "THR_TRIG"
+      },
+      {
+        "primitiveId": "86a728814992f835",
+        "net": "THR_TRIG"
+      },
+      {
+        "primitiveId": "cee3146344618e0a",
+        "net": "THR_TRIG"
+      },
+      {
+        "primitiveId": "f4ca1d8d9f89417f",
+        "net": "THR_TRIG"
+      },
+      {
+        "primitiveId": "eda14aef55baf5b0",
+        "net": "CONT"
+      },
+      {
+        "primitiveId": "742ebf76e208ac3c",
+        "net": "CONT"
+      },
+      {
+        "primitiveId": "5e6484ed614ef0ae",
+        "net": "OUT"
+      },
+      {
+        "primitiveId": "2e8f108096f46eba",
+        "net": "OUT"
+      },
+      {
+        "primitiveId": "c1faa1ff072a5bd3",
+        "net": "LED_A"
+      },
+      {
+        "primitiveId": "a6747adc1ea701b4",
+        "net": "LED_A"
+      }
+    ],
+    "export": {
+      "exports": {
+        "netlist": true,
+        "bom": true,
+        "png": true,
+        "names": {
+          "netlist": "02_555_astable.net",
+          "bom": "02_555_astable_BOM.csv",
+          "png": "02_555_astable_SCH.png"
+        }
+      },
+      "persist": {
+        "ok": true,
+        "value": {
+          "waitedMs": 1,
+          "pendingDocs": []
+        }
+      },
+      "consistent": {
+        "ok": true,
+        "timeout": false,
+        "startTime": 1796307712250,
+        "endTime": 1796307712281
+      }
+    }
+  },
+  "routes": {
+    "wires": [],
+    "flags": [
+      {
+        "net": "VCC",
+        "type": "Power",
+        "x": 650,
+        "y": 350,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "type": "Ground",
+        "x": 540,
+        "y": 350,
+        "rotation": 0
+      }
+    ],
+    "labels": [
+      {
+        "net": "VCC",
+        "x": 650,
+        "y": 350,
+        "rotation": 0
+      },
+      {
+        "net": "VCC",
+        "x": 540,
+        "y": 320,
+        "rotation": 0
+      },
+      {
+        "net": "VCC",
+        "x": 330,
+        "y": 180,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 540,
+        "y": 350,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 370,
+        "y": 400,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 740,
+        "y": 450,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 970,
+        "y": 250,
+        "rotation": 0
+      },
+      {
+        "net": "DISCH",
+        "x": 650,
+        "y": 340,
+        "rotation": 0
+      },
+      {
+        "net": "DISCH",
+        "x": 370,
+        "y": 180,
+        "rotation": 0
+      },
+      {
+        "net": "DISCH",
+        "x": 330,
+        "y": 280,
+        "rotation": 0
+      },
+      {
+        "net": "THR_TRIG",
+        "x": 650,
+        "y": 330,
+        "rotation": 0
+      },
+      {
+        "net": "THR_TRIG",
+        "x": 540,
+        "y": 340,
+        "rotation": 0
+      },
+      {
+        "net": "THR_TRIG",
+        "x": 370,
+        "y": 280,
+        "rotation": 0
+      },
+      {
+        "net": "THR_TRIG",
+        "x": 330,
+        "y": 400,
+        "rotation": 0
+      },
+      {
+        "net": "CONT",
+        "x": 650,
+        "y": 320,
+        "rotation": 0
+      },
+      {
+        "net": "CONT",
+        "x": 700,
+        "y": 450,
+        "rotation": 0
+      },
+      {
+        "net": "OUT",
+        "x": 540,
+        "y": 330,
+        "rotation": 0
+      },
+      {
+        "net": "OUT",
+        "x": 800,
+        "y": 250,
+        "rotation": 0
+      },
+      {
+        "net": "LED_A",
+        "x": 840,
+        "y": 250,
+        "rotation": 0
+      },
+      {
+        "net": "LED_A",
+        "x": 930,
+        "y": 250,
+        "rotation": 0
+      }
+    ]
+  },
+  "evidence": {
+    "netlist": "E:/XZ/temp_20261203_01/boardpilot/evidence/02_555_astable/02_555_astable.net",
+    "bom": "E:/XZ/temp_20261203_01/boardpilot/evidence/02_555_astable/02_555_astable_bom.csv",
+    "png": "E:/XZ/temp_20261203_01/boardpilot/evidence/02_555_astable/02_555_astable_schematic.png"
+  },
+  "checks": {
+    "netlist_saved": true,
+    "bom_saved": true,
+    "png_saved": true,
+    "designator:U1": true,
+    "designator:R1": true,
+    "designator:R2": true,
+    "designator:C1": true,
+    "designator:C2": true,
+    "designator:R3": true,
+    "designator:D1": true,
+    "net:VCC": true,
+    "net:GND": true,
+    "net:DISCH": true,
+    "net:THR_TRIG": true,
+    "net:CONT": true,
+    "net:OUT": true,
+    "net:LED_A": true
+  },
+  "ok": true,
+  "duration_s": 18.07
+}
