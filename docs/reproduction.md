@@ -55,10 +55,10 @@ python -m boardpilot run cases/04_type_c_555/spec.json --evidence evidence/04_ty
 
 | 案例 | 校核 | 关键产物 |
 |---|---|---|
-| `01_led_series` | 18/18 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP/PDF |
-| `02_555_astable` | 35/35 | 7 个器件；7 个网络全部布通；PCB DRC 0 error；Gerber/PnP/PDF |
+| `01_led_series` | 17/17 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP/PDF |
+| `02_555_astable` | 34/34 | 7 个器件；7 个网络全部布通；PCB DRC 0 error；Gerber/PnP/PDF |
 | `03_voltage_divider` | 8/8 | 2 个器件；`MID` 网络；原理图 DRC 0 error |
-| `04_type_c_555` | 51/51 | 15 个器件；11 个网络；PCB 11/11 布通；DRC 0 error；Gerber/PnP/PDF |
+| `04_type_c_555` | 50/50 | 15 个器件；11 个网络；PCB 11/11 布通；DRC 0 error；Gerber/PnP/PDF |
 
 ### 约束锁与 ECO
 

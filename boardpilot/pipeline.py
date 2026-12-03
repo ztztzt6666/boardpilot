@@ -411,6 +411,11 @@ class Pipeline:
                 except EdaError as exc:
                     result["steps"]["pcb_export"] = {"error": str(exc)}
 
+            if spec.pcb:
+                result["dfm"] = (result["steps"].get("pcb_export") or {}).get(
+                    "dfmAvailability"
+                )
+
             project_dir = Path(bootstrap["projectDir"])
             copied = {}
             artifact_names = [("netlist", netlist_file), ("bom", bom_file), ("png", png_file)]
@@ -529,7 +534,8 @@ class Pipeline:
             checks["gerber_saved"] = bool(copied.get("gerber"))
             checks["pnp_saved"] = bool(copied.get("pnp"))
             checks["pcb_pdf_saved"] = bool(copied.get("pcb_pdf"))
-            if pcb_export.get("dfmAvailable"):
+            dfm_info = pcb_export.get("dfmAvailability") or {}
+            if isinstance(dfm_info, dict) and dfm_info.get("available"):
                 checks["dfm_no_issue"] = not (pcb_export.get("dfm") or {}).get("issues")
         for part in spec.parts:
             checks[f"designator:{part.ref}"] = part.ref in netlist

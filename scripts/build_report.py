@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import html
+import io
 import json
 from pathlib import Path
 
@@ -11,10 +12,48 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "report" / "index.html"
 
 
-def image_data(path: Path) -> str:
+def image_data(path: Path, crop: bool = False, mask_title_block: bool = False) -> str:
     if not path.exists() or path.stat().st_size > 3_000_000:
         return ""
-    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+    payload = path.read_bytes()
+    if crop:
+        try:
+            from PIL import Image, ImageChops, ImageDraw
+
+            image = Image.open(io.BytesIO(payload)).convert("RGB")
+            width, height = image.size
+            gray = image.convert("L").point(lambda value: 0 if value < 200 else 255)
+            if mask_title_block:
+                draw = ImageDraw.Draw(gray)
+                # Drop the page frame and the title block so the crop follows
+                # the actual circuit, not the A4 sheet border.
+                frame_x = int(width * 0.06)
+                frame_y = int(height * 0.06)
+                draw.rectangle([0, 0, width, frame_y], fill=255)
+                draw.rectangle([0, height - frame_y, width, height], fill=255)
+                draw.rectangle([0, 0, frame_x, height], fill=255)
+                draw.rectangle([width - frame_x, 0, width, height], fill=255)
+                draw.rectangle(
+                    [int(width * 0.52), int(height * 0.60), width, height],
+                    fill=255,
+                )
+            bbox = ImageChops.invert(gray).getbbox()
+            if bbox:
+                margin = 40
+                image = image.crop(
+                    (
+                        max(0, bbox[0] - margin),
+                        max(0, bbox[1] - margin),
+                        min(width, bbox[2] + margin),
+                        min(height, bbox[3] + margin),
+                    )
+                )
+                buffer = io.BytesIO()
+                image.save(buffer, format="PNG")
+                payload = buffer.getvalue()
+        except Exception:
+            pass
+    encoded = base64.b64encode(payload).decode("ascii")
     return f"data:image/png;base64,{encoded}"
 
 
@@ -30,8 +69,12 @@ def main() -> int:
         passed = sum(1 for value in checks.values() if value)
         total = len(checks)
         images = {
-            "schematic": image_data(evidence / f"{name}_schematic.png"),
-            "pcb": image_data(evidence / f"{name}_pcb.png"),
+            "schematic": image_data(
+                evidence / f"{name}_schematic.png",
+                crop=True,
+                mask_title_block=True,
+            ),
+            "pcb": image_data(evidence / f"{name}_pcb.png", crop=True),
         }
         cases.append(
             {

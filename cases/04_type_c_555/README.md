@@ -61,8 +61,16 @@ python -m boardpilot run cases/04_type_c_555/spec.json --evidence evidence/04_ty
 - 15 个器件、11 个网络；
 - 原理图 DRC 0 error（保留 1 条属性一致性 warning）；
 - PCB 自动布局 15/15 器件，自动布线 11/11 网络，PCB DRC 0 error；
-- 全链路校核 51/51；
+- 全链路校核 50/50；
 - `evidence/04_type_c_555/` 下生成网表、BOM、原理图 PNG、PCB PDF/PNG、Gerber、Pick&Place。
+
+## 板框压缩实验
+
+| 板框 | 结果 | 说明 |
+|---|---|---|
+| 4000×3000 mil | ✅ 通过 | 主案例，布局宽松 |
+| 3200×2400 mil | ✅ 通过 | `spec.compact.json`，50/50 校核，证据 `evidence/04_compact/` |
+| 2400×1800 mil | ❌ PCB DRC 失败 | 已接近自动布线边界，需要人工布局或更小封装 |
 
 ## 增量 ECO 演示
 

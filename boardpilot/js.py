@@ -222,9 +222,9 @@ try {
     : false;
 } catch (e) { out.pdfError = String(e); }
 try {
-  out.dfmAvailable = await eda.pcb_Dfm.getDfmAvailability();
+  out.dfmAvailability = await eda.pcb_Dfm.getDfmAvailability();
 } catch (e) { out.dfmAvailabilityError = String(e); }
-if (out.dfmAvailable) {
+if (out.dfmAvailability && out.dfmAvailability.available) {
   try { out.dfm = await eda.pcb_Dfm.checkDfm(); } catch (e) { out.dfmError = String(e); }
 }
 return out;

@@ -1,0 +1,46 @@
+{
+  "name": "04_compact",
+  "friendly_name": "BoardPilot 04 Type-C 555 Compact",
+  "description": "紧凑板框实验：3200×2400 mil，验证自动布局/布线的可压缩空间。",
+  "connectivity": "labels",
+  "pcb": true,
+  "pcb_auto": true,
+  "board_width": 3200,
+  "board_height": 2400,
+  "no_connect": ["J1.B8", "J1.B7", "J1.B6", "J1.A8", "J1.A7", "J1.A6", "U2.6", "U2.7"],
+  "parts": [
+    { "ref": "J1", "lcsc": "C9900022254", "x": 180, "y": 650 },
+    { "ref": "U2", "lcsc": "C9900002169", "x": 470, "y": 650 },
+    { "ref": "BT1", "lcsc": "C9900004923", "x": 470, "y": 420 },
+    { "ref": "C3", "lcsc": "C15850", "x": 320, "y": 620 },
+    { "ref": "C4", "lcsc": "C15850", "x": 620, "y": 650 },
+    { "ref": "R4", "lcsc": "C2934143", "x": 320, "y": 500 },
+    { "ref": "R5", "lcsc": "C2889536", "x": 180, "y": 560 },
+    { "ref": "R6", "lcsc": "C2889536", "x": 180, "y": 470 },
+    { "ref": "U1", "lcsc": "C504549", "x": 870, "y": 500 },
+    { "ref": "R1", "lcsc": "C25804", "x": 780, "y": 650 },
+    { "ref": "R2", "lcsc": "C17407", "x": 680, "y": 550 },
+    { "ref": "C1", "lcsc": "C15850", "x": 680, "y": 450 },
+    { "ref": "C2", "lcsc": "C1711", "x": 970, "y": 650 },
+    { "ref": "R3", "lcsc": "C17408", "x": 1020, "y": 550 },
+    { "ref": "D1", "lcsc": "C9900015665", "x": 1090, "y": 550 }
+  ],
+  "nets": [
+    { "name": "VBUS", "kind": "power", "pins": ["J1.A4B9", "J1.B4A9", "U2.VCC", "U2.CE", "C3.1"], "trunk": "above" },
+    { "name": "GND", "kind": "ground", "pins": ["J1.12", "J1.13", "J1.14", "J1.15", "J1.A1B12", "J1.B1A12", "U2.GND", "U2.TEMP", "U2.9", "R4.2", "C3.2", "C4.2", "R5.2", "R6.2", "BT1.2", "U1.1", "C1.2", "C2.2", "D1.2"], "trunk": "below" },
+    { "name": "CC1", "pins": ["J1.CC1", "R5.1"], "trunk": "above" },
+    { "name": "CC2", "pins": ["J1.CC2", "R6.1"], "trunk": "above" },
+    { "name": "VBAT", "kind": "power", "pins": ["U2.BAT", "C4.1", "BT1.1", "U1.8", "U1.4", "R1.1"], "trunk": "above" },
+    { "name": "PROG", "pins": ["U2.PROG", "R4.1"], "trunk": "below" },
+    { "name": "DISCH", "pins": ["U1.7", "R1.2", "R2.1"], "trunk": "above" },
+    { "name": "THR_TRIG", "pins": ["U1.6", "U1.2", "R2.2", "C1.1"], "trunk": "below" },
+    { "name": "CONT", "pins": ["U1.5", "C2.1"], "trunk": "above" },
+    { "name": "OUT", "pins": ["U1.3", "R3.1"], "trunk": "above" },
+    { "name": "LED_A", "pins": ["R3.2", "D1.1"], "trunk": "above" }
+  ],
+  "exports": {
+    "netlist": "04_type_c_555.net",
+    "bom": "04_type_c_555_bom.csv",
+    "png": "04_type_c_555_schematic.png"
+  }
+}
