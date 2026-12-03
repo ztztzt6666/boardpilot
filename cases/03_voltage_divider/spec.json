@@ -2,6 +2,7 @@
   "name": "03_voltage_divider",
   "friendly_name": "BoardPilot 03 Voltage Divider",
   "description": "VCC -> R1 (10k) -> MID -> R2 (100k) -> GND。5V 输入时 MID 理论值约 4.55V。",
+  "connectivity": "labels",
   "parts": [
     { "ref": "R1", "lcsc": "C25804", "x": 300, "y": 300 },
     { "ref": "R2", "lcsc": "C17407", "x": 600, "y": 300 }

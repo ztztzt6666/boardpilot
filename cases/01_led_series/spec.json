@@ -2,6 +2,11 @@
   "name": "01_led_series",
   "friendly_name": "BoardPilot 01 LED Series",
   "description": "VCC -> R1 (100 ohm) -> D1 LED -> GND。最小可验证链路。",
+  "connectivity": "labels",
+  "pcb": true,
+  "pcb_auto": true,
+  "board_width": 1000,
+  "board_height": 800,
   "parts": [
     { "ref": "R1", "lcsc": "C17408", "x": 300, "y": 300 },
     { "ref": "D1", "lcsc": "C9900015665", "x": 600, "y": 300 }

@@ -29,18 +29,45 @@ python -m boardpilot run cases/02_555_astable/spec.json --evidence evidence/02_5
 
 - `projectId`、`schematicName`、`pageName`；
 - `pins`：每个引脚的真实坐标与所在边；
-- `checks`：17/17 通过。
+- `checks`：25/25 通过（含原理图 DRC、PCB DRC、Gerber、坐标文件）。
 
 画面：打开 `02_555_astable_schematic.png`，指出 NE555、R1/R2/C1（振荡）、R3/LED（输出）、VCC/GND。
 
+画面：打开 `02_555_astable_pcb.png`，展示自动布局后的 PCB、板框与走线；再打开 `02_555_astable_gerber.zip` 与 `_pnp.csv`，说明已经是可送厂文件。
+
 画面：打开 `02_555_astable.net`，展示 7 个网络与引脚对应关系。
 
-## 2:00–2:40 条件变化与异常处理
+## 2:00–2:40 增量 ECO 与约束锁
 
-演示一个变更（可现场改 spec 或口述）：
+画面：终端执行：
 
-- 把 `R2` 从 100kΩ 换成 47kΩ → 频率从 0.69Hz 提升到约 1.4Hz；
-- 重新运行，网表与 BOM 自动更新，VCC/GND/OUT 等未受影响的网络保持不变。
+```powershell
+python -m boardpilot lock cases/04_type_c_555/spec.json `
+  --mutable-part R1 --mutable-part R2 `
+  --mutable-net DISCH --mutable-net THR_TRIG
+
+python -m boardpilot eco `
+  --base cases/04_type_c_555/spec.json `
+  --new  cases/04_type_c_555/spec.eco.json `
+  --lock cases/04_type_c_555/constraints.lock.json
+```
+
+解说：
+
+- 只允许 R1/R2 与振荡网络变化，其余 15 个器件、11 个网络、板框全部锁定；
+- 把 R2 从 100kΩ 改成 4.7kΩ，频率从 0.69Hz 提升到约 7.4Hz；
+- ECO 输出只影响 R2，并提示需要复验 ERC/DRC/DFM。
+
+再执行反例：
+
+```powershell
+python -m boardpilot eco `
+  --base cases/04_type_c_555/spec.json `
+  --new  cases/04_type_c_555/spec.violation.json `
+  --lock cases/04_type_c_555/constraints.lock.json
+```
+
+退出码 1，提示「锁定器件被替换: U1」。
 
 异常处理：
 
@@ -50,8 +77,8 @@ python -m boardpilot run cases/02_555_astable/spec.json --evidence evidence/02_5
 ## 2:40–3:20 实现与限制
 
 - 架构：spec → 确定性路由器 → Source API → `.eprj3` + 网表/BOM/PNG；
-- 已实现：建工程、选型、放置、引脚几何、导线/网络标签、导出、程序化校核；
-- 未实现：ERC/DRC、PCB 布局布线、增量 ECO、多模型矩阵（路线图已列）。
+- 已实现：建工程、选型、放置、引脚几何、导线/网络标签、原理图 DRC、PCB 自动布局/布线、PCB DRC、Gerber/PnP/PDF、约束锁与增量 ECO；
+- 进行中：多模型矩阵、实物打样、PCB 布局紧凑度优化。
 
 ## 3:20–3:40 复现
 

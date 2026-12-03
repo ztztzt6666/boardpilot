@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import io
 import json
 import shutil
 import time
+import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -43,6 +45,11 @@ class DesignSpec:
     nets: list[Net]
     exports: dict[str, str] = field(default_factory=dict)
     connectivity: str = "wires"  # wires | labels
+    pcb: bool = False
+    pcb_auto: bool = False
+    board_width: float = 1000
+    board_height: float = 800
+    no_connect: list[str] = field(default_factory=list)
 
     @classmethod
     def load(cls, path: Path) -> "DesignSpec":
@@ -58,6 +65,11 @@ class DesignSpec:
             nets=nets,
             exports=exports,
             connectivity=data.get("connectivity", "wires"),
+            pcb=bool(data.get("pcb", False)),
+            pcb_auto=bool(data.get("pcb_auto", False)),
+            board_width=float(data.get("board_width", 1000)),
+            board_height=float(data.get("board_height", 800)),
+            no_connect=list(data.get("no_connect", [])),
         )
 
 
@@ -114,7 +126,7 @@ class Router:
                         "y": pin["y"],
                         "rotation": 0,
                     })
-                if net.kind in {"power", "ground"} and resolved:
+                if net.kind in {"power", "ground"} and len(resolved) >= 2:
                     pin = resolved[0]
                     flags.append({
                         "net": net.name,
@@ -305,6 +317,34 @@ class Pipeline:
                 },
             )
 
+            no_connect_pins: list[dict[str, Any]] = []
+            for pin_ref in spec.no_connect:
+                ref, key = pin_ref.split(".", 1)
+                pin = next(
+                    (
+                        item
+                        for item in pins.get(ref, [])
+                        if str(item.get("pinNumber")) == key or str(item.get("pinName")) == key
+                    ),
+                    None,
+                )
+                if not pin:
+                    raise EdaError(f"引脚不存在: {pin_ref}")
+                no_connect_pins.append(
+                    {"primitiveId": primitive_ids[ref], "pinId": pin["pinId"]}
+                )
+            if no_connect_pins:
+                result["steps"]["no_connect"] = self.cli.invoke(
+                    session,
+                    js.SET_NO_CONNECT,
+                    {
+                        "projectId": bootstrap["projectId"],
+                        "schematicName": bootstrap["schematicName"],
+                        "pageName": bootstrap["pageName"],
+                        "pins": no_connect_pins,
+                    },
+                )
+
             exports = spec.exports or {}
             netlist_file = exports.get("netlist", f"{spec.name}.net")
             bom_file = exports.get("bom", f"{spec.name}_bom.csv")
@@ -325,9 +365,61 @@ class Pipeline:
             )
             result["steps"]["export"] = export_result
 
+            try:
+                result["steps"]["drc"] = self.cli.invoke(session, js.CHECK_DRC)
+            except EdaError as exc:
+                result["steps"]["drc"] = {"error": str(exc), "errorCount": 1}
+
+            if spec.pcb:
+                try:
+                    result["steps"]["pcb_create"] = self.cli.invoke(
+                        session,
+                        js.CREATE_PCB,
+                        {
+                            "projectId": bootstrap["projectId"],
+                            "schematicUuid": bootstrap["schematicUuid"],
+                            "width": spec.board_width,
+                            "height": spec.board_height,
+                        },
+                        timeout_ms=180_000,
+                    )
+                except EdaError as exc:
+                    result["steps"]["pcb_create"] = {"error": str(exc)}
+
+                if spec.pcb_auto and result["steps"]["pcb_create"].get("imported"):
+                    try:
+                        result["steps"]["pcb_auto"] = self.cli.invoke(
+                            session, js.PCB_AUTO, {}, timeout_ms=900_000
+                        )
+                    except EdaError as exc:
+                        result["steps"]["pcb_auto"] = {"error": str(exc)}
+
+                try:
+                    result["steps"]["pcb_export"] = self.cli.invoke(
+                        session,
+                        js.PCB_EXPORT,
+                        {
+                            "name": spec.name,
+                            "projectDir": bootstrap["projectDir"],
+                            "gerberFile": f"{spec.name}_gerber.zip",
+                            "pnpFile": f"{spec.name}_pnp.csv",
+                            "pdfFile": f"{spec.name}_pcb.pdf",
+                        },
+                        timeout_ms=300_000,
+                    )
+                except EdaError as exc:
+                    result["steps"]["pcb_export"] = {"error": str(exc)}
+
             project_dir = Path(bootstrap["projectDir"])
             copied = {}
-            for key, name in (("netlist", netlist_file), ("bom", bom_file), ("png", png_file)):
+            artifact_names = [("netlist", netlist_file), ("bom", bom_file), ("png", png_file)]
+            if spec.pcb:
+                artifact_names += [
+                    ("gerber", f"{spec.name}_gerber.zip"),
+                    ("pnp", f"{spec.name}_pnp.csv"),
+                    ("pcb_pdf", f"{spec.name}_pcb.pdf"),
+                ]
+            for key, name in artifact_names:
                 src = project_dir / name
                 if src.exists():
                     dst = evidence_dir / name
@@ -335,12 +427,22 @@ class Pipeline:
                     copied[key] = dst.as_posix()
                 else:
                     copied[key] = None
+
+            if copied.get("pcb_pdf"):
+                try:
+                    copied["pcb_png"] = self._render_pcb_preview(
+                        Path(copied["pcb_pdf"]), evidence_dir / f"{spec.name}_pcb.png"
+                    )
+                except Exception:
+                    # The PDF is the required artifact; PNG is a convenience preview.
+                    copied["pcb_png"] = None
+
             result["evidence"] = copied
 
             netlist_text = ""
             if copied.get("netlist"):
                 netlist_text = Path(copied["netlist"]).read_text(encoding="utf-8", errors="replace")
-            result["checks"] = self._checks(spec, netlist_text, copied)
+            result["checks"] = self._checks(spec, netlist_text, copied, result["steps"])
 
             result["ok"] = all(result["checks"].values())
         finally:
@@ -362,12 +464,53 @@ class Pipeline:
         return str(paths[0]).replace("\\", "/").rstrip("/")
 
     @staticmethod
-    def _checks(spec: DesignSpec, netlist: str, copied: dict[str, Any]) -> dict[str, bool]:
+    def _render_pcb_preview(pdf_path: Path, out_png: Path) -> str:
+        import pymupdf  # optional dependency: pymupdf
+
+        data = pdf_path.read_bytes()
+        if data[:4] == b"PK\x03\x04":
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                names = archive.namelist()
+                preferred = (
+                    next((n for n in names if "装配图顶层" in n), None)
+                    or next((n for n in names if "顶面" in n), None)
+                    or names[0]
+                )
+                data = archive.read(preferred)
+        doc = pymupdf.open(stream=data, filetype="pdf")
+        pix = doc[0].get_pixmap(matrix=pymupdf.Matrix(2, 2))
+        pix.save(out_png)
+        return out_png.as_posix()
+
+    @staticmethod
+    def _checks(
+        spec: DesignSpec,
+        netlist: str,
+        copied: dict[str, Any],
+        steps: dict[str, Any],
+    ) -> dict[str, bool]:
+        drc = steps.get("drc", {})
         checks: dict[str, bool] = {
             "netlist_saved": bool(copied.get("netlist")),
             "bom_saved": bool(copied.get("bom")),
             "png_saved": bool(copied.get("png")),
+            "sch_drc_no_error": int(drc.get("errorCount", 1)) == 0,
         }
+        if spec.pcb:
+            pcb_create = steps.get("pcb_create", {})
+            checks["pcb_created"] = bool(pcb_create.get("pcbUuid"))
+            checks["pcb_imported"] = bool(pcb_create.get("imported"))
+            checks["pcb_outline"] = bool(pcb_create.get("outline"))
+            pcb_export = steps.get("pcb_export", {})
+            pcb_drc = pcb_export.get("drc") or {}
+            checks["pcb_drc_no_error"] = (
+                pcb_drc.get("state") == "passed" or int(pcb_drc.get("totalCount", 1)) == 0
+            )
+            checks["gerber_saved"] = bool(copied.get("gerber"))
+            checks["pnp_saved"] = bool(copied.get("pnp"))
+            checks["pcb_pdf_saved"] = bool(copied.get("pcb_pdf"))
+            if pcb_export.get("dfmAvailable"):
+                checks["dfm_no_issue"] = not (pcb_export.get("dfm") or {}).get("issues")
         for part in spec.parts:
             checks[f"designator:{part.ref}"] = part.ref in netlist
         for net in spec.nets:

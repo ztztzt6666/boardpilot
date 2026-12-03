@@ -130,3 +130,11 @@ LED_A
 R1-2 0805W8F1000T5E-2 Input   
 D1-1 LED-+ Passive 
 )
+(
+VCC 
+R1-1 0805W8F1000T5E-1 Input   
+)
+(
+GND 
+D1-2 LED-- Passive 
+)

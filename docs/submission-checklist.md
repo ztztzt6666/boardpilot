@@ -9,8 +9,12 @@
 - [x] 赛事期间新立项、新仓库（2026-12-03 初始化）
 - [x] 中文 README
 - [x] 验收表（能力 / 标准 / 状态 / 证据）
-- [x] 3 个可运行测试案例（`cases/01`、`02`、`03`）
+- [x] 4 个可运行测试案例（`cases/01`、`02`、`03`、`04`）
 - [x] 每个案例的真实产物与证据（`evidence/`）
+- [x] 原理图 DRC（案例 01/02/03/04 均 0 error）
+- [x] PCB 创建、自动布局/布线、PCB DRC（案例 01/02/04 通过）
+- [x] Gerber / Pick&Place / PCB PDF 制造文件
+- [x] 约束锁 `constraints.lock.json` 与增量 ECO（含单元测试）
 - [x] 复现说明（`docs/reproduction.md`）
 - [x] 架构说明（`docs/architecture.md`）
 - [x] 演示视频脚本（`docs/demo-script.md`）

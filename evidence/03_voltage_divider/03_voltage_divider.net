@@ -140,3 +140,11 @@ MID
 R1-2 0603WAF1002T5E-2 Input   
 R2-1 0805W8F1003T5E (SMT业务专用)-1 Input   
 )
+(
+VCC 
+R1-1 0603WAF1002T5E-1 Input   
+)
+(
+GND 
+R2-2 0805W8F1003T5E (SMT业务专用)-2 Input   
+)

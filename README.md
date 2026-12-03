@@ -71,20 +71,22 @@ powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
 产物：
 
 - `evidence/<case>/result.json`：每一步的 CLI 返回与校验结果
-- `evidence/<case>/*.png`：原理图截图
+- `evidence/<case>/*_schematic.png`：原理图截图
+- `evidence/<case>/*_pcb.pdf` / `*_pcb.png`：PCB 装配图
 - `evidence/<case>/*.net` / `*_bom.csv`：网表与 BOM
+- `evidence/<case>/*_gerber.zip` / `*_pnp.csv`：制造文件与坐标文件
 - 工程目录：`%USERPROFILE%\Documents\LCEDA-Pro\projects\<工程名>\`
 
 ## 测试案例
 
 | 案例 | 目标 | 预期结果 | 状态 |
 |---|---|---|---|
-| `01_led_series` | VCC → 电阻 → LED → GND 最小链路 | 2 个器件；`LED_A` 网络；网表/BOM/PNG 落盘；校核 6/6 | ✅ 已通过 |
-| `02_555_astable` | NE555 无稳态多谐振荡器驱动 LED（网络标签连接） | 7 个器件；7 个网络；校核 17/17 | ✅ 已通过 |
-| `03_voltage_divider` | 电阻分压，验证多网络与电源符号 | 2 个器件；`MID` 网络；校核 6/6 | ✅ 已通过 |
-| `04_type_c_555` | Type-C + TP4056 + 555 呼吸灯（官方练习题） | 待实现 | ⏳ 计划中 |
+| `01_led_series` | VCC → 电阻 → LED → GND 最小链路 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP；15/15 校核 | ✅ 已通过 |
+| `02_555_astable` | NE555 无稳态多谐振荡器驱动 LED | 7 个器件；7 个网络；PCB 7/7 网络布通；DRC 0 error；25/25 校核 | ✅ 已通过 |
+| `03_voltage_divider` | 电阻分压，验证多网络与电源符号 | 2 个器件；`MID` 网络；DRC 0 error；7/7 校核 | ✅ 已通过 |
+| `04_type_c_555` | Type-C + TP4056 + 555 呼吸灯（官方练习题） | 15 个器件；11 个网络；PCB 11/11 布通；37/37 校核 | ✅ 已通过 |
 
-> 赛事要求至少 3 个可运行案例，当前 3 个案例均已真实跑通，证据在 `evidence/`。
+> 赛事要求至少 3 个可运行案例，当前 4 个案例均完成「原理图 → PCB → 制造文件」链路，证据在 `evidence/`。
 
 ## 验收表
 
@@ -95,20 +97,54 @@ powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
 | 器件选型 | 按立创 C 编号精确检索并放置 | ✅ | `result.json` |
 | 引脚几何 | 读取真实引脚坐标，不手算坐标 | ✅ | `result.json` |
 | 导线与网络 | 生成正交导线并写入网络名 | ✅ | 案例 01/03 |
-| 网络标签 | 多网络场景用标签连接，避免画面杂乱 | ✅ | 案例 02 |
-| 导出 | 网表 / BOM / PNG 落盘且文件存在 | ✅ | `evidence/` |
-| 程序化校核 | 位号/网络/产物逐项断言 | ✅ | `checks` |
-| ERC/DRC | 0 error 或列出可解释的 warning | ⏳ | — |
-| PCB 布局/布线 | 自动布局 + 自动布线 + DRC 通过 | ⏳ | — |
-| 增量 ECO | 约束锁定、影响面分析、最小改版 | ⏳ | — |
-| 多模型矩阵 | ≥3 家厂商可复现运行记录 | ⏳ | — |
+| 网络标签 | 多网络场景用标签连接，避免画面杂乱 | ✅ | 案例 02/04 |
+| 原理图 DRC | 0 error；warning 可解释 | ✅ | `steps.drc` |
+| PCB 创建/导入 | 原理图变更导入 PCB，板框生成 | ✅ | `steps.pcb_create` |
+| PCB 自动布局布线 | 自动布局 + 自动布线 + DRC 0 error | ✅ | 案例 01/02/04 |
+| 制造文件 | Gerber / Pick&Place / PCB PDF | ✅ | `evidence/` |
+| 程序化校核 | 位号/网络/产物/DRC 逐项断言 | ✅ | `checks` |
+| 约束锁 | `constraints.lock.json` 锁定器件/网络/板框 | ✅ | `constraints.lock.json` |
+| 增量 ECO | 差异分析、影响面、约束冲突检测 | ✅ | `boardpilot eco` |
+| 多模型矩阵 | ≥3 家厂商可复现运行记录 | ⏳ | `docs/model-matrix.md` |
 
 ### 当前限制
 
-- 尚未接入 ERC/DRC、PCB 自动布局布线与 Gerber 导出；
-- 555 案例使用网络标签连接，尚未做美观的走线优化；
-- 尚未实现 Type-C + TP4056 充电部分（案例 04）；
-- 多模型矩阵尚未开始，示例命令与矩阵模板见 `docs/model-matrix.md`。
+- 案例 04 的 PCB 为 101.6×76.2mm 大板，元件集中在局部区域，布局紧凑度还可优化；
+- DFM 检查在公开版客户端不可用，流水线会探测 `getDfmAvailability()` 并记录；
+- 多模型矩阵尚未跑真实厂商，需要配置 API Key；
+- 演示视频与打样验证尚未完成。
+
+## 约束锁与增量 ECO
+
+```powershell
+# 生成约束锁（R1/R2 与振荡网络允许变更，其余全部锁定）
+python -m boardpilot lock cases/04_type_c_555/spec.json `
+  --mutable-part R1 --mutable-part R2 `
+  --mutable-net DISCH --mutable-net THR_TRIG
+
+# 比较改版，输出影响面与约束冲突
+python -m boardpilot eco `
+  --base cases/04_type_c_555/spec.json `
+  --new  cases/04_type_c_555/spec.eco.json `
+  --lock cases/04_type_c_555/constraints.lock.json
+```
+
+输出示例：
+
+```text
+器件: +[] -[] ~['R2']
+网络: +[] -[] ~[]
+影响器件: ['R2']
+需要复验: ERC, DRC, DFM
+[BoardPilot] 约束全部保留
+```
+
+如果把锁定的 `U1` 换掉，ECO 会以退出码 1 拒绝：
+
+```text
+约束冲突:
+  - 锁定器件被替换: U1 (C504549 -> C2859604)
+```
 
 ## 多模型兼容
 
@@ -116,6 +152,7 @@ powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
 
 | 厂商 | 模型/版本 | 案例 1 | 案例 2 | 案例 3 | 证据 |
 |---|---|---|---|---|---|
+| reference | 确定性基线 | ✅ | ✅ | ✅ | `evidence/` |
 | （待填） | — | — | — | — | — |
 
 ## 目录结构
@@ -136,10 +173,11 @@ boardpilot/
 ## 路线图
 
 - [x] v0.1 CLI 垂直切片：建工程 → 放器件 → 连线 → 导出
-- [ ] v0.2 原理图 DSL 与 555 案例
-- [ ] v0.3 PCB 布局/布线 + ERC/DRC 闭环
-- [ ] v0.4 约束锁与增量 ECO
+- [x] v0.2 原理图 DSL 与 555 案例
+- [x] v0.3 PCB 布局/布线 + ERC/DRC 闭环（案例 01/02）
+- [x] v0.4 约束锁与增量 ECO（原型 + 单元测试）
 - [ ] v0.5 多模型矩阵与 BoardBench
+- [ ] v0.6 Type-C + TP4056 案例 PCB
 - [ ] v1.0 打样验证与演示视频
 
 ## 参赛材料

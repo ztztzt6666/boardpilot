@@ -51,6 +51,8 @@ python -m boardpilot run cases/02_555_astable/spec.json --evidence evidence/02_5
 
 ## 预期
 
-- 校核 17/17 通过；
+- 校核 25/25 通过；
 - 网表包含 7 个器件与 7 个网络；
-- `evidence/02_555_astable/` 下生成 `.net`、`_bom.csv`、`.png`。
+- 原理图 DRC 0 error；
+- PCB 自动布局/布线 7/7 网络布通，PCB DRC 0 error；
+- `evidence/02_555_astable/` 下生成 `.net`、`_bom.csv`、原理图 PNG、PCB PDF/PNG、Gerber、Pick&Place。

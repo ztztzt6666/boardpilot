@@ -3,6 +3,10 @@
   "friendly_name": "BoardPilot 02 NE555 Astable",
   "description": "NE555 无稳态多谐振荡器驱动 LED：R1=10k, R2=100k, C1=10uF, 频率约 0.69Hz。",
   "connectivity": "labels",
+  "pcb": true,
+  "pcb_auto": true,
+  "board_width": 1200,
+  "board_height": 900,
   "parts": [
     { "ref": "U1", "lcsc": "C504549", "x": 600, "y": 330 },
     { "ref": "R1", "lcsc": "C25804", "x": 350, "y": 180 },

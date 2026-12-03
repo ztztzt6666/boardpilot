@@ -46,15 +46,41 @@ powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
 python -m boardpilot run cases/01_led_series/spec.json --evidence evidence/01_led_series
 python -m boardpilot run cases/02_555_astable/spec.json --evidence evidence/02_555_astable
 python -m boardpilot run cases/03_voltage_divider/spec.json --evidence evidence/03_voltage_divider
+python -m boardpilot run cases/04_type_c_555/spec.json --evidence evidence/04_type_c_555
 ```
+
+> 开启 `pcb_auto` 的案例会执行自动布局与自动布线，耗时明显更长；案例 02 约 4 秒完成 7 个网络布线，案例 04 约 26 秒完成 11 个网络布线（含 15 个器件布局）。
 
 ## 4. 预期结果
 
 | 案例 | 校核 | 关键产物 |
 |---|---|---|
-| `01_led_series` | 6/6 | 2 个器件；`LED_A` 网络；网表/BOM/PNG |
-| `02_555_astable` | 17/17 | 7 个器件；VCC/GND/DISCH/THR_TRIG/CONT/OUT/LED_A 七个网络；网表/BOM/PNG |
-| `03_voltage_divider` | 6/6 | 2 个器件；`MID` 网络；网表/BOM/PNG |
+| `01_led_series` | 15/15 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP/PDF |
+| `02_555_astable` | 25/25 | 7 个器件；7 个网络全部布通；PCB DRC 0 error；Gerber/PnP/PDF |
+| `03_voltage_divider` | 7/7 | 2 个器件；`MID` 网络；原理图 DRC 0 error |
+| `04_type_c_555` | 37/37 | 15 个器件；11 个网络；PCB 11/11 布通；DRC 0 error；Gerber/PnP/PDF |
+
+### 约束锁与 ECO
+
+```powershell
+python -m boardpilot lock cases/04_type_c_555/spec.json `
+  --mutable-part R1 --mutable-part R2 `
+  --mutable-net DISCH --mutable-net THR_TRIG
+
+python -m boardpilot eco `
+  --base cases/04_type_c_555/spec.json `
+  --new  cases/04_type_c_555/spec.eco.json `
+  --lock cases/04_type_c_555/constraints.lock.json
+```
+
+- `spec.eco.json`：把 R2 换成 4.7kΩ，应输出「约束全部保留」；
+- `spec.violation.json`：把锁定的 U1 换掉，应以退出码 1 报「锁定器件被替换」。
+
+### 单元测试
+
+```powershell
+python -m unittest discover -s tests -v
+```
 
 每个案例的 `evidence/<case>/result.json` 记录了：
 

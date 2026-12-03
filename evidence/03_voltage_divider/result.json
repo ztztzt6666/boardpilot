@@ -2,17 +2,17 @@
   "case": "03_voltage_divider",
   "cli": "E:\\XZ\\lceda-pro\\lceda-pro.exe",
   "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
-  "session": "6f9d3b5c-45da-4d20-8f05-980fe21ecd9a",
+  "session": "247f244f-37e2-4179-812f-7f4642823756",
   "spec": "E:/XZ/temp_20261203_01/boardpilot/cases/03_voltage_divider/spec.json",
   "steps": {
     "bootstrap": {
-      "projectId": "141404191c348a55bf8fb50027eaafcc9cbfe7b81baea3c85520203fff0242ff",
-      "schematicUuid": "10780e43dd059bc1",
+      "projectId": "10892d240683f75f6e679d03be20585b80224c7e09e60d57bc9faf3dbc99aba1",
+      "schematicUuid": "1df3d35e2a755af1",
       "schematicName": "Schematic1",
       "pageName": "P1",
-      "tabId": "eb52081df0201a14@141404191c348a55bf8fb50027eaafcc9cbfe7b81baea3c85520203fff0242ff",
+      "tabId": "364197de9ac7ab27@10892d240683f75f6e679d03be20585b80224c7e09e60d57bc9faf3dbc99aba1",
       "docReady": true,
-      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/BoardPilot 03 Voltage Divider 1796307613/"
+      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/BoardPilot 03 Voltage Divider 1796308459/"
     },
     "resolve": {
       "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
@@ -33,18 +33,18 @@
     },
     "added": {
       "R1": {
-        "primitiveId": "62cd8331fcff26a8",
+        "primitiveId": "c19215b8eaff8485",
         "designator": "R1"
       },
       "R2": {
-        "primitiveId": "89ecf04e949b79ea",
+        "primitiveId": "7ff6099a92ac0a86",
         "designator": "R2"
       }
     },
     "pins": {
       "R1": [
         {
-          "pinId": "62cd8331fcff26a8-e3",
+          "pinId": "c19215b8eaff8485-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 320,
@@ -60,7 +60,7 @@
           }
         },
         {
-          "pinId": "62cd8331fcff26a8-e7",
+          "pinId": "c19215b8eaff8485-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 280,
@@ -78,7 +78,7 @@
       ],
       "R2": [
         {
-          "pinId": "89ecf04e949b79ea-e3",
+          "pinId": "7ff6099a92ac0a86-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 620,
@@ -94,7 +94,7 @@
           }
         },
         {
-          "pinId": "89ecf04e949b79ea-e7",
+          "pinId": "7ff6099a92ac0a86-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 580,
@@ -111,18 +111,24 @@
         }
       ]
     },
-    "wires": [
+    "wires": [],
+    "flags": [],
+    "labels": [
       {
-        "primitiveId": "c608579984dea0be",
-        "net": "MID"
-      }
-    ],
-    "flags": [
-      {
-        "primitiveId": "41a8dd9c58140e7c"
+        "primitiveId": "0a8989185d74435c",
+        "net": "VCC"
       },
       {
-        "primitiveId": "ffd8453b597cf152"
+        "primitiveId": "95838ac35c2e6963",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "1d63e499c8fd49b1",
+        "net": "MID"
+      },
+      {
+        "primitiveId": "370b85e69eaa04e4",
+        "net": "MID"
       }
     ],
     "export": {
@@ -139,46 +145,72 @@
       "persist": {
         "ok": true,
         "value": {
-          "waitedMs": 262,
+          "waitedMs": 0,
           "pendingDocs": []
         }
       },
       "consistent": {
         "ok": true,
         "timeout": false,
-        "startTime": 1796307625162,
-        "endTime": 1796307625172
+        "startTime": 1796308473213,
+        "endTime": 1796308473225
       }
+    },
+    "drc": {
+      "passed": false,
+      "count": 2,
+      "errorCount": 0,
+      "violations": [
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "5004333601d7df2d",
+              "sheet": "364197de9ac7ab27",
+              "name": "$1N2"
+            }
+          ]
+        },
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "e2d43bcbb65a7b92",
+              "sheet": "364197de9ac7ab27",
+              "name": "$1N1"
+            }
+          ]
+        }
+      ]
     }
   },
   "routes": {
-    "wires": [
-      {
-        "net": "MID",
-        "line": [
-          [
-            320,
-            300
-          ],
-          [
-            580,
-            300
-          ]
-        ]
-      }
-    ],
-    "flags": [
+    "wires": [],
+    "flags": [],
+    "labels": [
       {
         "net": "VCC",
-        "type": "Power",
         "x": 280,
         "y": 300,
         "rotation": 0
       },
       {
         "net": "GND",
-        "type": "Ground",
         "x": 620,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "MID",
+        "x": 320,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "MID",
+        "x": 580,
         "y": 300,
         "rotation": 0
       }
@@ -193,10 +225,11 @@
     "netlist_saved": true,
     "bom_saved": true,
     "png_saved": true,
+    "sch_drc_no_error": true,
     "designator:R1": true,
     "designator:R2": true,
     "net:MID": true
   },
   "ok": true,
-  "duration_s": 16.88
+  "duration_s": 21.04
 }

@@ -25,6 +25,7 @@ python -m boardpilot run cases/01_led_series/spec.json --evidence evidence/01_le
 
 ## 预期
 
-- 校核 6/6 通过；
+- 全链路校核通过；
 - 网表包含 `R1`、`D1` 与 `LED_A` 网络；
-- `evidence/01_led_series/` 下生成 `.net`、`_bom.csv`、`.png`。
+- 自动生成 PCB 板框、自动布局/布线，PCB DRC 0 error；
+- `evidence/01_led_series/` 下生成 `.net`、`_bom.csv`、原理图 PNG、PCB PDF/PNG、Gerber、Pick&Place。

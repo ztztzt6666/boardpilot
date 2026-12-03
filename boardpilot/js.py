@@ -163,6 +163,108 @@ for (const flag of a.flags) {
 return out;
 """
 
+CREATE_PCB = r"""
+const a = __CLI__.args;
+const out = {};
+try { out.pcbUuid = await eda.dmt_Pcb.createPcb(); } catch (e) { out.createError = String(e); }
+if (out.pcbUuid) {
+  await eda.dmt_Project.waitForReady(a.projectId, 60000);
+  try { out.boardName = await eda.dmt_Board.createBoard(a.schematicUuid, out.pcbUuid); } catch (e) { out.boardError = String(e); }
+  await eda.dmt_Project.waitForReady(a.projectId, 60000);
+  try { out.tabId = await eda.dmt_EditorControl.openDocument(out.pcbUuid); } catch (e) { out.openError = String(e); }
+  if (out.tabId) out.docReady = await eda.dmt_EditorControl.waitForDocumentReady(out.tabId, 30000);
+  try { out.imported = await eda.pcb_Document.importChanges(a.schematicUuid, true); } catch (e) { out.importError = String(e); }
+  try {
+    const poly = eda.pcb_MathPolygon.createPolygon([
+      0, 0, 'L', a.width, 0, a.width, a.height, 0, a.height, 0, 0
+    ]);
+    const outline = await eda.pcb_PrimitivePolyline.create('', 11, poly, 10, false);
+    out.outline = outline ? outline.getState_PrimitiveId() : null;
+  } catch (e) { out.outlineError = String(e); }
+  try { await eda.pcb_Document.zoomToBoardOutline(); } catch (e) { out.zoomError = String(e); }
+  try { out.saved = await eda.pcb_Document.save(); } catch (e) { out.saveError = String(e); }
+}
+return out;
+"""
+
+PCB_AUTO = r"""
+const out = {};
+try { out.layout = await eda.pcb_Document.autoLayout(); } catch (e) { out.layoutError = String(e); }
+try { out.route = await eda.pcb_Document.autoRouting(); } catch (e) { out.routeError = String(e); }
+try { out.saved = await eda.pcb_Document.save(); } catch (e) { out.saveError = String(e); }
+return out;
+"""
+
+PCB_EXPORT = r"""
+const a = __CLI__.args;
+const out = { exports: {} };
+try { out.drc = await eda.pcb_Drc.checkDetailed({ includeGroups: false }); } catch (e) { out.drcError = String(e); }
+try {
+  const gerber = await eda.pcb_ManufactureData.getGerberFile(a.name + '_Gerber');
+  out.exports.gerber = gerber
+    ? await eda.sys_FileSystem.saveFileToFileSystem(a.projectDir + a.gerberFile, gerber)
+    : false;
+} catch (e) { out.gerberError = String(e); }
+try {
+  const pnp = await eda.pcb_ManufactureData.getPickAndPlaceFile(a.name + '_PnP', 'csv', 'mm');
+  out.exports.pnp = pnp
+    ? await eda.sys_FileSystem.saveFileToFileSystem(a.projectDir + a.pnpFile, pnp)
+    : false;
+} catch (e) { out.pnpError = String(e); }
+try {
+  const pdf = await eda.pcb_ManufactureData.getPdfFile(
+    a.name + '_PCB',
+    'merged',
+    { displayAttributesAsMenu: true, showOutlineOnly: false }
+  );
+  out.exports.pdf = pdf
+    ? await eda.sys_FileSystem.saveFileToFileSystem(a.projectDir + a.pdfFile, pdf)
+    : false;
+} catch (e) { out.pdfError = String(e); }
+try {
+  out.dfmAvailable = await eda.pcb_Dfm.getDfmAvailability();
+} catch (e) { out.dfmAvailabilityError = String(e); }
+if (out.dfmAvailable) {
+  try { out.dfm = await eda.pcb_Dfm.checkDfm(); } catch (e) { out.dfmError = String(e); }
+}
+return out;
+"""
+
+SET_NO_CONNECT = r"""
+const a = __CLI__.args;
+function unwrap(r, label) {
+  if (r && r.ok === false) throw new Error(label + ': ' + JSON.stringify(r.error));
+  return r && Object.prototype.hasOwnProperty.call(r, 'value') ? r.value : r;
+}
+const out = [];
+for (const p of a.pins) {
+  out.push(unwrap(await eda.sch_SourcePin.setNoConnect({
+    projectId: a.projectId,
+    schematicName: a.schematicName,
+    pageName: a.pageName,
+    primitiveId: p.primitiveId,
+    pinId: p.pinId,
+    noConnect: true
+  }), 'no-connect ' + p.pinId));
+}
+return out;
+"""
+
+CHECK_DRC = r"""
+const detailed = await eda.sch_Drc.check(true, false, true);
+const list = Array.isArray(detailed) ? detailed : [];
+const errors = list.filter(v => {
+  const t = v && v.type;
+  return t === 'fatalError' || t === 'error';
+});
+return {
+  passed: await eda.sch_Drc.check(true, false, false),
+  count: list.length,
+  errorCount: errors.length,
+  violations: list.slice(0, 100)
+};
+"""
+
 FINALIZE = r"""
 const a = __CLI__.args;
 const out = { exports: {} };
