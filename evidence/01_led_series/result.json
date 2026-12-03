@@ -2,17 +2,17 @@
   "case": "01_led_series",
   "cli": "E:\\XZ\\lceda-pro\\lceda-pro.exe",
   "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
-  "session": "667858c9-a980-46f4-b63b-c2ad73f261d4",
+  "session": "33154b84-3939-4f20-a529-a4267aa720d2",
   "spec": "E:/XZ/temp_20261203_01/boardpilot/cases/01_led_series/spec.json",
   "steps": {
     "bootstrap": {
-      "projectId": "d6a3a9442deb461ab3846e1bb288cca2e5b30752873680badf7ce11aa90e2a1e",
-      "schematicUuid": "f17a4a1528f1f70c",
+      "projectId": "079c93e4efc727215d3b4131ac62467662a671c3d4b6e52472caeb9dbaa7739e",
+      "schematicUuid": "e0f798591ba37240",
       "schematicName": "Schematic1",
       "pageName": "P1",
-      "tabId": "5241cade05537647@d6a3a9442deb461ab3846e1bb288cca2e5b30752873680badf7ce11aa90e2a1e",
+      "tabId": "60a94afef1288583@079c93e4efc727215d3b4131ac62467662a671c3d4b6e52472caeb9dbaa7739e",
       "docReady": true,
-      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/BoardPilot 01 LED Series 1796307554/"
+      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/BoardPilot 01 LED Series 1796307859/"
     },
     "resolve": {
       "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
@@ -32,18 +32,18 @@
     },
     "added": {
       "R1": {
-        "primitiveId": "f6afa0eec24ef5d1",
+        "primitiveId": "8b670d41bc3338d7",
         "designator": "R1"
       },
       "D1": {
-        "primitiveId": "877277543268037c",
+        "primitiveId": "b4fbf1d89a50febe",
         "designator": "D1"
       }
     },
     "pins": {
       "R1": [
         {
-          "pinId": "f6afa0eec24ef5d1-e3",
+          "pinId": "8b670d41bc3338d7-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 320,
@@ -59,7 +59,7 @@
           }
         },
         {
-          "pinId": "f6afa0eec24ef5d1-e7",
+          "pinId": "8b670d41bc3338d7-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 280,
@@ -77,7 +77,7 @@
       ],
       "D1": [
         {
-          "pinId": "877277543268037c-e5",
+          "pinId": "b4fbf1d89a50febe-e5",
           "pinNumber": "2",
           "pinName": "-",
           "x": 620,
@@ -93,7 +93,7 @@
           }
         },
         {
-          "pinId": "877277543268037c-e11",
+          "pinId": "b4fbf1d89a50febe-e11",
           "pinNumber": "1",
           "pinName": "+",
           "x": 580,
@@ -112,18 +112,19 @@
     },
     "wires": [
       {
-        "primitiveId": "abe81fd6fecbd746",
+        "primitiveId": "9b16f4ab3c108378",
         "net": "LED_A"
       }
     ],
     "flags": [
       {
-        "primitiveId": "3f221ded39eec4ec"
+        "primitiveId": "c2978d5cc559f053"
       },
       {
-        "primitiveId": "e91a7739359620dc"
+        "primitiveId": "fe938b8f612c9142"
       }
     ],
+    "labels": [],
     "export": {
       "exports": {
         "netlist": true,
@@ -138,15 +139,15 @@
       "persist": {
         "ok": true,
         "value": {
-          "waitedMs": 379,
+          "waitedMs": 0,
           "pendingDocs": []
         }
       },
       "consistent": {
         "ok": true,
         "timeout": false,
-        "startTime": 1796307564513,
-        "endTime": 1796307564522
+        "startTime": 1796307871518,
+        "endTime": 1796307871528
       }
     }
   },
@@ -181,7 +182,8 @@
         "y": 300,
         "rotation": 0
       }
-    ]
+    ],
+    "labels": []
   },
   "evidence": {
     "netlist": "E:/XZ/temp_20261203_01/boardpilot/evidence/01_led_series/01_led_series.net",
@@ -194,10 +196,8 @@
     "png_saved": true,
     "designator:R1": true,
     "designator:D1": true,
-    "net:VCC": false,
-    "net:GND": false,
     "net:LED_A": true
   },
-  "ok": false,
-  "duration_s": 15.23
+  "ok": true,
+  "duration_s": 17.46
 }
