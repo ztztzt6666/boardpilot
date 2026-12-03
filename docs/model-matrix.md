@@ -5,19 +5,67 @@
 ## 方法
 
 1. 固定 BoardPilot 版本（git tag）与 spec 版本；
-2. 对每个厂商，使用其 Agent/模型执行同一流程：
-   - 读取 `cases/*/spec.json`；
-   - 生成或修改 spec；
-   - 调用 `python -m boardpilot run ...`；
-3. 记录模型名称与版本、运行命令、`result.json`、通过项；
-4. 只统计 `checks` 全部通过的厂商。
+2. 每个厂商用其模型把案例 README 转换成 BoardPilot spec；
+3. BoardPilot 校验 spec，再执行确定性几何与导出；
+4. 记录模型名称/版本、运行命令、`result.json`、通过项；
+5. 只统计 `checks` 全部通过的厂商。
 
-## 矩阵（待填）
+模型只负责「规划」：选择器件、连接关系与约束。引脚坐标、布线、DRC 与制造文件由确定性引擎完成，因此不同模型之间可以公平比较。
+
+## 运行
+
+```powershell
+# 1. 复制配置并填入 API Key 环境变量
+Copy-Item configs/models.example.json configs/models.json
+
+$env:DEEPSEEK_API_KEY = "..."
+$env:DASHSCOPE_API_KEY = "..."
+$env:ZHIPU_API_KEY = "..."
+$env:ARK_API_KEY = "..."
+
+# 2. 跑矩阵（reference 不需要 Key，用于自检）
+python -m boardpilot matrix `
+  --models configs/models.json `
+  --cases cases/01_led_series/spec.json cases/02_555_astable/spec.json cases/03_voltage_divider/spec.json `
+  --out evidence/matrix
+```
+
+配置格式：
+
+```json
+{
+  "name": "deepseek",
+  "kind": "openai",
+  "base_url": "https://api.deepseek.com/v1",
+  "model": "deepseek-chat",
+  "api_key_env": "DEEPSEEK_API_KEY"
+}
+```
+
+## 当前矩阵
 
 | 厂商 | 模型/版本 | 案例 01 | 案例 02 | 案例 03 | 证据目录 |
 |---|---|---|---|---|---|
-| — | — | — | — | — | `evidence/matrix/<vendor>/` |
+| reference | 确定性基线 | — | ✅ 通过 | — | `evidence/matrix/reference/` |
+| deepseek | 待配置 | — | 未配置 Key | — | `evidence/matrix/deepseek/` |
+| qwen | 待配置 | — | 未配置 Key | — | `evidence/matrix/qwen/` |
+| glm | 待配置 | — | 未配置 Key | — | `evidence/matrix/glm/` |
+| doubao | 待配置 | — | 未配置 Key | — | `evidence/matrix/doubao/` |
+
+## 产物
+
+```text
+evidence/matrix/
+  matrix.json                汇总结果
+  <vendor>/<case>/
+    prompt.md                发给模型的提示词
+    response.txt             模型原始输出
+    spec.json                解析后的 spec
+    evidence/result.json     完整运行证据
+```
 
 ## 说明
 
-当前 v0.1 的流水线是确定性的：模型只负责生成 spec，几何与导出由 BoardPilot 完成。因此不同模型之间的差异主要体现在 spec 正确率与修复轮数，便于公平比较。
+- 未配置 Key 的厂商会记录 `skipped`，不会伪造通过结果；
+- 同一厂商只计一次，换模型版本需更新配置并保留运行记录；
+- 建议至少覆盖 DeepSeek、Qwen、GLM、Doubao、Kimi、MiniMax、Claude、GPT、Gemini 中的 3 家以上。

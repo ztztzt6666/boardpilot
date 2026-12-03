@@ -61,7 +61,7 @@ python -m boardpilot run cases/04_type_c_555/spec.json --evidence evidence/04_ty
 - 15 个器件、11 个网络；
 - 原理图 DRC 0 error（保留 1 条属性一致性 warning）；
 - PCB 自动布局 15/15 器件，自动布线 11/11 网络，PCB DRC 0 error；
-- 全链路校核 37/37；
+- 全链路校核 51/51；
 - `evidence/04_type_c_555/` 下生成网表、BOM、原理图 PNG、PCB PDF/PNG、Gerber、Pick&Place。
 
 ## 增量 ECO 演示

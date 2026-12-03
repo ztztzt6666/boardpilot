@@ -51,7 +51,7 @@ python -m boardpilot run cases/02_555_astable/spec.json --evidence evidence/02_5
 
 ## 预期
 
-- 校核 25/25 通过；
+- 校核 35/35 通过；
 - 网表包含 7 个器件与 7 个网络；
 - 原理图 DRC 0 error；
 - PCB 自动布局/布线 7/7 网络布通，PCB DRC 0 error；

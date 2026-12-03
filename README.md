@@ -62,8 +62,11 @@ python -m pip install -e .
 # 3. 跑一个案例（会打开无头编辑器会话）
 python -m boardpilot run cases/01_led_series/spec.json --evidence evidence/01_led_series
 
-# 或一次跑完三个案例
+# 或一次跑完全部案例
 powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
+
+# 生成可展示的 HTML 报告
+python scripts/build_report.py
 ```
 
 详细步骤与排障见 [docs/reproduction.md](docs/reproduction.md)。
@@ -81,10 +84,10 @@ powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
 
 | 案例 | 目标 | 预期结果 | 状态 |
 |---|---|---|---|
-| `01_led_series` | VCC → 电阻 → LED → GND 最小链路 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP；15/15 校核 | ✅ 已通过 |
-| `02_555_astable` | NE555 无稳态多谐振荡器驱动 LED | 7 个器件；7 个网络；PCB 7/7 网络布通；DRC 0 error；25/25 校核 | ✅ 已通过 |
-| `03_voltage_divider` | 电阻分压，验证多网络与电源符号 | 2 个器件；`MID` 网络；DRC 0 error；7/7 校核 | ✅ 已通过 |
-| `04_type_c_555` | Type-C + TP4056 + 555 呼吸灯（官方练习题） | 15 个器件；11 个网络；PCB 11/11 布通；37/37 校核 | ✅ 已通过 |
+| `01_led_series` | VCC → 电阻 → LED → GND 最小链路 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP；18/18 校核 | ✅ 已通过 |
+| `02_555_astable` | NE555 无稳态多谐振荡器驱动 LED | 7 个器件；7 个网络；PCB 7/7 网络布通；DRC 0 error；35/35 校核 | ✅ 已通过 |
+| `03_voltage_divider` | 电阻分压，验证多网络与电源符号 | 2 个器件；`MID` 网络；DRC 0 error；8/8 校核 | ✅ 已通过 |
+| `04_type_c_555` | Type-C + TP4056 + 555 呼吸灯（官方练习题） | 15 个器件；11 个网络；PCB 11/11 布通；51/51 校核 | ✅ 已通过 |
 
 > 赛事要求至少 3 个可运行案例，当前 4 个案例均完成「原理图 → PCB → 制造文件」链路，证据在 `evidence/`。
 
@@ -153,7 +156,9 @@ python -m boardpilot eco `
 | 厂商 | 模型/版本 | 案例 1 | 案例 2 | 案例 3 | 证据 |
 |---|---|---|---|---|---|
 | reference | 确定性基线 | ✅ | ✅ | ✅ | `evidence/` |
-| （待填） | — | — | — | — | — |
+| deepseek / qwen / glm / doubao | 待配置 API Key | — | — | — | `evidence/matrix/` |
+
+运行方法见 [docs/model-matrix.md](docs/model-matrix.md)。未配置 Key 的厂商会记录 `skipped`，不会伪造通过。
 
 ## 目录结构
 
@@ -161,9 +166,11 @@ python -m boardpilot eco `
 boardpilot/
   boardpilot/          # Python 包：CLI 封装、管线、布局布线
   cases/               # 可运行测试案例
-  evidence/            # 运行证据（JSON/PNG/网表/BOM）
+  evidence/            # 运行证据（JSON/PNG/网表/BOM/Gerber）
+  configs/             # 多模型配置示例
+  report/              # 自动生成的 HTML 报告
   docs/                # 架构、验收、复现说明
-  scripts/             # 一键运行脚本
+  scripts/             # 一键运行、合规检查、报告生成
 ```
 
 ## 复现说明

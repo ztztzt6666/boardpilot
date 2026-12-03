@@ -1,0 +1,67 @@
+{
+  "models": {
+    "reference": {
+      "02_555_astable": {
+        "status": "passed",
+        "checks": {
+          "netlist_saved": true,
+          "bom_saved": true,
+          "png_saved": true,
+          "sch_drc_no_error": true,
+          "pcb_created": true,
+          "pcb_imported": true,
+          "pcb_outline": true,
+          "pcb_drc_no_error": true,
+          "gerber_saved": true,
+          "pnp_saved": true,
+          "pcb_pdf_saved": true,
+          "dfm_no_issue": true,
+          "designator:U1": true,
+          "designator:R1": true,
+          "designator:R2": true,
+          "designator:C1": true,
+          "designator:C2": true,
+          "designator:R3": true,
+          "designator:D1": true,
+          "net:VCC": true,
+          "net:GND": true,
+          "net:DISCH": true,
+          "net:THR_TRIG": true,
+          "net:CONT": true,
+          "net:OUT": true,
+          "net:LED_A": true,
+          "gerber_layers_ok": true,
+          "pnp_designators_ok": true
+        },
+        "evidence": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/02_555_astable/evidence/result.json"
+      }
+    },
+    "deepseek": {
+      "02_555_astable": {
+        "status": "skipped",
+        "error": "缺少环境变量 DEEPSEEK_API_KEY"
+      }
+    },
+    "qwen": {
+      "02_555_astable": {
+        "status": "skipped",
+        "error": "缺少环境变量 DASHSCOPE_API_KEY"
+      }
+    },
+    "glm": {
+      "02_555_astable": {
+        "status": "skipped",
+        "error": "缺少环境变量 ZHIPU_API_KEY"
+      }
+    },
+    "doubao": {
+      "02_555_astable": {
+        "status": "skipped",
+        "error": "缺少环境变量 ARK_API_KEY"
+      }
+    }
+  },
+  "cases": [
+    "E:\\XZ\\temp_20261203_01\\boardpilot\\cases\\02_555_astable\\spec.json"
+  ]
+}

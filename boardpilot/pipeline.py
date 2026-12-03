@@ -13,6 +13,7 @@ from typing import Any
 
 from . import js
 from .eda import EdaError, LcedaCLI
+from .netlist import parse_protel, pin_alias
 
 
 # --------------------------------------------------------------------------- model
@@ -442,7 +443,25 @@ class Pipeline:
             netlist_text = ""
             if copied.get("netlist"):
                 netlist_text = Path(copied["netlist"]).read_text(encoding="utf-8", errors="replace")
-            result["checks"] = self._checks(spec, netlist_text, copied, result["steps"])
+            result["checks"] = self._checks(
+                spec, netlist_text, copied, result["steps"], pins
+            )
+
+            if spec.pcb and copied.get("gerber") and copied.get("pnp"):
+                try:
+                    from .fab import inspect_gerber, inspect_pnp
+
+                    gerber_info = inspect_gerber(Path(copied["gerber"]))
+                    pnp_info = inspect_pnp(Path(copied["pnp"]))
+                    result["fab"] = {"gerber": gerber_info, "pnp": pnp_info}
+                    result["checks"]["gerber_layers_ok"] = bool(gerber_info["ok"])
+                    result["checks"]["pnp_designators_ok"] = {
+                        part.ref for part in spec.parts
+                    }.issubset(set(pnp_info["designators"]))
+                except Exception as exc:
+                    result["fab"] = {"error": str(exc)}
+                    result["checks"]["gerber_layers_ok"] = False
+                    result["checks"]["pnp_designators_ok"] = False
 
             result["ok"] = all(result["checks"].values())
         finally:
@@ -488,6 +507,7 @@ class Pipeline:
         netlist: str,
         copied: dict[str, Any],
         steps: dict[str, Any],
+        pins: dict[str, list[dict[str, Any]]],
     ) -> dict[str, bool]:
         drc = steps.get("drc", {})
         checks: dict[str, bool] = {
@@ -513,9 +533,13 @@ class Pipeline:
                 checks["dfm_no_issue"] = not (pcb_export.get("dfm") or {}).get("issues")
         for part in spec.parts:
             checks[f"designator:{part.ref}"] = part.ref in netlist
+        parsed = parse_protel(netlist)
+        alias = pin_alias(pins)
         for net in spec.nets:
             # Single-pin power nets are represented by flags and are omitted by
             # the Protel exporter, which only lists nets with >= 2 component pins.
             if len(net.pins) >= 2:
                 checks[f"net:{net.name}"] = net.name in netlist
+                expected = {alias.get(pin, pin) for pin in net.pins}
+                checks[f"net_membership:{net.name}"] = expected == parsed.get(net.name, set())
         return checks

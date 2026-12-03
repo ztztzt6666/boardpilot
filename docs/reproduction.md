@@ -55,10 +55,10 @@ python -m boardpilot run cases/04_type_c_555/spec.json --evidence evidence/04_ty
 
 | 案例 | 校核 | 关键产物 |
 |---|---|---|
-| `01_led_series` | 15/15 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP/PDF |
-| `02_555_astable` | 25/25 | 7 个器件；7 个网络全部布通；PCB DRC 0 error；Gerber/PnP/PDF |
-| `03_voltage_divider` | 7/7 | 2 个器件；`MID` 网络；原理图 DRC 0 error |
-| `04_type_c_555` | 37/37 | 15 个器件；11 个网络；PCB 11/11 布通；DRC 0 error；Gerber/PnP/PDF |
+| `01_led_series` | 18/18 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP/PDF |
+| `02_555_astable` | 35/35 | 7 个器件；7 个网络全部布通；PCB DRC 0 error；Gerber/PnP/PDF |
+| `03_voltage_divider` | 8/8 | 2 个器件；`MID` 网络；原理图 DRC 0 error |
+| `04_type_c_555` | 51/51 | 15 个器件；11 个网络；PCB 11/11 布通；DRC 0 error；Gerber/PnP/PDF |
 
 ### 约束锁与 ECO
 
@@ -76,11 +76,15 @@ python -m boardpilot eco `
 - `spec.eco.json`：把 R2 换成 4.7kΩ，应输出「约束全部保留」；
 - `spec.violation.json`：把锁定的 U1 换掉，应以退出码 1 报「锁定器件被替换」。
 
-### 单元测试
+### 单元测试与报告
 
 ```powershell
 python -m unittest discover -s tests -v
+python scripts/check_compliance.py
+python scripts/build_report.py
 ```
+
+报告输出到 `report/index.html`，内嵌原理图与 PCB 截图，可直接用浏览器打开。
 
 每个案例的 `evidence/<case>/result.json` 记录了：
 

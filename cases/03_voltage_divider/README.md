@@ -29,7 +29,7 @@ python -m boardpilot run cases/03_voltage_divider/spec.json --evidence evidence/
 
 ## 预期
 
-- 校核 7/7 通过；
+- 校核 8/8 通过；
 - 网表包含 `MID` 网络；
 - 原理图 DRC 0 error；
 - `evidence/03_voltage_divider/` 下生成 `.net`、`_bom.csv`、原理图 PNG。

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .constraints import Lock, create_lock, eco_report
 from .eda import EdaError, LcedaCLI
+from .matrix import run_matrix
 from .pipeline import DesignSpec, Pipeline
 
 
@@ -84,6 +85,44 @@ def _eco(args: argparse.Namespace) -> int:
     return 0 if report["ok"] else 1
 
 
+def _verify(args: argparse.Namespace) -> int:
+    evidence = Path(args.evidence).resolve()
+    result_path = evidence / "result.json"
+    if not result_path.exists():
+        print(f"[BoardPilot] 缺少 {result_path}", file=sys.stderr)
+        return 1
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    checks = result.get("checks", {})
+    failed = [name for name, value in checks.items() if not value]
+    missing = [
+        name
+        for name, path in result.get("evidence", {}).items()
+        if path and not Path(path).exists()
+    ]
+    print(f"[BoardPilot] 案例: {result.get('case')}")
+    print(f"[BoardPilot] 校核: {len(checks) - len(failed)}/{len(checks)}")
+    print(f"[BoardPilot] 产物缺失: {missing or '无'}")
+    if failed:
+        print(f"[BoardPilot] 未通过: {', '.join(failed)}", file=sys.stderr)
+    if missing:
+        return 1
+    return 0 if not failed else 1
+
+
+def _matrix(args: argparse.Namespace) -> int:
+    report = run_matrix(
+        Path(args.models).resolve(),
+        [Path(item).resolve() for item in args.cases],
+        Path(args.out).resolve(),
+        dry_run=args.dry_run,
+    )
+    for model, cases in report["models"].items():
+        summary = ", ".join(f"{name}={info.get('status')}" for name, info in cases.items())
+        print(f"[BoardPilot] {model}: {summary}")
+    print(f"[BoardPilot] 矩阵报告: {Path(args.out).resolve() / 'matrix.json'}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="boardpilot")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -106,6 +145,20 @@ def main(argv: list[str] | None = None) -> int:
     eco_parser.add_argument("--lock", required=True, help="constraints.lock.json")
     eco_parser.add_argument("--json", action="store_true", help="输出 JSON")
 
+    verify_parser = sub.add_parser("verify", help="离线复核证据目录")
+    verify_parser.add_argument("evidence", help="evidence/<case> 目录")
+
+    matrix_parser = sub.add_parser("matrix", help="运行多模型兼容矩阵")
+    matrix_parser.add_argument("--models", default="configs/models.example.json", help="模型配置 JSON")
+    matrix_parser.add_argument(
+        "--cases",
+        nargs="+",
+        default=["cases/02_555_astable/spec.json"],
+        help="测试案例 spec 列表",
+    )
+    matrix_parser.add_argument("--out", default="evidence/matrix", help="输出目录")
+    matrix_parser.add_argument("--dry-run", action="store_true", help="只生成 prompt")
+
     args = parser.parse_args(argv)
     if args.command == "doctor":
         return _doctor()
@@ -115,6 +168,10 @@ def main(argv: list[str] | None = None) -> int:
         return _lock(args)
     if args.command == "eco":
         return _eco(args)
+    if args.command == "verify":
+        return _verify(args)
+    if args.command == "matrix":
+        return _matrix(args)
     parser.print_help()
     return 2
 
