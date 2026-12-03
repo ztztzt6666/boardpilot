@@ -7,7 +7,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from boardpilot.fab import inspect_gerber, inspect_pnp
+from boardpilot.fab import inspect_gerber, inspect_pnp, pnp_within_board
 
 
 class FabTests(unittest.TestCase):
@@ -52,6 +52,12 @@ class FabTests(unittest.TestCase):
             self.assertTrue(info["ok"])
             self.assertEqual(info["designators"], ["R1", "U1"])
             self.assertEqual(info["encoding"], "utf-16le")
+
+    def test_pnp_inside_board(self) -> None:
+        info = {"positions": [{"designator": "R1", "x_mm": 5.0, "y_mm": 5.0}]}
+        self.assertTrue(pnp_within_board(info, 1000, 800))
+        outside = {"positions": [{"designator": "R1", "x_mm": 40.0, "y_mm": 5.0}]}
+        self.assertFalse(pnp_within_board(outside, 1000, 800))
 
 
 if __name__ == "__main__":

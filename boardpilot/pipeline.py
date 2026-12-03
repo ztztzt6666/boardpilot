@@ -456,11 +456,17 @@ class Pipeline:
 
             if spec.pcb and copied.get("gerber") and copied.get("pnp"):
                 try:
-                    from .fab import inspect_gerber, inspect_pnp
+                    from .fab import inspect_gerber, inspect_pnp, pnp_within_board
 
                     gerber_info = inspect_gerber(Path(copied["gerber"]))
                     pnp_info = inspect_pnp(Path(copied["pnp"]))
-                    result["fab"] = {"gerber": gerber_info, "pnp": pnp_info}
+                    result["fab"] = {
+                        "gerber": gerber_info,
+                        "pnp": pnp_info,
+                        "pnp_inside_board": pnp_within_board(
+                            pnp_info, spec.board_width, spec.board_height
+                        ),
+                    }
                     result["checks"]["gerber_layers_ok"] = bool(gerber_info["ok"])
                     result["checks"]["pnp_designators_ok"] = {
                         part.ref for part in spec.parts

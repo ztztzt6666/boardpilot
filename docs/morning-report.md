@@ -26,6 +26,7 @@
 - 制造文件：Gerber、Pick&Place、PCB PDF、PCB PNG；案例 02 另有 3D STEP 装配体；
 - Gerber 层完整性：Top/Bottom Copper、Silkscreen、Solder Mask、Outline、Drill 全部存在；
 - PnP 位号完整性：与 spec 器件集合一致；
+- PnP 坐标均在板框内（案例 02/04）；
 - 网表成员校验：不再只查网络名，而是逐引脚比对 spec 与 Protel 网表。
 
 ## 三、今晚新增能力

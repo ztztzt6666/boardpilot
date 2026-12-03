@@ -56,9 +56,37 @@ def inspect_pnp(path: Path) -> dict[str, Any]:
             continue
         rows.append(dict(zip(header, cols)))
     designators = [row.get("Designator", "") for row in rows if row.get("Designator")]
+    positions = []
+    for row in rows:
+        try:
+            positions.append(
+                {
+                    "designator": row.get("Designator", ""),
+                    "x_mm": float(row.get("Mid X", "").replace("mm", "")),
+                    "y_mm": float(row.get("Mid Y", "").replace("mm", "")),
+                }
+            )
+        except ValueError:
+            continue
     return {
         "encoding": "utf-16le" if encoding == "utf-16" else "utf-8",
         "rows": len(rows),
         "designators": designators,
+        "positions": positions,
         "ok": bool(designators),
     }
+
+
+def pnp_within_board(
+    info: dict[str, Any], width_mil: float, height_mil: float, margin_mm: float = 1.0
+) -> bool:
+    width_mm = width_mil * 0.0254
+    height_mm = height_mil * 0.0254
+    positions = info.get("positions") or []
+    if not positions:
+        return False
+    return all(
+        -margin_mm <= item["x_mm"] <= width_mm + margin_mm
+        and -margin_mm <= item["y_mm"] <= height_mm + margin_mm
+        for item in positions
+    )
