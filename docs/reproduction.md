@@ -1,0 +1,86 @@
+# 复现说明
+
+本项目只依赖 **嘉立创EDA专业版桌面客户端** 与 Python，不需要云端服务或额外 SDK。
+
+## 1. 环境
+
+| 项 | 要求 |
+|---|---|
+| 操作系统 | Windows 10/11（CLI 桥接目前只在桌面客户端可用） |
+| 嘉立创EDA专业版 | v4.1.70+；本仓库在 **v4.1.123** 验证 |
+| Python | 3.11+（本仓库在 3.13 验证） |
+| 网络 | 首次选型需要访问立创器件库 |
+
+确认客户端：
+
+```powershell
+lceda-pro --help
+lceda-pro doctor
+```
+
+`doctor` 返回 `connected:false` 表示当前没有打开的编辑器窗口；流水线会自行用 `open --headless true` 创建会话。
+
+## 2. 安装
+
+```powershell
+cd boardpilot
+python -m pip install -e .
+python -m boardpilot doctor
+```
+
+如果 `lceda-pro` 不在 `PATH`，设置：
+
+```powershell
+$env:LCEDA_PRO_EXE = "E:\XZ\lceda-pro\lceda-pro.exe"
+```
+
+## 3. 运行全部案例
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
+```
+
+或逐个运行：
+
+```powershell
+python -m boardpilot run cases/01_led_series/spec.json --evidence evidence/01_led_series
+python -m boardpilot run cases/02_555_astable/spec.json --evidence evidence/02_555_astable
+python -m boardpilot run cases/03_voltage_divider/spec.json --evidence evidence/03_voltage_divider
+```
+
+## 4. 预期结果
+
+| 案例 | 校核 | 关键产物 |
+|---|---|---|
+| `01_led_series` | 6/6 | 2 个器件；`LED_A` 网络；网表/BOM/PNG |
+| `02_555_astable` | 17/17 | 7 个器件；VCC/GND/DISCH/THR_TRIG/CONT/OUT/LED_A 七个网络；网表/BOM/PNG |
+| `03_voltage_divider` | 6/6 | 2 个器件；`MID` 网络；网表/BOM/PNG |
+
+每个案例的 `evidence/<case>/result.json` 记录了：
+
+- CLI 可执行文件与版本；
+- 工程 UUID、原理图名、图页名；
+- 器件解析结果与引脚几何；
+- 实际写入的导线/网络标签/电源符号；
+- 导出文件是否落盘；
+- 逐项校核结果。
+
+## 5. 查看工程
+
+工程目录位于：
+
+```text
+%USERPROFILE%\Documents\LCEDA-Pro\projects\<friendly name>\
+```
+
+用嘉立创EDA专业版打开其中的 `.eprj3` 即可查看原理图。`evidence/` 中的 PNG 是同一页的导出快照。
+
+## 6. 常见问题
+
+| 现象 | 处理 |
+|---|---|
+| `createProject failed` | 工程友好名必须唯一；流水线已自动追加时间戳。若手动调用，请确保不重名。 |
+| `项目名不合法` | 工程名仅支持字母、数字、中划线；流水线会自动加 `bp-` 前缀并替换下划线。 |
+| `DOCUMENT_NOT_READY` | 客户端刚启动时器件库尚未就绪，等待 2 秒后重试。 |
+| 网表缺少 VCC/GND | Protel 网表只列出 ≥2 个器件引脚的网络；单引脚电源网络由网络符号表示，属正常现象。 |
+| 路径写入失败 | `SYS_FileSystem` 只能写工程目录；流水线把产物写到工程根目录后再复制到 `evidence/`。 |
