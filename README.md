@@ -78,6 +78,7 @@ python scripts/build_report.py
 - `evidence/<case>/*_pcb.pdf` / `*_pcb.png`：PCB 装配图
 - `evidence/<case>/*.net` / `*_bom.csv`：网表与 BOM
 - `evidence/<case>/*_gerber.zip` / `*_pnp.csv`：制造文件与坐标文件
+- `evidence/<case>/*_3d.step`：3D 装配体（案例 02）
 - 工程目录：`%USERPROFILE%\Documents\LCEDA-Pro\projects\<工程名>\`
 
 ## 测试案例

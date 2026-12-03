@@ -405,6 +405,7 @@ class Pipeline:
                             "gerberFile": f"{spec.name}_gerber.zip",
                             "pnpFile": f"{spec.name}_pnp.csv",
                             "pdfFile": f"{spec.name}_pcb.pdf",
+                            "stepFile": f"{spec.name}_3d.step",
                         },
                         timeout_ms=300_000,
                     )
@@ -424,6 +425,7 @@ class Pipeline:
                     ("gerber", f"{spec.name}_gerber.zip"),
                     ("pnp", f"{spec.name}_pnp.csv"),
                     ("pcb_pdf", f"{spec.name}_pcb.pdf"),
+                    ("step", f"{spec.name}_3d.step"),
                 ]
             for key, name in artifact_names:
                 src = project_dir / name

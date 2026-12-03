@@ -110,7 +110,7 @@ def main() -> int:
         links = "".join(
             f'<a href="../evidence/{case["name"]}/{html.escape(name)}">{html.escape(name)}</a> '
             for name in case["files"]
-            if name.endswith((".net", ".csv", ".zip", ".pdf"))
+            if name.endswith((".net", ".csv", ".zip", ".pdf", ".step"))
         )
         images = ""
         if case["images"]["schematic"]:
