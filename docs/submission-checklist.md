@@ -21,6 +21,8 @@
 - [x] 多模型矩阵模板（`docs/model-matrix.md`）
 - [x] 本地 git 提交（真实开发记录起点）
 
+逐项对照见 [contest-mapping.md](contest-mapping.md)。
+
 ## 待完成（需要账号/人工）
 
 - [ ] 在赛事页面用本人嘉立创账号报名，选择赛道（建议 AI Agent）

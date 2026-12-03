@@ -1,0 +1,41 @@
+# 大赛要求对照表
+
+> 赛事：嘉立创EDA AI 生态热身赛
+> 话题：`#嘉立创EDA AI生态热身赛`
+
+| 赛事要求 | 本仓库对应内容 | 证据 |
+|---|---|---|
+| 赛事期间新立项、新 GitHub 公开仓库 | 2026-12-03 初始化本地仓库，按功能拆分多次提交 | `git log --oneline` |
+| 真实、连续的开发记录 | 11 个提交，覆盖脚手架、管线、PCB/DRC、ECO、报告 | `git log` |
+| 中文 README | 项目介绍、架构、快速开始、验收表 | `README.md` |
+| 目标验收表 | 12 项能力及证据位置 | `README.md` 验收表 |
+| ≥3 个可运行测试案例 | 4 个案例：LED、555、分压、Type-C 充电 + 555 | `cases/`、`evidence/` |
+| 安装步骤 | Python 3.11+、客户端 v4.1.70+、`pip install -e .` | `docs/reproduction.md` |
+| 运行命令 | `python -m boardpilot run ...` | `README.md`、`docs/reproduction.md` |
+| 各案例预期结果 | 每个案例的器件、网络、校核数 | `cases/*/README.md` |
+| 可复现的测试记录 | `result.json`、`.net`、`_bom.csv`、PNG、Gerber、PnP、PDF、STEP | `evidence/` |
+| 统一参赛话题 | README 顶部与本文 | `README.md` |
+| 演示视频 | 3–4 分钟脚本已准备 | `docs/demo-script.md`（待录制） |
+| 多模型兼容 | `boardpilot matrix`，reference 已跑通 3 个案例；真实厂商待配 Key | `docs/model-matrix.md`、`evidence/matrix/` |
+| 实际功能与可验证价值 | 原理图 DRC、PCB DRC、Gerber/PnP/PDF、增量 ECO | `evidence/`、`docs/boardbench.md` |
+| 原创性 | 代码 MIT；仅调用嘉立创EDA公开 API 与官方 CLI | `LICENSE` |
+
+## 评委 3 分钟验证路径
+
+```powershell
+python -m unittest discover -s tests -v
+python scripts/check_compliance.py
+python -m boardpilot verify evidence/04_type_c_555
+python scripts/benchmark.py
+python scripts/build_report.py
+```
+
+打开 `report/index.html` 可看到四个案例的原理图、PCB、制造文件链接与 BoardBench 评分。
+
+## 尚未完成（需人工）
+
+- GitHub 远程仓库创建与推送；
+- 赛事页面报名；
+- 演示视频录制与发布；
+- 真实厂商 API Key 配置；
+- 实物打样与上电测试。
