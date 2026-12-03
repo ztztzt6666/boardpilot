@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "case": "01_led_series",
+      "parts": 2,
+      "nets": 3,
+      "pcb": true,
+      "checks": "17/17",
+      "schematic_drc_errors": 0,
+      "pcb_drc_errors": 0,
+      "net_membership": "1/1",
+      "artifacts": "6/6",
+      "score": 1.0
+    },
+    {
+      "case": "02_555_astable",
+      "parts": 7,
+      "nets": 7,
+      "pcb": true,
+      "checks": "34/34",
+      "schematic_drc_errors": 0,
+      "pcb_drc_errors": 0,
+      "net_membership": "7/7",
+      "artifacts": "6/6",
+      "score": 1.0
+    },
+    {
+      "case": "03_voltage_divider",
+      "parts": 2,
+      "nets": 3,
+      "pcb": false,
+      "checks": "8/8",
+      "schematic_drc_errors": 0,
+      "pcb_drc_errors": null,
+      "net_membership": "1/1",
+      "artifacts": "3/3",
+      "score": 1.0
+    },
+    {
+      "case": "04_type_c_555",
+      "parts": 15,
+      "nets": 11,
+      "pcb": true,
+      "checks": "50/50",
+      "schematic_drc_errors": 0,
+      "pcb_drc_errors": 0,
+      "net_membership": "11/11",
+      "artifacts": "6/6",
+      "score": 1.0
+    }
+  ],
+  "mean_score": 1.0
+}

@@ -7,6 +7,8 @@ try {
     python -m boardpilot run cases/03_voltage_divider/spec.json --evidence evidence/03_voltage_divider
     python -m boardpilot run cases/04_type_c_555/spec.json --evidence evidence/04_type_c_555
     python -m unittest discover -s tests -v
+    python scripts/benchmark.py
+    python scripts/build_report.py
     Write-Host "[BoardPilot] 全部案例完成"
 } finally {
     Pop-Location

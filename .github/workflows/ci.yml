@@ -20,3 +20,5 @@ jobs:
         run: python scripts/validate_specs.py
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: BoardBench
+        run: python scripts/benchmark.py

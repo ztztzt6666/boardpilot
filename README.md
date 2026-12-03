@@ -6,7 +6,9 @@
 
 BoardPilot 把自然语言产品构想编译成可编辑的嘉立创EDA工程：选型、原理图、PCB、BOM 与制造文件，并把每次需求变更当成一次可验证的工程设计提交——锁定约束、最小改版、只复验受影响项。
 
-当前仓库是 **v0.1 垂直切片**：先打通「CLI 驱动 → 建工程 → 放器件 → 连线 → 导出网表/BOM/截图」的真实链路，再逐步补齐 PCB、ERC/DRC、增量 ECO 与多模型矩阵。
+当前仓库已完成 **v0.4**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO 与多模型矩阵骨架。
+
+![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
 ## 为什么是 BoardPilot
 
@@ -149,6 +151,16 @@ python -m boardpilot eco `
 约束冲突:
   - 锁定器件被替换: U1 (C504549 -> C2859604)
 ```
+
+## BoardBench
+
+内部可复现基准：校核通过率、网表逐引脚一致性、原理图/PCB DRC、制造产物完整性。当前四个案例平均分 **1.00**。
+
+```powershell
+python scripts/benchmark.py
+```
+
+方法与局限见 [docs/boardbench.md](docs/boardbench.md)。
 
 ## 多模型兼容
 

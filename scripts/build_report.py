@@ -96,6 +96,11 @@ def main() -> int:
     if matrix_path.exists():
         matrix = json.loads(matrix_path.read_text(encoding="utf-8")).get("models", {})
 
+    benchmark = {}
+    benchmark_path = ROOT / "report" / "benchmark.json"
+    if benchmark_path.exists():
+        benchmark = json.loads(benchmark_path.read_text(encoding="utf-8"))
+
     rows = []
     for case in cases:
         status = "通过" if case["ok"] else "未完成"
@@ -143,6 +148,18 @@ def main() -> int:
                 f"<tr><td>{html.escape(vendor)}</td><td>{html.escape(case_name)}</td>"
                 f"<td>{html.escape(str(status))}</td></tr>"
             )
+
+    bench_rows = []
+    for row in benchmark.get("cases", []):
+        bench_rows.append(
+            f"<tr><td>{html.escape(row['case'])}</td><td>{row['parts']}</td>"
+            f"<td>{row['nets']}</td><td>{html.escape(str(row['checks']))}</td>"
+            f"<td>{row['schematic_drc_errors']}</td>"
+            f"<td>{'—' if row['pcb_drc_errors'] is None else row['pcb_drc_errors']}</td>"
+            f"<td>{html.escape(str(row['net_membership']))}</td>"
+            f"<td>{row['score']:.2f}</td></tr>"
+        )
+    bench_mean = benchmark.get("mean_score", 0)
 
     document = f"""<!doctype html>
 <html lang="zh-CN">
@@ -204,6 +221,13 @@ def main() -> int:
 
   <h2>案例详情</h2>
   <div class="cards">{''.join(cards)}</div>
+
+  <h2>BoardBench</h2>
+  <table>
+    <thead><tr><th>案例</th><th>器件</th><th>网络</th><th>校核</th><th>SCH DRC</th><th>PCB DRC</th><th>网表成员</th><th>分数</th></tr></thead>
+    <tbody>{''.join(bench_rows) or '<tr><td colspan="8">尚未评分</td></tr>'}</tbody>
+  </table>
+  <p class="meta">平均分：{bench_mean:.2f}</p>
 
   <h2>多模型矩阵</h2>
   <table>

@@ -8,7 +8,7 @@
 
 今晚把 BoardPilot 从「原理图垂直切片」推进到了**完整的原理图 → PCB → 制造文件 → 约束锁/ECO → 多模型矩阵 → HTML 报告**链路。
 
-四个案例全部跑通，证据、制造文件和单元测试都已落盘；本地 git 有 7 个提交，工作区干净。
+四个案例全部跑通，证据、制造文件和单元测试都已落盘；本地 git 有 10 个提交，工作区干净。
 
 ## 二、当前结果
 
@@ -23,7 +23,7 @@
 
 - 原理图 DRC：四个案例均 0 error；案例 04 保留 1 条属性一致性 warning；
 - PCB DRC：案例 01/02/04 均 0 error；
-- 制造文件：Gerber、Pick&Place、PCB PDF、PCB PNG；
+- 制造文件：Gerber、Pick&Place、PCB PDF、PCB PNG；案例 02 另有 3D STEP 装配体；
 - Gerber 层完整性：Top/Bottom Copper、Silkscreen、Solder Mask、Outline、Drill 全部存在；
 - PnP 位号完整性：与 spec 器件集合一致；
 - 网表成员校验：不再只查网络名，而是逐引脚比对 spec 与 Protel 网表。
@@ -38,6 +38,7 @@
 6. **离线复核**：`boardpilot verify evidence/<case>`，不依赖 EDA 客户端。
 7. **HTML 报告**：`python scripts/build_report.py`，内嵌裁剪后的原理图/PCB，可直接给评委看。
 8. **合规检查**：`scripts/check_compliance.py` 检查话题、验收表、案例数、产物完整性。
+9. **BoardBench**：`scripts/benchmark.py` 从证据计算校核、网表一致性、DRC、产物完整性，当前四个案例平均 1.00。
 
 ## 四、如何验证
 
@@ -59,11 +60,14 @@ python -m boardpilot verify evidence/04_type_c_555
 # 4. 重新跑一个完整案例（会打开无头编辑器）
 python -m boardpilot run cases/02_555_astable/spec.json --evidence evidence/02_555_astable
 
-# 5. 生成报告
+# 5. BoardBench
+python scripts/benchmark.py
+
+# 6. 生成报告
 python scripts/build_report.py
 ```
 
-报告位置：`report/index.html`（自包含，约 450 KB）。
+报告位置：`report/index.html`（自包含，约 450 KB）；评分：`report/benchmark.json`。
 
 ## 五、仍需人工完成
 
