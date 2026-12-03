@@ -46,11 +46,11 @@ python -m boardpilot matrix `
 
 | 厂商 | 模型/版本 | 案例 01 | 案例 02 | 案例 03 | 证据目录 |
 |---|---|---|---|---|---|
-| reference | 确定性基线 | — | ✅ 通过 | — | `evidence/matrix/reference/` |
-| deepseek | 待配置 | — | 未配置 Key | — | `evidence/matrix/deepseek/` |
-| qwen | 待配置 | — | 未配置 Key | — | `evidence/matrix/qwen/` |
-| glm | 待配置 | — | 未配置 Key | — | `evidence/matrix/glm/` |
-| doubao | 待配置 | — | 未配置 Key | — | `evidence/matrix/doubao/` |
+| reference | 确定性基线 | ✅ 通过 | ✅ 通过 | ✅ 通过 | `evidence/matrix/reference/` |
+| deepseek | 待配置 | 未配置 Key | 未配置 Key | 未配置 Key | `evidence/matrix/deepseek/` |
+| qwen | 待配置 | 未配置 Key | 未配置 Key | 未配置 Key | `evidence/matrix/qwen/` |
+| glm | 待配置 | 未配置 Key | 未配置 Key | 未配置 Key | `evidence/matrix/glm/` |
+| doubao | 待配置 | 未配置 Key | 未配置 Key | 未配置 Key | `evidence/matrix/doubao/` |
 
 ## 产物
 

@@ -1,0 +1,236 @@
+{
+  "case": "03_voltage_divider",
+  "cli": "E:\\XZ\\lceda-pro\\lceda-pro.exe",
+  "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
+  "session": "5e00894d-6872-4290-90ed-f11314effa67",
+  "spec": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/03_voltage_divider/spec.json",
+  "steps": {
+    "bootstrap": {
+      "projectId": "cb3f75162267f06681075dbc48c10d65167981f00af5969025cf33d597373868",
+      "schematicUuid": "129b83da6473c580",
+      "schematicName": "Schematic1",
+      "pageName": "P1",
+      "tabId": "ab733a00fe9ab434@cb3f75162267f06681075dbc48c10d65167981f00af5969025cf33d597373868",
+      "docReady": true,
+      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/BoardPilot 03 Voltage Divider 1796312136/"
+    },
+    "resolve": {
+      "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "parts": {
+        "C17407": {
+          "name": "0805W8F1003T5E (SMT业务专用)",
+          "uuid": "cc23429f5a564cbea3eb53750a9d4ee2",
+          "lcsc": "C17407",
+          "value": "100kΩ"
+        },
+        "C25804": {
+          "name": "0603WAF1002T5E",
+          "uuid": "b948db94476e4027ac8953235755ec96",
+          "lcsc": "C25804",
+          "value": "10kΩ"
+        }
+      }
+    },
+    "added": {
+      "R1": {
+        "primitiveId": "4c22e579e4e47226",
+        "designator": "R1"
+      },
+      "R2": {
+        "primitiveId": "71da3f9d6cd5c53b",
+        "designator": "R2"
+      }
+    },
+    "pins": {
+      "R1": [
+        {
+          "pinId": "4c22e579e4e47226-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 320,
+          "y": 300,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 290,
+            "minY": 296,
+            "maxX": 310,
+            "maxY": 304
+          }
+        },
+        {
+          "pinId": "4c22e579e4e47226-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 280,
+          "y": 300,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 290,
+            "minY": 296,
+            "maxX": 310,
+            "maxY": 304
+          }
+        }
+      ],
+      "R2": [
+        {
+          "pinId": "71da3f9d6cd5c53b-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 620,
+          "y": 300,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 590,
+            "minY": 296,
+            "maxX": 610,
+            "maxY": 304
+          }
+        },
+        {
+          "pinId": "71da3f9d6cd5c53b-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 580,
+          "y": 300,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 590,
+            "minY": 296,
+            "maxX": 610,
+            "maxY": 304
+          }
+        }
+      ]
+    },
+    "wires": [],
+    "flags": [],
+    "labels": [
+      {
+        "primitiveId": "7263b435a4987d8e",
+        "net": "VCC"
+      },
+      {
+        "primitiveId": "30ee2734c16534f3",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "1ab816b19ca43052",
+        "net": "MID"
+      },
+      {
+        "primitiveId": "7df9c466822cfaee",
+        "net": "MID"
+      }
+    ],
+    "export": {
+      "exports": {
+        "netlist": true,
+        "bom": true,
+        "png": true,
+        "names": {
+          "netlist": "03_voltage_divider.net",
+          "bom": "03_voltage_divider_BOM.csv",
+          "png": "03_voltage_divider_SCH.png"
+        }
+      },
+      "persist": {
+        "ok": true,
+        "value": {
+          "waitedMs": 0,
+          "pendingDocs": []
+        }
+      },
+      "consistent": {
+        "ok": true,
+        "timeout": false,
+        "startTime": 1796312147496,
+        "endTime": 1796312147505
+      }
+    },
+    "drc": {
+      "passed": false,
+      "count": 2,
+      "errorCount": 0,
+      "violations": [
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "0f28d309dcec74e9",
+              "sheet": "ab733a00fe9ab434",
+              "name": "$1N2"
+            }
+          ]
+        },
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "716e63bcc4639db6",
+              "sheet": "ab733a00fe9ab434",
+              "name": "$1N1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "routes": {
+    "wires": [],
+    "flags": [],
+    "labels": [
+      {
+        "net": "VCC",
+        "x": 280,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 620,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "MID",
+        "x": 320,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "MID",
+        "x": 580,
+        "y": 300,
+        "rotation": 0
+      }
+    ]
+  },
+  "evidence": {
+    "netlist": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/03_voltage_divider/evidence/03_voltage_divider.net",
+    "bom": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/03_voltage_divider/evidence/03_voltage_divider_bom.csv",
+    "png": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/03_voltage_divider/evidence/03_voltage_divider_schematic.png"
+  },
+  "checks": {
+    "netlist_saved": true,
+    "bom_saved": true,
+    "png_saved": true,
+    "sch_drc_no_error": true,
+    "designator:R1": true,
+    "designator:R2": true,
+    "net:MID": true,
+    "net_membership:MID": true
+  },
+  "ok": true,
+  "duration_s": 16.51
+}

@@ -189,7 +189,7 @@ boardpilot/
 
 ## 参赛材料
 
-提交步骤与待办见 [docs/submission-checklist.md](docs/submission-checklist.md)。
+提交步骤与待办见 [docs/submission-checklist.md](docs/submission-checklist.md)，阶段性成果见 [docs/morning-report.md](docs/morning-report.md)。
 
 ## 许可
 

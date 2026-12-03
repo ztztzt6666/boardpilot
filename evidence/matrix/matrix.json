@@ -1,6 +1,29 @@
 {
   "models": {
     "reference": {
+      "01_led_series": {
+        "status": "passed",
+        "checks": {
+          "netlist_saved": true,
+          "bom_saved": true,
+          "png_saved": true,
+          "sch_drc_no_error": true,
+          "pcb_created": true,
+          "pcb_imported": true,
+          "pcb_outline": true,
+          "pcb_drc_no_error": true,
+          "gerber_saved": true,
+          "pnp_saved": true,
+          "pcb_pdf_saved": true,
+          "designator:R1": true,
+          "designator:D1": true,
+          "net:LED_A": true,
+          "net_membership:LED_A": true,
+          "gerber_layers_ok": true,
+          "pnp_designators_ok": true
+        },
+        "evidence": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/01_led_series/evidence/result.json"
+      },
       "02_555_astable": {
         "status": "passed",
         "checks": {
@@ -15,7 +38,6 @@
           "gerber_saved": true,
           "pnp_saved": true,
           "pcb_pdf_saved": true,
-          "dfm_no_issue": true,
           "designator:U1": true,
           "designator:R1": true,
           "designator:R2": true,
@@ -24,44 +46,99 @@
           "designator:R3": true,
           "designator:D1": true,
           "net:VCC": true,
+          "net_membership:VCC": true,
           "net:GND": true,
+          "net_membership:GND": true,
           "net:DISCH": true,
+          "net_membership:DISCH": true,
           "net:THR_TRIG": true,
+          "net_membership:THR_TRIG": true,
           "net:CONT": true,
+          "net_membership:CONT": true,
           "net:OUT": true,
+          "net_membership:OUT": true,
           "net:LED_A": true,
+          "net_membership:LED_A": true,
           "gerber_layers_ok": true,
           "pnp_designators_ok": true
         },
         "evidence": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/02_555_astable/evidence/result.json"
+      },
+      "03_voltage_divider": {
+        "status": "passed",
+        "checks": {
+          "netlist_saved": true,
+          "bom_saved": true,
+          "png_saved": true,
+          "sch_drc_no_error": true,
+          "designator:R1": true,
+          "designator:R2": true,
+          "net:MID": true,
+          "net_membership:MID": true
+        },
+        "evidence": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/03_voltage_divider/evidence/result.json"
       }
     },
     "deepseek": {
+      "01_led_series": {
+        "status": "skipped",
+        "error": "缺少环境变量 DEEPSEEK_API_KEY"
+      },
       "02_555_astable": {
+        "status": "skipped",
+        "error": "缺少环境变量 DEEPSEEK_API_KEY"
+      },
+      "03_voltage_divider": {
         "status": "skipped",
         "error": "缺少环境变量 DEEPSEEK_API_KEY"
       }
     },
     "qwen": {
+      "01_led_series": {
+        "status": "skipped",
+        "error": "缺少环境变量 DASHSCOPE_API_KEY"
+      },
       "02_555_astable": {
+        "status": "skipped",
+        "error": "缺少环境变量 DASHSCOPE_API_KEY"
+      },
+      "03_voltage_divider": {
         "status": "skipped",
         "error": "缺少环境变量 DASHSCOPE_API_KEY"
       }
     },
     "glm": {
+      "01_led_series": {
+        "status": "skipped",
+        "error": "缺少环境变量 ZHIPU_API_KEY"
+      },
       "02_555_astable": {
+        "status": "skipped",
+        "error": "缺少环境变量 ZHIPU_API_KEY"
+      },
+      "03_voltage_divider": {
         "status": "skipped",
         "error": "缺少环境变量 ZHIPU_API_KEY"
       }
     },
     "doubao": {
+      "01_led_series": {
+        "status": "skipped",
+        "error": "缺少环境变量 ARK_API_KEY"
+      },
       "02_555_astable": {
+        "status": "skipped",
+        "error": "缺少环境变量 ARK_API_KEY"
+      },
+      "03_voltage_divider": {
         "status": "skipped",
         "error": "缺少环境变量 ARK_API_KEY"
       }
     }
   },
   "cases": [
-    "E:\\XZ\\temp_20261203_01\\boardpilot\\cases\\02_555_astable\\spec.json"
+    "E:\\XZ\\temp_20261203_01\\boardpilot\\cases\\01_led_series\\spec.json",
+    "E:\\XZ\\temp_20261203_01\\boardpilot\\cases\\02_555_astable\\spec.json",
+    "E:\\XZ\\temp_20261203_01\\boardpilot\\cases\\03_voltage_divider\\spec.json"
   ]
 }
