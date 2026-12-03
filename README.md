@@ -188,7 +188,7 @@ boardpilot/
 
 ## 复现说明
 
-见 [docs/reproduction.md](docs/reproduction.md)。所有案例都只依赖嘉立创EDA专业版客户端与本仓库，不需要云端服务。
+见 [docs/reproduction.md](docs/reproduction.md)。所有案例都只依赖嘉立创EDA专业版客户端与本仓库，不需要云端服务。遇到问题先看 [docs/troubleshooting.md](docs/troubleshooting.md)。
 
 ## 路线图
 
