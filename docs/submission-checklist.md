@@ -1,0 +1,51 @@
+# 参赛提交清单
+
+> 赛事：嘉立创EDA AI 生态热身赛
+> 话题：`#嘉立创EDA AI生态热身赛`
+> 截止：2027-02-12
+
+## 已完成（本地）
+
+- [x] 赛事期间新立项、新仓库（2026-12-03 初始化）
+- [x] 中文 README
+- [x] 验收表（能力 / 标准 / 状态 / 证据）
+- [x] 3 个可运行测试案例（`cases/01`、`02`、`03`）
+- [x] 每个案例的真实产物与证据（`evidence/`）
+- [x] 复现说明（`docs/reproduction.md`）
+- [x] 架构说明（`docs/architecture.md`）
+- [x] 演示视频脚本（`docs/demo-script.md`）
+- [x] 多模型矩阵模板（`docs/model-matrix.md`）
+- [x] 本地 git 提交（真实开发记录起点）
+
+## 待完成（需要账号/人工）
+
+- [ ] 在赛事页面用本人嘉立创账号报名，选择赛道（建议 AI Agent）
+- [ ] 创建 GitHub 公开仓库并推送（见下方命令）
+- [ ] 录制并发布演示视频（按 `docs/demo-script.md`）
+- [ ] 视频简介保留话题 `#嘉立创EDA AI生态热身赛`
+- [ ] 在 README 中补充 GitHub 仓库地址与视频链接
+- [ ] 提交作品表单
+
+## 推送 GitHub
+
+先在 GitHub 创建空仓库（不要勾选 README），然后：
+
+```powershell
+cd boardpilot
+git remote add origin https://github.com/<你的账号>/<仓库名>.git
+git push -u origin main
+```
+
+## 后续加分项
+
+- 多模型矩阵：至少 3 家厂商，同一版本 + 同一测试集，保留运行日志；
+- ERC/DRC 闭环：`SCH_Drc` / `PCB_Drc` 结果结构化并自动修复；
+- PCB 自动布局布线 + Gerber；
+- Type-C + TP4056 + 555 呼吸灯案例（官方练习题）；
+- 实物打样与上电视频。
+
+## 注意
+
+- 每位参赛者仅可报名一次、仅可提交一个项目、仅可选择一个赛道；
+- 嘉立创集团员工不得参赛；
+- 开发记录必须真实、连续，禁止临近截止一次性上传。

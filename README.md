@@ -142,6 +142,10 @@ boardpilot/
 - [ ] v0.5 多模型矩阵与 BoardBench
 - [ ] v1.0 打样验证与演示视频
 
+## 参赛材料
+
+提交步骤与待办见 [docs/submission-checklist.md](docs/submission-checklist.md)。
+
 ## 许可
 
 MIT
