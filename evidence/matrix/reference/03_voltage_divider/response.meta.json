@@ -1,0 +1,8 @@
+{
+  "note": "Legacy metadata reconstructed from local model configuration; API-returned model name and token usage were unavailable.",
+  "provider": "reference",
+  "kind": "reference",
+  "returned_model": "reference",
+  "usage": null,
+  "legacy_run": true
+}

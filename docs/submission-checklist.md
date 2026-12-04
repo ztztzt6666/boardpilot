@@ -21,6 +21,8 @@
 - [x] 多模型矩阵模板（`docs/model-matrix.md`）
 - [x] 本地 git 提交（真实开发记录起点）
 - [x] GLM-4-Flash 实测通过 3 个案例（多模型矩阵，2026-12-04）
+- [x] 证据路径兼容新克隆仓库：合规检查与 `verify` 会按仓库相对路径回退查找产物
+- [x] 模型矩阵记录模型配置、运行命令、请求模型、时间戳和用量字段；早期 GLM 记录标注 `legacy_run`
 
 逐项对照见 [contest-mapping.md](contest-mapping.md)。
 
@@ -28,10 +30,11 @@
 
 - [x] 已在赛事页面提交报名立项（2026-12-04，审核中）
 - [x] 创建 GitHub 公开仓库并推送：https://github.com/ztztzt6666/boardpilot
-- [ ] 录制并发布演示视频（按 `docs/demo-script.md`）
+- [x] 已录制本地演示成片：[`boardpilot-demo.mp4`](boardpilot-demo.mp4)
+- [ ] 公开发布演示视频，确保评审期间无需特殊权限即可访问
 - [ ] 视频简介保留话题 `#嘉立创EDA AI生态热身赛`
-- [ ] 在 README 中补充 GitHub 仓库地址与视频链接
-- [ ] 提交作品表单
+- [ ] README 回填外部视频公开链接（当前已链接仓库内成片）
+- [ ] 提交作品表单，填写 GitHub 仓库与视频链接
 
 ## 推送 GitHub
 

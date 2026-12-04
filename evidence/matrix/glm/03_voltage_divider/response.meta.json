@@ -1,0 +1,11 @@
+{
+  "note": "Legacy metadata reconstructed from local model configuration; API-returned model name and token usage were unavailable.",
+  "provider": "glm",
+  "kind": "openai",
+  "requested_model": "glm-4-flash",
+  "returned_model": null,
+  "base_url": "https://open.bigmodel.cn/api/paas/v4",
+  "api_key_env": "ZHIPU_API_KEY",
+  "usage": null,
+  "legacy_run": true
+}

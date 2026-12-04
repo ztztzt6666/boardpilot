@@ -6,7 +6,7 @@
 
 BoardPilot 把自然语言产品构想编译成可编辑的嘉立创EDA工程：选型、原理图、PCB、BOM 与制造文件，并把每次需求变更当成一次可验证的工程设计提交——锁定约束、最小改版、只复验受影响项。
 
-当前仓库已完成 **v0.4**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO 与多模型矩阵骨架。
+当前仓库已完成 **v0.5**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。本地演示成片见 [docs/boardpilot-demo.mp4](docs/boardpilot-demo.mp4)，公开发布链接确定后回填。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -118,7 +118,8 @@ python scripts/build_report.py
 - 案例 04 的 PCB 为 101.6×76.2mm 大板，元件集中在局部区域，布局紧凑度还可优化；
 - DFM 检查在公开版客户端不可用，流水线会探测 `getDfmAvailability()` 并记录；
 - 多模型矩阵已实测 GLM-4-Flash，DeepSeek / Qwen / Doubao 待配置 API Key；
-- 演示视频与打样验证尚未完成。
+- 演示视频已本地录制并随仓库保存，待公开发布到视频平台并回填 README / 提交表单；
+- 实物打样与上电验证尚未完成。
 
 ## 约束锁与增量 ECO
 
@@ -164,7 +165,7 @@ python scripts/benchmark.py
 
 ## 多模型兼容
 
-已接入 OpenAI 兼容接口的模型适配层：同一作品版本 + 同一测试集，分别验证模型厂商，记录运行命令、模型版本与结果。每家厂商只计一次。GLM-4-Flash 已实测通过 3 个案例。
+已接入 OpenAI 兼容接口的模型适配层：同一作品版本 + 同一测试集，分别验证模型厂商，记录运行命令、请求模型、API 返回模型、时间戳、用量与结果。每家厂商只计一次。GLM-4-Flash 已实测通过 3 个案例；早期 GLM 记录未捕获 API 返回模型和 token 用量，已在矩阵证据中标注 `legacy_run`，不虚构用量。
 
 | 厂商 | 模型/版本 | 案例 1 | 案例 2 | 案例 3 | 证据 |
 |---|---|---|---|---|---|
@@ -197,13 +198,15 @@ boardpilot/
 - [x] v0.2 原理图 DSL 与 555 案例
 - [x] v0.3 PCB 布局/布线 + ERC/DRC 闭环（案例 01/02）
 - [x] v0.4 约束锁与增量 ECO（原型 + 单元测试）
-- [ ] v0.5 多模型矩阵与 BoardBench
-- [ ] v0.6 Type-C + TP4056 案例 PCB
-- [ ] v1.0 打样验证与演示视频
+- [x] v0.5 多模型矩阵（GLM-4-Flash 3/3）与 BoardBench
+- [x] v0.6 Type-C + TP4056 案例 PCB
+- [ ] v0.7 演示视频公开发布、README 链接回填与最终作品提交
+- [ ] v1.0 打样验证与上电视频
 
 ## 参赛材料
 
 - GitHub 仓库：https://github.com/ztztzt6666/boardpilot
+- 演示视频：[docs/boardpilot-demo.mp4](docs/boardpilot-demo.mp4)（本地成片；公开发布链接确定后回填到此处和作品表单）
 - 提交步骤与待办见 [docs/submission-checklist.md](docs/submission-checklist.md)，赛事要求逐项对照见 [docs/contest-mapping.md](docs/contest-mapping.md)，阶段性成果见 [docs/morning-report.md](docs/morning-report.md)。
 
 ## 许可

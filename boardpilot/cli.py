@@ -12,6 +12,35 @@ from .eda import EdaError, LcedaCLI
 from .matrix import run_matrix
 from .pipeline import DesignSpec, Pipeline
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _resolve_artifact(result_path: Path, stored: str | None) -> Path | None:
+    """Resolve an evidence artifact, tolerating machine-specific absolute paths.
+
+    Older evidence records stored absolute local paths.  On a fresh clone those
+    paths do not exist, so fall back to the sibling evidence directory and the
+    repository evidence tree by file name.
+    """
+    if not stored:
+        return None
+    stored_path = Path(stored)
+    candidates: list[Path] = []
+    if stored_path.is_absolute():
+        candidates.append(stored_path)
+    else:
+        candidates.append(ROOT / stored_path)
+    candidates.extend(
+        [
+            result_path.parent / stored_path.name,
+            ROOT / "evidence" / result_path.parent.name / stored_path.name,
+        ]
+    )
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return None
+
 
 def _run(args: argparse.Namespace) -> int:
     spec_path = Path(args.spec).resolve()
@@ -97,7 +126,7 @@ def _verify(args: argparse.Namespace) -> int:
     missing = [
         name
         for name, path in result.get("evidence", {}).items()
-        if path and not Path(path).exists()
+        if path and _resolve_artifact(result_path, path) is None
     ]
     print(f"[BoardPilot] 案例: {result.get('case')}")
     print(f"[BoardPilot] 校核: {len(checks) - len(failed)}/{len(checks)}")

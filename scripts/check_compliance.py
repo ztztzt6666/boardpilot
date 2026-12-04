@@ -11,6 +11,27 @@ ROOT = Path(__file__).resolve().parents[1]
 HASHTAG = "#嘉立创EDA AI生态热身赛"
 
 
+def resolve_artifact(result_path: Path, stored: str | None) -> Path | None:
+    if not stored:
+        return None
+    stored_path = Path(stored)
+    candidates = []
+    if stored_path.is_absolute():
+        candidates.append(stored_path)
+    else:
+        candidates.append(ROOT / stored_path)
+    candidates.extend(
+        [
+            result_path.parent / stored_path.name,
+            ROOT / "evidence" / result_path.parent.name / stored_path.name,
+        ]
+    )
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return None
+
+
 def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
@@ -51,7 +72,7 @@ def main() -> int:
             passing.append(spec.parent.name)
             for key in ("netlist", "bom", "png"):
                 path = result.get("evidence", {}).get(key)
-                if not path or not Path(path).exists():
+                if not path or resolve_artifact(evidence, path) is None:
                     errors.append(f"{spec.parent.name}: 缺少 {key} 产物")
         else:
             failed = [name for name, value in checks.items() if not value]

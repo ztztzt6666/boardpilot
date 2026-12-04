@@ -7,7 +7,7 @@
 1. 固定 BoardPilot 版本（git tag）与 spec 版本；
 2. 每个厂商用其模型把案例 README 转换成 BoardPilot spec；
 3. BoardPilot 校验 spec，再执行确定性几何与导出；
-4. 记录模型名称/版本、运行命令、`result.json`、通过项；
+4. 记录模型配置、运行命令、请求模型、API 返回模型、时间戳、token 用量、`result.json` 与通过项；
 5. 只统计 `checks` 全部通过的厂商。
 
 模型只负责「规划」：选择器件、连接关系与约束。引脚坐标、布线、DRC 与制造文件由确定性引擎完成，因此不同模型之间可以公平比较。
@@ -68,6 +68,10 @@ python -m boardpilot matrix --models configs/models.json `
 
 结果：3/3 案例 `passed`。模型原始输出、解析后的 spec 与完整运行证据分别在
 `evidence/matrix/glm/<case>/response.txt`、`spec.json`、`evidence/result.json`。
+
+该批次为早期记录：当时未保存 API 返回模型字段和 token 用量，`matrix.json` 与
+`response.meta.json` 中已将这些字段标为 `null` 并标注 `legacy_run: true`，没有虚构用量。
+后续重新运行矩阵时，`boardpilot matrix` 会自动写入返回模型、用量和起止时间。
 
 ## 产物
 

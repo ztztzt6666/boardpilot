@@ -22,7 +22,13 @@
           "gerber_layers_ok": true,
           "pnp_designators_ok": true
         },
-        "evidence": "evidence/matrix/reference/01_led_series/evidence/result.json"
+        "evidence": "evidence/matrix/reference/01_led_series/evidence/result.json",
+        "model": {
+          "provider": "reference",
+          "kind": "reference",
+          "returned_model": "reference"
+        },
+        "usage": null
       },
       "02_555_astable": {
         "status": "passed",
@@ -62,7 +68,13 @@
           "gerber_layers_ok": true,
           "pnp_designators_ok": true
         },
-        "evidence": "evidence/matrix/reference/02_555_astable/evidence/result.json"
+        "evidence": "evidence/matrix/reference/02_555_astable/evidence/result.json",
+        "model": {
+          "provider": "reference",
+          "kind": "reference",
+          "returned_model": "reference"
+        },
+        "usage": null
       },
       "03_voltage_divider": {
         "status": "passed",
@@ -76,7 +88,13 @@
           "net:MID": true,
           "net_membership:MID": true
         },
-        "evidence": "evidence/matrix/reference/03_voltage_divider/evidence/result.json"
+        "evidence": "evidence/matrix/reference/03_voltage_divider/evidence/result.json",
+        "model": {
+          "provider": "reference",
+          "kind": "reference",
+          "returned_model": "reference"
+        },
+        "usage": null
       }
     },
     "glm": {
@@ -92,7 +110,17 @@
           "net:LED_A": true,
           "net_membership:LED_A": true
         },
-        "evidence": "evidence/matrix/glm/01_led_series/evidence/result.json"
+        "evidence": "evidence/matrix/glm/01_led_series/evidence/result.json",
+        "model": {
+          "provider": "glm",
+          "kind": "openai",
+          "requested_model": "glm-4-flash",
+          "returned_model": null,
+          "base_url": "https://open.bigmodel.cn/api/paas/v4",
+          "api_key_env": "ZHIPU_API_KEY"
+        },
+        "usage": null,
+        "legacy_run": true
       },
       "02_555_astable": {
         "status": "passed",
@@ -123,7 +151,17 @@
           "net:LED_A": true,
           "net_membership:LED_A": true
         },
-        "evidence": "evidence/matrix/glm/02_555_astable/evidence/result.json"
+        "evidence": "evidence/matrix/glm/02_555_astable/evidence/result.json",
+        "model": {
+          "provider": "glm",
+          "kind": "openai",
+          "requested_model": "glm-4-flash",
+          "returned_model": null,
+          "base_url": "https://open.bigmodel.cn/api/paas/v4",
+          "api_key_env": "ZHIPU_API_KEY"
+        },
+        "usage": null,
+        "legacy_run": true
       },
       "03_voltage_divider": {
         "status": "passed",
@@ -137,7 +175,17 @@
           "net:MID": true,
           "net_membership:MID": true
         },
-        "evidence": "evidence/matrix/glm/03_voltage_divider/evidence/result.json"
+        "evidence": "evidence/matrix/glm/03_voltage_divider/evidence/result.json",
+        "model": {
+          "provider": "glm",
+          "kind": "openai",
+          "requested_model": "glm-4-flash",
+          "returned_model": null,
+          "base_url": "https://open.bigmodel.cn/api/paas/v4",
+          "api_key_env": "ZHIPU_API_KEY"
+        },
+        "usage": null,
+        "legacy_run": true
       }
     }
   },
@@ -145,5 +193,20 @@
     "cases/01_led_series/spec.json",
     "cases/02_555_astable/spec.json",
     "cases/03_voltage_divider/spec.json"
-  ]
+  ],
+  "model_registry": {
+    "glm": {
+      "name": "glm",
+      "kind": "openai",
+      "base_url": "https://open.bigmodel.cn/api/paas/v4",
+      "model": "glm-4-flash",
+      "api_key_env": "ZHIPU_API_KEY"
+    }
+  },
+  "metadata": {
+    "command": "python -m boardpilot matrix --models configs/models.json --cases cases/01_led_series/spec.json cases/02_555_astable/spec.json cases/03_voltage_divider/spec.json --out evidence/matrix",
+    "repository_root": ".",
+    "recorded_at": "2026-12-04",
+    "note": "Legacy GLM run predates response.meta.json. Provider-returned model field and token usage were not captured, so they are recorded as null instead of being reconstructed."
+  }
 }
