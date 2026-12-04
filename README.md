@@ -6,7 +6,7 @@
 
 BoardPilot 把自然语言产品构想编译成可编辑的嘉立创EDA工程：选型、原理图、PCB、BOM 与制造文件，并把每次需求变更当成一次可验证的工程设计提交——锁定约束、最小改版、只复验受影响项。
 
-当前仓库已完成 **v0.6**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库保存：[GitHub 文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)｜[MP4 下载](https://raw.githubusercontent.com/ztztzt6666/boardpilot/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、当前限制和隐私说明。
+当前仓库已完成 **v0.6**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、当前限制和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -206,7 +206,7 @@ boardpilot/
 ## 参赛材料
 
 - GitHub 仓库：https://github.com/ztztzt6666/boardpilot
-- 演示视频：[GitHub 文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)｜[MP4 下载](https://raw.githubusercontent.com/ztztzt6666/boardpilot/main/docs/boardpilot-demo.mp4)（公开仓库附件；片尾含参赛话题、复现命令与限制说明）
+- 演示视频：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)（公开仓库附件；片尾含参赛话题、复现命令与限制说明）
 - 提交步骤与待办见 [docs/submission-checklist.md](docs/submission-checklist.md)，赛事要求逐项对照见 [docs/contest-mapping.md](docs/contest-mapping.md)，阶段性成果见 [docs/morning-report.md](docs/morning-report.md)。
 
 ## 许可

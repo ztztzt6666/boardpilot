@@ -9,7 +9,7 @@
 | 赛道 | AI Agent 赛道（Agent / Skill / Workflow） |
 | 项目名称 | BoardPilot（板舵手） |
 | GitHub 公开仓库地址 | https://github.com/ztztzt6666/boardpilot |
-| 项目演示视频 | https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4 |
+| 项目演示视频 | https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4 |
 | 模型厂商 | 智谱 GLM-4-Flash（`glm-4-flash`，实测通过 3 个案例；早期运行记录已在证据中标注 `legacy_run`） |
 
 ## 立项目标完成情况简述
@@ -28,4 +28,6 @@ BoardPilot 已完成 v0.6：围绕嘉立创 EDA 专业版，把自然语言产�
 
 - GitHub 仓库须在评审期间保持公开。
 - 视频片尾和 README 均已保留参赛话题。
-- 若官方表单要求直链，可备用：https://raw.githubusercontent.com/ztztzt6666/boardpilot/main/docs/boardpilot-demo.mp4
+- Release 页面：https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0
+- 备用仓库文件页：https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4
+- 备用 Raw 直链：https://raw.githubusercontent.com/ztztzt6666/boardpilot/main/docs/boardpilot-demo.mp4
