@@ -6,7 +6,7 @@
 
 BoardPilot 把自然语言产品构想编译成可编辑的嘉立创EDA工程：选型、原理图、PCB、BOM 与制造文件，并把每次需求变更当成一次可验证的工程设计提交——锁定约束、最小改版、只复验受影响项。
 
-当前仓库已完成 **v0.5**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。本地演示成片见 [docs/boardpilot-demo.mp4](docs/boardpilot-demo.mp4)，公开发布链接确定后回填。
+当前仓库已完成 **v0.6**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库保存：[GitHub 文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)｜[MP4 下载](https://raw.githubusercontent.com/ztztzt6666/boardpilot/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、当前限制和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -118,7 +118,7 @@ python scripts/build_report.py
 - 案例 04 的 PCB 为 101.6×76.2mm 大板，元件集中在局部区域，布局紧凑度还可优化；
 - DFM 检查在公开版客户端不可用，流水线会探测 `getDfmAvailability()` 并记录；
 - 多模型矩阵已实测 GLM-4-Flash，DeepSeek / Qwen / Doubao 待配置 API Key；
-- 演示视频已本地录制并随仓库保存，待公开发布到视频平台并回填 README / 提交表单；
+- 演示视频已随公开仓库提供 GitHub 文件页和 MP4 下载链接，未额外注册第三方视频平台；最终赛事表单链接待立项审核通过后回填；
 - 实物打样与上电验证尚未完成。
 
 ## 约束锁与增量 ECO
@@ -200,13 +200,13 @@ boardpilot/
 - [x] v0.4 约束锁与增量 ECO（原型 + 单元测试）
 - [x] v0.5 多模型矩阵（GLM-4-Flash 3/3）与 BoardBench
 - [x] v0.6 Type-C + TP4056 案例 PCB
-- [ ] v0.7 演示视频公开发布、README 链接回填与最终作品提交
+- [x] v0.7 演示视频随公开仓库保存并回填 README；最终作品提交待立项审核通过后在赛事表单填写
 - [ ] v1.0 打样验证与上电视频
 
 ## 参赛材料
 
 - GitHub 仓库：https://github.com/ztztzt6666/boardpilot
-- 演示视频：[docs/boardpilot-demo.mp4](docs/boardpilot-demo.mp4)（本地成片；公开发布链接确定后回填到此处和作品表单）
+- 演示视频：[GitHub 文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)｜[MP4 下载](https://raw.githubusercontent.com/ztztzt6666/boardpilot/main/docs/boardpilot-demo.mp4)（公开仓库附件；片尾含参赛话题、复现命令与限制说明）
 - 提交步骤与待办见 [docs/submission-checklist.md](docs/submission-checklist.md)，赛事要求逐项对照见 [docs/contest-mapping.md](docs/contest-mapping.md)，阶段性成果见 [docs/morning-report.md](docs/morning-report.md)。
 
 ## 许可
