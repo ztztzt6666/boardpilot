@@ -202,7 +202,8 @@ boardpilot/
 
 ## 参赛材料
 
-提交步骤与待办见 [docs/submission-checklist.md](docs/submission-checklist.md)，赛事要求逐项对照见 [docs/contest-mapping.md](docs/contest-mapping.md)，阶段性成果见 [docs/morning-report.md](docs/morning-report.md)。
+- GitHub 仓库：https://github.com/ztztzt6666/boardpilot
+- 提交步骤与待办见 [docs/submission-checklist.md](docs/submission-checklist.md)，赛事要求逐项对照见 [docs/contest-mapping.md](docs/contest-mapping.md)，阶段性成果见 [docs/morning-report.md](docs/morning-report.md)。
 
 ## 许可
 

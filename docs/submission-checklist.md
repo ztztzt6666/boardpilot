@@ -26,7 +26,7 @@
 ## 待完成（需要账号/人工）
 
 - [ ] 在赛事页面用本人嘉立创账号报名，选择赛道（建议 AI Agent）
-- [ ] 创建 GitHub 公开仓库并推送（见下方命令）
+- [x] 创建 GitHub 公开仓库并推送：https://github.com/ztztzt6666/boardpilot
 - [ ] 录制并发布演示视频（按 `docs/demo-script.md`）
 - [ ] 视频简介保留话题 `#嘉立创EDA AI生态热身赛`
 - [ ] 在 README 中补充 GitHub 仓库地址与视频链接
