@@ -16,7 +16,7 @@
 | 可复现的测试记录 | `result.json`、`.net`、`_bom.csv`、PNG、Gerber、PnP、PDF、STEP | `evidence/` |
 | 统一参赛话题 | README 顶部与本文 | `README.md` |
 | 演示视频 | 3–4 分钟脚本已准备 | `docs/demo-script.md`（待录制） |
-| 多模型兼容 | `boardpilot matrix`，reference 已跑通 3 个案例；真实厂商待配 Key | `docs/model-matrix.md`、`evidence/matrix/` |
+| 多模型兼容 | `boardpilot matrix`，GLM-4-Flash 已实测通过 3 个案例；其余厂商待配 Key | `docs/model-matrix.md`、`evidence/matrix/glm/` |
 | 实际功能与可验证价值 | 原理图 DRC、PCB DRC、Gerber/PnP/PDF、增量 ECO | `evidence/`、`docs/boardbench.md` |
 | 原创性 | 代码 MIT；仅调用嘉立创EDA公开 API 与官方 CLI | `LICENSE` |
 
@@ -34,8 +34,7 @@ python scripts/build_report.py
 
 ## 尚未完成（需人工）
 
-- GitHub 远程仓库创建与推送；
-- 赛事页面报名；
+- 赛事报名审核（已提交，审核中）；
 - 演示视频录制与发布；
-- 真实厂商 API Key 配置；
+- 其余厂商 API Key（GLM-4-Flash 已完成）；
 - 实物打样与上电测试。

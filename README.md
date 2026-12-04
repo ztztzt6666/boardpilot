@@ -111,13 +111,13 @@ python scripts/build_report.py
 | 程序化校核 | 位号/网络/产物/DRC 逐项断言 | ✅ | `checks` |
 | 约束锁 | `constraints.lock.json` 锁定器件/网络/板框 | ✅ | `constraints.lock.json` |
 | 增量 ECO | 差异分析、影响面、约束冲突检测 | ✅ | `boardpilot eco` |
-| 多模型矩阵 | ≥3 家厂商可复现运行记录 | ⏳ | `docs/model-matrix.md` |
+| 多模型矩阵 | 至少 1 家真实厂商可复现运行记录 | ✅ GLM-4-Flash（3/3） | `evidence/matrix/glm/` |
 
 ### 当前限制
 
 - 案例 04 的 PCB 为 101.6×76.2mm 大板，元件集中在局部区域，布局紧凑度还可优化；
 - DFM 检查在公开版客户端不可用，流水线会探测 `getDfmAvailability()` 并记录；
-- 多模型矩阵尚未跑真实厂商，需要配置 API Key；
+- 多模型矩阵已实测 GLM-4-Flash，DeepSeek / Qwen / Doubao 待配置 API Key；
 - 演示视频与打样验证尚未完成。
 
 ## 约束锁与增量 ECO
@@ -164,12 +164,13 @@ python scripts/benchmark.py
 
 ## 多模型兼容
 
-规划中的适配层：同一作品版本 + 同一测试集，分别验证模型厂商，记录运行命令、模型版本与结果。每家厂商只计一次。
+已接入 OpenAI 兼容接口的模型适配层：同一作品版本 + 同一测试集，分别验证模型厂商，记录运行命令、模型版本与结果。每家厂商只计一次。GLM-4-Flash 已实测通过 3 个案例。
 
 | 厂商 | 模型/版本 | 案例 1 | 案例 2 | 案例 3 | 证据 |
 |---|---|---|---|---|---|
 | reference | 确定性基线 | ✅ | ✅ | ✅ | `evidence/` |
-| deepseek / qwen / glm / doubao | 待配置 API Key | — | — | — | `evidence/matrix/` |
+| glm（智谱） | glm-4-flash | ✅ | ✅ | ✅ | `evidence/matrix/glm/` |
+| deepseek / qwen / doubao | 待配置 API Key | — | — | — | `evidence/matrix/` |
 
 运行方法见 [docs/model-matrix.md](docs/model-matrix.md)。未配置 Key 的厂商会记录 `skipped`，不会伪造通过。
 

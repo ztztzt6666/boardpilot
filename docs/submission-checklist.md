@@ -20,12 +20,13 @@
 - [x] 演示视频脚本（`docs/demo-script.md`）
 - [x] 多模型矩阵模板（`docs/model-matrix.md`）
 - [x] 本地 git 提交（真实开发记录起点）
+- [x] GLM-4-Flash 实测通过 3 个案例（多模型矩阵，2026-12-04）
 
 逐项对照见 [contest-mapping.md](contest-mapping.md)。
 
 ## 待完成（需要账号/人工）
 
-- [ ] 在赛事页面用本人嘉立创账号报名，选择赛道（建议 AI Agent）
+- [x] 已在赛事页面提交报名立项（2026-12-04，审核中）
 - [x] 创建 GitHub 公开仓库并推送：https://github.com/ztztzt6666/boardpilot
 - [ ] 录制并发布演示视频（按 `docs/demo-script.md`）
 - [ ] 视频简介保留话题 `#嘉立创EDA AI生态热身赛`

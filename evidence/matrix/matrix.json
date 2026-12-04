@@ -22,7 +22,7 @@
           "gerber_layers_ok": true,
           "pnp_designators_ok": true
         },
-        "evidence": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/01_led_series/evidence/result.json"
+        "evidence": "evidence/matrix/reference/01_led_series/evidence/result.json"
       },
       "02_555_astable": {
         "status": "passed",
@@ -62,7 +62,7 @@
           "gerber_layers_ok": true,
           "pnp_designators_ok": true
         },
-        "evidence": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/02_555_astable/evidence/result.json"
+        "evidence": "evidence/matrix/reference/02_555_astable/evidence/result.json"
       },
       "03_voltage_divider": {
         "status": "passed",
@@ -76,69 +76,74 @@
           "net:MID": true,
           "net_membership:MID": true
         },
-        "evidence": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/03_voltage_divider/evidence/result.json"
-      }
-    },
-    "deepseek": {
-      "01_led_series": {
-        "status": "skipped",
-        "error": "缺少环境变量 DEEPSEEK_API_KEY"
-      },
-      "02_555_astable": {
-        "status": "skipped",
-        "error": "缺少环境变量 DEEPSEEK_API_KEY"
-      },
-      "03_voltage_divider": {
-        "status": "skipped",
-        "error": "缺少环境变量 DEEPSEEK_API_KEY"
-      }
-    },
-    "qwen": {
-      "01_led_series": {
-        "status": "skipped",
-        "error": "缺少环境变量 DASHSCOPE_API_KEY"
-      },
-      "02_555_astable": {
-        "status": "skipped",
-        "error": "缺少环境变量 DASHSCOPE_API_KEY"
-      },
-      "03_voltage_divider": {
-        "status": "skipped",
-        "error": "缺少环境变量 DASHSCOPE_API_KEY"
+        "evidence": "evidence/matrix/reference/03_voltage_divider/evidence/result.json"
       }
     },
     "glm": {
       "01_led_series": {
-        "status": "skipped",
-        "error": "缺少环境变量 ZHIPU_API_KEY"
+        "status": "passed",
+        "checks": {
+          "netlist_saved": true,
+          "bom_saved": true,
+          "png_saved": true,
+          "sch_drc_no_error": true,
+          "designator:R1": true,
+          "designator:D1": true,
+          "net:LED_A": true,
+          "net_membership:LED_A": true
+        },
+        "evidence": "evidence/matrix/glm/01_led_series/evidence/result.json"
       },
       "02_555_astable": {
-        "status": "skipped",
-        "error": "缺少环境变量 ZHIPU_API_KEY"
+        "status": "passed",
+        "checks": {
+          "netlist_saved": true,
+          "bom_saved": true,
+          "png_saved": true,
+          "sch_drc_no_error": true,
+          "designator:U1": true,
+          "designator:R1": true,
+          "designator:R2": true,
+          "designator:R3": true,
+          "designator:C1": true,
+          "designator:C2": true,
+          "designator:D1": true,
+          "net:VCC": true,
+          "net_membership:VCC": true,
+          "net:GND": true,
+          "net_membership:GND": true,
+          "net:DISCH": true,
+          "net_membership:DISCH": true,
+          "net:THR/TRIG": true,
+          "net_membership:THR/TRIG": true,
+          "net:CONT": true,
+          "net_membership:CONT": true,
+          "net:OUT": true,
+          "net_membership:OUT": true,
+          "net:LED_A": true,
+          "net_membership:LED_A": true
+        },
+        "evidence": "evidence/matrix/glm/02_555_astable/evidence/result.json"
       },
       "03_voltage_divider": {
-        "status": "skipped",
-        "error": "缺少环境变量 ZHIPU_API_KEY"
-      }
-    },
-    "doubao": {
-      "01_led_series": {
-        "status": "skipped",
-        "error": "缺少环境变量 ARK_API_KEY"
-      },
-      "02_555_astable": {
-        "status": "skipped",
-        "error": "缺少环境变量 ARK_API_KEY"
-      },
-      "03_voltage_divider": {
-        "status": "skipped",
-        "error": "缺少环境变量 ARK_API_KEY"
+        "status": "passed",
+        "checks": {
+          "netlist_saved": true,
+          "bom_saved": true,
+          "png_saved": true,
+          "sch_drc_no_error": true,
+          "designator:R1": true,
+          "designator:R2": true,
+          "net:MID": true,
+          "net_membership:MID": true
+        },
+        "evidence": "evidence/matrix/glm/03_voltage_divider/evidence/result.json"
       }
     }
   },
   "cases": [
-    "E:\\XZ\\temp_20261203_01\\boardpilot\\cases\\01_led_series\\spec.json",
-    "E:\\XZ\\temp_20261203_01\\boardpilot\\cases\\02_555_astable\\spec.json",
-    "E:\\XZ\\temp_20261203_01\\boardpilot\\cases\\03_voltage_divider\\spec.json"
+    "cases/01_led_series/spec.json",
+    "cases/02_555_astable/spec.json",
+    "cases/03_voltage_divider/spec.json"
   ]
 }

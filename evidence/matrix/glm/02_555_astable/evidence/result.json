@@ -1,0 +1,771 @@
+{
+  "case": "02_NE555_Astable",
+  "cli": "E:\\XZ\\lceda-pro\\lceda-pro.EXE",
+  "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
+  "session": "aa80cfe7-a222-4460-a906-799b7f4b6673",
+  "spec": "C:/Users/Z/Desktop/boardpilot/evidence/matrix/glm/02_555_astable/spec.json",
+  "steps": {
+    "bootstrap": {
+      "projectId": "7e7c8e0a722dc0b089546ec9849a640e99a19c3b17ffbfe7afd4b9c9ee7ddbcd",
+      "schematicUuid": "97a399bc0814e73f",
+      "schematicName": "Schematic1",
+      "pageName": "P1",
+      "tabId": "601f45123d21573d@7e7c8e0a722dc0b089546ec9849a640e99a19c3b17ffbfe7afd4b9c9ee7ddbcd",
+      "docReady": true,
+      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/NE555 Astable Oscillator 1796379836/"
+    },
+    "resolve": {
+      "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "parts": {
+        "C15850": {
+          "name": "CL21A106KAYNNNE_C15850",
+          "uuid": "8c1f4a9e9d204b148b36ce719c891bd1",
+          "lcsc": "C15850",
+          "value": "10uF"
+        },
+        "C1711": {
+          "name": "CL21B104KBCNNNC",
+          "uuid": "aa6f916383374785be390c4ddc7bf610",
+          "lcsc": "C1711",
+          "value": "100nF"
+        },
+        "C17407": {
+          "name": "0805W8F1003T5E (SMT业务专用)",
+          "uuid": "cc23429f5a564cbea3eb53750a9d4ee2",
+          "lcsc": "C17407",
+          "value": "100kΩ"
+        },
+        "C17408": {
+          "name": "0805W8F1000T5E",
+          "uuid": "3140f4b435ed496db8557758bbe577c7",
+          "lcsc": "C17408",
+          "value": "100Ω"
+        },
+        "C25804": {
+          "name": "0603WAF1002T5E",
+          "uuid": "b948db94476e4027ac8953235755ec96",
+          "lcsc": "C25804",
+          "value": "10kΩ"
+        },
+        "C504549": {
+          "name": "NE555",
+          "uuid": "bb2944d37c55416a94f53e227fa1cdda",
+          "lcsc": "C504549"
+        },
+        "C9900015665": {
+          "name": "LED",
+          "uuid": "f3aa92d483f44cf084f787fd3d1d6d7c",
+          "lcsc": "C9900015665"
+        }
+      }
+    },
+    "added": {
+      "U1": {
+        "primitiveId": "59809984be8bb85a",
+        "designator": "U1"
+      },
+      "R1": {
+        "primitiveId": "e05ce942989ad288",
+        "designator": "R1"
+      },
+      "R2": {
+        "primitiveId": "70c7dd58d86267ff",
+        "designator": "R2"
+      },
+      "R3": {
+        "primitiveId": "40750ca7ff6ba04d",
+        "designator": "R3"
+      },
+      "C1": {
+        "primitiveId": "266c6df6a35ee53c",
+        "designator": "C1"
+      },
+      "C2": {
+        "primitiveId": "b280a68fcbfa3f83",
+        "designator": "C2"
+      },
+      "D1": {
+        "primitiveId": "d6f8b07d2c39956a",
+        "designator": "D1"
+      }
+    },
+    "pins": {
+      "U1": [
+        {
+          "pinId": "59809984be8bb85a-e3",
+          "pinNumber": "8",
+          "pinName": "VCC",
+          "x": 150,
+          "y": 120,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 50,
+            "minY": 70,
+            "maxX": 140,
+            "maxY": 120
+          }
+        },
+        {
+          "pinId": "59809984be8bb85a-e7",
+          "pinNumber": "7",
+          "pinName": "DISCH",
+          "x": 150,
+          "y": 110,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 50,
+            "minY": 70,
+            "maxX": 140,
+            "maxY": 120
+          }
+        },
+        {
+          "pinId": "59809984be8bb85a-e11",
+          "pinNumber": "6",
+          "pinName": "THRES",
+          "x": 150,
+          "y": 100,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 50,
+            "minY": 70,
+            "maxX": 140,
+            "maxY": 120
+          }
+        },
+        {
+          "pinId": "59809984be8bb85a-e15",
+          "pinNumber": "5",
+          "pinName": "CONT",
+          "x": 150,
+          "y": 90,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 50,
+            "minY": 70,
+            "maxX": 140,
+            "maxY": 120
+          }
+        },
+        {
+          "pinId": "59809984be8bb85a-e19",
+          "pinNumber": "4",
+          "pinName": "RESET",
+          "x": 40,
+          "y": 90,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 50,
+            "minY": 70,
+            "maxX": 140,
+            "maxY": 120
+          }
+        },
+        {
+          "pinId": "59809984be8bb85a-e23",
+          "pinNumber": "3",
+          "pinName": "OUT",
+          "x": 40,
+          "y": 100,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 50,
+            "minY": 70,
+            "maxX": 140,
+            "maxY": 120
+          }
+        },
+        {
+          "pinId": "59809984be8bb85a-e27",
+          "pinNumber": "2",
+          "pinName": "TRIG",
+          "x": 40,
+          "y": 110,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 50,
+            "minY": 70,
+            "maxX": 140,
+            "maxY": 120
+          }
+        },
+        {
+          "pinId": "59809984be8bb85a-e31",
+          "pinNumber": "1",
+          "pinName": "GND",
+          "x": 40,
+          "y": 120,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 50,
+            "minY": 70,
+            "maxX": 140,
+            "maxY": 120
+          }
+        }
+      ],
+      "R1": [
+        {
+          "pinId": "e05ce942989ad288-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 320,
+          "y": 100,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 290,
+            "minY": 96,
+            "maxX": 310,
+            "maxY": 104
+          }
+        },
+        {
+          "pinId": "e05ce942989ad288-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 280,
+          "y": 100,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 290,
+            "minY": 96,
+            "maxX": 310,
+            "maxY": 104
+          }
+        }
+      ],
+      "R2": [
+        {
+          "pinId": "70c7dd58d86267ff-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 520,
+          "y": 100,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 490,
+            "minY": 96,
+            "maxX": 510,
+            "maxY": 104
+          }
+        },
+        {
+          "pinId": "70c7dd58d86267ff-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 480,
+          "y": 100,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 490,
+            "minY": 96,
+            "maxX": 510,
+            "maxY": 104
+          }
+        }
+      ],
+      "R3": [
+        {
+          "pinId": "40750ca7ff6ba04d-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 720,
+          "y": 100,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 690,
+            "minY": 96,
+            "maxX": 710,
+            "maxY": 104
+          }
+        },
+        {
+          "pinId": "40750ca7ff6ba04d-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 680,
+          "y": 100,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 690,
+            "minY": 96,
+            "maxX": 710,
+            "maxY": 104
+          }
+        }
+      ],
+      "C1": [
+        {
+          "pinId": "266c6df6a35ee53c-e4",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 320,
+          "y": 200,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 289.5,
+            "minY": 191.5,
+            "maxX": 310.5,
+            "maxY": 208.5
+          }
+        },
+        {
+          "pinId": "266c6df6a35ee53c-e10",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 280,
+          "y": 200,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 289.5,
+            "minY": 191.5,
+            "maxX": 310.5,
+            "maxY": 208.5
+          }
+        }
+      ],
+      "C2": [
+        {
+          "pinId": "b280a68fcbfa3f83-e4",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 520,
+          "y": 200,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 489.5,
+            "minY": 191.5,
+            "maxX": 510.5,
+            "maxY": 208.5
+          }
+        },
+        {
+          "pinId": "b280a68fcbfa3f83-e10",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 480,
+          "y": 200,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 489.5,
+            "minY": 191.5,
+            "maxX": 510.5,
+            "maxY": 208.5
+          }
+        }
+      ],
+      "D1": [
+        {
+          "pinId": "d6f8b07d2c39956a-e5",
+          "pinNumber": "2",
+          "pinName": "-",
+          "x": 720,
+          "y": 200,
+          "side": "right",
+          "length": 15,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 694.5,
+            "minY": 181.5,
+            "maxX": 708.5,
+            "maxY": 208.5
+          }
+        },
+        {
+          "pinId": "d6f8b07d2c39956a-e11",
+          "pinNumber": "1",
+          "pinName": "+",
+          "x": 680,
+          "y": 200,
+          "side": "left",
+          "length": 15,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 694.5,
+            "minY": 181.5,
+            "maxX": 708.5,
+            "maxY": 208.5
+          }
+        }
+      ]
+    },
+    "wires": [],
+    "flags": [
+      {
+        "primitiveId": "e0fa01182c91449f"
+      },
+      {
+        "primitiveId": "5e736c566518a4de"
+      }
+    ],
+    "labels": [
+      {
+        "primitiveId": "9a8a59748a5b95e6",
+        "net": "VCC"
+      },
+      {
+        "primitiveId": "9bb24c6a34d13ab3",
+        "net": "VCC"
+      },
+      {
+        "primitiveId": "51e03d521e274a7c",
+        "net": "VCC"
+      },
+      {
+        "primitiveId": "5903a6239ca10272",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "5336cf3c9cb4b3c2",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "6e75dbd8716209e2",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "6127ca3a3cccab4b",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "407271b6c3f72a86",
+        "net": "DISCH"
+      },
+      {
+        "primitiveId": "f7ce795831cedd07",
+        "net": "DISCH"
+      },
+      {
+        "primitiveId": "cd42742d774aa47d",
+        "net": "DISCH"
+      },
+      {
+        "primitiveId": "b113a79f3b79c6ff",
+        "net": "THR/TRIG"
+      },
+      {
+        "primitiveId": "7c1056a7f5da6a89",
+        "net": "THR/TRIG"
+      },
+      {
+        "primitiveId": "d1751bd9990dad31",
+        "net": "THR/TRIG"
+      },
+      {
+        "primitiveId": "b8d6701261157cc8",
+        "net": "THR/TRIG"
+      },
+      {
+        "primitiveId": "ab728931a4138e56",
+        "net": "CONT"
+      },
+      {
+        "primitiveId": "03361b6a9e933e01",
+        "net": "CONT"
+      },
+      {
+        "primitiveId": "3665985a8a28da84",
+        "net": "OUT"
+      },
+      {
+        "primitiveId": "b05c6ea6ac8264b2",
+        "net": "OUT"
+      },
+      {
+        "primitiveId": "a68fa16eab262d22",
+        "net": "LED_A"
+      },
+      {
+        "primitiveId": "2158e79f719715d1",
+        "net": "LED_A"
+      }
+    ],
+    "export": {
+      "exports": {
+        "netlist": true,
+        "bom": true,
+        "png": true,
+        "names": {
+          "netlist": "02_NE555_Astable.net",
+          "bom": "02_NE555_Astable_BOM.csv",
+          "png": "02_NE555_Astable_SCH.png"
+        }
+      },
+      "persist": {
+        "ok": true,
+        "value": {
+          "waitedMs": 370,
+          "pendingDocs": []
+        }
+      },
+      "consistent": {
+        "ok": true,
+        "timeout": false,
+        "startTime": 1796379848920,
+        "endTime": 1796379848946
+      }
+    },
+    "drc": {
+      "passed": false,
+      "count": 4,
+      "errorCount": 0,
+      "violations": [
+        {
+          "type": "warn",
+          "rule": "OBJECTOUTSIDESHEET",
+          "primitives": [
+            {
+              "primitiveId": "64906dc51d9a1292",
+              "sheet": "601f45123d21573d",
+              "name": "VCC"
+            }
+          ]
+        },
+        {
+          "type": "warn",
+          "rule": "OBJECTOUTSIDESHEET",
+          "primitives": [
+            {
+              "primitiveId": "944b9e799ebedc73",
+              "sheet": "601f45123d21573d",
+              "name": "GND"
+            }
+          ]
+        },
+        {
+          "type": "warn",
+          "rule": "OBJECTOUTSIDESHEET",
+          "primitives": [
+            {
+              "primitiveId": "2eeb28977874526d",
+              "sheet": "601f45123d21573d",
+              "name": "THR/TRIG"
+            }
+          ]
+        },
+        {
+          "type": "warn",
+          "rule": "OBJECTOUTSIDESHEET",
+          "primitives": [
+            {
+              "primitiveId": "020d1c7e6d8089df",
+              "sheet": "601f45123d21573d",
+              "name": "OUT"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "routes": {
+    "wires": [],
+    "flags": [
+      {
+        "net": "VCC",
+        "type": "Power",
+        "x": 150,
+        "y": 120,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "type": "Ground",
+        "x": 40,
+        "y": 120,
+        "rotation": 0
+      }
+    ],
+    "labels": [
+      {
+        "net": "VCC",
+        "x": 150,
+        "y": 120,
+        "rotation": 0
+      },
+      {
+        "net": "VCC",
+        "x": 40,
+        "y": 90,
+        "rotation": 0
+      },
+      {
+        "net": "VCC",
+        "x": 280,
+        "y": 100,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 40,
+        "y": 120,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 320,
+        "y": 200,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 520,
+        "y": 200,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 720,
+        "y": 200,
+        "rotation": 0
+      },
+      {
+        "net": "DISCH",
+        "x": 150,
+        "y": 110,
+        "rotation": 0
+      },
+      {
+        "net": "DISCH",
+        "x": 320,
+        "y": 100,
+        "rotation": 0
+      },
+      {
+        "net": "DISCH",
+        "x": 480,
+        "y": 100,
+        "rotation": 0
+      },
+      {
+        "net": "THR/TRIG",
+        "x": 150,
+        "y": 100,
+        "rotation": 0
+      },
+      {
+        "net": "THR/TRIG",
+        "x": 40,
+        "y": 110,
+        "rotation": 0
+      },
+      {
+        "net": "THR/TRIG",
+        "x": 520,
+        "y": 100,
+        "rotation": 0
+      },
+      {
+        "net": "THR/TRIG",
+        "x": 280,
+        "y": 200,
+        "rotation": 0
+      },
+      {
+        "net": "CONT",
+        "x": 150,
+        "y": 90,
+        "rotation": 0
+      },
+      {
+        "net": "CONT",
+        "x": 480,
+        "y": 200,
+        "rotation": 0
+      },
+      {
+        "net": "OUT",
+        "x": 40,
+        "y": 100,
+        "rotation": 0
+      },
+      {
+        "net": "OUT",
+        "x": 680,
+        "y": 100,
+        "rotation": 0
+      },
+      {
+        "net": "LED_A",
+        "x": 720,
+        "y": 100,
+        "rotation": 0
+      },
+      {
+        "net": "LED_A",
+        "x": 680,
+        "y": 200,
+        "rotation": 0
+      }
+    ]
+  },
+  "evidence": {
+    "netlist": "C:/Users/Z/Desktop/boardpilot/evidence/matrix/glm/02_555_astable/evidence/02_NE555_Astable.net",
+    "bom": "C:/Users/Z/Desktop/boardpilot/evidence/matrix/glm/02_555_astable/evidence/02_NE555_Astable_bom.csv",
+    "png": "C:/Users/Z/Desktop/boardpilot/evidence/matrix/glm/02_555_astable/evidence/02_NE555_Astable_schematic.png"
+  },
+  "checks": {
+    "netlist_saved": true,
+    "bom_saved": true,
+    "png_saved": true,
+    "sch_drc_no_error": true,
+    "designator:U1": true,
+    "designator:R1": true,
+    "designator:R2": true,
+    "designator:R3": true,
+    "designator:C1": true,
+    "designator:C2": true,
+    "designator:D1": true,
+    "net:VCC": true,
+    "net_membership:VCC": true,
+    "net:GND": true,
+    "net_membership:GND": true,
+    "net:DISCH": true,
+    "net_membership:DISCH": true,
+    "net:THR/TRIG": true,
+    "net_membership:THR/TRIG": true,
+    "net:CONT": true,
+    "net_membership:CONT": true,
+    "net:OUT": true,
+    "net_membership:OUT": true,
+    "net:LED_A": true,
+    "net_membership:LED_A": true
+  },
+  "ok": true,
+  "duration_s": 18.48
+}

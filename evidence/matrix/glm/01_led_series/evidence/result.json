@@ -1,0 +1,235 @@
+{
+  "case": "01_led_series",
+  "cli": "E:\\XZ\\lceda-pro\\lceda-pro.EXE",
+  "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
+  "session": "0465ddfb-ef5e-4b81-b9b5-044881edd2fa",
+  "spec": "C:/Users/Z/Desktop/boardpilot/evidence/matrix/glm/01_led_series/spec.json",
+  "steps": {
+    "bootstrap": {
+      "projectId": "c3306248a02bbbcfdf2deee1e35fe7495478e1611774f25ea51d6954a371ad83",
+      "schematicUuid": "001db15bec05f96c",
+      "schematicName": "Schematic1",
+      "pageName": "P1",
+      "tabId": "3c9327f99d6f0160@c3306248a02bbbcfdf2deee1e35fe7495478e1611774f25ea51d6954a371ad83",
+      "docReady": true,
+      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/LED Series 1796379779/"
+    },
+    "resolve": {
+      "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "parts": {
+        "C17408": {
+          "name": "0805W8F1000T5E",
+          "uuid": "3140f4b435ed496db8557758bbe577c7",
+          "lcsc": "C17408",
+          "value": "100Ω"
+        },
+        "C9900015665": {
+          "name": "LED",
+          "uuid": "f3aa92d483f44cf084f787fd3d1d6d7c",
+          "lcsc": "C9900015665"
+        }
+      }
+    },
+    "added": {
+      "R1": {
+        "primitiveId": "56e075d3d7930614",
+        "designator": "R1"
+      },
+      "D1": {
+        "primitiveId": "cd3b447cdc63d918",
+        "designator": "D1"
+      }
+    },
+    "pins": {
+      "R1": [
+        {
+          "pinId": "56e075d3d7930614-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 320,
+          "y": 300,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 290,
+            "minY": 296,
+            "maxX": 310,
+            "maxY": 304
+          }
+        },
+        {
+          "pinId": "56e075d3d7930614-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 280,
+          "y": 300,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 290,
+            "minY": 296,
+            "maxX": 310,
+            "maxY": 304
+          }
+        }
+      ],
+      "D1": [
+        {
+          "pinId": "cd3b447cdc63d918-e5",
+          "pinNumber": "2",
+          "pinName": "-",
+          "x": 520,
+          "y": 300,
+          "side": "right",
+          "length": 15,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 494.5,
+            "minY": 281.5,
+            "maxX": 508.5,
+            "maxY": 308.5
+          }
+        },
+        {
+          "pinId": "cd3b447cdc63d918-e11",
+          "pinNumber": "1",
+          "pinName": "+",
+          "x": 480,
+          "y": 300,
+          "side": "left",
+          "length": 15,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 494.5,
+            "minY": 281.5,
+            "maxX": 508.5,
+            "maxY": 308.5
+          }
+        }
+      ]
+    },
+    "wires": [],
+    "flags": [],
+    "labels": [
+      {
+        "primitiveId": "e3304b5d76a3056d",
+        "net": "VCC"
+      },
+      {
+        "primitiveId": "268a4cc4bf593898",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "70bf0931b584f824",
+        "net": "LED_A"
+      },
+      {
+        "primitiveId": "b075656c75b65bf2",
+        "net": "LED_A"
+      }
+    ],
+    "export": {
+      "exports": {
+        "netlist": true,
+        "bom": true,
+        "png": true,
+        "names": {
+          "netlist": "01_led_series.net",
+          "bom": "01_led_series_BOM.csv",
+          "png": "01_led_series_SCH.png"
+        }
+      },
+      "persist": {
+        "ok": true,
+        "value": {
+          "waitedMs": 0,
+          "pendingDocs": []
+        }
+      },
+      "consistent": {
+        "ok": true,
+        "timeout": false,
+        "startTime": 1796379790328,
+        "endTime": 1796379790336
+      }
+    },
+    "drc": {
+      "passed": false,
+      "count": 2,
+      "errorCount": 0,
+      "violations": [
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "bb38c1ed1b8ddcf4",
+              "sheet": "3c9327f99d6f0160",
+              "name": "$1N2"
+            }
+          ]
+        },
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "01dfe5053f0b752c",
+              "sheet": "3c9327f99d6f0160",
+              "name": "$1N1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "routes": {
+    "wires": [],
+    "flags": [],
+    "labels": [
+      {
+        "net": "VCC",
+        "x": 280,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 520,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "LED_A",
+        "x": 320,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "LED_A",
+        "x": 480,
+        "y": 300,
+        "rotation": 0
+      }
+    ]
+  },
+  "evidence": {
+    "netlist": "C:/Users/Z/Desktop/boardpilot/evidence/matrix/glm/01_led_series/evidence/01_led_series.net",
+    "bom": "C:/Users/Z/Desktop/boardpilot/evidence/matrix/glm/01_led_series/evidence/01_led_series_bom.csv",
+    "png": "C:/Users/Z/Desktop/boardpilot/evidence/matrix/glm/01_led_series/evidence/01_led_series_schematic.png"
+  },
+  "checks": {
+    "netlist_saved": true,
+    "bom_saved": true,
+    "png_saved": true,
+    "sch_drc_no_error": true,
+    "designator:R1": true,
+    "designator:D1": true,
+    "net:LED_A": true,
+    "net_membership:LED_A": true
+  },
+  "ok": true,
+  "duration_s": 18.42
+}

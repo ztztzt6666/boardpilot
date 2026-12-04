@@ -47,10 +47,27 @@ python -m boardpilot matrix `
 | 厂商 | 模型/版本 | 案例 01 | 案例 02 | 案例 03 | 证据目录 |
 |---|---|---|---|---|---|
 | reference | 确定性基线 | ✅ 通过 | ✅ 通过 | ✅ 通过 | `evidence/matrix/reference/` |
+| glm | glm-4-flash | ✅ 通过 | ✅ 通过 | ✅ 通过 | `evidence/matrix/glm/` |
 | deepseek | 待配置 | 未配置 Key | 未配置 Key | 未配置 Key | `evidence/matrix/deepseek/` |
 | qwen | 待配置 | 未配置 Key | 未配置 Key | 未配置 Key | `evidence/matrix/qwen/` |
-| glm | 待配置 | 未配置 Key | 未配置 Key | 未配置 Key | `evidence/matrix/glm/` |
 | doubao | 待配置 | 未配置 Key | 未配置 Key | 未配置 Key | `evidence/matrix/doubao/` |
+
+### GLM-4-Flash 实测记录（2026-12-04）
+
+- 供应商：智谱（Zhipu / BigModel）
+- 模型：`glm-4-flash`
+- 环境变量：`ZHIPU_API_KEY`
+- 运行命令：
+
+```powershell
+$env:ZHIPU_API_KEY = "<your-key>"
+python -m boardpilot matrix --models configs/models.json `
+  --cases cases/01_led_series/spec.json cases/02_555_astable/spec.json cases/03_voltage_divider/spec.json `
+  --out evidence/matrix
+```
+
+结果：3/3 案例 `passed`。模型原始输出、解析后的 spec 与完整运行证据分别在
+`evidence/matrix/glm/<case>/response.txt`、`spec.json`、`evidence/result.json`。
 
 ## 产物
 

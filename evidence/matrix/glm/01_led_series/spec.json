@@ -1,0 +1,49 @@
+{
+  "name": "01_led_series",
+  "friendly_name": "LED Series",
+  "description": "Verify the full link of VCC → R1 → D1 → GND",
+  "connectivity": "labels",
+  "pcb": false,
+  "pcb_auto": false,
+  "board_width": 1200,
+  "board_height": 900,
+  "parts": [
+    {
+      "ref": "R1",
+      "lcsc": "C17408",
+      "x": 300,
+      "y": 300
+    },
+    {
+      "ref": "D1",
+      "lcsc": "C9900015665",
+      "x": 500,
+      "y": 300
+    }
+  ],
+  "nets": [
+    {
+      "name": "VCC",
+      "kind": "power",
+      "pins": [
+        "R1.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "GND",
+      "pins": [
+        "D1.2"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "LED_A",
+      "pins": [
+        "R1.2",
+        "D1.1"
+      ],
+      "trunk": "above"
+    }
+  ]
+}
