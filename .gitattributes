@@ -1,0 +1,4 @@
+# The HTML file is a generated viewer report, not project source.
+# Exclude it from GitHub's generated-file and language statistics.
+report/index.html linguist-generated=true
+report/index.html linguist-documentation=false

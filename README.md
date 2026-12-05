@@ -69,7 +69,7 @@ python -m boardpilot run cases/01_led_series/spec.json --evidence evidence/01_le
 # 或一次跑完全部案例
 powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
 
-# 生成可展示的 HTML 报告
+# 生成查看用 HTML 报告；项目主体是 Python CLI、确定性管线和证据链
 python scripts/build_report.py
 ```
 
@@ -181,7 +181,7 @@ boardpilot/
   cases/               # 可运行测试案例
   evidence/            # 运行证据（JSON/PNG/网表/BOM/Gerber）
   configs/             # 多模型配置示例
-  report/              # 自动生成的 HTML 报告
+  report/              # 自动生成的查看报告（非源码主体）
   docs/                # 架构、验收、复现说明
   scripts/             # 一键运行、合规检查、报告生成
 ```
