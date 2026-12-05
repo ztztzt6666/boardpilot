@@ -83,6 +83,7 @@ python -m boardpilot eco `
 ```powershell
 python -m unittest discover -s tests -v
 python scripts/check_compliance.py
+python scripts/run_eco_evidence.py
 python scripts/build_report.py
 ```
 

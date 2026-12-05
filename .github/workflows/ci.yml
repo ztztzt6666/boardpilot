@@ -18,7 +18,11 @@ jobs:
         run: python -m compileall boardpilot
       - name: Validate case specs
         run: python scripts/validate_specs.py
+      - name: Generate ECO evidence
+        run: python scripts/run_eco_evidence.py
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: BoardBench
         run: python scripts/benchmark.py
+      - name: Build HTML report
+        run: python scripts/build_report.py

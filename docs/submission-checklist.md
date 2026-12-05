@@ -15,6 +15,7 @@
 - [x] PCB 创建、自动布局/布线、PCB DRC（案例 01/02/04 通过）
 - [x] Gerber / Pick&Place / PCB PDF 制造文件
 - [x] 约束锁 `constraints.lock.json` 与增量 ECO（含单元测试）
+- [x] ECO 允许改版与违规改版证据：`evidence/eco/eco-report.json`、`evidence/eco/violation-report.json`
 - [x] 复现说明（`docs/reproduction.md`）
 - [x] 架构说明（`docs/architecture.md`）
 - [x] 演示视频脚本（`docs/demo-script.md`）

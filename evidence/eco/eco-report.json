@@ -1,0 +1,30 @@
+{
+  "base": "cases/04_type_c_555/spec.json",
+  "new": "cases/04_type_c_555/spec.eco.json",
+  "lock": "cases/04_type_c_555/constraints.lock.json",
+  "diff": {
+    "parts": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "R2"
+      ]
+    },
+    "nets": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "impacted_parts": [
+      "R2"
+    ],
+    "impacted_nets": [],
+    "recheck": [
+      "ERC",
+      "DRC",
+      "DFM"
+    ]
+  },
+  "violations": [],
+  "ok": true
+}

@@ -6,6 +6,8 @@
 
 BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA工程」：模型规划器在矩阵中把案例说明转成受 schema 约束的 spec，确定性引擎完成引脚读取、网络连接、DRC 复验、PCB 导入和制造文件导出；需求变更则按约束锁、最小改版和受影响项复验处理。
 
+**项目定位**：BoardPilot 是约束锁定、增量 ECO 和闭环复验的硬件设计 Agent 原型，重点演示“改版后哪些约束不能动、影响哪些器件和网络、需要复验什么”。它不是自研 PCB 布局布线器，也不处理显卡/主板级高速板卡所需的叠层、阻抗、差分对、长度匹配和 BGA 扇出。
+
 当前仓库已完成 **v0.6**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、当前限制和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
@@ -110,7 +112,7 @@ python scripts/build_report.py
 | 制造文件 | Gerber / Pick&Place / PCB PDF | ✅ | `evidence/` |
 | 程序化校核 | 位号/网络/产物/DRC 逐项断言 | ✅ | `checks` |
 | 约束锁 | `constraints.lock.json` 锁定器件/网络/板框 | ✅ | `constraints.lock.json` |
-| 增量 ECO | 差异分析、影响面、约束冲突检测 | ✅ | `boardpilot eco` |
+| 增量 ECO | 差异分析、影响面、约束冲突检测、允许改版与违规改版证据 | ✅ | `boardpilot eco`、`evidence/eco/` |
 | 多模型矩阵 | 至少 1 家真实厂商可复现运行记录 | ✅ GLM-4-Flash（3/3） | `evidence/matrix/glm/` |
 
 ### 当前限制

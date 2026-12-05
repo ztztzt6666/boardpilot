@@ -14,9 +14,9 @@
 
 ## 立项目标完成情况简述
 
-BoardPilot 已完成 v0.6：围绕嘉立创 EDA 专业版，模型规划器在矩阵中把案例说明转成受 schema 约束的 spec，确定性管线再生成可编辑工程，覆盖器件选型、原理图、PCB、BOM、网表、Gerber、Pick&Place 和 PCB PDF。当前交付 4 个可运行案例：LED 串联最小链路、NE555 无稳态振荡器、电阻分压、Type-C + TP4056 + 555 呼吸灯；案例均保留结果 JSON、原理图/PCB 截图、DRC 结果、网表、BOM 和制造文件等证据。约束锁 `constraints.lock.json` 与增量 ECO 可记录锁定约束、输出改版影响面并拦截违规改动。GLM-4-Flash 实测通过 3 个案例，确定性 reference 基线通过 4 个案例；BoardBench 平均分 1.00，CI 通过。
+BoardPilot 是约束锁定、增量 ECO 和闭环复验的硬件设计 Agent 原型：模型规划器在矩阵中把案例说明转成受 schema 约束的 spec，确定性管线生成可编辑嘉立创 EDA 工程，覆盖器件选型、原理图、PCB、BOM、网表、Gerber、Pick&Place 和 PCB PDF。需求改版时，ECO 流程比较新旧 spec、分析影响器件和网络、提示复验 ERC/DRC/DFM，并拦截锁定器件、网络或板框变更。当前交付 4 个可运行案例：LED 串联最小链路、NE555 无稳态振荡器、电阻分压、Type-C + TP4056 + 555 呼吸灯；案例均保留结果 JSON、原理图/PCB 截图、DRC 结果、网表、BOM 和制造文件等证据。允许改版与违规改版的 ECO 记录保存在 `evidence/eco/`。GLM-4-Flash 实测通过 3 个案例，确定性 reference 基线通过 4 个案例；BoardBench 平均分 1.00，CI 通过。
 
-当前限制：除智谱 GLM-4-Flash 外，DeepSeek / Qwen / Doubao 云端 API 目录为未配置 Key 的 skipped 状态；Agent 宿主记录式适配器已支持无 Key 回放，但尚未保存第二家宿主实测记录，未伪造通过。DFM 受公开版客户端能力限制；实物打样与上电验证尚未完成。复现命令、测试样例、预期结果和证据路径均见 README 与 `evidence/`。
+当前限制：项目验证的是低频小型原型，不宣称实现高速 PCB 叠层、阻抗、差分对、长度匹配或 BGA 扇出。除智谱 GLM-4-Flash 外，DeepSeek / Qwen / Doubao 云端 API 目录为未配置 Key 的 skipped 状态；Agent 宿主记录式适配器已支持无 Key 回放，但尚未保存第二家宿主实测记录，未伪造通过。DFM 受公开版客户端能力限制；实物打样与上电验证尚未完成。复现命令、测试样例、预期结果和证据路径均见 README 与 `evidence/`。
 
 ## 参赛话题
 

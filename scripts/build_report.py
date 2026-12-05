@@ -101,6 +101,13 @@ def main() -> int:
     if benchmark_path.exists():
         benchmark = json.loads(benchmark_path.read_text(encoding="utf-8"))
 
+    eco_reports = {}
+    eco_dir = ROOT / "evidence" / "eco"
+    for report_name in ("eco-report.json", "violation-report.json"):
+        report_path = eco_dir / report_name
+        if report_path.exists():
+            eco_reports[report_name] = json.loads(report_path.read_text(encoding="utf-8"))
+
     rows = []
     for case in cases:
         status = "通过" if case["ok"] else "未完成"
@@ -160,6 +167,27 @@ def main() -> int:
             f"<td>{row['score']:.2f}</td></tr>"
         )
     bench_mean = benchmark.get("mean_score", 0)
+
+    eco_rows = []
+    eco_scenarios = [
+        ("允许的 R2 改版", "eco-report.json"),
+        ("锁定 U1 被替换", "violation-report.json"),
+    ]
+    for label, report_name in eco_scenarios:
+        data = eco_reports.get(report_name)
+        if not data:
+            continue
+        diff = data.get("diff", {})
+        changed = ", ".join(diff.get("parts", {}).get("changed", [])) or "—"
+        impacted = ", ".join(diff.get("impacted_parts", [])) or "—"
+        recheck = ", ".join(diff.get("recheck", [])) or "—"
+        violations = "；".join(data.get("violations", [])) or "无"
+        status = "允许并复验" if data.get("ok") else "拒绝变更"
+        eco_rows.append(
+            f"<tr><td>{html.escape(label)}</td><td>{html.escape(changed)}</td>"
+            f"<td>{html.escape(impacted)}</td><td>{html.escape(recheck)}</td>"
+            f"<td>{html.escape(violations)}</td><td>{html.escape(status)}</td></tr>"
+        )
 
     document = f"""<!doctype html>
 <html lang="zh-CN">
@@ -236,8 +264,13 @@ def main() -> int:
   </table>
 
   <h2>约束锁与增量 ECO</h2>
+  <table>
+    <thead><tr><th>场景</th><th>变更器件</th><th>影响器件</th><th>复验项</th><th>约束冲突</th><th>结果</th></tr></thead>
+    <tbody>{''.join(eco_rows) or '<tr><td colspan="6">尚未生成 ECO 证据</td></tr>'}</tbody>
+  </table>
   <pre>python -m boardpilot lock cases/04_type_c_555/spec.json --mutable-part R1 --mutable-part R2 --mutable-net DISCH --mutable-net THR_TRIG
-python -m boardpilot eco --base cases/04_type_c_555/spec.json --new cases/04_type_c_555/spec.eco.json --lock cases/04_type_c_555/constraints.lock.json</pre>
+python -m boardpilot eco --base cases/04_type_c_555/spec.json --new cases/04_type_c_555/spec.eco.json --lock cases/04_type_c_555/constraints.lock.json
+python scripts/run_eco_evidence.py</pre>
 
   <h2>复现</h2>
   <pre>python -m pip install -e .

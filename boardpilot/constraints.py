@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .pipeline import DesignSpec
+from .pipeline import DesignSpec, _repo_display_path
 
 
 @dataclass
@@ -186,9 +186,9 @@ def eco_report(base_path: Path, new_path: Path, lock_path: Path) -> dict[str, An
     diff = diff_specs(base, new)
     violations = check_lock(lock, new)
     return {
-        "base": base_path.as_posix(),
-        "new": new_path.as_posix(),
-        "lock": lock_path.as_posix(),
+        "base": _repo_display_path(base_path),
+        "new": _repo_display_path(new_path),
+        "lock": _repo_display_path(lock_path),
         "diff": diff,
         "violations": violations,
         "ok": not violations,

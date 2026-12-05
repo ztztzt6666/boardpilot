@@ -105,8 +105,13 @@
   </table>
 
   <h2>约束锁与增量 ECO</h2>
+  <table>
+    <thead><tr><th>场景</th><th>变更器件</th><th>影响器件</th><th>复验项</th><th>约束冲突</th><th>结果</th></tr></thead>
+    <tbody><tr><td>允许的 R2 改版</td><td>R2</td><td>R2</td><td>ERC, DRC, DFM</td><td>无</td><td>允许并复验</td></tr><tr><td>锁定 U1 被替换</td><td>U1</td><td>U1</td><td>ERC, DRC, DFM</td><td>锁定器件被替换: U1 (C504549 -&gt; C2859604)</td><td>拒绝变更</td></tr></tbody>
+  </table>
   <pre>python -m boardpilot lock cases/04_type_c_555/spec.json --mutable-part R1 --mutable-part R2 --mutable-net DISCH --mutable-net THR_TRIG
-python -m boardpilot eco --base cases/04_type_c_555/spec.json --new cases/04_type_c_555/spec.eco.json --lock cases/04_type_c_555/constraints.lock.json</pre>
+python -m boardpilot eco --base cases/04_type_c_555/spec.json --new cases/04_type_c_555/spec.eco.json --lock cases/04_type_c_555/constraints.lock.json
+python scripts/run_eco_evidence.py</pre>
 
   <h2>复现</h2>
   <pre>python -m pip install -e .

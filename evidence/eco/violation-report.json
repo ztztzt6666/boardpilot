@@ -1,0 +1,32 @@
+{
+  "base": "cases/04_type_c_555/spec.json",
+  "new": "cases/04_type_c_555/spec.violation.json",
+  "lock": "cases/04_type_c_555/constraints.lock.json",
+  "diff": {
+    "parts": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "U1"
+      ]
+    },
+    "nets": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "impacted_parts": [
+      "U1"
+    ],
+    "impacted_nets": [],
+    "recheck": [
+      "ERC",
+      "DRC",
+      "DFM"
+    ]
+  },
+  "violations": [
+    "锁定器件被替换: U1 (C504549 -> C2859604)"
+  ],
+  "ok": false
+}

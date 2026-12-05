@@ -19,9 +19,9 @@ python -m boardpilot run cases/02_555_astable/spec.json --evidence evidence/02_5
 
 解说：
 
-- 输入是一份设计 spec：7 个器件、7 个网络、连接方式；
-- 器件全部来自立创库，按 C 编号精确检索；
-- 坐标不是手算的，引脚几何从 `getGeometry` 读取。
+- 演示主线不是“AI 自动画复杂 PCB”，而是“受约束设计改版后如何保留意图并复验”；
+- 基线输入是一份设计 spec：器件、网络、连接方式、板框和锁定约束；
+- 器件全部来自立创库，按 C 编号精确检索；引脚几何从 `getGeometry` 读取。
 
 ## 1:10–2:00 可核验结果
 
@@ -56,7 +56,8 @@ python -m boardpilot eco `
 
 - 只允许 R1/R2 与振荡网络变化，其余 15 个器件、11 个网络、板框全部锁定；
 - 把 R2 从 100kΩ 改成 4.7kΩ，频率从 0.69Hz 提升到约 7.4Hz；
-- ECO 输出只影响 R2，并提示需要复验 ERC/DRC/DFM。
+- ECO 输出只影响 R2，并提示需要复验 ERC/DRC/DFM；
+- 允许改版和违规改版的 JSON 证据分别保存在 `evidence/eco/eco-report.json` 与 `evidence/eco/violation-report.json`。
 
 再执行反例：
 
@@ -78,7 +79,7 @@ python -m boardpilot eco `
 
 - 架构：spec → 确定性路由器 → Source API → `.eprj3` + 网表/BOM/PNG；
 - 已实现：建工程、选型、放置、引脚几何、导线/网络标签、原理图 DRC、PCB 自动布局/布线、PCB DRC、Gerber/PnP/PDF、约束锁与增量 ECO；
-- 进行中：多模型矩阵、实物打样、PCB 布局紧凑度优化。
+- 边界：当前是低频小型原型验证，不宣称实现高速 PCB 叠层、阻抗、差分对、长度匹配或 BGA 扇出；实物打样与 PCB 布局紧凑度仍可继续优化。
 
 ## 3:20–3:40 复现
 
