@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -13,7 +14,7 @@ class PipelinePathTests(unittest.TestCase):
         self.assertEqual(_repo_display_path(ROOT / "README.md"), "README.md")
 
     def test_outside_repo_keeps_absolute_display_path(self) -> None:
-        outside = Path("C:/boardpilot-fresh-check/result.json")
+        outside = Path(tempfile.gettempdir()) / "boardpilot-outside" / "result.json"
         self.assertEqual(_repo_display_path(outside), outside.resolve().as_posix())
 
 
