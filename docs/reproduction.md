@@ -28,11 +28,13 @@ python -m pip install -e .
 python -m boardpilot doctor
 ```
 
-如果 `lceda-pro` 不在 `PATH`，设置：
+如果 `lceda-pro` 不在 `PATH`，把环境变量指向本机实际安装路径：
 
 ```powershell
-$env:LCEDA_PRO_EXE = "E:\XZ\lceda-pro\lceda-pro.exe"
+$env:LCEDA_PRO_EXE = "C:\Program Files\lceda-pro\lceda-pro.exe"
 ```
+
+`result.json` 里的 `cli` 字段记录生成证据时的本机安装路径；离线复核不依赖该路径，换机器运行时按本机实际位置设置 `LCEDA_PRO_EXE` 即可。
 
 ## 3. 运行全部案例
 

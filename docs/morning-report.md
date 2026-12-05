@@ -1,5 +1,7 @@
 # 晨间汇报（2026-12-04 08:00）
 
+> 注：这是 2026-12-04 的阶段性记录；当前仓库状态、模型矩阵和提交材料以 README、`docs/model-matrix.md`、`docs/final-submission-draft.md` 为准。
+>
 > 项目：BoardPilot（板舵手）
 > 赛事：嘉立创EDA AI 生态热身赛
 > 话题：`#嘉立创EDA AI生态热身赛`
@@ -44,7 +46,7 @@
 ## 四、如何验证
 
 ```powershell
-cd E:\XZ\temp_20261203_01\boardpilot
+cd boardpilot
 
 # 1. 单元测试
 python -m unittest discover -s tests -v
@@ -74,7 +76,7 @@ python scripts/build_report.py
 
 1. **GitHub 公开仓库**：本机没有 `gh` 登录，无法代替你创建远程仓库；本地仓库已准备好。
    ```powershell
-   cd E:\XZ\temp_20261203_01\boardpilot
+   cd boardpilot
    git remote add origin https://github.com/<你的账号>/<仓库名>.git
    git push -u origin main
    ```
