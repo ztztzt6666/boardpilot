@@ -1,0 +1,14 @@
+[
+  {
+    "name": "reference",
+    "kind": "reference"
+  },
+  {
+    "name": "doubao-host",
+    "kind": "host",
+    "model": "Doubao（以 Agent 宿主界面显示的模型名称/版本为准）",
+    "source": "Doubao Work 或其他主流 Agent 宿主",
+    "response_root": "evidence/matrix-host/doubao-host",
+    "notes": "在 Agent 宿主中运行固定 prompt，把模型原始回复保存为 response.txt；宿主、模型显示版本、捕获时间、预期结果和用量（若界面可见）写入 response.meta.json。此方式不需要 API Key，但证据属于宿主记录式评测，不等同云端 API 集成。"
+  }
+]

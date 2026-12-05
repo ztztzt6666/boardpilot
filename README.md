@@ -170,15 +170,16 @@ python scripts/benchmark.py
 
 ## 多模型兼容
 
-已接入 OpenAI 兼容接口的模型适配层：同一作品版本 + 同一测试集，分别验证模型厂商，记录运行命令、请求模型、API 返回模型、时间戳、用量与结果。每家厂商只计一次。GLM-4-Flash 已实测通过 3 个案例；早期 GLM 记录未捕获 API 返回模型和 token 用量，已在矩阵证据中标注 `legacy_run`，不虚构用量。
+模型矩阵支持三种记录方式：`reference` 确定性基线、OpenAI 兼容云端 API、以及 `host` Agent 宿主记录。同一作品版本 + 同一测试集，记录运行命令、请求模型、返回模型、时间戳、用量（若可得）与结果。GLM-4-Flash 已通过云端 API 实测 3 个案例；早期 GLM 记录未捕获 API 返回模型和 token 用量，已在矩阵证据中标注 `legacy_run`，不虚构用量。
 
-| 厂商 | 模型/版本 | 案例 1 | 案例 2 | 案例 3 | 证据 |
+| 接入方式 | 模型/版本 | 案例 1 | 案例 2 | 案例 3 | 证据 |
 |---|---|---|---|---|---|
 | reference | 确定性基线 | ✅ | ✅ | ✅ | `evidence/` |
-| glm（智谱） | glm-4-flash | ✅ | ✅ | ✅ | `evidence/matrix/glm/` |
-| deepseek / qwen / doubao | 待配置 API Key | — | — | — | `evidence/matrix/` |
+| glm（智谱云端 API） | glm-4-flash | ✅ | ✅ | ✅ | `evidence/matrix/glm/` |
+| deepseek / qwen / doubao（云端 API） | 待配置 API Key | — | — | — | `evidence/matrix/` |
+| Agent 宿主记录 | 待人工保存宿主显示版本 | — | — | — | `evidence/matrix-host/` |
 
-运行方法见 [docs/model-matrix.md](docs/model-matrix.md)。未配置 Key 的厂商会记录 `skipped`，不会伪造通过。
+Agent 宿主记录方式不需要 API Key：把固定 prompt 发给 Doubao Work 等宿主，再把原始回复和宿主/版本/时间保存到本地证据，矩阵回放并执行确定性校核。运行方法见 [docs/model-matrix.md](docs/model-matrix.md)。未配置 Key 或缺少宿主记录的模型会记录 `skipped`，不会伪造通过。
 
 ## 目录结构
 

@@ -33,15 +33,25 @@ def repo_posix(path: Path) -> str:
 @dataclass
 class ModelConfig:
     name: str
-    kind: str = "reference"  # reference | openai
+    kind: str = "reference"  # reference | openai | host
     base_url: str = ""
     model: str = ""
     api_key_env: str = ""
+    response_root: str = ""
+    source: str = ""
+    notes: str = ""
 
 
 def load_models(path: Path) -> list[ModelConfig]:
     data = json.loads(path.read_text(encoding="utf-8"))
     return [ModelConfig(**item) for item in data]
+
+
+def recorded_input_dir(model: ModelConfig) -> Path:
+    """Resolve the directory containing a host-recorded model response."""
+    root = model.response_root or f"evidence/matrix-host/{model.name}"
+    path = Path(root)
+    return path if path.is_absolute() else ROOT / path
 
 
 def build_prompt(case_path: Path) -> str:
@@ -203,6 +213,57 @@ def run_matrix(
                         "started_at": response_meta.get("started_at"),
                         "finished_at": response_meta.get("finished_at"),
                     },
+                }
+                spec_data = extract_json(response)
+                if not spec_data:
+                    model_report[case_dir.name] = {"status": "invalid-json", **case_meta}
+                    continue
+            elif model.kind == "host":
+                input_dir = recorded_input_dir(model) / case_dir.name
+                response_file = input_dir / "response.txt"
+                if not response_file.exists():
+                    model_report[case_dir.name] = {
+                        "status": "skipped",
+                        "error": f"缺少 Agent 宿主记录: {repo_posix(response_file)}",
+                        "model": {
+                            "provider": model.name,
+                            "kind": model.kind,
+                            "requested_model": model.model,
+                            "source": model.source,
+                            "recorded": True,
+                        },
+                        "usage": None,
+                        "notes": model.notes,
+                    }
+                    continue
+
+                response = response_file.read_text(encoding="utf-8")
+                meta_file = input_dir / "response.meta.json"
+                supplied_meta = (
+                    json.loads(meta_file.read_text(encoding="utf-8"))
+                    if meta_file.exists()
+                    else {}
+                )
+                (out / "response.txt").write_text(response, encoding="utf-8")
+                meta_payload = {**asdict(model), **supplied_meta, "recorded": True}
+                (out / "response.meta.json").write_text(
+                    json.dumps(meta_payload, ensure_ascii=False, indent=2), encoding="utf-8"
+                )
+                case_meta = {
+                    "model": {
+                        "provider": model.name,
+                        "kind": model.kind,
+                        "requested_model": model.model
+                        or supplied_meta.get("model", {}).get("requested_model"),
+                        "returned_model": supplied_meta.get("model", {}).get("returned_model")
+                        or model.model,
+                        "source": model.source or supplied_meta.get("model", {}).get("source"),
+                        "api_key_env": None,
+                    },
+                    "usage": supplied_meta.get("usage"),
+                    "timing": supplied_meta.get("timing") or {},
+                    "recorded": True,
+                    "notes": model.notes or supplied_meta.get("notes"),
                 }
                 spec_data = extract_json(response)
                 if not spec_data:
