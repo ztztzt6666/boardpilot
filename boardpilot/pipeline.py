@@ -395,22 +395,25 @@ class Pipeline:
                     except EdaError as exc:
                         result["steps"]["pcb_auto"] = {"error": str(exc)}
 
-                try:
-                    result["steps"]["pcb_export"] = self.cli.invoke(
-                        session,
-                        js.PCB_EXPORT,
-                        {
-                            "name": spec.name,
-                            "projectDir": bootstrap["projectDir"],
-                            "gerberFile": f"{spec.name}_gerber.zip",
-                            "pnpFile": f"{spec.name}_pnp.csv",
-                            "pdfFile": f"{spec.name}_pcb.pdf",
-                            "stepFile": f"{spec.name}_3d.step",
-                        },
-                        timeout_ms=300_000,
-                    )
-                except EdaError as exc:
-                    result["steps"]["pcb_export"] = {"error": str(exc)}
+                if result["steps"]["pcb_create"].get("pcbUuid"):
+                    try:
+                        result["steps"]["pcb_export"] = self.cli.invoke(
+                            session,
+                            js.PCB_EXPORT,
+                            {
+                                "name": spec.name,
+                                "projectDir": bootstrap["projectDir"],
+                                "gerberFile": f"{spec.name}_gerber.zip",
+                                "pnpFile": f"{spec.name}_pnp.csv",
+                                "pdfFile": f"{spec.name}_pcb.pdf",
+                                "stepFile": f"{spec.name}_3d.step",
+                            },
+                            timeout_ms=300_000,
+                        )
+                    except EdaError as exc:
+                        result["steps"]["pcb_export"] = {"error": str(exc)}
+                else:
+                    result["steps"]["pcb_export"] = {"skipped": "PCB 创建未成功，跳过导出"}
 
             if spec.pcb:
                 result["dfm"] = (result["steps"].get("pcb_export") or {}).get(

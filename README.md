@@ -4,7 +4,7 @@
 >
 > 参赛话题：`#嘉立创EDA AI生态热身赛`
 
-BoardPilot 把自然语言产品构想编译成可编辑的嘉立创EDA工程：选型、原理图、PCB、BOM 与制造文件，并把每次需求变更当成一次可验证的工程设计提交——锁定约束、最小改版、只复验受影响项。
+BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA工程」：模型规划器在矩阵中把案例说明转成受 schema 约束的 spec，确定性引擎完成引脚读取、网络连接、DRC 复验、PCB 导入和制造文件导出；需求变更则按约束锁、最小改版和受影响项复验处理。
 
 当前仓库已完成 **v0.6**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、当前限制和隐私说明。
 
@@ -115,11 +115,16 @@ python scripts/build_report.py
 
 ### 当前限制
 
-- 案例 04 的 PCB 为 101.6×76.2mm 大板，元件集中在局部区域，布局紧凑度还可优化；
+- 案例 04 的 PCB 板框较大，元件集中在局部区域，布局紧凑度还可优化；
 - DFM 检查在公开版客户端不可用，流水线会探测 `getDfmAvailability()` 并记录；
 - 多模型矩阵已实测 GLM-4-Flash，DeepSeek / Qwen / Doubao 待配置 API Key；
-- 演示视频已随公开仓库提供 GitHub 文件页和 MP4 下载链接，未额外注册第三方视频平台；最终赛事表单链接待立项审核通过后回填；
-- 实物打样与上电验证尚未完成。
+- 演示视频已随公开仓库提供 GitHub Release 附件和 MP4 下载链接，未额外注册第三方视频平台；最终赛事表单链接待立项审核通过后回填；
+- 实物打样与上电验证尚未完成；
+- 坐标和旋转来自 spec 字段，当前没有自由空间自动布局器；模型输出的是受 schema 约束的坐标建议，不是成熟布局规划结果；
+- 当前四个案例均使用网络标签；导线总线 Router 只是小规模 fallback，尚无障碍物避让和总线碰撞检测；
+- PCB 布局与布线委托嘉立创EDA官方 `autoLayout` / `autoRouting`，本项目尚未自研 PCB 布局布线算法；
+- 验证案例都是低频、小型电路，未覆盖高速信号、多电源域、BGA/STM32 等复杂硬件场景；
+- EDA 桥接执行本地固定 JS 片段，业务参数通过 JSON 传入，模型不直接生成 JS；但 CLI 桥接仍继承桌面客户端在本机的相应权限。
 
 ## 约束锁与增量 ECO
 

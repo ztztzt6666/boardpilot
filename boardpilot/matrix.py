@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .jsonio import extract_json_object
 from .pipeline import DesignSpec, Pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,14 +125,7 @@ def call_openai(
 
 
 def extract_json(text: str) -> dict[str, Any] | None:
-    start = text.find("{")
-    if start < 0:
-        return None
-    try:
-        value, _ = json.JSONDecoder().raw_decode(text[start:])
-    except json.JSONDecodeError:
-        return None
-    return value if isinstance(value, dict) else None
+    return extract_json_object(text)
 
 
 def run_matrix(

@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-import json
 import os
 import shutil
 import subprocess
 import time
 from pathlib import Path
 from typing import Any
+
+from .jsonio import extract_json_object
 
 
 class EdaError(RuntimeError):
@@ -34,15 +35,17 @@ class LcedaCLI:
             if found:
                 return found
 
-        candidates = [
-            Path(r"C:\Program Files\lceda-pro\lceda-pro.exe"),
-            Path(r"C:\Program Files\EasyEDA-Pro\easyeda-pro.exe"),
-            Path(r"C:\Program Files (x86)\lceda-pro\lceda-pro.exe"),
-            Path(r"E:\XZ\lceda-pro\lceda-pro.exe"),
+        relative_paths = [
+            Path(r"Program Files\lceda-pro\lceda-pro.exe"),
+            Path(r"Program Files\EasyEDA-Pro\easyeda-pro.exe"),
+            Path(r"Program Files (x86)\lceda-pro\lceda-pro.exe"),
+            Path(r"Program Files (x86)\EasyEDA-Pro\easyeda-pro.exe"),
         ]
-        for path in candidates:
-            if path.exists():
-                return str(path)
+        for drive in ("C:", "D:", "E:", "F:"):
+            for rel in relative_paths:
+                candidate = Path(drive) / rel
+                if candidate.exists():
+                    return str(candidate)
 
         raise EdaError(
             "未找到嘉立创EDA专业版 CLI。请安装 v4.1.70+ 桌面客户端，"
@@ -76,31 +79,26 @@ class LcedaCLI:
 
     @staticmethod
     def _extract_json(text: str) -> dict[str, Any] | None:
-        start = text.find("{")
-        if start < 0:
-            return None
-        decoder = json.JSONDecoder()
-        try:
-            value, _ = decoder.raw_decode(text[start:])
-        except json.JSONDecodeError:
-            return None
-        return value if isinstance(value, dict) else None
+        return extract_json_object(text)
 
     # ------------------------------------------------------------------ commands
     def doctor(self) -> dict[str, Any]:
         return self._run("doctor")["value"]
 
     def version(self) -> str:
-        proc = subprocess.run(
-            [self.executable, "--help"],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=60,
-        )
-        first = (proc.stdout or "").strip().splitlines()
-        return first[0].strip() if first else "unknown"
+        try:
+            proc = subprocess.run(
+                [self.executable, "--help"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=30,
+            )
+            first = (proc.stdout or "").strip().splitlines()
+            return first[0].strip() if first else "unknown"
+        except Exception:
+            return "unknown"
 
     def open(self, project: str | None = None, headless: bool = True) -> str:
         args = ["open"]
@@ -138,7 +136,7 @@ class LcedaCLI:
 
     def close(self, session: str) -> None:
         try:
-            self._run("session", "close", "--session", session, "--destroy")
+            self._run("session", "close", "--session", session, "--destroy", timeout=15.0)
         except EdaError:
             # A failed close must not hide the original pipeline result.
             pass

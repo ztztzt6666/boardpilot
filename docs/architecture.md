@@ -38,13 +38,9 @@ BoardPilot 全部使用 Source API：
 - `sch_SourceDocument.waitForPersistReady`：磁盘文件最新；
 - `sch_Document.waitForAllDocsConsistent`：画布重建完成，网表/DRC 才能读到新数据。
 
-## 3. 确定性几何，模型只做意图
+## 3. 模型边界与确定性几何
 
-BoardPilot 不让模型直接输出坐标或导线段。模型只负责：
-
-- 需求拆解与器件选型；
-- 网络连接关系（谁连谁）；
-- 约束（板框、接口、成本、禁布区）。
+当前模型负责把案例说明转成受 schema 约束的 spec，包括位号、立创编号、网络关系和初始坐标建议；导线段不由模型生成。坐标还不是自动布局优化结果，后续应把放置决策从 spec 字段迁移到确定性布局服务或 EDA 官方布局能力。
 
 几何由确定性路由器生成：
 
@@ -62,7 +58,7 @@ BoardPilot 不让模型直接输出坐标或导线段。模型只负责：
 | `wires` | 小规模、需要直观连线的案例 | 一眼看懂 | 网络多时容易杂乱 |
 | `labels` | 多网络、多页、复杂芯片 | 干净、可扩展 | 依赖网络名一致 |
 
-案例 01/03 使用 `wires`，案例 02 使用 `labels`，两条路径都有真实产物。
+当前四个案例均使用 `labels`；`wires` 总线路径保留为小规模 fallback，尚无障碍物避让和总线碰撞检测。
 
 ## 5. 证据链
 
@@ -101,7 +97,7 @@ BoardPilot 不让模型直接输出坐标或导线段。模型只负责：
 ## 7. 下一阶段
 
 - **ERC/DRC**：调用 `SCH_Drc` / `PCB_Drc`，把错误结构化后回灌给 Agent 修复；
-- **PCB**：`DMT_Pcb` + `PCB_Document.autoLayout/autoRouting`，输出 Gerber/坐标文件；
+- **PCB**：当前通过 `DMT_Pcb` + 官方 `PCB_Document.autoLayout/autoRouting` 完成布局布线并输出 Gerber/坐标文件；自研 PCB 布局布线算法尚未实现；
 - **约束锁**：`constraints.lock.json` 记录板框、接口、关键网络、成本上限；
 - **增量 ECO**：需求 diff → 影响面分析 → 最小改版 → 只复验受影响项；
 - **多模型矩阵**：同一 spec、同一测试集，验证不同厂商模型并记录证据。
