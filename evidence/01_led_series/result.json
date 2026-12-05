@@ -1,9 +1,9 @@
 {
   "case": "01_led_series",
-  "cli": "E:\\XZ\\lceda-pro\\lceda-pro.exe",
+  "cli": "lceda-pro.exe",
   "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
   "session": "956ff33a-2547-40ec-99f1-db6448e7817f",
-  "spec": "E:/XZ/temp_20261203_01/boardpilot/cases/01_led_series/spec.json",
+  "spec": "cases/01_led_series/spec.json",
   "steps": {
     "bootstrap": {
       "projectId": "bc77db56d4e1e601e2ff3532e58e7938bb870cdbcc77fb4a0de895e6bbed49d6",
@@ -12,7 +12,7 @@
       "pageName": "P1",
       "tabId": "72aa40a310831895@bc77db56d4e1e601e2ff3532e58e7938bb870cdbcc77fb4a0de895e6bbed49d6",
       "docReady": true,
-      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/BoardPilot 01 LED Series 1796311672/"
+      "projectDir": "[local LCEDA-Pro project directory]"
     },
     "resolve": {
       "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
@@ -269,13 +269,13 @@
     "buildType": "unknown"
   },
   "evidence": {
-    "netlist": "E:/XZ/temp_20261203_01/boardpilot/evidence/01_led_series/01_led_series.net",
-    "bom": "E:/XZ/temp_20261203_01/boardpilot/evidence/01_led_series/01_led_series_bom.csv",
-    "png": "E:/XZ/temp_20261203_01/boardpilot/evidence/01_led_series/01_led_series_schematic.png",
-    "gerber": "E:/XZ/temp_20261203_01/boardpilot/evidence/01_led_series/01_led_series_gerber.zip",
-    "pnp": "E:/XZ/temp_20261203_01/boardpilot/evidence/01_led_series/01_led_series_pnp.csv",
-    "pcb_pdf": "E:/XZ/temp_20261203_01/boardpilot/evidence/01_led_series/01_led_series_pcb.pdf",
-    "pcb_png": "E:/XZ/temp_20261203_01/boardpilot/evidence/01_led_series/01_led_series_pcb.png"
+    "netlist": "01_led_series.net",
+    "bom": "01_led_series_bom.csv",
+    "png": "01_led_series_schematic.png",
+    "gerber": "01_led_series_gerber.zip",
+    "pnp": "01_led_series_pnp.csv",
+    "pcb_pdf": "01_led_series_pcb.pdf",
+    "pcb_png": "01_led_series_pcb.png"
   },
   "checks": {
     "netlist_saved": true,

@@ -1,9 +1,9 @@
 {
   "case": "02_555_astable",
-  "cli": "E:\\XZ\\lceda-pro\\lceda-pro.exe",
+  "cli": "lceda-pro.exe",
   "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
   "session": "b79fbbdb-4bd7-47ba-8090-7dd50d5dc246",
-  "spec": "E:/XZ/temp_20261203_01/boardpilot/cases/02_555_astable/spec.json",
+  "spec": "cases/02_555_astable/spec.json",
   "steps": {
     "bootstrap": {
       "projectId": "008cdfbedb85a2054bf661b8bf38e740630b843ca6688fc381855b2cd21e7c81",
@@ -12,7 +12,7 @@
       "pageName": "P1",
       "tabId": "06f22bc50ce24b94@008cdfbedb85a2054bf661b8bf38e740630b843ca6688fc381855b2cd21e7c81",
       "docReady": true,
-      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/BoardPilot 02 NE555 Astable 1796312662/"
+      "projectDir": "[local LCEDA-Pro project directory]"
     },
     "resolve": {
       "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
@@ -741,14 +741,14 @@
     "buildType": "unknown"
   },
   "evidence": {
-    "netlist": "E:/XZ/temp_20261203_01/boardpilot/evidence/02_555_astable/02_555_astable.net",
-    "bom": "E:/XZ/temp_20261203_01/boardpilot/evidence/02_555_astable/02_555_astable_bom.csv",
-    "png": "E:/XZ/temp_20261203_01/boardpilot/evidence/02_555_astable/02_555_astable_schematic.png",
-    "gerber": "E:/XZ/temp_20261203_01/boardpilot/evidence/02_555_astable/02_555_astable_gerber.zip",
-    "pnp": "E:/XZ/temp_20261203_01/boardpilot/evidence/02_555_astable/02_555_astable_pnp.csv",
-    "pcb_pdf": "E:/XZ/temp_20261203_01/boardpilot/evidence/02_555_astable/02_555_astable_pcb.pdf",
-    "step": "E:/XZ/temp_20261203_01/boardpilot/evidence/02_555_astable/02_555_astable_3d.step",
-    "pcb_png": "E:/XZ/temp_20261203_01/boardpilot/evidence/02_555_astable/02_555_astable_pcb.png"
+    "netlist": "02_555_astable.net",
+    "bom": "02_555_astable_bom.csv",
+    "png": "02_555_astable_schematic.png",
+    "gerber": "02_555_astable_gerber.zip",
+    "pnp": "02_555_astable_pnp.csv",
+    "pcb_pdf": "02_555_astable_pcb.pdf",
+    "step": "02_555_astable_3d.step",
+    "pcb_png": "02_555_astable_pcb.png"
   },
   "checks": {
     "netlist_saved": true,

@@ -1,9 +1,9 @@
 {
   "case": "04_compact",
-  "cli": "E:\\XZ\\lceda-pro\\lceda-pro.exe",
+  "cli": "lceda-pro.exe",
   "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
   "session": "77362f8a-c761-46d8-9d00-c83bf920c2b0",
-  "spec": "E:/XZ/temp_20261203_01/boardpilot/cases/04_type_c_555/spec.compact.json",
+  "spec": "cases/04_type_c_555/spec.compact.json",
   "steps": {
     "bootstrap": {
       "projectId": "6680683fa813c60e078aef5629ce7e98759b79f4002f682efcb0c76e5a8c764d",
@@ -12,7 +12,7 @@
       "pageName": "P1",
       "tabId": "f84730a95afa5e2a@6680683fa813c60e078aef5629ce7e98759b79f4002f682efcb0c76e5a8c764d",
       "docReady": true,
-      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/BoardPilot 04 Type-C 555 Compact 1796311869/"
+      "projectDir": "[local LCEDA-Pro project directory]"
     },
     "resolve": {
       "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
@@ -1771,13 +1771,13 @@
     "buildType": "unknown"
   },
   "evidence": {
-    "netlist": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_compact/04_type_c_555.net",
-    "bom": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_compact/04_type_c_555_bom.csv",
-    "png": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_compact/04_type_c_555_schematic.png",
-    "gerber": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_compact/04_compact_gerber.zip",
-    "pnp": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_compact/04_compact_pnp.csv",
-    "pcb_pdf": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_compact/04_compact_pcb.pdf",
-    "pcb_png": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_compact/04_compact_pcb.png"
+    "netlist": "04_type_c_555.net",
+    "bom": "04_type_c_555_bom.csv",
+    "png": "04_type_c_555_schematic.png",
+    "gerber": "04_compact_gerber.zip",
+    "pnp": "04_compact_pnp.csv",
+    "pcb_pdf": "04_compact_pcb.pdf",
+    "pcb_png": "04_compact_pcb.png"
   },
   "checks": {
     "netlist_saved": true,

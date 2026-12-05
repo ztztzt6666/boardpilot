@@ -15,6 +15,17 @@ from . import js
 from .eda import EdaError, LcedaCLI
 from .netlist import parse_protel, pin_alias
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _repo_display_path(path: Path) -> str:
+    """Return a repo-relative POSIX path when the path is inside the repo."""
+    resolved = path.resolve()
+    try:
+        return resolved.relative_to(ROOT).as_posix()
+    except ValueError:
+        return resolved.as_posix()
+
 
 # --------------------------------------------------------------------------- model
 @dataclass
@@ -214,10 +225,10 @@ class Pipeline:
         session = self.cli.open(headless=True)
         result: dict[str, Any] = {
             "case": spec.name,
-            "cli": self.cli.executable,
+            "cli": Path(self.cli.executable).name,
             "cli_version": self.cli.version(),
             "session": session,
-            "spec": spec_path.as_posix(),
+            "spec": _repo_display_path(Path(spec_path)),
             "steps": {},
         }
         try:
@@ -233,7 +244,11 @@ class Pipeline:
                     "projectsRoot": projects_root,
                 },
             )
-            result["steps"]["bootstrap"] = bootstrap
+            recorded_bootstrap = {
+                **bootstrap,
+                "projectDir": "[local LCEDA-Pro project directory]",
+            }
+            result["steps"]["bootstrap"] = recorded_bootstrap
 
             resolved = self.cli.invoke(
                 session,
@@ -421,7 +436,7 @@ class Pipeline:
                 )
 
             project_dir = Path(bootstrap["projectDir"])
-            copied = {}
+            copied: dict[str, str | None] = {}
             artifact_names = [("netlist", netlist_file), ("bom", bom_file), ("png", png_file)]
             if spec.pcb:
                 artifact_names += [
@@ -435,15 +450,15 @@ class Pipeline:
                 if src.exists():
                     dst = evidence_dir / name
                     shutil.copy2(src, dst)
-                    copied[key] = dst.as_posix()
+                    copied[key] = dst.name
                 else:
                     copied[key] = None
 
             if copied.get("pcb_pdf"):
                 try:
-                    copied["pcb_png"] = self._render_pcb_preview(
-                        Path(copied["pcb_pdf"]), evidence_dir / f"{spec.name}_pcb.png"
-                    )
+                    pcb_png = evidence_dir / f"{spec.name}_pcb.png"
+                    self._render_pcb_preview(evidence_dir / copied["pcb_pdf"], pcb_png)
+                    copied["pcb_png"] = pcb_png.name
                 except Exception:
                     # The PDF is the required artifact; PNG is a convenience preview.
                     copied["pcb_png"] = None
@@ -452,7 +467,9 @@ class Pipeline:
 
             netlist_text = ""
             if copied.get("netlist"):
-                netlist_text = Path(copied["netlist"]).read_text(encoding="utf-8", errors="replace")
+                netlist_text = (evidence_dir / copied["netlist"]).read_text(
+                    encoding="utf-8", errors="replace"
+                )
             result["checks"] = self._checks(
                 spec, netlist_text, copied, result["steps"], pins
             )
@@ -461,8 +478,8 @@ class Pipeline:
                 try:
                     from .fab import inspect_gerber, inspect_pnp, pnp_within_board
 
-                    gerber_info = inspect_gerber(Path(copied["gerber"]))
-                    pnp_info = inspect_pnp(Path(copied["pnp"]))
+                    gerber_info = inspect_gerber(evidence_dir / copied["gerber"])
+                    pnp_info = inspect_pnp(evidence_dir / copied["pnp"])
                     result["fab"] = {
                         "gerber": gerber_info,
                         "pnp": pnp_info,

@@ -1,9 +1,9 @@
 {
   "case": "04_type_c_555",
-  "cli": "E:\\XZ\\lceda-pro\\lceda-pro.exe",
+  "cli": "lceda-pro.exe",
   "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
   "session": "90431337-f667-40a6-9bb8-466505dc5f80",
-  "spec": "E:/XZ/temp_20261203_01/boardpilot/cases/04_type_c_555/spec.json",
+  "spec": "cases/04_type_c_555/spec.json",
   "steps": {
     "bootstrap": {
       "projectId": "1015f9168bb44ac6652201c1ef2f7ffe9fb5fa075a0bfffe1d0cf4f3356f839a",
@@ -12,7 +12,7 @@
       "pageName": "P1",
       "tabId": "d0744c0746c0b34d@1015f9168bb44ac6652201c1ef2f7ffe9fb5fa075a0bfffe1d0cf4f3356f839a",
       "docReady": true,
-      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/BoardPilot 04 Type-C 555 1796312706/"
+      "projectDir": "[local LCEDA-Pro project directory]"
     },
     "resolve": {
       "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
@@ -1772,14 +1772,14 @@
     "buildType": "unknown"
   },
   "evidence": {
-    "netlist": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_type_c_555/04_type_c_555.net",
-    "bom": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_type_c_555/04_type_c_555_bom.csv",
-    "png": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_type_c_555/04_type_c_555_schematic.png",
-    "gerber": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_type_c_555/04_type_c_555_gerber.zip",
-    "pnp": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_type_c_555/04_type_c_555_pnp.csv",
-    "pcb_pdf": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_type_c_555/04_type_c_555_pcb.pdf",
-    "step": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_type_c_555/04_type_c_555_3d.step",
-    "pcb_png": "E:/XZ/temp_20261203_01/boardpilot/evidence/04_type_c_555/04_type_c_555_pcb.png"
+    "netlist": "04_type_c_555.net",
+    "bom": "04_type_c_555_bom.csv",
+    "png": "04_type_c_555_schematic.png",
+    "gerber": "04_type_c_555_gerber.zip",
+    "pnp": "04_type_c_555_pnp.csv",
+    "pcb_pdf": "04_type_c_555_pcb.pdf",
+    "step": "04_type_c_555_3d.step",
+    "pcb_png": "04_type_c_555_pcb.png"
   },
   "checks": {
     "netlist_saved": true,

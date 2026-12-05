@@ -1,9 +1,9 @@
 {
   "case": "02_555_astable",
-  "cli": "E:\\XZ\\lceda-pro\\lceda-pro.exe",
+  "cli": "lceda-pro.exe",
   "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
   "session": "fe6acaf6-cfa0-4ce1-b557-da790af1055d",
-  "spec": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/02_555_astable/spec.json",
+  "spec": "evidence/matrix/reference/02_555_astable/spec.json",
   "steps": {
     "bootstrap": {
       "projectId": "7a18b2a19a532d6b0f6a36fb5e2ea7306bdb6878a789edf470deb4d11dbbaf59",
@@ -12,7 +12,7 @@
       "pageName": "P1",
       "tabId": "8155c694e30e93db@7a18b2a19a532d6b0f6a36fb5e2ea7306bdb6878a789edf470deb4d11dbbaf59",
       "docReady": true,
-      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/BoardPilot 02 NE555 Astable 1796312101/"
+      "projectDir": "[local LCEDA-Pro project directory]"
     },
     "resolve": {
       "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
@@ -740,13 +740,13 @@
     "buildType": "unknown"
   },
   "evidence": {
-    "netlist": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/02_555_astable/evidence/02_555_astable.net",
-    "bom": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/02_555_astable/evidence/02_555_astable_bom.csv",
-    "png": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/02_555_astable/evidence/02_555_astable_schematic.png",
-    "gerber": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/02_555_astable/evidence/02_555_astable_gerber.zip",
-    "pnp": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/02_555_astable/evidence/02_555_astable_pnp.csv",
-    "pcb_pdf": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/02_555_astable/evidence/02_555_astable_pcb.pdf",
-    "pcb_png": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/02_555_astable/evidence/02_555_astable_pcb.png"
+    "netlist": "02_555_astable.net",
+    "bom": "02_555_astable_bom.csv",
+    "png": "02_555_astable_schematic.png",
+    "gerber": "02_555_astable_gerber.zip",
+    "pnp": "02_555_astable_pnp.csv",
+    "pcb_pdf": "02_555_astable_pcb.pdf",
+    "pcb_png": "02_555_astable_pcb.png"
   },
   "checks": {
     "netlist_saved": true,

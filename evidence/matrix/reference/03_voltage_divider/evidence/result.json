@@ -1,9 +1,9 @@
 {
   "case": "03_voltage_divider",
-  "cli": "E:\\XZ\\lceda-pro\\lceda-pro.exe",
+  "cli": "lceda-pro.exe",
   "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
   "session": "5e00894d-6872-4290-90ed-f11314effa67",
-  "spec": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/03_voltage_divider/spec.json",
+  "spec": "evidence/matrix/reference/03_voltage_divider/spec.json",
   "steps": {
     "bootstrap": {
       "projectId": "cb3f75162267f06681075dbc48c10d65167981f00af5969025cf33d597373868",
@@ -12,7 +12,7 @@
       "pageName": "P1",
       "tabId": "ab733a00fe9ab434@cb3f75162267f06681075dbc48c10d65167981f00af5969025cf33d597373868",
       "docReady": true,
-      "projectDir": "C:/Users/Z/Documents/LCEDA-Pro/projects/BoardPilot 03 Voltage Divider 1796312136/"
+      "projectDir": "[local LCEDA-Pro project directory]"
     },
     "resolve": {
       "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
@@ -217,9 +217,9 @@
     ]
   },
   "evidence": {
-    "netlist": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/03_voltage_divider/evidence/03_voltage_divider.net",
-    "bom": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/03_voltage_divider/evidence/03_voltage_divider_bom.csv",
-    "png": "E:/XZ/temp_20261203_01/boardpilot/evidence/matrix/reference/03_voltage_divider/evidence/03_voltage_divider_schematic.png"
+    "netlist": "03_voltage_divider.net",
+    "bom": "03_voltage_divider_bom.csv",
+    "png": "03_voltage_divider_schematic.png"
   },
   "checks": {
     "netlist_saved": true,
