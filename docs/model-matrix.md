@@ -67,10 +67,8 @@ python -m boardpilot matrix `
 |---|---|---|---|---|---|
 | reference | 确定性基线 | ✅ 通过 | ✅ 通过 | ✅ 通过 | `evidence/matrix/reference/` |
 | glm（云端 API） | glm-4-flash | ✅ 通过 | ✅ 通过 | ✅ 通过 | `evidence/matrix/glm/` |
-| deepseek | 待配置 API Key | 未配置 Key | 未配置 Key | 未配置 Key | `evidence/matrix/deepseek/` |
-| qwen | 待配置 API Key | 未配置 Key | 未配置 Key | 未配置 Key | `evidence/matrix/qwen/` |
-| doubao（云端 API） | 待配置 API Key | 未配置 Key | 未配置 Key | 未配置 Key | `evidence/matrix/doubao/` |
-| doubao-host（Agent 宿主记录） | 待人工保存宿主显示版本 | 待记录 | 待记录 | 待记录 | `evidence/matrix-host/doubao-host/` |
+
+未列入本表的模型尚未形成可复现实测记录，申报时不计入通过厂商。
 
 ### GLM-4-Flash 实测记录（2026-12-04）
 

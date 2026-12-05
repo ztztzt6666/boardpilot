@@ -35,6 +35,6 @@ python scripts/build_report.py
 ## 尚未完成（需人工）
 
 - 赛事报名审核通过后，提交官方作品表单（GitHub 地址、Release 视频链接、完成情况、模型厂商已在 `docs/final-submission-draft.md` 准备）；
-- 其余厂商云端 API Key 与第二家真实模型实测；或在 Agent 宿主中人工保存第二家模型的固定 prompt、原始回复、宿主/版本/时间和回放证据（GLM-4-Flash 已完成云端 API 实测）；
+- 补充第二家真实模型实测记录（云端 API 或 Agent 宿主回放；GLM-4-Flash 已完成云端 API 实测）；
 - 实物打样与上电测试；
-- 后续可补自研原理图碰撞避让、PCB 布局布线和复杂芯片/高速案例。
+- 后续可扩展更复杂芯片、高速场景验证和更多模型实测记录。

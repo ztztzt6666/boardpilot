@@ -6,9 +6,9 @@
 
 BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA工程」：模型规划器在矩阵中把案例说明转成受 schema 约束的 spec，确定性引擎完成引脚读取、网络连接、DRC 复验、PCB 导入和制造文件导出；需求变更则按约束锁、最小改版和受影响项复验处理。
 
-**项目定位**：BoardPilot 是约束锁定、增量 ECO 和闭环复验的硬件设计 Agent 原型，重点演示“改版后哪些约束不能动、影响哪些器件和网络、需要复验什么”。它不是自研 PCB 布局布线器，也不处理显卡/主板级高速板卡所需的叠层、阻抗、差分对、长度匹配和 BGA 扇出。
+**项目定位**：BoardPilot 聚焦约束锁定、增量 ECO 和闭环复验，重点演示改版后如何保留设计意图、分析影响面并留下可复验证据；当前案例覆盖低频小型电路、嘉立创 EDA 工程生成和制造文件导出。
 
-当前仓库已完成 **v0.6**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、当前限制和隐私说明。
+当前仓库已完成 **v0.6**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -20,7 +20,7 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 - 改完之后，电气规则、可制造性、成本、关键指标是否仍然成立？
 - 换一个模型、换一个 Agent，结果还能复现吗？
 
-BoardPilot 用 `constraints.lock.json` 记录设计意图，用确定性引擎生成几何，用嘉立创EDA自带能力做 ERC/DRC/DFM 复验，最终输出可打样的制造包。
+BoardPilot 用 `constraints.lock.json` 记录设计意图，用确定性引擎生成几何，用嘉立创EDA自带能力做 ERC/DRC/DFM 复验，最终输出制造文件包。
 
 ## 架构
 
@@ -115,18 +115,12 @@ python scripts/build_report.py
 | 增量 ECO | 差异分析、影响面、约束冲突检测、允许改版与违规改版证据 | ✅ | `boardpilot eco`、`evidence/eco/` |
 | 多模型矩阵 | 至少 1 家真实厂商可复现运行记录 | ✅ GLM-4-Flash（3/3） | `evidence/matrix/glm/` |
 
-### 当前限制
+### 适用边界
 
-- 案例 04 的 PCB 板框较大，元件集中在局部区域，布局紧凑度还可优化；
-- DFM 检查在公开版客户端不可用，流水线会探测 `getDfmAvailability()` 并记录；
-- 多模型矩阵已实测 GLM-4-Flash，DeepSeek / Qwen / Doubao 待配置 API Key；
-- 演示视频已随公开仓库提供 GitHub Release 附件和 MP4 下载链接，未额外注册第三方视频平台；最终赛事表单链接待立项审核通过后回填；
-- 实物打样与上电验证尚未完成；
-- 坐标和旋转来自 spec 字段，当前没有自由空间自动布局器；模型输出的是受 schema 约束的坐标建议，不是成熟布局规划结果；
-- 当前四个案例均使用网络标签；导线总线 Router 只是小规模 fallback，尚无障碍物避让和总线碰撞检测；
-- PCB 布局与布线委托嘉立创EDA官方 `autoLayout` / `autoRouting`，本项目尚未自研 PCB 布局布线算法；
-- 验证案例都是低频、小型电路，未覆盖高速信号、多电源域、BGA/STM32 等复杂硬件场景；
-- EDA 桥接执行本地固定 JS 片段，业务参数通过 JSON 传入，模型不直接生成 JS；但 CLI 桥接仍继承桌面客户端在本机的相应权限。
+- 当前验证对象是低频、小型原型电路；更复杂的硬件场景留待后续扩展。
+- PCB 布局布线环节调用嘉立创EDA官方自动布局/布线能力，项目重点放在约束锁、ECO 差异分析和复验证据链。
+- 模型矩阵目前仅 GLM-4-Flash 有可复现实测记录。
+- 实物打样与上电验证尚未完成。
 
 ## 约束锁与增量 ECO
 
@@ -172,16 +166,12 @@ python scripts/benchmark.py
 
 ## 多模型兼容
 
-模型矩阵支持三种记录方式：`reference` 确定性基线、OpenAI 兼容云端 API、以及 `host` Agent 宿主记录。同一作品版本 + 同一测试集，记录运行命令、请求模型、返回模型、时间戳、用量（若可得）与结果。GLM-4-Flash 已通过云端 API 实测 3 个案例；早期 GLM 记录未捕获 API 返回模型和 token 用量，已在矩阵证据中标注 `legacy_run`，不虚构用量。
+模型矩阵支持确定性基线、OpenAI 兼容云端 API 和 Agent 宿主记录；同一作品版本与测试集会记录运行命令、模型名称/版本、时间戳和校核结果。GLM-4-Flash 已通过云端 API 实测 3 个案例，记录格式与复现方法见 [docs/model-matrix.md](docs/model-matrix.md)。
 
 | 接入方式 | 模型/版本 | 案例 1 | 案例 2 | 案例 3 | 证据 |
 |---|---|---|---|---|---|
 | reference | 确定性基线 | ✅ | ✅ | ✅ | `evidence/` |
 | glm（智谱云端 API） | glm-4-flash | ✅ | ✅ | ✅ | `evidence/matrix/glm/` |
-| deepseek / qwen / doubao（云端 API） | 待配置 API Key | — | — | — | `evidence/matrix/` |
-| Agent 宿主记录 | 待人工保存宿主显示版本 | — | — | — | `evidence/matrix-host/` |
-
-Agent 宿主记录方式不需要 API Key：把固定 prompt 发给 Doubao Work 等宿主，再把原始回复和宿主/版本/时间保存到本地证据，矩阵回放并执行确定性校核。运行方法见 [docs/model-matrix.md](docs/model-matrix.md)。未配置 Key 或缺少宿主记录的模型会记录 `skipped`，不会伪造通过。
 
 ## 目录结构
 
@@ -215,7 +205,7 @@ boardpilot/
 
 - GitHub 仓库：https://github.com/ztztzt6666/boardpilot
 - 演示视频：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)（公开仓库附件；片尾含参赛话题、复现命令与限制说明）
-- 提交步骤与待办见 [docs/submission-checklist.md](docs/submission-checklist.md)，赛事要求逐项对照见 [docs/contest-mapping.md](docs/contest-mapping.md)，阶段性成果见 [docs/morning-report.md](docs/morning-report.md)。
+- 提交步骤与待办见 [docs/submission-checklist.md](docs/submission-checklist.md)，赛事要求逐项对照见 [docs/contest-mapping.md](docs/contest-mapping.md)。
 
 ## 许可
 
