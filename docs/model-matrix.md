@@ -108,6 +108,7 @@ evidence/matrix/
 ## 说明
 
 - 未配置 Key 或缺少宿主记录的模型会记录 `skipped`，不会伪造通过结果；
+- 项目开发过程中使用的 AI 代码助手不计入模型矩阵；矩阵只统计收到固定测试 prompt、输出 BoardPilot spec、并通过确定性管线校核的模型记录；
 - 同一厂商只计一次，换模型版本需更新配置并保留运行记录；
 - Agent 宿主记录式评测必须写明宿主名称、界面显示的模型版本、捕获时间和回放命令；界面未暴露版本或用量时记录 `unknown` / `null`；
 - 建议至少覆盖 DeepSeek、Qwen、GLM、Doubao、Kimi、MiniMax、Claude、GPT、Gemini 中的 3 家以上。
