@@ -9,3 +9,6 @@ build/
 .pytest_cache/
 .DS_Store
 Thumbs.db
+
+# Generated viewer report; regenerate with `python scripts/build_report.py`.
+report/index.html
