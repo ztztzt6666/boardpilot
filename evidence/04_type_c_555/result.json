@@ -1779,7 +1779,8 @@
     "pnp": "04_type_c_555_pnp.csv",
     "pcb_pdf": "04_type_c_555_pcb.pdf",
     "step": "04_type_c_555_3d.step",
-    "pcb_png": "04_type_c_555_pcb.png"
+    "pcb_png": "04_type_c_555_pcb.png",
+    "eprj3": "04_type_c_555_eprj3.zip"
   },
   "checks": {
     "netlist_saved": true,
@@ -1831,7 +1832,8 @@
     "net:LED_A": true,
     "net_membership:LED_A": true,
     "gerber_layers_ok": true,
-    "pnp_designators_ok": true
+    "pnp_designators_ok": true,
+    "eprj3_saved": true
   },
   "fab": {
     "gerber": {

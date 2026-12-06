@@ -14,6 +14,7 @@
 - [x] 原理图 DRC（案例 01/02/03/04 均 0 error）
 - [x] PCB 创建、自动布局/布线、PCB DRC（案例 01/02/04 通过）
 - [x] Gerber / Pick&Place / PCB PDF 制造文件
+- [x] 每个案例的 `.eprj3` 工程归档：`evidence/<case>/*_eprj3.zip`
 - [x] 约束锁 `constraints.lock.json` 与增量 ECO（含单元测试）
 - [x] ECO 允许改版与违规改版证据：`evidence/eco/eco-report.json`、`evidence/eco/violation-report.json`
 - [x] 复现说明（`docs/reproduction.md`）

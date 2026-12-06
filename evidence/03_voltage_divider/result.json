@@ -219,7 +219,8 @@
   "evidence": {
     "netlist": "03_voltage_divider.net",
     "bom": "03_voltage_divider_bom.csv",
-    "png": "03_voltage_divider_schematic.png"
+    "png": "03_voltage_divider_schematic.png",
+    "eprj3": "03_voltage_divider_eprj3.zip"
   },
   "checks": {
     "netlist_saved": true,
@@ -229,7 +230,8 @@
     "designator:R1": true,
     "designator:R2": true,
     "net:MID": true,
-    "net_membership:MID": true
+    "net_membership:MID": true,
+    "eprj3_saved": true
   },
   "ok": true,
   "duration_s": 16.6

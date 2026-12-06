@@ -275,7 +275,8 @@
     "gerber": "01_led_series_gerber.zip",
     "pnp": "01_led_series_pnp.csv",
     "pcb_pdf": "01_led_series_pcb.pdf",
-    "pcb_png": "01_led_series_pcb.png"
+    "pcb_png": "01_led_series_pcb.png",
+    "eprj3": "01_led_series_eprj3.zip"
   },
   "checks": {
     "netlist_saved": true,
@@ -294,7 +295,8 @@
     "net:LED_A": true,
     "net_membership:LED_A": true,
     "gerber_layers_ok": true,
-    "pnp_designators_ok": true
+    "pnp_designators_ok": true,
+    "eprj3_saved": true
   },
   "fab": {
     "gerber": {

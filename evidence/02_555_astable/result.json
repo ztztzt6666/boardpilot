@@ -748,7 +748,8 @@
     "pnp": "02_555_astable_pnp.csv",
     "pcb_pdf": "02_555_astable_pcb.pdf",
     "step": "02_555_astable_3d.step",
-    "pcb_png": "02_555_astable_pcb.png"
+    "pcb_png": "02_555_astable_pcb.png",
+    "eprj3": "02_555_astable_eprj3.zip"
   },
   "checks": {
     "netlist_saved": true,
@@ -784,7 +785,8 @@
     "net:LED_A": true,
     "net_membership:LED_A": true,
     "gerber_layers_ok": true,
-    "pnp_designators_ok": true
+    "pnp_designators_ok": true,
+    "eprj3_saved": true
   },
   "fab": {
     "gerber": {

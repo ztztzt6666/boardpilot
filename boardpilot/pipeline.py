@@ -454,6 +454,13 @@ class Pipeline:
                 else:
                     copied[key] = None
 
+            exclude_names = {name for name in copied.values() if name}
+            copied["eprj3"] = self._package_project(
+                project_dir,
+                evidence_dir / f"{spec.name}_eprj3.zip",
+                exclude_names,
+            )
+
             if copied.get("pcb_pdf"):
                 try:
                     pcb_png = evidence_dir / f"{spec.name}_pcb.png"
@@ -506,6 +513,28 @@ class Pipeline:
         )
         return result
 
+    @staticmethod
+    def _package_project(
+        project_dir: Path, zip_path: Path, exclude_names: set[str]
+    ) -> str | None:
+        """Archive the folder-based .eprj3 project without exporting evidence copies."""
+        if not project_dir.is_dir():
+            return None
+
+        files = [
+            src
+            for src in project_dir.rglob("*")
+            if src.is_file() and src.relative_to(project_dir).name not in exclude_names
+        ]
+        if not files:
+            return None
+
+        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as archive:
+            for src in sorted(files):
+                rel = src.relative_to(project_dir)
+                archive.write(src, Path(project_dir.name) / rel)
+        return zip_path.name if zip_path.stat().st_size > 0 else None
+
     def _projects_root(self, session: str) -> str:
         paths = self.cli.invoke(
             session,
@@ -547,6 +576,7 @@ class Pipeline:
             "netlist_saved": bool(copied.get("netlist")),
             "bom_saved": bool(copied.get("bom")),
             "png_saved": bool(copied.get("png")),
+            "eprj3_saved": bool(copied.get("eprj3")),
             "sch_drc_no_error": int(drc.get("errorCount", 1)) == 0,
         }
         if spec.pcb:

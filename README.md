@@ -83,16 +83,16 @@ python scripts/build_report.py
 - `evidence/<case>/*.net` / `*_bom.csv`：网表与 BOM
 - `evidence/<case>/*_gerber.zip` / `*_pnp.csv`：制造文件与坐标文件
 - `evidence/<case>/*_3d.step`：3D 装配体（案例 02）
-- 工程目录：`%USERPROFILE%\Documents\LCEDA-Pro\projects\<工程名>\`
+- `evidence/<case>/*_eprj3.zip`：文件夹化 `.eprj3` 工程归档，可用 EasyEDA Pro 打开，或通过官方 [easyeda-viewer](https://github.com/easyeda/easyeda-viewer) 预览
 
 ## 测试案例
 
 | 案例 | 目标 | 预期结果 | 状态 |
 |---|---|---|---|
-| `01_led_series` | VCC → 电阻 → LED → GND 最小链路 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP；17/17 校核 | ✅ 已通过 |
-| `02_555_astable` | NE555 无稳态多谐振荡器驱动 LED | 7 个器件；7 个网络；PCB 7/7 网络布通；DRC 0 error；34/34 校核 | ✅ 已通过 |
-| `03_voltage_divider` | 电阻分压，验证多网络与电源符号 | 2 个器件；`MID` 网络；DRC 0 error；8/8 校核 | ✅ 已通过 |
-| `04_type_c_555` | Type-C + TP4056 + 555 呼吸灯（官方练习题） | 15 个器件；11 个网络；PCB 11/11 布通；50/50 校核 | ✅ 已通过 |
+| `01_led_series` | VCC → 电阻 → LED → GND 最小链路 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP + `.eprj3` 归档；18/18 校核 | ✅ 已通过 |
+| `02_555_astable` | NE555 无稳态多谐振荡器驱动 LED | 7 个器件；7 个网络；PCB 7/7 网络布通；DRC 0 error；35/35 校核 | ✅ 已通过 |
+| `03_voltage_divider` | 电阻分压，验证多网络与电源符号 | 2 个器件；`MID` 网络；DRC 0 error；9/9 校核 | ✅ 已通过 |
+| `04_type_c_555` | Type-C + TP4056 + 555 呼吸灯（官方练习题） | 15 个器件；11 个网络；PCB 11/11 布通；51/51 校核 | ✅ 已通过 |
 
 > 赛事要求至少 3 个可运行案例，当前 4 个案例均完成「原理图 → PCB → 制造文件」链路，证据在 `evidence/`。
 
@@ -101,7 +101,7 @@ python scripts/build_report.py
 | 能力 | 验收标准 | 状态 | 证据 |
 |---|---|---|---|
 | CLI 会话管理 | `doctor` 连接、`open --headless`、`session close` 全链路 | ✅ | `evidence/` |
-| 工程/原理图 | 新建 `.eprj3` 工程并创建、打开原理图 | ✅ | `result.json` |
+| 工程/原理图 | 新建 `.eprj3` 工程并创建、打开原理图，工程归档随证据保存 | ✅ | `*_eprj3.zip`、`result.json` |
 | 器件选型 | 按立创 C 编号精确检索并放置 | ✅ | `result.json` |
 | 引脚几何 | 读取真实引脚坐标，不手算坐标 | ✅ | `result.json` |
 | 导线与网络 | 生成正交导线并写入网络名 | ✅ | 案例 01/03 |
@@ -179,7 +179,7 @@ python scripts/benchmark.py
 boardpilot/
   boardpilot/          # Python 包：CLI 封装、管线、布局布线
   cases/               # 可运行测试案例
-  evidence/            # 运行证据（JSON/PNG/网表/BOM/Gerber）
+  evidence/            # 运行证据（JSON/PNG/网表/BOM/Gerber/.eprj3 工程归档）
   configs/             # 多模型配置示例
   report/              # 自动生成的查看报告（非源码主体）
   docs/                # 架构、验收、复现说明
