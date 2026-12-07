@@ -20,6 +20,14 @@ jobs:
         run: python scripts/validate_specs.py
       - name: Generate ECO evidence
         run: python scripts/run_eco_evidence.py
+      - name: Review case evidence
+        run: |
+          python -m boardpilot review evidence/01_led_series --matrix evidence/matrix
+          python -m boardpilot review evidence/02_555_astable --matrix evidence/matrix
+          python -m boardpilot review evidence/03_voltage_divider --matrix evidence/matrix
+          python -m boardpilot review evidence/04_type_c_555 --matrix evidence/matrix
+      - name: Check submission compliance
+        run: python scripts/check_compliance.py
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: BoardBench
