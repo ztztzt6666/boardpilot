@@ -64,16 +64,20 @@ BoardPilot 全部使用 Source API：
 
 每个案例输出：
 
-- `result.json`：每一步的 CLI 返回值、引脚几何、路由结果、校核项；
+- `result.json`：每一步的 CLI 返回值、spec 预检结果、引脚几何、路由结果、校核项；管线失败时也会写入 `error`、`error_type` 和 `duration_s`，避免失败运行不留证据；
 - `.net`：Protel 网表，可独立检查网络与引脚；
 - `_bom.csv`：立创 C 编号、封装、位号；
-- `.png`：原理图渲染快照。
+- `.png`：原理图渲染快照；
+- `feedback.json`：DRC/DFM 诊断、影响对象、锁定项保留要求和规划器提示。
 
 校核项是程序化断言，不依赖人工目测：
 
 - 每个位号出现在网表中；
 - 每个 ≥2 引脚的网络出现在网表中；
-- 网表/BOM/PNG 均已落盘。
+- 网表/BOM/PNG 均已落盘；
+- `.eprj3` 归档可打开、包含工程描述文件且不含 `..` 或绝对路径；
+- Gerber 层完整性、PnP 位号和板框内坐标有离线记录；
+- `feedback.json` 的诊断明细、影响对象和计数与 `result.json` 一致。
 
 ## 6. 约束锁与增量 ECO
 
@@ -98,7 +102,7 @@ BoardPilot 全部使用 Source API：
 
 ## 7. 下一阶段
 
-- **Agent 修复闭环**：`boardpilot feedback` 已把 DRC/ERC/DFM 和制造问题结构化，列出影响对象、锁定项保留要求、复验项和规划器提示；下一步是把修复后的 spec 自动接回管线并记录第二轮复验证据；
+- **Agent 修复闭环**：`boardpilot feedback` 已把 DRC/ERC/DFM 和制造问题结构化，列出影响对象、锁定项保留要求、复验项和规划器提示；`boardpilot repair` 记录候选修复 spec、约束影响面和第二轮独立证据复验命令；下一步是把规划器输出自动接回管线并记录第二轮复验结果；
 - **PCB**：当前通过 `DMT_Pcb` + 官方 `PCB_Document.autoLayout/autoRouting` 完成布局布线并输出 Gerber/坐标文件；自研 PCB 布局布线算法尚未实现；
 - **成本与结构约束**：当前仅在 spec/锁文件中记录板框、接口和关键约束，尚未接入供应商价格、机械结构或装配公差校验；
 - **多模型矩阵**：继续用同一 spec、同一测试集补充真实厂商模型实测，未运行记录不计为通过；

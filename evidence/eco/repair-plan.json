@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "request": "根据 feedback 形成候选改版；候选 spec 必须经过第二轮管线复验，不能沿用原始证据。",
+  "agent_boundary": "BoardPilot 不自动改写 spec，也不把候选修复 spec 视为已修复；规划器/Agent 输出候选 spec 后，本计划只复核约束影响面，并要求第二轮管线生成全新证据后再验收。",
+  "source_evidence": {
+    "result": "evidence/04_type_c_555/result.json",
+    "feedback": "evidence/04_type_c_555/feedback.json",
+    "feedback_status": "review",
+    "source_diagnostics": [
+      {
+        "source": "dfm",
+        "severity": "warning",
+        "rule": "DFM_UNAVAILABLE",
+        "message": "DFM 检查当前不可用: NOT_PRIVATE",
+        "designators": [],
+        "nets": []
+      },
+      {
+        "source": "schematic-drc",
+        "severity": "warning",
+        "rule": "ATTRMATCHCODE",
+        "message": "ATTRMATCHCODE",
+        "designators": [
+          "R4",
+          "R5",
+          "R6"
+        ],
+        "nets": []
+      }
+    ],
+    "source_summary": {
+      "errors": 0,
+      "warnings": 2,
+      "affected_designators": [
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "affected_nets": []
+    }
+  },
+  "candidate": {
+    "spec": "cases/04_type_c_555/spec.eco.json",
+    "spec_sha256": "1fb919b18a075b6341238f5d6ee830f65bb861e9e19a21403f7489af7d7f0fba",
+    "valid": true,
+    "spec_check": []
+  },
+  "revision": {
+    "status": "needs-revalidation",
+    "impacted_parts": [
+      "R2"
+    ],
+    "impacted_nets": [],
+    "recheck": [
+      "ERC",
+      "DRC",
+      "DFM"
+    ],
+    "violations": [],
+    "blocked_reasons": []
+  },
+  "second_round": {
+    "evidence_dir": "evidence/eco/second-round",
+    "required_checks": [
+      "ERC",
+      "DRC",
+      "DFM",
+      "netlist_membership",
+      "BOM",
+      ".eprj3_archive",
+      "Gerber",
+      "PickAndPlace"
+    ],
+    "commands": [
+      "python -m boardpilot run cases/04_type_c_555/spec.eco.json --evidence evidence/eco/second-round",
+      "python -m boardpilot verify evidence/eco/second-round",
+      "python -m boardpilot feedback evidence/eco/second-round --lock cases/04_type_c_555/constraints.lock.json",
+      "python -m boardpilot review evidence/eco/second-round --matrix evidence/matrix"
+    ],
+    "note": "第二轮必须写入独立证据目录；不得用原始案例证据替代修复后的复验结果。"
+  }
+}

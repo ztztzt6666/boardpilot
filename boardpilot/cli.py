@@ -12,8 +12,10 @@ from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
 from .matrix import run_matrix
 from .pipeline import DesignSpec, Pipeline
+from .repair import build_repair_plan
 from .review import resolve_artifact, score_evidence
 from .revision import build_revision_plan
+from .speccheck import check_spec_data, has_error
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -174,6 +176,49 @@ def _revise(args: argparse.Namespace) -> int:
     return 0 if revision["status"] == "approved" else 1
 
 
+def _speccheck(args: argparse.Namespace) -> int:
+    spec_path = Path(args.spec).resolve()
+    data = json.loads(spec_path.read_text(encoding="utf-8"))
+    issues = check_spec_data(data)
+    errors = [item for item in issues if item["severity"] == "error"]
+    warnings = [item for item in issues if item["severity"] == "warning"]
+    print(f"[BoardPilot] spec 预检: {len(errors)} 错误，{len(warnings)} 警告")
+    for item in issues:
+        prefix = "错误" if item["severity"] == "error" else "警告"
+        print(f"  [{prefix}] {item['code']}: {item['message']}")
+    return 1 if has_error(issues) else 0
+
+
+def _repair(args: argparse.Namespace) -> int:
+    manifest = build_repair_plan(
+        Path(args.evidence).resolve(),
+        Path(args.base).resolve(),
+        Path(args.new).resolve(),
+        Path(args.lock).resolve(),
+        request=args.request,
+        out=Path(args.out).resolve() if args.out else None,
+    )
+    revision = manifest["revision"]
+    if args.json:
+        print(json.dumps(manifest, ensure_ascii=False, indent=2))
+    else:
+        print(f"[BoardPilot] 修复复验计划: {revision['status']}")
+        print(f"  候选 spec: {manifest['candidate']['spec']}")
+        print(f"  候选 spec 预检: {'通过' if manifest['candidate']['valid'] else '未通过'}")
+        print(f"  影响器件: {revision['impacted_parts']}")
+        print(f"  影响网络: {revision['impacted_nets']}")
+        print(f"  复验项: {', '.join(revision['recheck'])}")
+        if revision["violations"]:
+            print("[BoardPilot] 约束冲突:")
+            for item in revision["violations"]:
+                print(f"  - {item}", file=sys.stderr)
+        for item in revision.get("blocked_reasons", []):
+            print(f"  - [{item['code']}] {item['message']}", file=sys.stderr)
+        if manifest.get("plan"):
+            print(f"  计划证据: {manifest['plan']}")
+    return 1 if revision["status"] == "blocked" else 0
+
+
 def _feedback(args: argparse.Namespace) -> int:
     evidence = Path(args.evidence).resolve()
     result_path = evidence / "result.json"
@@ -251,11 +296,23 @@ def main(argv: list[str] | None = None) -> int:
     revise_parser.add_argument("--out", help="改版计划输出目录，默认 evidence/eco")
     revise_parser.add_argument("--json", action="store_true", help="输出 JSON 改版计划")
 
+    repair_parser = sub.add_parser("repair", help="基于 feedback 候选修复 spec 生成第二轮复验计划")
+    repair_parser.add_argument("--evidence", required=True, help="原始案例 evidence 目录（含 result.json/feedback.json）")
+    repair_parser.add_argument("--base", required=True, help="修复前 spec.json")
+    repair_parser.add_argument("--new", required=True, help="规划器/Agent 提出的候选修复 spec.json")
+    repair_parser.add_argument("--lock", required=True, help="constraints.lock.json")
+    repair_parser.add_argument("--request", help="原始修复需求或 DRC/DFM 问题摘要")
+    repair_parser.add_argument("--out", help="修复计划与第二轮证据目录，默认 evidence/<case>/repair")
+    repair_parser.add_argument("--json", action="store_true", help="输出 JSON 修复复验计划")
+
     feedback_parser = sub.add_parser("feedback", help="把 DRC/DFM 问题整理成规划器修复提示")
     feedback_parser.add_argument("evidence", help="evidence/<case> 目录")
     feedback_parser.add_argument("--lock", help="constraints.lock.json，用于列出必须保留的锁定项")
     feedback_parser.add_argument("--out", help="feedback.json 输出路径，默认证据目录")
     feedback_parser.add_argument("--json", action="store_true", help="输出 JSON 修复提示")
+
+    speccheck_parser = sub.add_parser("speccheck", help="离线检查 spec 一致性，不打开 EDA 客户端")
+    speccheck_parser.add_argument("spec", help="BoardPilot spec.json 路径")
 
     args = parser.parse_args(argv)
     if args.command == "doctor":
@@ -274,8 +331,12 @@ def main(argv: list[str] | None = None) -> int:
         return _review(args)
     if args.command == "revise":
         return _revise(args)
+    if args.command == "repair":
+        return _repair(args)
     if args.command == "feedback":
         return _feedback(args)
+    if args.command == "speccheck":
+        return _speccheck(args)
     parser.print_help()
     return 2
 

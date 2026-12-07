@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from boardpilot.speccheck import check_spec_data, has_error
+
 HASHTAG = "#嘉立创EDA AI生态热身赛"
 
 
@@ -59,6 +63,13 @@ def main() -> int:
 
     passing: list[str] = []
     for spec in specs:
+        spec_data = json.loads(spec.read_text(encoding="utf-8"))
+        spec_issues = check_spec_data(spec_data)
+        if has_error(spec_issues):
+            for issue in spec_issues:
+                if issue["severity"] == "error":
+                    errors.append(f"{spec.parent.name}: [{issue['code']}] {issue['message']}")
+
         evidence = ROOT / "evidence" / spec.parent.name / "result.json"
         if not evidence.exists():
             warnings.append(f"{spec.parent.name}: 无 result.json")
@@ -80,6 +91,23 @@ def main() -> int:
 
     if len(passing) < 3:
         errors.append(f"全链路通过案例不足 3 个（当前 {len(passing)}: {passing}）")
+
+    repair_plan = ROOT / "evidence" / "eco" / "repair-plan.json"
+    if repair_plan.exists():
+        plan = json.loads(repair_plan.read_text(encoding="utf-8"))
+        candidate = plan.get("candidate", {})
+        candidate_spec = candidate.get("spec")
+        candidate_path = ROOT / candidate_spec if candidate_spec else None
+        if not candidate_path or not candidate_path.exists():
+            errors.append(f"repair-plan 引用了不存在的候选 spec: {candidate_spec}")
+        else:
+            actual_hash = hashlib.sha256(candidate_path.read_bytes()).hexdigest()
+            if candidate.get("spec_sha256") != actual_hash:
+                errors.append("repair-plan 候选 spec 哈希与当前文件不一致")
+        if candidate.get("valid") is False:
+            errors.append("repair-plan 候选 spec 预检未通过")
+    else:
+        warnings.append("缺少 evidence/eco/repair-plan.json 修复复验计划")
 
     try:
         count = subprocess.run(

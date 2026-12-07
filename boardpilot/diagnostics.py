@@ -192,8 +192,13 @@ def collect_diagnostics(result: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def _render_prompt(feedback: dict[str, Any]) -> str:
+    opening = (
+        "你是 BoardPilot 硬件设计规划器。上一版 spec 未记录未解决诊断；若需要改版，请在不破坏约束的前提下提出完整 spec JSON。"
+        if feedback["status"] == "clean"
+        else "你是 BoardPilot 硬件设计规划器。上一版 spec 存在未解决诊断，请在不破坏约束的前提下提出修复后的完整 spec JSON。"
+    )
     lines = [
-        "你是 BoardPilot 硬件设计规划器。上一版 spec 存在未解决诊断，请在不破坏约束的前提下提出修复后的完整 spec JSON。",
+        opening,
         "",
         "必须保留的约束：",
         f"- 锁定器件: {', '.join(feedback['constraints_to_preserve']['locked_parts']) or '未在锁文件中列出'}",

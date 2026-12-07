@@ -9,7 +9,10 @@ evidence without reopening a LCEDA Pro session.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import re
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -113,6 +116,162 @@ def _artifact_items(result: dict[str, Any], result_path: Path, pcb_expected: boo
     return items
 
 
+def _spec_check_items(result: dict[str, Any]) -> list[dict[str, Any]]:
+    issues = result.get("spec_check")
+    if issues is None:
+        return [_item(STATUS_WARN, "spec 预检记录", "result.json 未记录离线 spec 预检结果（旧证据）")]
+    errors = [item for item in issues if item.get("severity") == "error"]
+    warnings = [item for item in issues if item.get("severity") == "warning"]
+    if errors:
+        detail = "; ".join(f"[{item['code']}] {item['message']}" for item in errors[:3])
+        return [_item(STATUS_FAIL, "spec 预检", f"存在 {len(errors)} 个预检错误: {detail}")]
+    if warnings:
+        return [_item(STATUS_WARN, "spec 预检", f"存在 {len(warnings)} 个预检警告")]
+    return [_item(STATUS_PASS, "spec 预检", "离线 spec 一致性检查无错误")]
+
+
+def _spec_hash_item(result: dict[str, Any]) -> list[dict[str, Any]]:
+    recorded = result.get("spec_sha256")
+    if not recorded:
+        return [_item(STATUS_WARN, "spec 哈希", "result.json 未记录 spec SHA-256；旧证据不参与哈希复核")]
+    spec_ref = result.get("spec")
+    if not spec_ref:
+        return [_item(STATUS_FAIL, "spec 哈希", "记录了哈希但缺少 spec 路径")]
+    spec_path = Path(spec_ref)
+    if not spec_path.is_absolute():
+        spec_path = ROOT / spec_path
+    if not spec_path.exists():
+        return [_item(STATUS_WARN, "spec 哈希", f"当前仓库未找到 spec: {spec_ref}，跳过哈希复核")]
+    current = hashlib.sha256(spec_path.read_bytes()).hexdigest()
+    if current != recorded:
+        return [_item(STATUS_FAIL, "spec 哈希", "当前 spec 与生成证据时记录的 SHA-256 不一致")]
+    return [_item(STATUS_PASS, "spec 哈希", "证据记录与当前 spec 哈希一致", spec_ref)]
+
+
+def _unsafe_archive_member(name: str) -> bool:
+    if name.startswith("/"):
+        return True
+    parts = Path(name).parts
+    return ".." in parts or any(re.match(r"^[A-Za-z]:", part) for part in parts)
+
+
+def _archive_integrity_item(result: dict[str, Any], result_path: Path) -> list[dict[str, Any]]:
+    stored = result.get("evidence", {}).get("eprj3")
+    if not stored:
+        return []
+    resolved = resolve_artifact(result_path, stored)
+    if not resolved:
+        return [_item(STATUS_FAIL, ".eprj3 归档", "归档记录存在但文件无法解析")]
+    try:
+        with zipfile.ZipFile(resolved) as archive:
+            names = archive.namelist()
+    except Exception as exc:
+        return [_item(STATUS_FAIL, ".eprj3 归档", f"归档无法打开: {exc}")]
+
+    if not names:
+        return [_item(STATUS_FAIL, ".eprj3 归档", "归档为空")]
+    unsafe = [name for name in names if _unsafe_archive_member(name)]
+    if unsafe:
+        return [_item(STATUS_FAIL, ".eprj3 归档", f"归档包含不安全路径: {unsafe[0]}")]
+    eprj3_members = [name for name in names if name.endswith(".eprj3")]
+    if not eprj3_members:
+        return [_item(STATUS_WARN, ".eprj3 归档", "归档中未找到 .eprj3 工程描述文件")]
+
+    try:
+        with zipfile.ZipFile(resolved) as archive:
+            project = json.loads(archive.read(eprj3_members[0]).decode("utf-8"))
+        if not isinstance(project, dict) or not project.get("name") or not project.get("owner_uuid"):
+            return [_item(STATUS_FAIL, ".eprj3 归档", "工程描述文件缺少项目名称或 owner_uuid")]
+    except Exception as exc:
+        return [_item(STATUS_FAIL, ".eprj3 归档", f"工程描述文件无法解析: {exc}")]
+
+    return [_item(STATUS_PASS, ".eprj3 归档完整性", f"归档包含 {len(names)} 个工程文件", resolved.name)]
+
+
+def _fab_items(result: dict[str, Any], pcb_expected: bool) -> list[dict[str, Any]]:
+    if not pcb_expected:
+        return []
+    fab = result.get("fab")
+    if not fab:
+        return [_item(STATUS_WARN, "制造检查记录", "result.json 未记录 Gerber/PnP 离线检查结果")]
+    if fab.get("error"):
+        return [_item(STATUS_FAIL, "制造检查记录", f"离线制造检查失败: {fab['error']}")]
+
+    items: list[dict[str, Any]] = []
+    gerber = fab.get("gerber") or {}
+    pnp = fab.get("pnp") or {}
+    if gerber:
+        if gerber.get("ok"):
+            items.append(_item(STATUS_PASS, "Gerber 层完整性", f"识别 {gerber.get('file_count', 0)} 个层文件"))
+        else:
+            items.append(_item(STATUS_FAIL, "Gerber 层完整性", f"缺少层: {', '.join(gerber.get('missing') or [])}"))
+    if pnp:
+        if pnp.get("ok"):
+            items.append(_item(STATUS_PASS, "PnP 位号记录", f"识别 {pnp.get('rows', 0)} 个贴装位号"))
+        else:
+            items.append(_item(STATUS_FAIL, "PnP 位号记录", "未解析到贴装位号"))
+    inside = fab.get("pnp_inside_board")
+    if inside is True:
+        items.append(_item(STATUS_PASS, "PnP 坐标在板框内", "所有贴装坐标位于板框允许范围内"))
+    elif inside is False:
+        items.append(_item(STATUS_FAIL, "PnP 坐标在板框内", "存在超出板框允许范围的贴装坐标"))
+    else:
+        items.append(_item(STATUS_WARN, "PnP 坐标在板框内", "result.json 未记录板框内坐标校核结果"))
+    return items
+
+
+def _diagnostic_key(item: dict[str, Any]) -> tuple[Any, ...]:
+    return (
+        item.get("source"),
+        item.get("severity"),
+        item.get("rule"),
+        tuple(sorted(item.get("designators") or [])),
+        tuple(sorted(item.get("nets") or [])),
+    )
+
+
+def _feedback_items(result: dict[str, Any], result_path: Path) -> list[dict[str, Any]]:
+    feedback_path = result_path.parent / "feedback.json"
+    if not feedback_path.exists():
+        return [
+            _item(
+                STATUS_WARN,
+                "规划器反馈记录",
+                "未提交 feedback.json；DRC/DFM 回灌提示未随证据保存（可选证据）",
+            )
+        ]
+    try:
+        feedback = json.loads(feedback_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [_item(STATUS_FAIL, "规划器反馈记录", f"feedback.json 无法解析: {exc}")]
+
+    items: list[dict[str, Any]] = []
+    recorded_diagnostics = feedback.get("diagnostics") or []
+    result_diagnostics = result.get("diagnostics")
+    if result_diagnostics is not None:
+        current = {_diagnostic_key(item) for item in result_diagnostics}
+        recorded = {_diagnostic_key(item) for item in recorded_diagnostics}
+        if current != recorded:
+            items.append(_item(STATUS_FAIL, "规划器反馈一致性", "feedback.json 诊断与 result.json 记录不一致"))
+
+    summary = feedback.get("summary") or {}
+    if len(recorded_diagnostics) != int(summary.get("errors", 0)) + int(summary.get("warnings", 0)):
+        items.append(_item(STATUS_FAIL, "规划器反馈一致性", "诊断数量与 summary 错误/警告计数不一致"))
+
+    expected_designators = sorted({d for item in recorded_diagnostics for d in item.get("designators") or []})
+    expected_nets = sorted({n for item in recorded_diagnostics for n in item.get("nets") or []})
+    if sorted(summary.get("affected_designators") or []) != expected_designators:
+        items.append(_item(STATUS_FAIL, "规划器反馈一致性", "影响器件清单与诊断明细不一致"))
+    if sorted(summary.get("affected_nets") or []) != expected_nets:
+        items.append(_item(STATUS_FAIL, "规划器反馈一致性", "影响网络清单与诊断明细不一致"))
+
+    if feedback.get("status") == "blocked":
+        items.append(_item(STATUS_WARN, "规划器反馈状态", "修复被约束锁阻断，需要规划器调整方案或人工确认约束"))
+    if not items:
+        items.append(_item(STATUS_PASS, "规划器反馈记录", "feedback.json 诊断、影响对象和计数一致", feedback_path.name))
+    return items
+
+
 def _model_items(matrix_dir: Path | None, require_model: bool) -> list[dict[str, Any]]:
     if matrix_dir is None:
         return [
@@ -195,6 +354,14 @@ def score_evidence(
         run_items.append(_item(STATUS_PASS, "运行时长", f"{result['duration_s']} 秒"))
     else:
         run_items.append(_item(STATUS_WARN, "运行时长", "result.json 未记录 duration_s"))
+    if result.get("error"):
+        run_items.append(
+            _item(
+                STATUS_FAIL,
+                "运行错误",
+                f"{result.get('error_type') or 'Error'}: {result['error']}",
+            )
+        )
     categories.append({"id": "run", "title": "运行记录", "items": run_items})
 
     baseline_checks = [
@@ -227,6 +394,15 @@ def score_evidence(
             "items": _artifact_items(result, result_path, pcb_expected),
         }
     )
+    integrity_items = (
+        _spec_check_items(result)
+        + _spec_hash_item(result)
+        + _archive_integrity_item(result, result_path)
+        + _fab_items(result, pcb_expected)
+        + _feedback_items(result, result_path)
+    )
+    if integrity_items:
+        categories.append({"id": "integrity", "title": "证据完整性", "items": integrity_items})
     categories.append(
         {
             "id": "models",

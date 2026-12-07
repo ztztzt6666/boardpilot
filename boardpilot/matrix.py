@@ -19,6 +19,7 @@ from typing import Any
 
 from .jsonio import extract_json_object
 from .pipeline import DesignSpec, Pipeline
+from .speccheck import check_spec_data, has_error
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -271,6 +272,15 @@ def run_matrix(
                     continue
             else:
                 model_report[case_dir.name] = {"status": "unknown-kind"}
+                continue
+
+            spec_issues = check_spec_data(spec_data)
+            if has_error(spec_issues):
+                model_report[case_dir.name] = {
+                    "status": "invalid-spec",
+                    "issues": spec_issues,
+                    **case_meta,
+                }
                 continue
 
             spec_path = out / "spec.json"

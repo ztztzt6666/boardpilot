@@ -111,11 +111,14 @@ python scripts/build_report.py
 | PCB 自动布局布线 | 自动布局 + 自动布线 + DRC 0 error | ✅ | 案例 01/02/04 |
 | 制造文件 | Gerber / Pick&Place / PCB PDF | ✅ | `evidence/` |
 | 程序化校核 | 位号/网络/产物/DRC 逐项断言 | ✅ | `checks` |
+| spec 离线预检 | 重复位号/网络、未知引脚、引脚短接、no-connect 冲突、板框尺寸等一致性检查 | ✅ | `boardpilot speccheck`、`result.spec_check` |
+| 证据完整性 | `.eprj3` 归档可打开、无不安全路径且项目描述 JSON 可解析；Gerber/PnP 离线检查；feedback 与 result 诊断一致 | ✅ | `boardpilot review` |
 | 约束锁 | `constraints.lock.json` 锁定器件/网络/板框 | ✅ | `constraints.lock.json` |
 | 增量 ECO | 差异分析、影响面、约束冲突检测、允许改版与违规改版证据 | ✅ | `boardpilot eco`、`evidence/eco/` |
 | 改版计划 | 记录原始改版需求、影响器件/网络、复验项和约束冲突，生成可复核计划 | ✅ | `boardpilot revise`、`evidence/eco/revision-plan.json` |
 | 验收记分卡 | 离线汇总运行记录、程序化校核、导出证据和模型矩阵记录 | ✅ | `boardpilot review` |
 | 问题回灌 | DRC/DFM 问题结构化、影响器件/网络、锁定项保留要求和规划器修复提示 | ✅ | `boardpilot feedback`、`evidence/<case>/feedback.json` |
+| 修复复验计划 | 关联原始诊断与候选修复 spec，预检候选 spec 并检查约束影响面，要求第二轮独立证据复验 | ✅ | `boardpilot repair`、`evidence/eco/repair-plan.json` |
 | 多模型矩阵 | 至少 1 家真实厂商可复现运行记录 | ✅ GLM-4-Flash（3/3） | `evidence/matrix/glm/` |
 
 ### 适用边界
@@ -185,6 +188,18 @@ python -m boardpilot feedback evidence/04_type_c_555 `
 
 输出的 `feedback.json` 可作为模型规划器输入；修复后的 spec 仍需通过 `run`、`verify` 和 `review` 复验。
 
+`repair` 把原始 `feedback.json` 诊断、候选修复 spec、约束锁影响面和第二轮复验命令绑定成一份计划；它不会把候选 spec 当成已修复，第二轮必须写入独立证据目录：
+
+```powershell
+python -m boardpilot repair `
+  --evidence evidence/04_type_c_555 `
+  --base cases/04_type_c_555/spec.json `
+  --new  cases/04_type_c_555/spec.eco.json `
+  --lock cases/04_type_c_555/constraints.lock.json `
+  --request "根据 feedback 形成候选改版；候选 spec 必须经过第二轮管线复验。" `
+  --out evidence/eco
+```
+
 ## BoardBench
 
 内部可复现基准：校核通过率、网表逐引脚一致性、原理图/PCB DRC、制造产物完整性。当前四个案例平均分 **1.00**。
@@ -230,6 +245,8 @@ boardpilot/
 - [x] v0.5 多模型矩阵（GLM-4-Flash 3/3）与 BoardBench
 - [x] v0.6 Type-C + TP4056 案例 PCB
 - [x] v0.7 演示视频随公开仓库保存并回填 README；最终作品提交待立项审核通过后在赛事表单填写
+- [x] v0.8 离线 spec 预检、失败运行证据、spec SHA-256 复核、`.eprj3`/Gerber/PnP/feedback 完整性检查
+- [x] v0.9 DRC/DFM feedback 回灌与 repair 第二轮独立复验计划
 - [ ] v1.0 打样验证与上电视频
 
 ## 参赛材料

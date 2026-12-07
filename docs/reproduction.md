@@ -62,7 +62,15 @@ python -m boardpilot run cases/04_type_c_555/spec.json --evidence evidence/04_ty
 | `03_voltage_divider` | 9/9 | 2 个器件；`MID` 网络；原理图 DRC 0 error；`.eprj3` 归档 |
 | `04_type_c_555` | 51/51 | 15 个器件；11 个网络；PCB 11/11 布通；DRC 0 error；Gerber/PnP/PDF + `.eprj3` 归档 |
 
-每个案例的证据目录还会生成 `<case>_eprj3.zip`，归档文件夹化 `.eprj3` 工程；离线复核会检查该归档存在且 `result.json` 记录一致。
+每个案例的证据目录还会生成 `<case>_eprj3.zip`，归档文件夹化 `.eprj3` 工程；离线复核会检查归档可打开、包含工程描述文件、不含 `..` 或绝对路径，并核对 Gerber/PnP 离线检查与 `feedback.json` 诊断一致性。
+
+运行 EDA 前可先做离线 spec 预检：
+
+```powershell
+python -m boardpilot speccheck cases/04_type_c_555/spec.json
+```
+
+预检会报告重复位号/网络、未知器件引脚、同一引脚接入多个网络、`no_connect` 与网络冲突、无效网络类型和 PCB 板框尺寸等确定性问题；错误会阻止管线继续打开 EDA 会话。
 
 ### 约束锁与 ECO
 
@@ -87,13 +95,22 @@ python -m boardpilot review evidence/04_type_c_555 --matrix evidence/matrix
 
 python -m boardpilot feedback evidence/04_type_c_555 `
   --lock cases/04_type_c_555/constraints.lock.json
+
+python -m boardpilot repair `
+  --evidence evidence/04_type_c_555 `
+  --base cases/04_type_c_555/spec.json `
+  --new  cases/04_type_c_555/spec.eco.json `
+  --lock cases/04_type_c_555/constraints.lock.json `
+  --request "根据 feedback 形成候选改版；候选 spec 必须经过第二轮管线复验。" `
+  --out evidence/eco
 ```
 
 - `spec.eco.json`：把 R2 换成 4.7kΩ，应输出「约束全部保留」；
 - `spec.violation.json`：把锁定的 U1 换掉，应以退出码 1 报「锁定器件被替换」；
 - `revise` 会把原始改版需求、影响器件/网络、复验项和约束冲突写入 `evidence/eco/revision-plan.json`；
-- `review` 离线复核运行记录、程序化校核、导出证据和模型矩阵记录；未发现失败项时退出码为 0；
-- `feedback` 把 DRC/DFM/制造检查问题、影响器件网络、锁定项保留要求和规划器修复提示写入 `feedback.json`；错误未解决时退出码为 1。
+- `review` 离线复核运行记录、程序化校核、导出证据、`.eprj3` 归档完整性、Gerber/PnP 离线检查、feedback 一致性和模型矩阵记录；未发现失败项时退出码为 0；
+- `feedback` 把 DRC/DFM/制造检查问题、影响器件网络、锁定项保留要求和规划器修复提示写入 `feedback.json`；错误未解决时退出码为 1；
+- `repair` 把原始诊断、候选修复 spec、候选 spec 预检结果、约束影响面和第二轮 `run/verify/feedback/review` 命令写入 `repair-plan.json`；候选方案必须在独立证据目录复验，不能覆盖原始案例证据。
 
 ### 单元测试与报告
 

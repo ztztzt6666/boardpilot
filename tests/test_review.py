@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 from boardpilot.review import score_evidence
@@ -27,7 +29,21 @@ def _write_result(
     }
     if not missing_artifact:
         for name in artifacts.values():
-            (evidence_dir / name).write_bytes(b"demo")
+            target = evidence_dir / name
+            if name.endswith("_eprj3.zip"):
+                project = {
+                    "name": "Demo Project",
+                    "owner_uuid": "0123456789abcdef0123456789abcdef",
+                    "creator_uuid": "0123456789abcdef0123456789abcdef",
+                    "boards": [],
+                }
+                with zipfile.ZipFile(target, "w") as archive:
+                    archive.writestr(
+                        "Demo Project/Demo Project.eprj3",
+                        json.dumps(project, ensure_ascii=False),
+                    )
+            else:
+                target.write_bytes(b"demo")
 
     checks = {
         "netlist_saved": True,
@@ -108,6 +124,91 @@ class ReviewScorecardTests(unittest.TestCase):
 
         self.assertEqual(report["summary"]["readiness"], "needs-work")
         self.assertTrue(any("DFM" in item for item in report["summary"]["failed"]))
+
+    def test_malformed_project_descriptor_is_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            evidence_dir = Path(tmp)
+            _write_result(evidence_dir)
+            archive = evidence_dir / "demo_eprj3.zip"
+            with zipfile.ZipFile(archive, "w") as bad:
+                bad.writestr("Demo Project/Demo Project.eprj3", "{}")
+            report = score_evidence(evidence_dir)
+
+        self.assertEqual(report["summary"]["readiness"], "needs-work")
+        self.assertTrue(any("owner_uuid" in item for item in report["summary"]["failed"]))
+
+    def test_unsafe_archive_member_is_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            evidence_dir = Path(tmp)
+            _write_result(evidence_dir)
+            archive = evidence_dir / "demo_eprj3.zip"
+            with zipfile.ZipFile(archive, "w") as bad:
+                bad.writestr("../evil.eprj3", "{}")
+            report = score_evidence(evidence_dir)
+
+        self.assertEqual(report["summary"]["readiness"], "needs-work")
+        self.assertTrue(any("归档" in item for item in report["summary"]["failed"]))
+
+    def test_feedback_diagnostic_mismatch_is_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            evidence_dir = Path(tmp)
+            _write_result(evidence_dir)
+            result_path = evidence_dir / "result.json"
+            result = json.loads(result_path.read_text(encoding="utf-8"))
+            result["diagnostics"] = [
+                {
+                    "source": "pcb-drc",
+                    "severity": "error",
+                    "rule": "PCB_SHORT",
+                    "message": "short",
+                    "designators": ["U1"],
+                    "nets": [],
+                }
+            ]
+            result_path.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+            (evidence_dir / "feedback.json").write_text(
+                json.dumps(
+                    {
+                        "status": "review",
+                        "summary": {"errors": 1, "warnings": 0, "affected_designators": ["D1"], "affected_nets": []},
+                        "diagnostics": [
+                            {
+                                "source": "dfm",
+                                "severity": "warning",
+                                "rule": "DFM_X",
+                                "message": "dfm",
+                                "designators": ["D1"],
+                                "nets": [],
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            report = score_evidence(evidence_dir)
+
+        self.assertEqual(report["summary"]["readiness"], "needs-work")
+        self.assertTrue(any("反馈" in item for item in report["summary"]["failed"]))
+
+    def test_spec_hash_mismatch_is_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            evidence_dir = root / "evidence"
+            evidence_dir.mkdir()
+            _write_result(evidence_dir)
+            spec_path = root / "spec.json"
+            spec_path.write_text('{"current": true}', encoding="utf-8")
+            result_path = evidence_dir / "result.json"
+            result = json.loads(result_path.read_text(encoding="utf-8"))
+            result["spec"] = str(spec_path)
+            result["spec_sha256"] = hashlib.sha256(b'{"old": true}').hexdigest()
+            result_path.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+
+            report = score_evidence(evidence_dir)
+
+        self.assertEqual(report["summary"]["readiness"], "needs-work")
+        self.assertTrue(any("spec 哈希" in item for item in report["summary"]["failed"]))
 
     def test_matrix_counts_non_reference_passed_provider(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

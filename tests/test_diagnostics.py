@@ -100,6 +100,7 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertEqual(feedback["summary"]["errors"], 0)
         self.assertEqual(feedback["summary"]["warnings"], 0)
         self.assertEqual(feedback["diagnostics"], [])
+        self.assertIn("未记录未解决诊断", feedback["planner_prompt"])
 
 
 if __name__ == "__main__":

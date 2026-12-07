@@ -14,6 +14,7 @@
 
 ```powershell
 python -m boardpilot doctor
+python -m boardpilot speccheck cases/02_555_astable/spec.json
 python -m boardpilot run cases/02_555_astable/spec.json --evidence evidence/02_555_astable
 ```
 
@@ -84,19 +85,28 @@ python -m boardpilot review evidence/04_type_c_555 --matrix evidence/matrix
 
 python -m boardpilot feedback evidence/04_type_c_555 `
   --lock cases/04_type_c_555/constraints.lock.json
+
+python -m boardpilot repair `
+  --evidence evidence/04_type_c_555 `
+  --base cases/04_type_c_555/spec.json `
+  --new  cases/04_type_c_555/spec.eco.json `
+  --lock cases/04_type_c_555/constraints.lock.json `
+  --request "根据 feedback 形成候选改版；候选 spec 必须经过第二轮管线复验。" `
+  --out evidence/eco
 ```
 
-画面：打开 `evidence/eco/revision-plan.json`，指出原始需求、影响器件 R2、需要复验的 ERC/DRC/DFM；再展示 review 记分卡中运行记录、校核项、导出证据和模型矩阵均无失败项；最后打开 `feedback.json`，说明 DRC/DFM 问题会被结构化并附上锁定项保留要求，供规划器生成修复 spec，修复后仍需重新跑管线复验。
+画面：打开 `evidence/eco/revision-plan.json`，指出原始需求、影响器件 R2、需要复验的 ERC/DRC/DFM；再展示 review 记分卡中运行记录、校核项、导出证据、`.eprj3` 归档完整性、Gerber/PnP 离线检查和模型矩阵均无失败项；打开 `feedback.json`，说明 DRC/DFM 问题会被结构化并附上锁定项保留要求；最后打开 `repair-plan.json`，说明候选修复 spec 只生成复验计划，第二轮必须写入独立证据目录并重新跑管线。
 
 异常处理：
 
-- 若器件库冷启动返回 `DOCUMENT_NOT_READY`，流水线重试/报错并保留证据；
+- 若 spec 存在重复位号、未知引脚、引脚短接或 no-connect 冲突，`speccheck` 会在打开 EDA 前阻断；
+- 若器件库冷启动返回 `DOCUMENT_NOT_READY` 或管线中途失败，错误会写入 `result.json`，记录错误类型、错误信息和耗时；
 - 若工程重名，自动追加时间戳，避免覆盖。
 
 ## 2:40–3:20 实现与限制
 
 - 架构：spec → 确定性路由器 → Source API → `.eprj3` + 网表/BOM/PNG；
-- 已实现：建工程、选型、放置、引脚几何、导线/网络标签、原理图 DRC、PCB 自动布局/布线、PCB DRC、Gerber/PnP/PDF、约束锁与增量 ECO；
+- 已实现：spec 离线预检、建工程、选型、放置、引脚几何、导线/网络标签、原理图 DRC、PCB 自动布局/布线、PCB DRC、Gerber/PnP/PDF、约束锁、增量 ECO、feedback 回灌、repair 复验计划和证据完整性复核；
 - 边界：当前聚焦低频小型原型与改版复验闭环，更复杂的硬件场景验证留待后续扩展；实物打样尚未完成。
 
 ## 3:20–3:40 复现

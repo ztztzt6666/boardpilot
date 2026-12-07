@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import shutil
@@ -15,6 +16,7 @@ from . import js
 from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
 from .netlist import parse_protel, pin_alias
+from .speccheck import check_spec_data, has_error
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -219,20 +221,33 @@ class Pipeline:
         self.cli = cli or LcedaCLI()
 
     def run(self, spec_path: Path, evidence_dir: Path) -> dict[str, Any]:
-        spec = DesignSpec.load(spec_path)
         evidence_dir.mkdir(parents=True, exist_ok=True)
         started = time.time()
-
-        session = self.cli.open(headless=True)
         result: dict[str, Any] = {
-            "case": spec.name,
+            "case": None,
             "cli": Path(self.cli.executable).name,
-            "cli_version": self.cli.version(),
-            "session": session,
+            "cli_version": "unknown",
+            "session": None,
             "spec": _repo_display_path(Path(spec_path)),
+            "spec_sha256": None,
+            "spec_check": [],
             "steps": {},
         }
         try:
+            spec_bytes = spec_path.read_bytes()
+            raw_spec = json.loads(spec_bytes)
+            spec_hash = hashlib.sha256(spec_bytes).hexdigest()
+            spec_issues = check_spec_data(raw_spec)
+            result["spec_sha256"] = spec_hash
+            result["spec_check"] = spec_issues
+            if has_error(spec_issues):
+                details = "; ".join(f"[{item['code']}] {item['message']}" for item in spec_issues)
+                raise EdaError(f"spec 预检未通过: {details}")
+            spec = DesignSpec.load(spec_path)
+            result["case"] = spec.name
+            result["cli_version"] = self.cli.version()
+            session = self.cli.open(headless=True)
+            result["session"] = session
             projects_root = self._projects_root(session)
             run_ts = int(time.time())
             bootstrap = self.cli.invoke(
@@ -509,8 +524,19 @@ class Pipeline:
             result["diagnostics"] = planner_feedback["diagnostics"]
 
             result["ok"] = all(result["checks"].values())
+        except Exception as exc:
+            result["ok"] = False
+            result["error"] = str(exc)
+            result["error_type"] = type(exc).__name__
+            result["duration_s"] = round(time.time() - started, 2)
+            evidence_dir.mkdir(parents=True, exist_ok=True)
+            (evidence_dir / "result.json").write_text(
+                json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            raise
         finally:
-            self.cli.close(session)
+            if result.get("session"):
+                self.cli.close(str(result["session"]))
 
         result["duration_s"] = round(time.time() - started, 2)
         (evidence_dir / "result.json").write_text(

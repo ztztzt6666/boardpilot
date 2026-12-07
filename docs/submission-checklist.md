@@ -18,8 +18,11 @@
 - [x] 约束锁 `constraints.lock.json` 与增量 ECO（含单元测试）
 - [x] ECO 允许改版与违规改版证据：`evidence/eco/eco-report.json`、`evidence/eco/violation-report.json`
 - [x] 改版计划证据：`evidence/eco/revision-plan.json`（原始需求、影响面、复验项、约束冲突）
-- [x] 离线验收记分卡：`boardpilot review` 汇总运行记录、校核项、导出证据和模型矩阵记录
+- [x] 离线验收记分卡：`boardpilot review` 汇总运行记录、校核项、导出证据、归档完整性、制造检查和模型矩阵记录
+- [x] spec 离线预检：重复位号/网络、未知引脚、引脚短接、no-connect 冲突和板框尺寸等问题在打开 EDA 前阻断
+- [x] 失败运行证据：管线异常时仍写入 `result.json`，记录错误类型、错误信息、会话和耗时
 - [x] DRC/DFM 问题回灌：`boardpilot feedback` 结构化诊断、影响对象、锁定项保留要求和规划器修复提示
+- [x] 修复复验计划：`boardpilot repair` 绑定原始诊断、候选 spec、约束影响面和第二轮独立证据复验命令
 - [x] 复现说明（`docs/reproduction.md`）
 - [x] 架构说明（`docs/architecture.md`）
 - [x] 演示视频脚本（`docs/demo-script.md`）

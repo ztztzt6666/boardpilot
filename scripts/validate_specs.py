@@ -9,33 +9,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "cases"
 
+sys.path.insert(0, str(ROOT))
+from boardpilot.speccheck import check_spec_data, has_error
 
-def check_spec(path: Path) -> list[str]:
-    errors: list[str] = []
+
+def check_spec(path: Path) -> tuple[list[str], list[str]]:
     data = json.loads(path.read_text(encoding="utf-8"))
-
-    for key in ("name", "parts", "nets"):
-        if key not in data:
-            errors.append(f"{path.name}: missing '{key}'")
-
-    refs = [part.get("ref") for part in data.get("parts", [])]
-    if len(refs) != len(set(refs)):
-        errors.append(f"{path.name}: duplicate part refs")
-
-    for part in data.get("parts", []):
-        if not part.get("lcsc", "").startswith("C"):
-            errors.append(f"{path.name}: invalid LCSC id for {part.get('ref')}")
-
-    for net in data.get("nets", []):
-        for pin_ref in net.get("pins", []):
-            if "." not in pin_ref:
-                errors.append(f"{path.name}: invalid pin ref '{pin_ref}'")
-                continue
-            ref = pin_ref.split(".", 1)[0]
-            if ref not in refs:
-                errors.append(f"{path.name}: net {net.get('name')} references unknown part {ref}")
-
-    return errors
+    issues = check_spec_data(data)
+    errors = [
+        f"{path.name}: [{item['code']}] {item['message']}"
+        for item in issues
+        if item["severity"] == "error"
+    ]
+    warnings = [
+        f"{path.name}: [{item['code']}] {item['message']}"
+        for item in issues
+        if item["severity"] == "warning"
+    ]
+    return errors, warnings
 
 
 def main() -> int:
@@ -45,10 +36,15 @@ def main() -> int:
         return 1
 
     errors: list[str] = []
+    warnings: list[str] = []
     for spec in specs:
-        errors.extend(check_spec(spec))
+        spec_errors, spec_warnings = check_spec(spec)
+        errors.extend(spec_errors)
+        warnings.extend(spec_warnings)
         print(f"checked {spec.relative_to(ROOT)}")
 
+    for warning in warnings:
+        print(f"warning: {warning}", file=sys.stderr)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
