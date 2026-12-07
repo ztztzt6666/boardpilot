@@ -81,9 +81,12 @@ python -m boardpilot revise `
   --out evidence/eco
 
 python -m boardpilot review evidence/04_type_c_555 --matrix evidence/matrix
+
+python -m boardpilot feedback evidence/04_type_c_555 `
+  --lock cases/04_type_c_555/constraints.lock.json
 ```
 
-画面：打开 `evidence/eco/revision-plan.json`，指出原始需求、影响器件 R2、需要复验的 ERC/DRC/DFM；再展示 review 记分卡中运行记录、校核项、导出证据和模型矩阵均无失败项。
+画面：打开 `evidence/eco/revision-plan.json`，指出原始需求、影响器件 R2、需要复验的 ERC/DRC/DFM；再展示 review 记分卡中运行记录、校核项、导出证据和模型矩阵均无失败项；最后打开 `feedback.json`，说明 DRC/DFM 问题会被结构化并附上锁定项保留要求，供规划器生成修复 spec，修复后仍需重新跑管线复验。
 
 异常处理：
 

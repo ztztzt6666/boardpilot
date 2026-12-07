@@ -19,6 +19,7 @@
 - [x] ECO 允许改版与违规改版证据：`evidence/eco/eco-report.json`、`evidence/eco/violation-report.json`
 - [x] 改版计划证据：`evidence/eco/revision-plan.json`（原始需求、影响面、复验项、约束冲突）
 - [x] 离线验收记分卡：`boardpilot review` 汇总运行记录、校核项、导出证据和模型矩阵记录
+- [x] DRC/DFM 问题回灌：`boardpilot feedback` 结构化诊断、影响对象、锁定项保留要求和规划器修复提示
 - [x] 复现说明（`docs/reproduction.md`）
 - [x] 架构说明（`docs/architecture.md`）
 - [x] 演示视频脚本（`docs/demo-script.md`）
@@ -53,7 +54,7 @@ git push -u origin main
 ## 后续加分项
 
 - 多模型矩阵：补充第二家及以上真实厂商，同一版本 + 同一测试集，保留运行日志；
-- ERC/DRC/DFM 闭环：检查结果结构化并回灌规划器生成修复 spec；
+- 修复闭环：规划器输出修复 spec 后自动接回管线，并记录第二轮 verify/review 复验证据；
 - 实物打样与上电视频。
 
 ## 注意

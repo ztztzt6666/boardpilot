@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from .constraints import Lock, create_lock, eco_report
+from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
 from .matrix import run_matrix
 from .pipeline import DesignSpec, Pipeline
@@ -173,6 +174,33 @@ def _revise(args: argparse.Namespace) -> int:
     return 0 if revision["status"] == "approved" else 1
 
 
+def _feedback(args: argparse.Namespace) -> int:
+    evidence = Path(args.evidence).resolve()
+    result_path = evidence / "result.json"
+    if not result_path.exists():
+        print(f"[BoardPilot] 缺少 {result_path}", file=sys.stderr)
+        return 1
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    constraints = Lock.load(Path(args.lock).resolve()).to_dict() if args.lock else None
+    feedback = build_planner_feedback(result, constraints)
+
+    out = Path(args.out).resolve() if args.out else evidence / "feedback.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(feedback, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    summary = feedback["summary"]
+    if args.json:
+        print(json.dumps(feedback, ensure_ascii=False, indent=2))
+    else:
+        print(f"[BoardPilot] 规划器修复提示: {feedback['status']}")
+        print(f"  错误: {summary['errors']}，警告: {summary['warnings']}")
+        print(f"  涉及器件: {summary['affected_designators'] or '无'}")
+        print(f"  涉及网络: {summary['affected_nets'] or '无'}")
+        print(f"  复验项: {', '.join(feedback['recheck'])}")
+        print(f"  提示证据: {out}")
+    return 1 if feedback["status"] == "blocked" else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="boardpilot")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -223,6 +251,12 @@ def main(argv: list[str] | None = None) -> int:
     revise_parser.add_argument("--out", help="改版计划输出目录，默认 evidence/eco")
     revise_parser.add_argument("--json", action="store_true", help="输出 JSON 改版计划")
 
+    feedback_parser = sub.add_parser("feedback", help="把 DRC/DFM 问题整理成规划器修复提示")
+    feedback_parser.add_argument("evidence", help="evidence/<case> 目录")
+    feedback_parser.add_argument("--lock", help="constraints.lock.json，用于列出必须保留的锁定项")
+    feedback_parser.add_argument("--out", help="feedback.json 输出路径，默认证据目录")
+    feedback_parser.add_argument("--json", action="store_true", help="输出 JSON 修复提示")
+
     args = parser.parse_args(argv)
     if args.command == "doctor":
         return _doctor()
@@ -240,6 +274,8 @@ def main(argv: list[str] | None = None) -> int:
         return _review(args)
     if args.command == "revise":
         return _revise(args)
+    if args.command == "feedback":
+        return _feedback(args)
     parser.print_help()
     return 2
 

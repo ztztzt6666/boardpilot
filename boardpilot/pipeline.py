@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from . import js
+from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
 from .netlist import parse_protel, pin_alias
 
@@ -502,6 +503,10 @@ class Pipeline:
                     result["fab"] = {"error": str(exc)}
                     result["checks"]["gerber_layers_ok"] = False
                     result["checks"]["pnp_designators_ok"] = False
+
+            planner_feedback = build_planner_feedback(result)
+            result["planner_feedback"] = planner_feedback
+            result["diagnostics"] = planner_feedback["diagnostics"]
 
             result["ok"] = all(result["checks"].values())
         finally:

@@ -98,7 +98,7 @@ BoardPilot 全部使用 Source API：
 
 ## 7. 下一阶段
 
-- **Agent 修复闭环**：把 DRC/ERC/DFM 问题结构化后回灌给规划器，提出修复 spec 并再次复验；
+- **Agent 修复闭环**：`boardpilot feedback` 已把 DRC/ERC/DFM 和制造问题结构化，列出影响对象、锁定项保留要求、复验项和规划器提示；下一步是把修复后的 spec 自动接回管线并记录第二轮复验证据；
 - **PCB**：当前通过 `DMT_Pcb` + 官方 `PCB_Document.autoLayout/autoRouting` 完成布局布线并输出 Gerber/坐标文件；自研 PCB 布局布线算法尚未实现；
 - **成本与结构约束**：当前仅在 spec/锁文件中记录板框、接口和关键约束，尚未接入供应商价格、机械结构或装配公差校验；
 - **多模型矩阵**：继续用同一 spec、同一测试集补充真实厂商模型实测，未运行记录不计为通过；

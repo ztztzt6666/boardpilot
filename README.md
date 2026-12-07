@@ -115,6 +115,7 @@ python scripts/build_report.py
 | 增量 ECO | 差异分析、影响面、约束冲突检测、允许改版与违规改版证据 | ✅ | `boardpilot eco`、`evidence/eco/` |
 | 改版计划 | 记录原始改版需求、影响器件/网络、复验项和约束冲突，生成可复核计划 | ✅ | `boardpilot revise`、`evidence/eco/revision-plan.json` |
 | 验收记分卡 | 离线汇总运行记录、程序化校核、导出证据和模型矩阵记录 | ✅ | `boardpilot review` |
+| 问题回灌 | DRC/DFM 问题结构化、影响器件/网络、锁定项保留要求和规划器修复提示 | ✅ | `boardpilot feedback`、`evidence/<case>/feedback.json` |
 | 多模型矩阵 | 至少 1 家真实厂商可复现运行记录 | ✅ GLM-4-Flash（3/3） | `evidence/matrix/glm/` |
 
 ### 适用边界
@@ -172,6 +173,17 @@ python -m boardpilot review evidence/04_type_c_555 --matrix evidence/matrix
 ```
 
 `review` 离线检查 `result.json` 中的运行记录、校核项、网表/BOM/`.eprj3` 归档、PCB 制造文件和可选模型矩阵记录；它不要求重新打开嘉立创EDA桌面客户端。
+
+### DRC/DFM 问题回灌规划器
+
+`feedback` 把原理图 DRC、PCB DRC、DFM 和制造检查问题整理成结构化修复提示：影响器件/网络、必须保留的锁定项、复验 ERC/DRC/DFM，以及给规划器的 spec 修复要求。BoardPilot 不直接改板；规划器或 Agent 输出修复后的完整 spec，再由管线重新校核：
+
+```powershell
+python -m boardpilot feedback evidence/04_type_c_555 `
+  --lock cases/04_type_c_555/constraints.lock.json
+```
+
+输出的 `feedback.json` 可作为模型规划器输入；修复后的 spec 仍需通过 `run`、`verify` 和 `review` 复验。
 
 ## BoardBench
 

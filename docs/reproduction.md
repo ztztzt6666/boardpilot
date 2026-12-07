@@ -84,12 +84,16 @@ python -m boardpilot revise `
   --out evidence/eco
 
 python -m boardpilot review evidence/04_type_c_555 --matrix evidence/matrix
+
+python -m boardpilot feedback evidence/04_type_c_555 `
+  --lock cases/04_type_c_555/constraints.lock.json
 ```
 
 - `spec.eco.json`：把 R2 换成 4.7kΩ，应输出「约束全部保留」；
 - `spec.violation.json`：把锁定的 U1 换掉，应以退出码 1 报「锁定器件被替换」；
 - `revise` 会把原始改版需求、影响器件/网络、复验项和约束冲突写入 `evidence/eco/revision-plan.json`；
-- `review` 离线复核运行记录、程序化校核、导出证据和模型矩阵记录；未发现失败项时退出码为 0。
+- `review` 离线复核运行记录、程序化校核、导出证据和模型矩阵记录；未发现失败项时退出码为 0；
+- `feedback` 把 DRC/DFM/制造检查问题、影响器件网络、锁定项保留要求和规划器修复提示写入 `feedback.json`；错误未解决时退出码为 1。
 
 ### 单元测试与报告
 
