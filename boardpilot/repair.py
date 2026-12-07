@@ -8,7 +8,6 @@ impacted parts/nets, and requires a second pipeline run with fresh evidence.
 
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -16,10 +15,7 @@ from typing import Any
 from .constraints import eco_report
 from .pipeline import _repo_display_path
 from .speccheck import check_spec_data, has_error
-
-
-def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+from .spechash import normalized_spec_hash
 
 
 def build_repair_plan(
@@ -63,7 +59,7 @@ def build_repair_plan(
         },
         "candidate": {
             "spec": _repo_display_path(new),
-            "spec_sha256": _sha256(new),
+            "spec_sha256": normalized_spec_hash(new),
             "valid": not candidate_invalid,
             "spec_check": candidate_issues,
         },

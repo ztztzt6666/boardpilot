@@ -41,7 +41,7 @@
   },
   "candidate": {
     "spec": "cases/04_type_c_555/spec.eco.json",
-    "spec_sha256": "1fb919b18a075b6341238f5d6ee830f65bb861e9e19a21403f7489af7d7f0fba",
+    "spec_sha256": "fe9cafca2597b18c3ba396bef6ca3c8f41b9b8d66957b650023ccc459156489e",
     "valid": true,
     "spec_check": []
   },

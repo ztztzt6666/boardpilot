@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import subprocess
 import sys
@@ -11,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from boardpilot.speccheck import check_spec_data, has_error
+from boardpilot.spechash import normalized_spec_hash
 
 HASHTAG = "#嘉立创EDA AI生态热身赛"
 
@@ -101,7 +101,7 @@ def main() -> int:
         if not candidate_path or not candidate_path.exists():
             errors.append(f"repair-plan 引用了不存在的候选 spec: {candidate_spec}")
         else:
-            actual_hash = hashlib.sha256(candidate_path.read_bytes()).hexdigest()
+            actual_hash = normalized_spec_hash(candidate_path)
             if candidate.get("spec_sha256") != actual_hash:
                 errors.append("repair-plan 候选 spec 哈希与当前文件不一致")
         if candidate.get("valid") is False:
