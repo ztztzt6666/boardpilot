@@ -113,6 +113,8 @@ python scripts/build_report.py
 | 程序化校核 | 位号/网络/产物/DRC 逐项断言 | ✅ | `checks` |
 | 约束锁 | `constraints.lock.json` 锁定器件/网络/板框 | ✅ | `constraints.lock.json` |
 | 增量 ECO | 差异分析、影响面、约束冲突检测、允许改版与违规改版证据 | ✅ | `boardpilot eco`、`evidence/eco/` |
+| 改版计划 | 记录原始改版需求、影响器件/网络、复验项和约束冲突，生成可复核计划 | ✅ | `boardpilot revise`、`evidence/eco/revision-plan.json` |
+| 验收记分卡 | 离线汇总运行记录、程序化校核、导出证据和模型矩阵记录 | ✅ | `boardpilot review` |
 | 多模型矩阵 | 至少 1 家真实厂商可复现运行记录 | ✅ GLM-4-Flash（3/3） | `evidence/matrix/glm/` |
 
 ### 适用边界
@@ -153,6 +155,23 @@ python -m boardpilot eco `
 约束冲突:
   - 锁定器件被替换: U1 (C504549 -> C2859604)
 ```
+
+### 改版计划与验收记分卡
+
+`revise` 不把自由文本直接编译成 PCB；模型规划器或 Agent 负责把需求转成结构化 spec，BoardPilot 负责记录改版需求、比较新旧 spec、列出影响面和复验项，并在约束被破坏时阻断：
+
+```powershell
+python -m boardpilot revise `
+  --base cases/04_type_c_555/spec.json `
+  --new  cases/04_type_c_555/spec.eco.json `
+  --lock cases/04_type_c_555/constraints.lock.json `
+  --request "把 R2 由 100kΩ 改为 4.7kΩ，提高 555 闪烁频率" `
+  --out evidence/eco
+
+python -m boardpilot review evidence/04_type_c_555 --matrix evidence/matrix
+```
+
+`review` 离线检查 `result.json` 中的运行记录、校核项、网表/BOM/`.eprj3` 归档、PCB 制造文件和可选模型矩阵记录；它不要求重新打开嘉立创EDA桌面客户端。
 
 ## BoardBench
 

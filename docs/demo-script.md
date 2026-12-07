@@ -70,6 +70,21 @@ python -m boardpilot eco `
 
 退出码 1，提示「锁定器件被替换: U1」。
 
+再执行改版计划和离线验收记分卡：
+
+```powershell
+python -m boardpilot revise `
+  --base cases/04_type_c_555/spec.json `
+  --new  cases/04_type_c_555/spec.eco.json `
+  --lock cases/04_type_c_555/constraints.lock.json `
+  --request "把 R2 由 100kΩ 改为 4.7kΩ，提高 555 闪烁频率" `
+  --out evidence/eco
+
+python -m boardpilot review evidence/04_type_c_555 --matrix evidence/matrix
+```
+
+画面：打开 `evidence/eco/revision-plan.json`，指出原始需求、影响器件 R2、需要复验的 ERC/DRC/DFM；再展示 review 记分卡中运行记录、校核项、导出证据和模型矩阵均无失败项。
+
 异常处理：
 
 - 若器件库冷启动返回 `DOCUMENT_NOT_READY`，流水线重试/报错并保留证据；

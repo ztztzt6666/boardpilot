@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "request": "把 R2 由 100kΩ 改为 4.7kΩ，提高 555 闪烁频率；锁定其余器件、网络和板框。",
+  "agent_boundary": "BoardPilot 负责结构化 spec 的约束检查、差异影响面、复验项和证据记录；自然语言到结构化 spec 的拆解由模型规划器或 Agent 完成。",
+  "eco": {
+    "base": "cases/04_type_c_555/spec.json",
+    "new": "cases/04_type_c_555/spec.eco.json",
+    "lock": "cases/04_type_c_555/constraints.lock.json",
+    "diff": {
+      "parts": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "R2"
+        ]
+      },
+      "nets": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "impacted_parts": [
+        "R2"
+      ],
+      "impacted_nets": [],
+      "recheck": [
+        "ERC",
+        "DRC",
+        "DFM"
+      ]
+    },
+    "violations": [],
+    "ok": true
+  },
+  "revision": {
+    "status": "approved",
+    "impacted_parts": [
+      "R2"
+    ],
+    "impacted_nets": [],
+    "recheck": [
+      "ERC",
+      "DRC",
+      "DFM"
+    ],
+    "violations": []
+  },
+  "verification": {
+    "eco_command": "python -m boardpilot eco --base cases/04_type_c_555/spec.json --new cases/04_type_c_555/spec.eco.json --lock cases/04_type_c_555/constraints.lock.json",
+    "review_command": "python -m boardpilot review evidence/<case>",
+    "note": "改版工程重新生成证据后，应依次运行 verify 与 review，确认 DRC/DFM、网表、BOM、.eprj3 归档和制造文件。"
+  },
+  "artifacts": {
+    "base": "cases/04_type_c_555/spec.json",
+    "new": "cases/04_type_c_555/spec.eco.json",
+    "lock": "cases/04_type_c_555/constraints.lock.json"
+  }
+}

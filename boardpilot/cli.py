@@ -11,35 +11,10 @@ from .constraints import Lock, create_lock, eco_report
 from .eda import EdaError, LcedaCLI
 from .matrix import run_matrix
 from .pipeline import DesignSpec, Pipeline
+from .review import resolve_artifact, score_evidence
+from .revision import build_revision_plan
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def _resolve_artifact(result_path: Path, stored: str | None) -> Path | None:
-    """Resolve an evidence artifact, tolerating machine-specific absolute paths.
-
-    Older evidence records stored absolute local paths.  On a fresh clone those
-    paths do not exist, so fall back to the sibling evidence directory and the
-    repository evidence tree by file name.
-    """
-    if not stored:
-        return None
-    stored_path = Path(stored)
-    candidates: list[Path] = []
-    if stored_path.is_absolute():
-        candidates.append(stored_path)
-    else:
-        candidates.append(ROOT / stored_path)
-    candidates.extend(
-        [
-            result_path.parent / stored_path.name,
-            ROOT / "evidence" / result_path.parent.name / stored_path.name,
-        ]
-    )
-    for candidate in candidates:
-        if candidate.exists():
-            return candidate
-    return None
 
 
 def _run(args: argparse.Namespace) -> int:
@@ -126,7 +101,7 @@ def _verify(args: argparse.Namespace) -> int:
     missing = [
         name
         for name, path in result.get("evidence", {}).items()
-        if path and _resolve_artifact(result_path, path) is None
+        if path and resolve_artifact(result_path, path) is None
     ]
     print(f"[BoardPilot] 案例: {result.get('case')}")
     print(f"[BoardPilot] 校核: {len(checks) - len(failed)}/{len(checks)}")
@@ -150,6 +125,52 @@ def _matrix(args: argparse.Namespace) -> int:
         print(f"[BoardPilot] {model}: {summary}")
     print(f"[BoardPilot] 矩阵报告: {Path(args.out).resolve() / 'matrix.json'}")
     return 0
+
+
+def _review(args: argparse.Namespace) -> int:
+    matrix_dir = Path(args.matrix).resolve() if args.matrix else None
+    report = score_evidence(
+        Path(args.evidence).resolve(),
+        matrix_dir=matrix_dir,
+        require_model=args.require_model,
+    )
+    summary = report["summary"]
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        print(f"[BoardPilot] 验收记分卡: {summary['readiness']}，得分 {summary['score']}")
+        print(f"  通过: {summary['pass']}，警告: {summary['warn']}，失败: {summary['fail']}")
+        for failed in summary["failed"]:
+            print(f"  - {failed}", file=sys.stderr)
+    return 0 if summary["readiness"] == "pass" else 1
+
+
+def _revise(args: argparse.Namespace) -> int:
+    out = Path(args.out).resolve() if args.out else ROOT / "evidence" / "eco"
+    manifest = build_revision_plan(
+        Path(args.base).resolve(),
+        Path(args.new).resolve(),
+        Path(args.lock).resolve(),
+        request=args.request,
+        out=out,
+    )
+    revision = manifest["revision"]
+    if args.json:
+        print(json.dumps(manifest, ensure_ascii=False, indent=2))
+    else:
+        print(f"[BoardPilot] 改版计划: {revision['status']}")
+        if manifest.get("request"):
+            print(f"  需求: {manifest['request']}")
+        print(f"  影响器件: {revision['impacted_parts']}")
+        print(f"  影响网络: {revision['impacted_nets']}")
+        print(f"  需要复验: {', '.join(revision['recheck'])}")
+        if revision["violations"]:
+            print("[BoardPilot] 约束冲突:")
+            for item in revision["violations"]:
+                print(f"  - {item}", file=sys.stderr)
+        if manifest.get("plan"):
+            print(f"  计划证据: {manifest['plan']}")
+    return 0 if revision["status"] == "approved" else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -188,6 +209,20 @@ def main(argv: list[str] | None = None) -> int:
     matrix_parser.add_argument("--out", default="evidence/matrix", help="输出目录")
     matrix_parser.add_argument("--dry-run", action="store_true", help="只生成 prompt")
 
+    review_parser = sub.add_parser("review", help="离线生成设计验收记分卡")
+    review_parser.add_argument("evidence", help="evidence/<case> 目录")
+    review_parser.add_argument("--matrix", help="模型矩阵目录，默认不复核矩阵记录")
+    review_parser.add_argument("--require-model", action="store_true", help="把非 reference 模型实测记录作为必填项")
+    review_parser.add_argument("--json", action="store_true", help="输出 JSON 记分卡")
+
+    revise_parser = sub.add_parser("revise", help="生成改版计划并做约束/ECO 检查")
+    revise_parser.add_argument("--base", required=True, help="变更前 spec")
+    revise_parser.add_argument("--new", required=True, help="变更后 spec")
+    revise_parser.add_argument("--lock", required=True, help="constraints.lock.json")
+    revise_parser.add_argument("--request", help="原始改版需求（由规划器/Agent 转成结构化 spec）")
+    revise_parser.add_argument("--out", help="改版计划输出目录，默认 evidence/eco")
+    revise_parser.add_argument("--json", action="store_true", help="输出 JSON 改版计划")
+
     args = parser.parse_args(argv)
     if args.command == "doctor":
         return _doctor()
@@ -201,6 +236,10 @@ def main(argv: list[str] | None = None) -> int:
         return _verify(args)
     if args.command == "matrix":
         return _matrix(args)
+    if args.command == "review":
+        return _review(args)
+    if args.command == "revise":
+        return _revise(args)
     parser.print_help()
     return 2
 

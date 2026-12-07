@@ -17,6 +17,8 @@
 - [x] 每个案例的 `.eprj3` 工程归档：`evidence/<case>/*_eprj3.zip`
 - [x] 约束锁 `constraints.lock.json` 与增量 ECO（含单元测试）
 - [x] ECO 允许改版与违规改版证据：`evidence/eco/eco-report.json`、`evidence/eco/violation-report.json`
+- [x] 改版计划证据：`evidence/eco/revision-plan.json`（原始需求、影响面、复验项、约束冲突）
+- [x] 离线验收记分卡：`boardpilot review` 汇总运行记录、校核项、导出证据和模型矩阵记录
 - [x] 复现说明（`docs/reproduction.md`）
 - [x] 架构说明（`docs/architecture.md`）
 - [x] 演示视频脚本（`docs/demo-script.md`）
@@ -30,13 +32,13 @@
 
 ## 待完成（需要账号/人工）
 
-- [x] 已在赛事页面提交报名立项（2026-12-04，审核中）
+- [x] 已在赛事页面提交报名立项并通过审核（2026-12-07）
 - [x] 创建 GitHub 公开仓库并推送：https://github.com/ztztzt6666/boardpilot
 - [x] 演示成片已保存到仓库：[`docs/boardpilot-demo.mp4`](docs/boardpilot-demo.mp4)（片尾包含复现命令、适用边界和隐私说明）
 - [x] 演示视频已通过公开 GitHub Release 附件和仓库文件页提供 MP4 下载链接，评审期间无需特殊权限即可获取
 - [x] 视频片尾与 README 均保留话题 `#嘉立创EDA AI生态热身赛`
 - [x] README 已回填仓库内成片公开链接（未使用第三方视频平台）
-- [ ] 立项审核通过后，在赛事作品表单提交 GitHub 仓库地址、视频链接、完成情况和模型厂商
+- [x] 立项审核通过后，已在赛事作品表单提交 GitHub 仓库地址、视频链接、完成情况和模型厂商（2026-12-07）
 
 ## 推送 GitHub
 
@@ -50,10 +52,8 @@ git push -u origin main
 
 ## 后续加分项
 
-- 多模型矩阵：至少 3 家厂商，同一版本 + 同一测试集，保留运行日志；
-- ERC/DRC 闭环：`SCH_Drc` / `PCB_Drc` 结果结构化并自动修复；
-- PCB 自动布局布线 + Gerber；
-- Type-C + TP4056 + 555 呼吸灯案例（官方练习题）；
+- 多模型矩阵：补充第二家及以上真实厂商，同一版本 + 同一测试集，保留运行日志；
+- ERC/DRC/DFM 闭环：检查结果结构化并回灌规划器生成修复 spec；
 - 实物打样与上电视频。
 
 ## 注意

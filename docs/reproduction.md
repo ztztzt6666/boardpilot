@@ -75,10 +75,21 @@ python -m boardpilot eco `
   --base cases/04_type_c_555/spec.json `
   --new  cases/04_type_c_555/spec.eco.json `
   --lock cases/04_type_c_555/constraints.lock.json
+
+python -m boardpilot revise `
+  --base cases/04_type_c_555/spec.json `
+  --new  cases/04_type_c_555/spec.eco.json `
+  --lock cases/04_type_c_555/constraints.lock.json `
+  --request "把 R2 由 100kΩ 改为 4.7kΩ，提高 555 闪烁频率" `
+  --out evidence/eco
+
+python -m boardpilot review evidence/04_type_c_555 --matrix evidence/matrix
 ```
 
 - `spec.eco.json`：把 R2 换成 4.7kΩ，应输出「约束全部保留」；
-- `spec.violation.json`：把锁定的 U1 换掉，应以退出码 1 报「锁定器件被替换」。
+- `spec.violation.json`：把锁定的 U1 换掉，应以退出码 1 报「锁定器件被替换」；
+- `revise` 会把原始改版需求、影响器件/网络、复验项和约束冲突写入 `evidence/eco/revision-plan.json`；
+- `review` 离线复核运行记录、程序化校核、导出证据和模型矩阵记录；未发现失败项时退出码为 0。
 
 ### 单元测试与报告
 
