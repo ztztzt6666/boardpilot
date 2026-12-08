@@ -91,6 +91,21 @@
       "rules": [],
       "offline_check": "fail",
       "bench_mean": 1.0
+    },
+    {
+      "round": 7,
+      "version": "0.15.0",
+      "label": "v0.15 compaction recheck",
+      "at": "2026-12-08T21:18:50+08:00",
+      "duration_s": 2.3,
+      "findings": {
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [],
+      "offline_check": "pass",
+      "bench_mean": 1.0
     }
   ]
 }
