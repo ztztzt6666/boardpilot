@@ -14,7 +14,7 @@ python -m boardpilot run demo/autocorrect/04_type_c_autocorrect.json --evidence 
 
 已提交的实测证据分别在 `evidence/autocorrect/` 与 `evidence/autocorrect-04/`：
 
-- 02：40/40 校核、57 次收纳 + 21 次压实、0 重叠、0 越界、DRC 0 违规；
-- 04：56/56 校核、45 次压实、1 次搬迁、布线前间距 6 → 0、重试后 DRC 0 违规。
+- 02：40/40 校核、57 次收纳 + 21 次压实、HPWL −16.5%、真实线长 3545、DRC 0 违规；
+- 04：56/56 校核、45 次压实、1 次搬迁、布线前间距 6 → 0、HPWL −0.4%、真实线长 14684、重试后 DRC 0 违规。
 
 设计与边界说明见 [docs/autocorrect.md](../../docs/autocorrect.md)。

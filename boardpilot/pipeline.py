@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import shutil
 import time
 import zipfile
@@ -19,6 +20,20 @@ from .speccheck import check_spec_data, has_error
 from .spechash import normalized_spec_hash
 
 ROOT = Path(__file__).resolve().parents[1]
+
+_ROUTE_LENGTH = re.compile(r"len (\d+)")
+
+
+def _attach_route_length(step: dict[str, Any]) -> None:
+    """Lift the router's reported wire length out of its free-text log."""
+    for key in ("route", "routeRetry"):
+        entry = step.get(key)
+        if not isinstance(entry, dict):
+            continue
+        tail = str((entry.get("log") or {}).get("tail") or "")
+        match = _ROUTE_LENGTH.search(tail)
+        if match:
+            entry["length"] = int(match.group(1))
 
 
 def _repo_display_path(path: Path) -> str:
@@ -471,6 +486,8 @@ class Pipeline:
                         )
                     except EdaError as exc:
                         result["steps"]["pcb_auto"] = {"error": str(exc)}
+                    if isinstance(result["steps"].get("pcb_auto"), dict):
+                        _attach_route_length(result["steps"]["pcb_auto"])
 
                 if result["steps"]["pcb_create"].get("pcbUuid"):
                     try:

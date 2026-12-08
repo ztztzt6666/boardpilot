@@ -467,8 +467,7 @@ async function autocorrectPlacement() {
     if (!changed) break;
   }
 
-  function span(list) {
-    if (!list.length) return { width: 0, height: 0 };
+  function span(list) {    if (!list.length) return { width: 0, height: 0 };
     let minX = Infinity;
     let minY = Infinity;
     let maxX = -Infinity;
@@ -480,6 +479,39 @@ async function autocorrectPlacement() {
       maxY = Math.max(maxY, item.bbox.maxY);
     }
     return { width: Math.round(maxX - minX), height: Math.round(maxY - minY) };
+  }
+
+  // Component-centre HPWL is a cheap wire-length proxy: it ignores pin offsets
+  // and routing detours but moves monotonically with them, so it is fair for
+  // before/after comparisons of placement changes.
+  function estimateHpwl(list) {
+    const byRef = new Map();
+    for (const item of list) byRef.set(item.designator, item);
+    let total = 0;
+    for (const net of (Array.isArray(a.nets) ? a.nets : [])) {
+      const points = [];
+      for (const pin of (net.pins || [])) {
+        const item = byRef.get(String(pin).split('.')[0]);
+        if (!item) continue;
+        points.push([
+          (item.bbox.minX + item.bbox.maxX) / 2,
+          (item.bbox.minY + item.bbox.maxY) / 2
+        ]);
+      }
+      if (points.length < 2) continue;
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minY = Infinity;
+      let maxY = -Infinity;
+      for (const [x, y] of points) {
+        minX = Math.min(minX, x);
+        maxX = Math.max(maxX, x);
+        minY = Math.min(minY, y);
+        maxY = Math.max(maxY, y);
+      }
+      total += (maxX - minX) + (maxY - minY);
+    }
+    return Math.round(total);
   }
 
   function boxFits(item, dx, dy) {
@@ -587,6 +619,7 @@ async function autocorrectPlacement() {
   // can end up spread thin across the whole board. Pull large parts toward the
   // centre in small steps, accepting only moves that keep every box legal.
   const spanBefore = span(items);
+  const hpwlBefore = estimateHpwl(items);
   let compactMoves = 0;
   let escortMoves = 0;
   let relocationMoves = 0;
@@ -622,6 +655,7 @@ async function autocorrectPlacement() {
     }
   }
   const spanAfter = span(items);
+  const hpwlCompact = estimateHpwl(items);
 
   // 4. DRC-guided spacing: pad-centroid boxes cannot see copper size or slot
   // regions, so let the checker name the actual offenders and nudge them apart.
@@ -758,6 +792,8 @@ async function autocorrectPlacement() {
     } catch (e) { /* keep the previous count */ }
   }
 
+  const hpwlEnd = estimateHpwl(items);
+
   // Trust the silicon, not the bookkeeping: re-read pad positions after the
   // final nudge so the reported geometry is what DRC will actually see.
   const verified = await liveBoxes(await eda.pcb_PrimitiveComponent.getAll());
@@ -793,6 +829,12 @@ async function autocorrectPlacement() {
     })),
     iterations: iterations - 1,
     compact_moves: compactMoves,
+    hpwl_before: hpwlBefore,
+    hpwl_after_compact: hpwlCompact,
+    hpwl_after: hpwlEnd,
+    hpwl_delta_pct: hpwlBefore
+      ? Math.round(((hpwlEnd - hpwlBefore) / hpwlBefore) * 1000) / 10
+      : 0,
     escort_moves: escortMoves,
     relocation_moves: relocationMoves,
     span_before: spanBefore,
