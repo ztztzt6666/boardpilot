@@ -16,6 +16,36 @@
       ],
       "offline_check": "fail",
       "bench_mean": 1.0
+    },
+    {
+      "round": 2,
+      "version": "0.13.0",
+      "label": "修复审计发现的死链与绝对路径后复验；确认 v0.13 基线",
+      "at": "2026-12-08T20:48:00+08:00",
+      "duration_s": 2.3,
+      "findings": {
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [],
+      "offline_check": "pass",
+      "bench_mean": 1.0
+    },
+    {
+      "round": 3,
+      "version": "0.13.0",
+      "label": "审计扩到 demo spec 与辅助脚本语法；闭环审计改为按候选 spec 统计器件数",
+      "at": "2026-12-08T20:48:55+08:00",
+      "duration_s": 2.1,
+      "findings": {
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [],
+      "offline_check": "pass",
+      "bench_mean": 1.0
     }
   ]
 }

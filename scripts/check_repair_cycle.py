@@ -92,9 +92,10 @@ def main() -> int:
     )
     placement = pcb_auto.get("placement") or {}
     check(not placement.get("skipped"), "第二轮仍有器件被布局跳过")
+    expected_parts = len(json.loads(CANDIDATE.read_text(encoding="utf-8"))["parts"])
     check(
-        int(placement.get("placed") or 0) >= 7,
-        f"第二轮布局器件数不足: {placement.get('placed')}",
+        int(placement.get("placed") or 0) >= expected_parts,
+        f"第二轮布局器件数不足: {placement.get('placed')} < {expected_parts}",
     )
     failures_in_checks = [
         name for name, value in (round2.get("checks") or {}).items() if value is not True

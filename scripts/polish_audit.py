@@ -196,6 +196,43 @@ def check_doc_claims() -> None:
             add("warn", "doc-path", "README.md", f"文档引用的路径不存在: {rel}", "修正路径")
 
 
+def check_demo_specs() -> None:
+    from boardpilot.speccheck import check_spec_data, has_error
+
+    for spec_path in sorted((ROOT / "demo").glob("**/*.json")):
+        data = json.loads(spec_path.read_text(encoding="utf-8"))
+        # Constraint locks also carry parts/nets, but as dicts keyed by ref.
+        if not isinstance(data.get("parts"), list) or not isinstance(data.get("nets"), list):
+            continue
+        if "name" not in data:
+            continue
+        issues = check_spec_data(data)
+        if has_error(issues):
+            codes = sorted({issue["code"] for issue in issues if issue["severity"] == "error"})
+            add(
+                "error",
+                "invalid-demo-spec",
+                str(spec_path.relative_to(ROOT)),
+                f"演示 spec 自身有错误: {codes}",
+                "修正 spec，别让演示靠坏输入跑通",
+            )
+
+
+def check_scripts_compile() -> None:
+    """Every helper script must at least be syntactically valid."""
+    for path in sorted((ROOT / "scripts").glob("*.py")):
+        try:
+            compile(path.read_text(encoding="utf-8"), str(path), "exec")
+        except SyntaxError as exc:
+            add(
+                "error",
+                "script-syntax",
+                str(path.relative_to(ROOT)),
+                f"脚本语法错误: {exc}",
+                "修复语法",
+            )
+
+
 def check_large_files() -> None:
     # 3D STEP exports are legitimate evidence; only flag files that would bloat
     # the repository beyond a normal single-artifact size.
@@ -218,6 +255,8 @@ def main() -> int:
     check_case_evidence()
     check_repair_cycle()
     check_tests_presence()
+    check_demo_specs()
+    check_scripts_compile()
     check_doc_claims()
     check_large_files()
 

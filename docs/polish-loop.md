@@ -24,6 +24,8 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | `version-mismatch` | `pyproject.toml` 与 `__init__.py` 版本不一致 | 发布口径不一致 |
 | `cycle-hash` / `cycle-checks` | 修复闭环摘要与第二轮证据对不上 | 闭环证据过期 |
 | `untested-modules` | 模块没有直接测试 | 改起来没有安全网 |
+| `invalid-demo-spec` | `demo/` 里的演示 spec 自身有错 | 别让演示靠坏输入跑通 |
+| `script-syntax` | `scripts/` 里脚本语法错误 | 辅助入口不能是坏的 |
 | `doc-path` | README 引用的仓库路径不存在 | 文档漂移 |
 | `large-evidence` | 单文件超过 12MB | 仓库会被二进制拖爆 |
 
