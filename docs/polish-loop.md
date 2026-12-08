@@ -9,7 +9,7 @@ python scripts/polish_audit.py    # 外部视角挑刺，输出 report/polish-fi
 python scripts/polish_round.py --label "这一轮修了什么"
 ```
 
-`polish_round.py` 会重新审计、跑 `offline_check.py`（spec 校验、ECO、4 个案例 review、修复闭环审计、合规、单元测试、BoardBench、报告构建），并把结果追加到 `report/polish-log.json`。
+`polish_round.py` 会重新审计、跑 `offline_check.py`（spec 校验、ECO、4 个案例 review、修复闭环审计、外部视角审计、合规、单元测试、BoardBench、报告构建），并把结果追加到 `report/polish-log.json`。审计本身也已接进 `offline_check.py`，所以每次 CI 和本地复验都会强制挑刺，不依赖“记得手动跑一下”。
 
 ## 审计规则（当前）
 

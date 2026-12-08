@@ -46,6 +46,21 @@
       "rules": [],
       "offline_check": "pass",
       "bench_mean": 1.0
+    },
+    {
+      "round": 4,
+      "version": "0.13.0",
+      "label": "把外部视角审计接进 offline_check，每次 CI 与本地复验都强制挑刺",
+      "at": "2026-12-08T20:50:35+08:00",
+      "duration_s": 2.4,
+      "findings": {
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [],
+      "offline_check": "pass",
+      "bench_mean": 1.0
     }
   ]
 }
