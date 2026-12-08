@@ -63,9 +63,15 @@ def _route_items(pcb_auto: dict[str, Any]) -> list[dict[str, Any]]:
         if strategy == "shelf":
             skipped = placement.get("skipped") or []
             detail = f"确定性货架摆放 {placement.get('placed', 0)} 个器件"
+            if placement.get("order"):
+                detail += f"（{placement['order']} 顺序"
+                if placement.get("estimated_length") is not None:
+                    detail += f"，预估线长 {placement['estimated_length']}"
+                detail += "）"
             if skipped:
                 detail += f"，跳过 {', '.join(map(str, skipped))}"
-            items.append(_item(STATUS_PASS if placement.get("placed") else STATUS_WARN, "器件摆放", detail))
+            status = STATUS_WARN if skipped else STATUS_PASS if placement.get("placed") else STATUS_WARN
+            items.append(_item(status, "器件摆放", detail))
         elif strategy == "auto":
             state = (placement.get("status") or {}).get("state")
             items.append(

@@ -33,7 +33,7 @@
         {
           "status": "pass",
           "title": "运行时长",
-          "detail": "35.12 秒",
+          "detail": "35.04 秒",
           "evidence": null
         }
       ]
@@ -123,7 +123,7 @@
         {
           "status": "pass",
           "title": "器件摆放",
-          "detail": "确定性货架摆放 7 个器件",
+          "detail": "确定性货架摆放 7 个器件（height 顺序，预估线长 4608）",
           "evidence": null
         },
         {

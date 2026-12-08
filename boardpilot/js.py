@@ -291,6 +291,7 @@ async function placeComponents() {
     items.push({
       id,
       comp,
+      designator: String(comp.getState_Designator() || ''),
       w: w + pad,
       h: h + pad,
       connector: isConnector,
@@ -300,15 +301,46 @@ async function placeComponents() {
     });
   }
 
-  // Tall parts first keeps rows compact; connectors lead so their keep-out is
-  // reserved before small passives are packed around them.
-  items.sort((p, q) =>
-    (q.connector ? 1 : 0) - (p.connector ? 1 : 0) ||
-    q.h - p.h ||
-    String(p.comp.getState_Designator()).localeCompare(String(q.comp.getState_Designator()))
+  // Connectivity-aware order: pack parts that share nets next to each other so
+  // the router has short runs instead of a purely geometric shelf.
+  const adjacency = new Map();
+  for (const item of items) adjacency.set(item.designator, new Set());
+  for (const net of (Array.isArray(a.nets) ? a.nets : [])) {
+    const refs = (net.pins || [])
+      .map((pin) => String(pin).split('.')[0])
+      .filter((ref) => adjacency.has(ref));
+    for (const from of refs) {
+      for (const to of refs) {
+        if (from !== to) adjacency.get(from).add(to);
+      }
+    }
+  }
+  const degree = (item) => adjacency.get(item.designator).size;
+  const ordered = [];
+  const visited = new Set();
+  const seeds = [...items].sort(
+    (p, q) => degree(q) - degree(p) || q.h - p.h ||
+      p.designator.localeCompare(q.designator)
   );
+  for (const seed of seeds) {
+    if (visited.has(seed.designator)) continue;
+    const queue = [seed];
+    visited.add(seed.designator);
+    while (queue.length) {
+      const current = queue.shift();
+      ordered.push(current);
+      const neighbours = items
+        .filter((item) => adjacency.get(current.designator).has(item.designator))
+        .sort((p, q) => degree(q) - degree(p) || q.h - p.h);
+      for (const neighbour of neighbours) {
+        if (visited.has(neighbour.designator)) continue;
+        visited.add(neighbour.designator);
+        queue.push(neighbour);
+      }
+    }
+  }
 
-  async function pack(cfgMargin, cfgGap) {
+  function planPack(order, cfgMargin, cfgGap) {
     const left = cfgMargin;
     const right = (a.boardWidth || 0) - cfgMargin;
     const bottom = cfgMargin;
@@ -319,7 +351,7 @@ async function placeComponents() {
     let cursorY = top;
     let rowHeight = 0;
 
-    for (const item of items) {
+    for (const item of order) {
       const cellW = item.w + cfgGap;
       const cellH = item.h + cfgGap;
       if (cursorX > left && cursorX + cellW > right) {
@@ -328,43 +360,99 @@ async function placeComponents() {
         rowHeight = 0;
       }
       if (!item.measurable || cursorX + cellW > right || cursorY - cellH < bottom) {
-        skipped.push(item.comp.getState_Designator());
+        skipped.push(item.designator);
         continue;
       }
-      const targetX = cursorX + item.w / 2 + cfgGap / 2;
-      const targetY = cursorY - item.h / 2 - cfgGap / 2;
-      await eda.pcb_PrimitiveComponent.modify(item.id, {
-        x: targetX + item.offsetX,
-        y: targetY + item.offsetY,
-        rotation: item.comp.getState_Rotation()
+      placed.push({
+        designator: item.designator,
+        x: cursorX + item.w / 2 + cfgGap / 2,
+        y: cursorY - item.h / 2 - cfgGap / 2
       });
-      placed.push({ designator: item.comp.getState_Designator(), x: targetX, y: targetY });
       cursorX += cellW;
       rowHeight = Math.max(rowHeight, cellH);
     }
     return { placed, skipped, margin: cfgMargin, gap: cfgGap };
   }
 
+  // Half-perimeter estimate of the net length a placement implies. It is only
+  // used to choose between candidate orders before routing.
+  const netRefs = (Array.isArray(a.nets) ? a.nets : [])
+    .map((net) => (net.pins || []).map((pin) => String(pin).split('.')[0]))
+    .filter((refs) => refs.length >= 2);
+
+  function estimateLength(plan) {
+    const positions = new Map(plan.placed.map((part) => [part.designator, part]));
+    let total = 0;
+    for (const refs of netRefs) {
+      const points = refs.filter((ref) => positions.has(ref)).map((ref) => positions.get(ref));
+      if (points.length < 2) continue;
+      const xs = points.map((point) => point.x);
+      const ys = points.map((point) => point.y);
+      total += (Math.max.apply(null, xs) - Math.min.apply(null, xs))
+        + (Math.max.apply(null, ys) - Math.min.apply(null, ys));
+    }
+    return Math.round(total);
+  }
+
+  const tallFirst = [...items].sort((p, q) =>
+    (q.connector ? 1 : 0) - (p.connector ? 1 : 0) ||
+    q.h - p.h ||
+    p.designator.localeCompare(q.designator)
+  );
+  const orders = [
+    { name: 'connectivity', items: ordered },
+    { name: 'height', items: tallFirst }
+  ];
+
   // Never hand a half-placed board to the router: tighten spacing step by step
-  // and fall back to the built-in layout only if nothing fits.
+  // and keep the candidate order with the shortest estimated net length.
   const configs = [
     [margin, gap],
     [Math.max(20, margin * 0.6), Math.max(20, gap * 0.5)],
     [10, 10]
   ];
   let best = null;
-  for (const [cfgMargin, cfgGap] of configs) {
-    const attempt = await pack(cfgMargin, cfgGap);
-    if (!attempt.skipped.length) { best = attempt; break; }
-    if (!best || attempt.skipped.length < best.skipped.length) best = attempt;
+  const alternatives = {};
+  for (const order of orders) {
+    let fitting = null;
+    let loosest = null;
+    for (const [cfgMargin, cfgGap] of configs) {
+      const attempt = planPack(order.items, cfgMargin, cfgGap);
+      if (!loosest || attempt.skipped.length < loosest.skipped.length) loosest = attempt;
+      if (!attempt.skipped.length) { fitting = attempt; break; }
+    }
+    if (!fitting) continue;
+    const estimate = estimateLength(fitting);
+    alternatives[order.name] = estimate;
+    if (!best || estimate < best.estimate) {
+      best = { ...fitting, estimate, order: order.name, items: order.items };
+    }
   }
-  if (best && !best.skipped.length) {
+  if (!best) {
+    // No order fits at the tightest spacing; keep the least-bad plan for the
+    // fallback record and let the built-in layout take over.
+    best = { ...planPack(tallFirst, 10, 10), estimate: null, order: 'height', items: tallFirst };
+  }
+  if (!best.skipped.length) {
+    const byRef = new Map(best.items.map((item) => [item.designator, item]));
+    for (const part of best.placed) {
+      const item = byRef.get(part.designator);
+      await eda.pcb_PrimitiveComponent.modify(item.id, {
+        x: part.x + item.offsetX,
+        y: part.y + item.offsetY,
+        rotation: item.comp.getState_Rotation()
+      });
+    }
     return {
       strategy: 'shelf',
       placed: best.placed.length,
       margin: best.margin,
       gap: best.gap,
       skipped: [],
+      order: best.order,
+      order_refs: best.items.map((item) => item.designator),
+      estimated_length: best.estimate,
+      alternatives,
       parts: best.placed
     };
   }
@@ -373,17 +461,19 @@ async function placeComponents() {
     return {
       strategy: 'shelf->auto',
       fallback: true,
-      skipped: best ? best.skipped : [],
+      skipped: best.skipped,
+      alternatives,
       ...(await waitJob(job.jobId, a.layoutBudgetMs || 180000))
     };
   } catch (e) {
     return {
       strategy: 'shelf',
-      placed: best ? best.placed.length : 0,
-      margin: best ? best.margin : margin,
-      gap: best ? best.gap : gap,
-      skipped: best ? best.skipped : ['all'],
-      parts: best ? best.placed : [],
+      placed: best.placed.length,
+      margin: best.margin,
+      gap: best.gap,
+      skipped: best.skipped.length ? best.skipped : ['all'],
+      parts: best.placed,
+      alternatives,
       fallbackError: String(e)
     };
   }

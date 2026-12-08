@@ -2,8 +2,8 @@
   "version": 1,
   "scenario": "repair-demo",
   "request": "器件按原理图坐标导入后未布局直接布线，PNP 超出板框且 20 个焊盘未连通；候选修复仅加入确定性货架布局，板框与器件/网络保持不变",
-  "generated_at": "2026-12-08T20:19:36+08:00",
-  "duration_s": 73.63,
+  "generated_at": "2026-12-08T20:27:01+08:00",
+  "duration_s": 73.88,
   "commands": [
     "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot run E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\round1_spec.json --evidence evidence/repair/round1",
     "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot feedback evidence/repair/round1 --lock E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\constraints.lock.json",
@@ -24,7 +24,7 @@
     "feedback_status": "blocked",
     "cli": "lceda-pro.EXE",
     "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
-    "finished_at": "2026-12-08T20:19:00+08:00"
+    "finished_at": "2026-12-08T20:26:24+08:00"
   },
   "plan": {
     "path": "evidence/repair/repair-plan.json",
@@ -65,15 +65,15 @@
     "review_score": 100.0,
     "cli": "lceda-pro.EXE",
     "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
-    "finished_at": "2026-12-08T20:19:36+08:00"
+    "finished_at": "2026-12-08T20:27:00+08:00"
   },
   "timings_s": {
-    "round1": 37.29,
+    "round1": 37.61,
     "feedback1": 0.19,
     "plan": 0.19,
-    "round2": 35.35,
+    "round2": 35.28,
     "verify": 0.21,
-    "feedback2": 0.19,
-    "review": 0.2
+    "feedback2": 0.18,
+    "review": 0.21
   }
 }

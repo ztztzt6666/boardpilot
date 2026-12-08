@@ -442,6 +442,7 @@ class Pipeline:
                                 "boardHeight": spec.board_height,
                                 "boardMargin": spec.board_margin,
                                 "boardGap": spec.board_gap,
+                                "nets": [{"name": net.name, "pins": list(net.pins)} for net in spec.nets],
                                 "layoutBudgetMs": min(180, per_attempt) * 1000,
                                 "routeBudgetMs": per_attempt * 1000,
                             },
