@@ -9,7 +9,6 @@ evidence without reopening a LCEDA Pro session.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import zipfile
@@ -17,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from .pipeline import ROOT, _repo_display_path
+from .spechash import normalized_spec_hash
 
 STATUS_PASS = "pass"
 STATUS_WARN = "warn"
@@ -197,7 +197,7 @@ def _spec_hash_item(result: dict[str, Any]) -> list[dict[str, Any]]:
         spec_path = ROOT / spec_path
     if not spec_path.exists():
         return [_item(STATUS_WARN, "spec 哈希", f"当前仓库未找到 spec: {spec_ref}，跳过哈希复核")]
-    current = hashlib.sha256(spec_path.read_bytes()).hexdigest()
+    current = normalized_spec_hash(spec_path)
     if current != recorded:
         return [_item(STATUS_FAIL, "spec 哈希", "当前 spec 与生成证据时记录的 SHA-256 不一致")]
     return [_item(STATUS_PASS, "spec 哈希", "证据记录与当前 spec 哈希一致", spec_ref)]

@@ -4,7 +4,7 @@
   "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
   "session": "d013dd6a-3589-4e24-a65c-e4130d5112fa",
   "spec": "cases/01_led_series/spec.json",
-  "spec_sha256": "c64d9dc196b8ccdc0e51c0451afd6bb7210889dd9c7d0b5c23ee6794656c501c",
+  "spec_sha256": "126bb4e7f403ecc55e1b01ec347e992bfa171bf17e97a68a0a5717ef94408c1f",
   "spec_check": [],
   "steps": {
     "bootstrap": {

@@ -4,7 +4,7 @@
   "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
   "session": "bb1fdbb3-47d2-4c94-a5a6-1db0e647a0f0",
   "spec": "cases/03_voltage_divider/spec.json",
-  "spec_sha256": "330d71372fa4945d713a3e4d15c0010c094b8f16d7e166885e15d11e7c868ca8",
+  "spec_sha256": "ea5b3f381716e1b4f8ecb4b8d8cea1e78239714b65a12e2659312a9aa322047e",
   "spec_check": [],
   "steps": {
     "bootstrap": {

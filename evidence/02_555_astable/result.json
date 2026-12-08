@@ -4,7 +4,7 @@
   "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
   "session": "6494cffe-a871-469c-aec8-6b5cce37462e",
   "spec": "cases/02_555_astable/spec.json",
-  "spec_sha256": "dde7b0735d94855b586c0b7da822aa493e90a634caf7d8965f69ab0933888523",
+  "spec_sha256": "3a8160eced0bb13918bd5b58f20aaa28038ca701a4a82c0f7d2df862bbae9dea",
   "spec_check": [],
   "steps": {
     "bootstrap": {

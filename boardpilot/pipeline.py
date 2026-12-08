@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import io
 import json
 import shutil
@@ -17,6 +16,7 @@ from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
 from .netlist import parse_protel, pin_alias
 from .speccheck import check_spec_data, has_error
+from .spechash import normalized_spec_hash
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -244,7 +244,7 @@ class Pipeline:
         try:
             spec_bytes = spec_path.read_bytes()
             raw_spec = json.loads(spec_bytes)
-            spec_hash = hashlib.sha256(spec_bytes).hexdigest()
+            spec_hash = normalized_spec_hash(spec_path)
             spec_issues = check_spec_data(raw_spec)
             result["spec_sha256"] = spec_hash
             result["spec_check"] = spec_issues
