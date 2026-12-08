@@ -2,17 +2,17 @@
   "case": "02_555_autocorrect",
   "cli": "lceda-pro.EXE",
   "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
-  "session": "0215c218-4564-4651-a586-bdc5ce7e70e6",
+  "session": "6fb573e4-1bb1-4df1-852a-9acf8593a925",
   "spec": "demo/autocorrect/02_autocorrect.json",
   "spec_sha256": "f76d81354263a8a92ee3deceef4a1c70e3d6feb171ac37459dce19b49448eb3c",
   "spec_check": [],
   "steps": {
     "bootstrap": {
-      "projectId": "0e32e98ca134c4a264fa03d8ef1100f4cc992cb3249770482e6c4e7d3a778495",
-      "schematicUuid": "dbffe3f8f06bd425",
+      "projectId": "f20f629a9f003c8ea132d4c8fdb02d1d16b983f10015f64107380256d835d7d4",
+      "schematicUuid": "db47c9dd3f5cdb77",
       "schematicName": "Schematic1",
       "pageName": "P1",
-      "tabId": "8c90f2dc9d00c284@0e32e98ca134c4a264fa03d8ef1100f4cc992cb3249770482e6c4e7d3a778495",
+      "tabId": "ae5f35415c597165@f20f629a9f003c8ea132d4c8fdb02d1d16b983f10015f64107380256d835d7d4",
       "docReady": true,
       "projectDir": "[local LCEDA-Pro project directory]"
     },
@@ -63,38 +63,38 @@
     },
     "added": {
       "U1": {
-        "primitiveId": "a742c9ec3397a25c",
+        "primitiveId": "e0fd453a5b242a46",
         "designator": "U1"
       },
       "R1": {
-        "primitiveId": "7b26c3f6c7f42d1a",
+        "primitiveId": "02c14f53c4b8945c",
         "designator": "R1"
       },
       "R2": {
-        "primitiveId": "41d0838317f426bc",
+        "primitiveId": "a78c95ffe1f0446b",
         "designator": "R2"
       },
       "C1": {
-        "primitiveId": "4efce194fa0b8a95",
+        "primitiveId": "42fded7a5c8284c7",
         "designator": "C1"
       },
       "C2": {
-        "primitiveId": "031057e6e0108fb1",
+        "primitiveId": "504025cda2c594b5",
         "designator": "C2"
       },
       "R3": {
-        "primitiveId": "8c4e464254997b14",
+        "primitiveId": "e86b2766ff8f6c66",
         "designator": "R3"
       },
       "D1": {
-        "primitiveId": "b0d09cb2b467fad7",
+        "primitiveId": "c8f20e7214421f7a",
         "designator": "D1"
       }
     },
     "pins": {
       "U1": [
         {
-          "pinId": "a742c9ec3397a25c-e3",
+          "pinId": "e0fd453a5b242a46-e3",
           "pinNumber": "8",
           "pinName": "VCC",
           "x": 650,
@@ -110,7 +110,7 @@
           }
         },
         {
-          "pinId": "a742c9ec3397a25c-e7",
+          "pinId": "e0fd453a5b242a46-e7",
           "pinNumber": "7",
           "pinName": "DISCH",
           "x": 650,
@@ -126,7 +126,7 @@
           }
         },
         {
-          "pinId": "a742c9ec3397a25c-e11",
+          "pinId": "e0fd453a5b242a46-e11",
           "pinNumber": "6",
           "pinName": "THRES",
           "x": 650,
@@ -142,7 +142,7 @@
           }
         },
         {
-          "pinId": "a742c9ec3397a25c-e15",
+          "pinId": "e0fd453a5b242a46-e15",
           "pinNumber": "5",
           "pinName": "CONT",
           "x": 650,
@@ -158,7 +158,7 @@
           }
         },
         {
-          "pinId": "a742c9ec3397a25c-e19",
+          "pinId": "e0fd453a5b242a46-e19",
           "pinNumber": "4",
           "pinName": "RESET",
           "x": 540,
@@ -174,7 +174,7 @@
           }
         },
         {
-          "pinId": "a742c9ec3397a25c-e23",
+          "pinId": "e0fd453a5b242a46-e23",
           "pinNumber": "3",
           "pinName": "OUT",
           "x": 540,
@@ -190,7 +190,7 @@
           }
         },
         {
-          "pinId": "a742c9ec3397a25c-e27",
+          "pinId": "e0fd453a5b242a46-e27",
           "pinNumber": "2",
           "pinName": "TRIG",
           "x": 540,
@@ -206,7 +206,7 @@
           }
         },
         {
-          "pinId": "a742c9ec3397a25c-e31",
+          "pinId": "e0fd453a5b242a46-e31",
           "pinNumber": "1",
           "pinName": "GND",
           "x": 540,
@@ -224,7 +224,7 @@
       ],
       "R1": [
         {
-          "pinId": "7b26c3f6c7f42d1a-e3",
+          "pinId": "02c14f53c4b8945c-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 370,
@@ -240,7 +240,7 @@
           }
         },
         {
-          "pinId": "7b26c3f6c7f42d1a-e7",
+          "pinId": "02c14f53c4b8945c-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 330,
@@ -258,7 +258,7 @@
       ],
       "R2": [
         {
-          "pinId": "41d0838317f426bc-e3",
+          "pinId": "a78c95ffe1f0446b-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 370,
@@ -274,7 +274,7 @@
           }
         },
         {
-          "pinId": "41d0838317f426bc-e7",
+          "pinId": "a78c95ffe1f0446b-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 330,
@@ -292,7 +292,7 @@
       ],
       "C1": [
         {
-          "pinId": "4efce194fa0b8a95-e4",
+          "pinId": "42fded7a5c8284c7-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 370,
@@ -308,7 +308,7 @@
           }
         },
         {
-          "pinId": "4efce194fa0b8a95-e10",
+          "pinId": "42fded7a5c8284c7-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 330,
@@ -326,7 +326,7 @@
       ],
       "C2": [
         {
-          "pinId": "031057e6e0108fb1-e4",
+          "pinId": "504025cda2c594b5-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 740,
@@ -342,7 +342,7 @@
           }
         },
         {
-          "pinId": "031057e6e0108fb1-e10",
+          "pinId": "504025cda2c594b5-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 700,
@@ -360,7 +360,7 @@
       ],
       "R3": [
         {
-          "pinId": "8c4e464254997b14-e3",
+          "pinId": "e86b2766ff8f6c66-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 840,
@@ -376,7 +376,7 @@
           }
         },
         {
-          "pinId": "8c4e464254997b14-e7",
+          "pinId": "e86b2766ff8f6c66-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 800,
@@ -394,7 +394,7 @@
       ],
       "D1": [
         {
-          "pinId": "b0d09cb2b467fad7-e5",
+          "pinId": "c8f20e7214421f7a-e5",
           "pinNumber": "2",
           "pinName": "-",
           "x": 970,
@@ -410,7 +410,7 @@
           }
         },
         {
-          "pinId": "b0d09cb2b467fad7-e11",
+          "pinId": "c8f20e7214421f7a-e11",
           "pinNumber": "1",
           "pinName": "+",
           "x": 930,
@@ -430,91 +430,91 @@
     "wires": [],
     "flags": [
       {
-        "primitiveId": "dcd85a77f3b6c4c4"
+        "primitiveId": "d69d4e9b2251fbc9"
       },
       {
-        "primitiveId": "08ea7a2817a20b77"
+        "primitiveId": "3346fc496ae40d5e"
       }
     ],
     "labels": [
       {
-        "primitiveId": "ec94506ef3fad23e",
+        "primitiveId": "264e5ebf94198aa7",
         "net": "VCC"
       },
       {
-        "primitiveId": "783dc82df14dd399",
+        "primitiveId": "36974b5c44082d22",
         "net": "VCC"
       },
       {
-        "primitiveId": "4396434133950a3a",
+        "primitiveId": "40b13885413dcb8b",
         "net": "VCC"
       },
       {
-        "primitiveId": "7ea95601790dbd9e",
+        "primitiveId": "c7facd7aba0f1c42",
         "net": "GND"
       },
       {
-        "primitiveId": "5adc61b3a29ddf0d",
+        "primitiveId": "0ab7781449898fbb",
         "net": "GND"
       },
       {
-        "primitiveId": "8918ead2cbe19556",
+        "primitiveId": "c076c4d799989f02",
         "net": "GND"
       },
       {
-        "primitiveId": "de7cf77b93703209",
+        "primitiveId": "06915d01ee95214c",
         "net": "GND"
       },
       {
-        "primitiveId": "bb52e961dee7d8d3",
+        "primitiveId": "f98989c2663078de",
         "net": "DISCH"
       },
       {
-        "primitiveId": "516d6dd68caf8e89",
+        "primitiveId": "b6a131624964a65c",
         "net": "DISCH"
       },
       {
-        "primitiveId": "052649d71709f112",
+        "primitiveId": "c0c865cd7bc221e0",
         "net": "DISCH"
       },
       {
-        "primitiveId": "11f68f69c44ff80e",
+        "primitiveId": "13c4bb841f1aa2dd",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "7ca8258846ea8679",
+        "primitiveId": "0a8a18e36e3b2ae7",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "fc960d4383656fc2",
+        "primitiveId": "b8066241272c33c1",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "c39fac1b6bb2d17f",
+        "primitiveId": "36a90a62409167bd",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "8d363bb784e00007",
+        "primitiveId": "84138b5b3c756b70",
         "net": "CONT"
       },
       {
-        "primitiveId": "7c6d026b45691be1",
+        "primitiveId": "ab04245b04f51db6",
         "net": "CONT"
       },
       {
-        "primitiveId": "ef08a97121ebd40b",
+        "primitiveId": "28754605436a2741",
         "net": "OUT"
       },
       {
-        "primitiveId": "54adc566e326ab72",
+        "primitiveId": "0e59ac143ac522bf",
         "net": "OUT"
       },
       {
-        "primitiveId": "a53f61ada7436b70",
+        "primitiveId": "b6d9d9f3ce8c8f3c",
         "net": "LED_A"
       },
       {
-        "primitiveId": "79524cb85c534178",
+        "primitiveId": "a6afaf06211eb56e",
         "net": "LED_A"
       }
     ],
@@ -539,8 +539,8 @@
       "consistent": {
         "ok": true,
         "timeout": false,
-        "startTime": 1796736573981,
-        "endTime": 1796736573996
+        "startTime": 1796737778539,
+        "endTime": 1796737778559
       }
     },
     "drc": {
@@ -550,12 +550,12 @@
       "violations": []
     },
     "pcb_create": {
-      "pcbUuid": "6e0e4679ea33e4a2",
+      "pcbUuid": "67b45a513784c863",
       "boardName": "Board1_1",
-      "tabId": "6e0e4679ea33e4a2@0e32e98ca134c4a264fa03d8ef1100f4cc992cb3249770482e6c4e7d3a778495",
+      "tabId": "67b45a513784c863@f20f629a9f003c8ea132d4c8fdb02d1d16b983f10015f64107380256d835d7d4",
       "docReady": true,
       "imported": true,
-      "outline": "a5be9202cd25cb7d",
+      "outline": "7bc81f9dba26398c",
       "saved": true
     },
     "pcb_auto": {
@@ -623,6 +623,10 @@
           "width": 656,
           "height": 461
         },
+        "drc_passes": 0,
+        "drc_spacing_before": 0,
+        "drc_spacing_after": 0,
+        "drc_unresolved": [],
         "oversize": [],
         "remaining_overlaps": 0,
         "outside_board": 0,
@@ -938,9 +942,9 @@
       "route": {
         "engine": "ultra-fast",
         "optimization": 2,
-        "jobId": "fe-auto-mxeqklbl-a8ij5b",
+        "jobId": "fe-auto-mxerahpu-z5bo6v",
         "status": {
-          "jobId": "fe-auto-mxeqklbl-a8ij5b",
+          "jobId": "fe-auto-mxerahpu-z5bo6v",
           "state": "completed",
           "progress": 100,
           "partial": false
@@ -955,14 +959,14 @@
             "布线计算 20%",
             "   0.0 grid 819 x 616 pitch 1.9685 routing layers 1,2 nets 7 pairs 0 width tiers 10",
             "   0.0 auto-cal: mm->mil clr 5.9843/5.9843 neck 10 via 24.0158/12.0078 minPadGap 27.4 ",
-            "   0.1 sealed precheck: none (3ms)",
+            "   0.0 sealed precheck: none (3ms)",
             "   0.1 thermal pad vias 0 reserved pin escapes 8",
             "   0.1 decoupling: bound 0 failed ",
             "   0.1 local nets 1 failed ",
             "   0.1 pairs done, edges 0 failed 0 pair states 0",
-            "   0.1 net round 0 open -",
-            "   0.1 segs 91 vias 5 len 3545 violations 0 open - planeOpen - expanded 156179 -> routes.json",
-            "布线算法已在 Worker 内完成，耗时 159ms",
+            "   0.2 net round 0 open -",
+            "   0.2 segs 91 vias 5 len 3545 violations 0 open - planeOpen - expanded 156179 -> routes.json",
+            "布线算法已在 Worker 内完成，耗时 171ms",
             "布线完成，共 9 条过程日志",
             "几何清洗 88%",
             "几何清洗：折叠极短段 0，合并共线段 16",
@@ -981,8 +985,8 @@
         }
       },
       "docReady": true,
-      "tabId": "6e0e4679ea33e4a2@0e32e98ca134c4a264fa03d8ef1100f4cc992cb3249770482e6c4e7d3a778495",
-      "jobId": "fe-auto-mxeqklbl-a8ij5b",
+      "tabId": "67b45a513784c863@f20f629a9f003c8ea132d4c8fdb02d1d16b983f10015f64107380256d835d7d4",
+      "jobId": "fe-auto-mxerahpu-z5bo6v",
       "drcAfterRoute": true,
       "saved": true
     },
@@ -998,7 +1002,7 @@
         "totalCount": 0,
         "failedItems": 0,
         "violations": [],
-        "checkedAt": 1796736588953
+        "checkedAt": 1796737797775
       },
       "dfmAvailability": {
         "available": false,
@@ -1364,5 +1368,5 @@
     }
   ],
   "ok": true,
-  "duration_s": 36.61
+  "duration_s": 41.36
 }

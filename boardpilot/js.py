@@ -536,6 +536,119 @@ async function autocorrectPlacement() {
   }
   const spanAfter = span(items);
 
+  // 4. DRC-guided spacing: pad-centroid boxes cannot see copper size or slot
+  // regions, so let the checker name the actual offenders and nudge them apart.
+  const padOwners = new Map();
+  for (const item of items) {
+    // A slot or hole often reports the owning footprint itself, so map both the
+    // component id and every pad id back to the same item.
+    padOwners.set(item.id, item);
+    try {
+      const pads = await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(item.id);
+      for (const pad of pads || []) {
+        const pid = pad.getState_PrimitiveId ? pad.getState_PrimitiveId() : null;
+        if (pid) padOwners.set(pid, item);
+      }
+    } catch (e) { /* no pad list for this footprint */ }
+  }
+
+  let drcPasses = 0;
+  let drcStart = null;
+  let drcEnd = null;
+  const maxDrcPasses = Math.min(5, a.drcRepairPasses || 3);
+
+  async function pushAway(a, b, amount) {
+    const ax = (a.bbox.minX + a.bbox.maxX) / 2;
+    const ay = (a.bbox.minY + a.bbox.maxY) / 2;
+    const bx = (b.bbox.minX + b.bbox.maxX) / 2;
+    const by = (b.bbox.minY + b.bbox.maxY) / 2;
+    const horizontal = Math.abs(ax - bx) >= Math.abs(ay - by);
+    const dxa = horizontal ? (ax >= bx ? amount : -amount) : 0;
+    const dya = horizontal ? 0 : (ay >= by ? amount : -amount);
+    const dxb = -dxa;
+    const dyb = -dya;
+    let acted = false;
+    if (boxFits(a, dxa, dya)) { await shift(a, dxa, dya); acted = true; }
+    if (boxFits(b, dxb, dyb)) { await shift(b, dxb, dyb); acted = true; }
+    return acted;
+  }
+
+  for (let pass = 0; pass < maxDrcPasses; pass++) {
+    let report = null;
+    try {
+      report = await eda.pcb_Drc.checkDetailed({ includeGroups: false });
+    } catch (e) { break; }
+    const violations = (report && report.violations) || [];
+    const spacing = violations.filter((v) => v.errorType === 'Safe Spacing');
+    if (pass === 0) drcStart = spacing.length;
+    drcEnd = spacing.length;
+    if (!spacing.length) break;
+
+    let acted = 0;
+    for (const v of spacing) {
+      const aItem = padOwners.get(v.obj1);
+      const bItem = padOwners.get(v.obj2);
+      const pos = v.position || { x: 0, y: 0 };
+
+      if (v.obj1Type === 'Board Outline' && bItem && !bItem.oversize) {
+        // Position sits on the edge that is too close; move along the normal.
+        let dx = 0;
+        let dy = 0;
+        if (pos.y <= edge + 2) dy = 80;
+        else if (pos.y >= boardH - edge - 2) dy = -80;
+        if (pos.x <= edge + 2) dx = 80;
+        else if (pos.x >= boardW - edge - 2) dx = -80;
+        if ((dx || dy) && boxFits(bItem, dx, dy)) {
+          await shift(bItem, dx, dy);
+          acted += 1;
+        }
+        continue;
+      }
+      if (aItem && bItem && aItem !== bItem) {
+        if (await pushAway(aItem, bItem, 50)) acted += 1;
+        continue;
+      }
+      // Both objects belong to the same footprint (pad vs its own hole/slot):
+      // moving the part cannot separate them, so do not burn passes on it.
+      if (aItem && bItem) continue;
+      // A single owned pad against an unowned primitive (slot, hole, track).
+      const owner = aItem || bItem;
+      if (owner && !owner.oversize) {
+        const cx = (owner.bbox.minX + owner.bbox.maxX) / 2;
+        const cy = (owner.bbox.minY + owner.bbox.maxY) / 2;
+        const horizontal = Math.abs(cx - pos.x) >= Math.abs(cy - pos.y);
+        const dx = horizontal ? (cx >= pos.x ? 60 : -60) : 0;
+        const dy = horizontal ? 0 : (cy >= pos.y ? 60 : -60);
+        if (boxFits(owner, dx, dy)) {
+          await shift(owner, dx, dy);
+          acted += 1;
+        }
+      }
+    }
+    if (!acted) break;
+    drcPasses += 1;
+  }
+
+  // Final spacing count after the last nudge, so the report matches reality.
+  let drcUnresolved = [];
+  if (drcStart !== null) {
+    try {
+      const finalReport = await eda.pcb_Drc.checkDetailed({ includeGroups: false });
+      const spacing = ((finalReport && finalReport.violations) || [])
+        .filter((v) => v.errorType === 'Safe Spacing');
+      drcEnd = spacing.length;
+      drcUnresolved = spacing.slice(0, 8).map((v) => {
+        const ownerA = padOwners.get(v.obj1);
+        const ownerB = padOwners.get(v.obj2);
+        return {
+          a: v.obj1Type,
+          b: v.obj2Type,
+          same_footprint: !!(ownerA && ownerB && ownerA === ownerB)
+        };
+      });
+    } catch (e) { /* keep the previous count */ }
+  }
+
   // Trust the silicon, not the bookkeeping: re-read pad positions after the
   // final nudge so the reported geometry is what DRC will actually see.
   const verified = await liveBoxes(await eda.pcb_PrimitiveComponent.getAll());
@@ -573,6 +686,10 @@ async function autocorrectPlacement() {
     compact_moves: compactMoves,
     span_before: spanBefore,
     span_after: spanAfter,
+    drc_passes: drcPasses,
+    drc_spacing_before: drcStart,
+    drc_spacing_after: drcEnd,
+    drc_unresolved: drcUnresolved,
     oversize,
     remaining_overlaps: unresolvedVerified,
     outside_board: outsideVerified,

@@ -74,6 +74,7 @@ class DesignSpec:
     autocorrect_compact: bool = True
     compact_step: float = 40
     compact_rounds: int = 3
+    drc_repair_passes: int = 3
     no_connect: list[str] = field(default_factory=list)
 
     @classmethod
@@ -104,6 +105,7 @@ class DesignSpec:
             autocorrect_compact=bool(data.get("autocorrect_compact", True)),
             compact_step=float(data.get("compact_step", 40)),
             compact_rounds=int(data.get("compact_rounds", 3)),
+            drc_repair_passes=int(data.get("drc_repair_passes", 3)),
             no_connect=list(data.get("no_connect", [])),
         )
 
@@ -460,6 +462,7 @@ class Pipeline:
                                 "autocorrectCompact": spec.autocorrect_compact,
                                 "compactStep": spec.compact_step,
                                 "compactRounds": spec.compact_rounds,
+                                "drcRepairPasses": spec.drc_repair_passes,
                                 "nets": [{"name": net.name, "pins": list(net.pins)} for net in spec.nets],
                                 "layoutBudgetMs": min(180, per_attempt) * 1000,
                                 "routeBudgetMs": per_attempt * 1000,
@@ -706,4 +709,6 @@ class Pipeline:
                 expected = {alias.get(pin, pin) for pin in net.pins}
                 checks[f"net_membership:{net.name}"] = expected == parsed.get(net.name, set())
         return checks
+
+
 
