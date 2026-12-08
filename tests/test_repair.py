@@ -86,6 +86,30 @@ class RepairPlanTests(unittest.TestCase):
         self.assertEqual(manifest["revision"]["status"], "blocked")
         self.assertTrue(any("U1" in violation for violation in manifest["revision"]["violations"]))
 
+    def test_repair_plan_treats_layout_policy_as_board_wide_change(self) -> None:
+        demo = ROOT / "demo" / "repair"
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            manifest = build_repair_plan(
+                ROOT / "evidence" / "repair" / "round1",
+                demo / "round1_spec.json",
+                demo / "candidate_spec.json",
+                demo / "constraints.lock.json",
+                request="漏布局直接布线，候选 spec 切换货架布局。",
+                out=out,
+                second_round=ROOT / "evidence" / "repair" / "round2",
+            )
+
+            revision = manifest["revision"]
+            self.assertEqual(revision["status"], "needs-revalidation")
+            self.assertEqual(revision["layout"]["placement"], {"before": "none", "after": "shelf"})
+            # Moving every footprint rechecks the whole board, not one part.
+            self.assertEqual(len(revision["impacted_parts"]), 7)
+            self.assertIn("DRC", revision["recheck"])
+            self.assertIn("DFM", revision["recheck"])
+            self.assertTrue(manifest["second_round"]["evidence_dir"].endswith("evidence/repair/round2"))
+
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -59,14 +59,26 @@ def _add_violation(
     severity = str(violation.get("type") or violation.get("severity") or fallback_severity)
     if severity not in {"error", "warning", "info"}:
         severity = fallback_severity
-    rule = str(violation.get("rule") or violation.get("code") or violation.get("type") or "")
+    error_type = str(violation.get("errorType") or violation.get("error_type") or "")
+    rule = str(
+        violation.get("rule")
+        or violation.get("code")
+        or error_type
+        or violation.get("type")
+        or ""
+    )
     message = str(
         violation.get("message")
         or violation.get("description")
         or violation.get("title")
-        or rule
-        or f"{source} issue"
+        or ""
     )
+    if not message:
+        # EDA DRC payloads use errorType ("No Connection" / "Safe Spacing") plus
+        # obj1Type ("SMD Pad" / "Track"); without this the feedback degrades to
+        # a useless "pcb-drc issue".
+        subject = violation.get("obj1Type") or violation.get("obj1_type") or ""
+        message = " ".join(part for part in (error_type, subject) if part) or rule or f"{source} issue"
 
     designators: list[str] = list(
         violation.get("designators") or violation.get("affectedDesignators") or []
@@ -172,7 +184,7 @@ def collect_diagnostics(result: dict[str, Any]) -> list[dict[str, Any]]:
     steps = result.get("steps") or {}
     issues = _schematic_diagnostics(steps) + _pcb_diagnostics(steps) + _manufacturing_diagnostics(result)
 
-    deduped: dict[tuple[str, str, str, tuple[str, ...], tuple[str, ...]], dict[str, Any]] = {}
+    deduped: dict[tuple[str, str, str, str, tuple[str, ...], tuple[str, ...]], dict[str, Any]] = {}
     for issue in issues:
         key = (
             issue["source"],
@@ -182,7 +194,10 @@ def collect_diagnostics(result: dict[str, Any]) -> list[dict[str, Any]]:
             tuple(issue["designators"]),
             tuple(issue["nets"]),
         )
-        deduped.setdefault(key, issue)
+        if key in deduped:
+            deduped[key]["count"] = int(deduped[key].get("count", 1)) + 1
+        else:
+            deduped[key] = dict(issue, count=1)
 
     severity_rank = {"error": 0, "warning": 1, "info": 2}
     return sorted(
@@ -210,7 +225,11 @@ def _render_prompt(feedback: dict[str, Any]) -> str:
     for issue in feedback["diagnostics"]:
         affected = ", ".join(issue["designators"] or issue["nets"] or [])
         suffix = f"；涉及 {affected}" if affected else ""
-        lines.append(f"- [{issue['severity']}] {issue['source']}/{issue['rule']}: {issue['message']}{suffix}")
+        count = int(issue.get("count", 1) or 1)
+        times = f"（{count} 处）" if count > 1 else ""
+        lines.append(
+            f"- [{issue['severity']}] {issue['source']}/{issue['rule']}: {issue['message']}{times}{suffix}"
+        )
     lines.extend(
         [
             "",

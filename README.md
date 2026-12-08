@@ -10,7 +10,7 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 
 **项目定位**：BoardPilot 聚焦约束锁定、增量 ECO 和闭环复验，重点演示改版后如何保留设计意图、分析影响面并留下可复验证据；当前案例覆盖低频小型电路、嘉立创 EDA 工程生成和制造文件导出。
 
-当前仓库已完成 **v0.11**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 第二轮复验计划、单命令离线复验，以及作业模型布线 + 布线后 DRC 闸门；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
+当前仓库已完成 **v0.12**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验，以及作业模型布线 + 布线后 DRC 闸门；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -120,7 +120,8 @@ powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
 | 离线复验 | 不打开 EDA 客户端即可复跑 spec 校验、案例 review、合规检查、单元测试、BoardBench 和报告 | ✅ | `python scripts/offline_check.py` |
 | 布线作业与 DRC 闸门 | 极速引擎布线失败时自动清线重试，两次状态和日志都留痕 | ✅ | `steps.pcb_auto` |
 | 问题回灌 | DRC/DFM 问题结构化、影响器件/网络、锁定项保留要求和规划器修复提示 | ✅ | `boardpilot feedback`、`evidence/<case>/feedback.json` |
-| 修复复验计划 | 关联原始诊断与候选修复 spec，预检候选 spec 并检查约束影响面，要求第二轮独立证据复验 | ✅ | `boardpilot repair`、`evidence/eco/repair-plan.json` |
+| 修复复验计划 | 关联原始诊断与候选修复 spec，预检候选 spec 并检查约束影响面，要求第二轮独立证据复验 | ✅ | `boardpilot repair`、`evidence/repair/repair-plan.json` |
+| 修复闭环实跑 | 第 1 轮真实失败（PNP 超板框 + 20 处 No Connection）→ 计划拒绝冒充修复 → 第 2 轮真实 EDA 复验 38/38、记分卡 100 | ✅ | `evidence/repair/cycle.json`、`scripts/run_repair_cycle.py` |
 | 多模型矩阵 | 至少 1 家真实厂商可复现运行记录 | ✅ GLM-4-Flash（3/3） | `evidence/matrix/glm/` |
 
 ### 适用边界
@@ -202,6 +203,27 @@ python -m boardpilot repair `
   --out evidence/eco
 ```
 
+真实跑通过的一轮闭环在 `evidence/repair/`：`demo/repair/round1_spec.json` 故意不做布局直接布线，记录真实的 PNP 超板框与 20 处 No Connection；候选 spec 只切换为确定性货架布局，计划标记 `needs-revalidation`，第二轮在独立证据目录重跑并 38/38 通过。复跑入口：
+
+```powershell
+python scripts/run_repair_cycle.py
+python scripts/check_repair_cycle.py   # 离线审计已提交证据
+```
+
+```powershell
+# 也可手工逐步执行（与脚本相同的命令）
+python -m boardpilot run demo/repair/round1_spec.json --evidence evidence/repair/round1
+python -m boardpilot feedback evidence/repair/round1 --lock demo/repair/constraints.lock.json
+python -m boardpilot repair --evidence evidence/repair/round1 `
+  --base demo/repair/round1_spec.json --new demo/repair/candidate_spec.json `
+  --lock demo/repair/constraints.lock.json --out evidence/repair `
+  --second-round evidence/repair/round2
+python -m boardpilot run demo/repair/candidate_spec.json --evidence evidence/repair/round2
+python -m boardpilot verify evidence/repair/round2
+python -m boardpilot review evidence/repair/round2 --matrix evidence/matrix `
+  --out evidence/repair/round2/review.json
+```
+
 ## BoardBench
 
 内部可复现基准：校核通过率、网表逐引脚一致性、原理图/PCB DRC、制造产物完整性。当前四个案例平均分 **1.00**。
@@ -250,6 +272,8 @@ boardpilot/
 - [x] v0.8 离线 spec 预检、失败运行证据、spec SHA-256 复核、`.eprj3`/Gerber/PnP/feedback 完整性检查
 - [x] v0.9 DRC/DFM feedback 回灌与 repair 第二轮独立复验计划
 - [x] v0.10 单命令离线复验入口，CI 与本地使用同一套检查流程
+- [x] v0.11 作业模型布线 + 布线后 DRC 闸门；shelf 布局与官方 CLI 指引对齐
+- [x] v0.12 修复闭环真实跑通：失败证据 → 计划 → 第二轮 EDA 复验 → 离线审计
 - [ ] v1.0 打样验证与上电视频
 
 ## 参赛材料

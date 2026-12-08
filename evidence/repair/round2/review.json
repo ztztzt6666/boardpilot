@@ -1,0 +1,252 @@
+{
+  "summary": {
+    "pass": 34,
+    "warn": 1,
+    "fail": 0,
+    "score": 100.0,
+    "readiness": "pass",
+    "failed": []
+  },
+  "categories": [
+    {
+      "id": "run",
+      "title": "运行记录",
+      "items": [
+        {
+          "status": "pass",
+          "title": "案例名称",
+          "detail": "repair_round2_shelf",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "EDA CLI",
+          "detail": "lceda-pro.EXE",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "spec 路径",
+          "detail": "demo/repair/candidate_spec.json",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "运行时长",
+          "detail": "35.04 秒",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "title": "程序化校核",
+      "items": [
+        {
+          "status": "pass",
+          "title": "网表已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "BOM 已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "原理图截图已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": ".eprj3 工程归档已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "原理图 DRC 无错误",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "PCB 已创建",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "原理图已导入 PCB",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "PCB 板框已生成",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "PCB DRC 无错误",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "Gerber 已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "Pick&Place 文件已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "PCB PDF 已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "warn",
+          "title": "DFM 记录",
+          "detail": "PCB 案例未记录 DFM 可用性；复核时应确认官方 DFM 检查结果。",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "器件摆放",
+          "detail": "确定性货架摆放 7 个器件",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "自动布线作业",
+          "detail": "ultra-fast 引擎完成",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "布线后 DRC 闸门",
+          "detail": "首轮布线后 DRC 通过",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "artifacts",
+      "title": "导出证据",
+      "items": [
+        {
+          "status": "pass",
+          "title": "网表文件",
+          "detail": "",
+          "evidence": "repair_round2_shelf.net"
+        },
+        {
+          "status": "pass",
+          "title": "BOM 文件",
+          "detail": "",
+          "evidence": "repair_round2_shelf_bom.csv"
+        },
+        {
+          "status": "pass",
+          "title": "原理图截图",
+          "detail": "",
+          "evidence": "repair_round2_shelf_schematic.png"
+        },
+        {
+          "status": "pass",
+          "title": ".eprj3 工程归档",
+          "detail": "",
+          "evidence": "repair_round2_shelf_eprj3.zip"
+        },
+        {
+          "status": "pass",
+          "title": "Gerber 制造文件",
+          "detail": "",
+          "evidence": "repair_round2_shelf_gerber.zip"
+        },
+        {
+          "status": "pass",
+          "title": "Pick&Place 坐标文件",
+          "detail": "",
+          "evidence": "repair_round2_shelf_pnp.csv"
+        },
+        {
+          "status": "pass",
+          "title": "PCB PDF",
+          "detail": "",
+          "evidence": "repair_round2_shelf_pcb.pdf"
+        }
+      ]
+    },
+    {
+      "id": "integrity",
+      "title": "证据完整性",
+      "items": [
+        {
+          "status": "pass",
+          "title": "spec 预检",
+          "detail": "离线 spec 一致性检查无错误",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "spec 哈希",
+          "detail": "证据记录与当前 spec 哈希一致",
+          "evidence": "demo/repair/candidate_spec.json"
+        },
+        {
+          "status": "pass",
+          "title": ".eprj3 归档完整性",
+          "detail": "归档包含 9 个工程文件",
+          "evidence": "repair_round2_shelf_eprj3.zip"
+        },
+        {
+          "status": "pass",
+          "title": "Gerber 层完整性",
+          "detail": "识别 14 个层文件",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "PnP 位号记录",
+          "detail": "识别 7 个贴装位号",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "PnP 坐标在板框内",
+          "detail": "所有贴装坐标位于板框允许范围内",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "规划器反馈记录",
+          "detail": "feedback.json 诊断、影响对象和计数一致",
+          "evidence": "feedback.json"
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "模型矩阵",
+      "items": [
+        {
+          "status": "pass",
+          "title": "已实测模型厂商",
+          "detail": "通过: glm",
+          "evidence": "evidence/matrix/matrix.json"
+        }
+      ]
+    }
+  ]
+}

@@ -102,6 +102,34 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertEqual(feedback["diagnostics"], [])
         self.assertIn("未记录未解决诊断", feedback["planner_prompt"])
 
+    def test_eda_drc_error_type_becomes_readable_rule_and_count(self) -> None:
+        result = {
+            "steps": {
+                "pcb_export": {
+                    "drc": {
+                        "state": "failed",
+                        "totalCount": 3,
+                        "violations": [
+                            {"errorType": "No Connection", "obj1Type": "SMD Pad"},
+                            {"errorType": "No Connection", "obj1Type": "SMD Pad"},
+                            {"errorType": "No Connection", "obj1Type": "TH Pad"},
+                        ],
+                    },
+                    "dfmAvailability": {"available": False, "reason": "NOT_PRIVATE"},
+                }
+            }
+        }
+        diagnostics = collect_diagnostics(result)
+        rules = {(item["rule"], item["message"], item["count"]) for item in diagnostics}
+        self.assertIn(("No Connection", "No Connection SMD Pad", 2), rules)
+        self.assertIn(("No Connection", "No Connection TH Pad", 1), rules)
+
+        feedback = build_planner_feedback(result)
+        self.assertEqual(feedback["status"], "blocked")
+        prompt = feedback["planner_prompt"]
+        self.assertIn("No Connection SMD Pad", prompt)
+        self.assertIn("2 处", prompt)
+
 
 if __name__ == "__main__":
     unittest.main()

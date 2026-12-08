@@ -113,6 +113,7 @@ python -m boardpilot repair `
 - `review` 离线复核运行记录、程序化校核、导出证据、`.eprj3` 归档完整性、Gerber/PnP 离线检查、feedback 一致性和模型矩阵记录；`--out` 可把 JSON 记分卡写入 `evidence/<case>/review.json`；未发现失败项时退出码为 0；
 - `feedback` 把 DRC/DFM/制造检查问题、影响器件网络、锁定项保留要求和规划器修复提示写入 `feedback.json`；错误未解决时退出码为 1；
 - `repair` 把原始诊断、候选修复 spec、候选 spec 预检结果、约束影响面和第二轮 `run/verify/feedback/review` 命令写入 `repair-plan.json`；候选方案必须在独立证据目录复验，不能覆盖原始案例证据。
+- 修复闭环的完整实跑与离线审计见 [repair-cycle.md](repair-cycle.md)；已提交证据在 `evidence/repair/`，`python scripts/check_repair_cycle.py` 可在无 EDA 的机器上复核两轮结果。
 
 ### 单元测试与报告
 

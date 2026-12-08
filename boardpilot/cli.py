@@ -201,6 +201,7 @@ def _repair(args: argparse.Namespace) -> int:
         Path(args.lock).resolve(),
         request=args.request,
         out=Path(args.out).resolve() if args.out else None,
+        second_round=Path(args.second_round).resolve() if args.second_round else None,
     )
     revision = manifest["revision"]
     if args.json:
@@ -308,6 +309,7 @@ def main(argv: list[str] | None = None) -> int:
     repair_parser.add_argument("--lock", required=True, help="constraints.lock.json")
     repair_parser.add_argument("--request", help="原始修复需求或 DRC/DFM 问题摘要")
     repair_parser.add_argument("--out", help="修复计划与第二轮证据目录，默认 evidence/<case>/repair")
+    repair_parser.add_argument("--second-round", help="第二轮证据目录（默认 <out>/second-round）")
     repair_parser.add_argument("--json", action="store_true", help="输出 JSON 修复复验计划")
 
     feedback_parser = sub.add_parser("feedback", help="把 DRC/DFM 问题整理成规划器修复提示")

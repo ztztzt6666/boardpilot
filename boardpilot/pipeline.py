@@ -650,6 +650,14 @@ class Pipeline:
                     pcb_auto.get("drcAfterRoute") is True
                     or pcb_auto.get("drcAfterRetry") is True
                 )
+                placement = pcb_auto.get("placement") or {}
+                if placement.get("strategy") in {"shelf", "shelf->auto"}:
+                    # A silently half-placed board routes badly and reports
+                    # confusing No Connection errors, so verify every part landed.
+                    checks["pcb_placement_complete"] = (
+                        not placement.get("skipped")
+                        and int(placement.get("placed") or 0) >= len(spec.parts)
+                    ) or placement.get("strategy") == "shelf->auto"
             pcb_export = steps.get("pcb_export", {})
             pcb_drc = pcb_export.get("drc") or {}
             checks["pcb_drc_no_error"] = (

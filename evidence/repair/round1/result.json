@@ -1,0 +1,1502 @@
+{
+  "case": "repair_round1_unplaced",
+  "cli": "lceda-pro.EXE",
+  "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
+  "session": "d42b7c8c-1c88-4641-a599-bf10808255a0",
+  "spec": "demo/repair/round1_spec.json",
+  "spec_sha256": "9304fbdbd59574d61be9bbb6474060e2d9f5fffa8ea2d65f06ac37ae6980c548",
+  "spec_check": [],
+  "steps": {
+    "bootstrap": {
+      "projectId": "2bc1eb7f8dbe641b9ee6418bef1445541d0f0c0f5769c66f52b784c79a1ebc0c",
+      "schematicUuid": "2af128445606e65f",
+      "schematicName": "Schematic1",
+      "pageName": "P1",
+      "tabId": "949b807d7d9f8dad@2bc1eb7f8dbe641b9ee6418bef1445541d0f0c0f5769c66f52b784c79a1ebc0c",
+      "docReady": true,
+      "projectDir": "[local LCEDA-Pro project directory]"
+    },
+    "resolve": {
+      "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "parts": {
+        "C15850": {
+          "name": "CL21A106KAYNNNE_C15850",
+          "uuid": "8c1f4a9e9d204b148b36ce719c891bd1",
+          "lcsc": "C15850",
+          "value": "10uF"
+        },
+        "C1711": {
+          "name": "CL21B104KBCNNNC",
+          "uuid": "aa6f916383374785be390c4ddc7bf610",
+          "lcsc": "C1711",
+          "value": "100nF"
+        },
+        "C17407": {
+          "name": "0805W8F1003T5E (SMT业务专用)",
+          "uuid": "cc23429f5a564cbea3eb53750a9d4ee2",
+          "lcsc": "C17407",
+          "value": "100kΩ"
+        },
+        "C17408": {
+          "name": "0805W8F1000T5E",
+          "uuid": "3140f4b435ed496db8557758bbe577c7",
+          "lcsc": "C17408",
+          "value": "100Ω"
+        },
+        "C25804": {
+          "name": "0603WAF1002T5E",
+          "uuid": "b948db94476e4027ac8953235755ec96",
+          "lcsc": "C25804",
+          "value": "10kΩ"
+        },
+        "C504549": {
+          "name": "NE555",
+          "uuid": "bb2944d37c55416a94f53e227fa1cdda",
+          "lcsc": "C504549"
+        },
+        "C9900015665": {
+          "name": "LED",
+          "uuid": "f3aa92d483f44cf084f787fd3d1d6d7c",
+          "lcsc": "C9900015665"
+        }
+      }
+    },
+    "added": {
+      "U1": {
+        "primitiveId": "2dbb06f097baf450",
+        "designator": "U1"
+      },
+      "R1": {
+        "primitiveId": "0f9120f421478ae9",
+        "designator": "R1"
+      },
+      "R2": {
+        "primitiveId": "c1bd1f055a2b2dc7",
+        "designator": "R2"
+      },
+      "C1": {
+        "primitiveId": "eb52de9ab4816cb0",
+        "designator": "C1"
+      },
+      "C2": {
+        "primitiveId": "3c839447a9ca89db",
+        "designator": "C2"
+      },
+      "R3": {
+        "primitiveId": "c5463e6d903df2e9",
+        "designator": "R3"
+      },
+      "D1": {
+        "primitiveId": "5200202d77ac4762",
+        "designator": "D1"
+      }
+    },
+    "pins": {
+      "U1": [
+        {
+          "pinId": "2dbb06f097baf450-e3",
+          "pinNumber": "8",
+          "pinName": "VCC",
+          "x": 650,
+          "y": 350,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "2dbb06f097baf450-e7",
+          "pinNumber": "7",
+          "pinName": "DISCH",
+          "x": 650,
+          "y": 340,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "2dbb06f097baf450-e11",
+          "pinNumber": "6",
+          "pinName": "THRES",
+          "x": 650,
+          "y": 330,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "2dbb06f097baf450-e15",
+          "pinNumber": "5",
+          "pinName": "CONT",
+          "x": 650,
+          "y": 320,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "2dbb06f097baf450-e19",
+          "pinNumber": "4",
+          "pinName": "RESET",
+          "x": 540,
+          "y": 320,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "2dbb06f097baf450-e23",
+          "pinNumber": "3",
+          "pinName": "OUT",
+          "x": 540,
+          "y": 330,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "2dbb06f097baf450-e27",
+          "pinNumber": "2",
+          "pinName": "TRIG",
+          "x": 540,
+          "y": 340,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        },
+        {
+          "pinId": "2dbb06f097baf450-e31",
+          "pinNumber": "1",
+          "pinName": "GND",
+          "x": 540,
+          "y": 350,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 550,
+            "minY": 300,
+            "maxX": 640,
+            "maxY": 350
+          }
+        }
+      ],
+      "R1": [
+        {
+          "pinId": "0f9120f421478ae9-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 370,
+          "y": 180,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 340,
+            "minY": 176,
+            "maxX": 360,
+            "maxY": 184
+          }
+        },
+        {
+          "pinId": "0f9120f421478ae9-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 330,
+          "y": 180,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 340,
+            "minY": 176,
+            "maxX": 360,
+            "maxY": 184
+          }
+        }
+      ],
+      "R2": [
+        {
+          "pinId": "c1bd1f055a2b2dc7-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 370,
+          "y": 280,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 340,
+            "minY": 276,
+            "maxX": 360,
+            "maxY": 284
+          }
+        },
+        {
+          "pinId": "c1bd1f055a2b2dc7-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 330,
+          "y": 280,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 340,
+            "minY": 276,
+            "maxX": 360,
+            "maxY": 284
+          }
+        }
+      ],
+      "C1": [
+        {
+          "pinId": "eb52de9ab4816cb0-e4",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 370,
+          "y": 400,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 339.5,
+            "minY": 391.5,
+            "maxX": 360.5,
+            "maxY": 408.5
+          }
+        },
+        {
+          "pinId": "eb52de9ab4816cb0-e10",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 330,
+          "y": 400,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 339.5,
+            "minY": 391.5,
+            "maxX": 360.5,
+            "maxY": 408.5
+          }
+        }
+      ],
+      "C2": [
+        {
+          "pinId": "3c839447a9ca89db-e4",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 740,
+          "y": 450,
+          "side": "right",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 709.5,
+            "minY": 441.5,
+            "maxX": 730.5,
+            "maxY": 458.5
+          }
+        },
+        {
+          "pinId": "3c839447a9ca89db-e10",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 700,
+          "y": 450,
+          "side": "left",
+          "length": 10,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 709.5,
+            "minY": 441.5,
+            "maxX": 730.5,
+            "maxY": 458.5
+          }
+        }
+      ],
+      "R3": [
+        {
+          "pinId": "c5463e6d903df2e9-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 840,
+          "y": 250,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 810,
+            "minY": 246,
+            "maxX": 830,
+            "maxY": 254
+          }
+        },
+        {
+          "pinId": "c5463e6d903df2e9-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 800,
+          "y": 250,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 810,
+            "minY": 246,
+            "maxX": 830,
+            "maxY": 254
+          }
+        }
+      ],
+      "D1": [
+        {
+          "pinId": "5200202d77ac4762-e5",
+          "pinNumber": "2",
+          "pinName": "-",
+          "x": 970,
+          "y": 250,
+          "side": "right",
+          "length": 15,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 944.5,
+            "minY": 231.5,
+            "maxX": 958.5,
+            "maxY": 258.5
+          }
+        },
+        {
+          "pinId": "5200202d77ac4762-e11",
+          "pinNumber": "1",
+          "pinName": "+",
+          "x": 930,
+          "y": 250,
+          "side": "left",
+          "length": 15,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 944.5,
+            "minY": 231.5,
+            "maxX": 958.5,
+            "maxY": 258.5
+          }
+        }
+      ]
+    },
+    "wires": [],
+    "flags": [
+      {
+        "primitiveId": "07cba9087774eed0"
+      },
+      {
+        "primitiveId": "12320c934b73fc70"
+      }
+    ],
+    "labels": [
+      {
+        "primitiveId": "161cd50cbba56294",
+        "net": "VCC"
+      },
+      {
+        "primitiveId": "402464cb3c6a3bd0",
+        "net": "VCC"
+      },
+      {
+        "primitiveId": "a62cfaff8c72f7d3",
+        "net": "VCC"
+      },
+      {
+        "primitiveId": "4bacd93a234b9f7b",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "c7328dfbbcfc5c89",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "317da2c1355abf63",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "82ede4ecf178fc82",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "834def05eca55438",
+        "net": "DISCH"
+      },
+      {
+        "primitiveId": "12fbbb076dad79d0",
+        "net": "DISCH"
+      },
+      {
+        "primitiveId": "86511aa32bc89cd7",
+        "net": "DISCH"
+      },
+      {
+        "primitiveId": "111e548cdd44b8b2",
+        "net": "THR_TRIG"
+      },
+      {
+        "primitiveId": "6927f68d0905529b",
+        "net": "THR_TRIG"
+      },
+      {
+        "primitiveId": "66b19a4694c09869",
+        "net": "THR_TRIG"
+      },
+      {
+        "primitiveId": "4910eb877944bb64",
+        "net": "THR_TRIG"
+      },
+      {
+        "primitiveId": "a594d12a92fcb768",
+        "net": "CONT"
+      },
+      {
+        "primitiveId": "842a2d8fd35a8637",
+        "net": "CONT"
+      },
+      {
+        "primitiveId": "1745c2897765d3c5",
+        "net": "OUT"
+      },
+      {
+        "primitiveId": "db563a7bdeee3933",
+        "net": "OUT"
+      },
+      {
+        "primitiveId": "a08790cba40da6a0",
+        "net": "LED_A"
+      },
+      {
+        "primitiveId": "75c53a052b1bcfd2",
+        "net": "LED_A"
+      }
+    ],
+    "export": {
+      "exports": {
+        "netlist": true,
+        "bom": true,
+        "png": true,
+        "names": {
+          "netlist": "repair_round1_unplaced.net",
+          "bom": "repair_round1_unplaced_BOM.csv",
+          "png": "repair_round1_unplaced_SCH.png"
+        }
+      },
+      "persist": {
+        "ok": true,
+        "value": {
+          "waitedMs": 0,
+          "pendingDocs": []
+        }
+      },
+      "consistent": {
+        "ok": true,
+        "timeout": false,
+        "startTime": 1796731883545,
+        "endTime": 1796731883572
+      }
+    },
+    "drc": {
+      "passed": true,
+      "count": 0,
+      "errorCount": 0,
+      "violations": []
+    },
+    "pcb_create": {
+      "pcbUuid": "c944f50afd433fd2",
+      "boardName": "Board1_1",
+      "tabId": "c944f50afd433fd2@2bc1eb7f8dbe641b9ee6418bef1445541d0f0c0f5769c66f52b784c79a1ebc0c",
+      "docReady": true,
+      "imported": true,
+      "outline": "f0d367c37fbc5be2",
+      "saved": true
+    },
+    "pcb_auto": {
+      "placement": null,
+      "layout": null,
+      "route": {
+        "engine": "ultra-fast",
+        "optimization": 2,
+        "jobId": "fe-auto-mxens1lv-qgenw0",
+        "status": {
+          "jobId": "fe-auto-mxens1lv-qgenw0",
+          "state": "completed",
+          "progress": 100,
+          "partial": false
+        },
+        "log": {
+          "total": 25,
+          "truncated": false,
+          "tail": [
+            "读取板模型 2%",
+            "板模型就绪：2 层、20 焊盘、7 网络",
+            "布线计算 10%",
+            "布线计算 20%",
+            "   0.0 grid 615 x 463 pitch 1.9685 routing layers 1,2 nets 7 pairs 0 width tiers 10",
+            "   0.0 auto-cal: mm->mil clr 5.9843/5.9843 neck 10 via 24.0158/12.0078 minPadGap 27.4 edgeExemptPads 20",
+            "   0.0 sealed precheck: .1(CONT) .5(CONT) .2(DISCH) .1(DISCH) .7(DISCH) .2(GND) .2(GND) .2(GND) .1(GND) .1(LED_A) .2(LED_A) .1(OUT) .3(OUT) .1(THR_TRIG) .2(THR_TRIG) .2(THR_TRIG) .6(THR_TRIG) .1(VCC) .4(VCC) .8(VCC) (1ms)",
+            "   0.0 thermal pad vias 0 reserved pin escapes 0",
+            "   0.0 decoupling: bound 0 failed ",
+            "   0.0 local nets 0 failed ",
+            "   0.0 pairs done, edges 0 failed 0 pair states 0",
+            "   0.0 net round 0 open -",
+            "   0.0 segs 0 vias 0 len 0 violations 0 open CONT(2) DISCH(3) GND(4) LED_A(2) OUT(2) THR_TRIG(4) VCC(3) planeOpen - sealed .1(CONT) .5(CONT) .2(DISCH) .1(DISCH) .7(DISCH) .2(GND) .2(GND) .2(GND) .1(GND) .1(LED_A) .2(LED_A) .1(OUT) .3(OUT) .1(THR_TRIG) .2(THR_TRIG) .2(THR_TRIG) .6(THR_TRIG) .1(VCC) .4(VCC) .8(VCC) expanded 0 -> routes.json",
+            "布线算法已在 Worker 内完成，耗时 98ms",
+            "布线完成，共 9 条过程日志",
+            "几何清洗 88%",
+            "几何清洗：折叠极短段 0，合并共线段 0",
+            "写回画布 92%",
+            "写回-delete 92%",
+            "写回-createVias 93%",
+            "写回-createLines 96%",
+            "写回-pour 99%",
+            "写回-done 100%",
+            "已写回：过孔 0、导线 0、新建铺铜 0、重建铺铜 0",
+            "极速引擎布线完成"
+          ]
+        }
+      },
+      "docReady": true,
+      "tabId": "c944f50afd433fd2@2bc1eb7f8dbe641b9ee6418bef1445541d0f0c0f5769c66f52b784c79a1ebc0c",
+      "jobId": "fe-auto-mxens1lv-qgenw0",
+      "drcAfterRoute": false,
+      "routeRetry": {
+        "engine": "completion-first",
+        "optimization": 1,
+        "jobId": "autoroute-1",
+        "status": {
+          "jobId": "autoroute-1",
+          "state": "completed",
+          "progress": 100
+        },
+        "log": {
+          "total": 401,
+          "truncated": true,
+          "tail": [
+            "[2026-12-08 20:11:35] [info]: End of route.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 20/30 finished, completed: true, time: 0.000500 s.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 21/30 started.",
+            "[2026-12-08 20:11:35] [info]: Starting auto-routing...",
+            "[2026-12-08 20:11:35] [info]: Auto fan-out running...",
+            "[2026-12-08 20:11:35] [info]: Fan-out running time: 0.000100 s.",
+            "[2026-12-08 20:11:35] [info]: End of fan-out.",
+            "[2026-12-08 20:11:35] [info]: PCB Score: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Routabitity: 12.500000%",
+            "[2026-12-08 20:11:35] [info]: Added vars: 0 vars",
+            "[2026-12-08 20:11:35] [info]: Added traces: 0 traces",
+            "[2026-12-08 20:11:35] [info]: Total length of all traces: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Running time: 0.000700 s.",
+            "[2026-12-08 20:11:35] [info]: End of route.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 21/30 finished, completed: true, time: 0.000700 s.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 22/30 started.",
+            "[2026-12-08 20:11:35] [info]: Starting auto-routing...",
+            "[2026-12-08 20:11:35] [info]: Auto fan-out running...",
+            "[2026-12-08 20:11:35] [info]: Fan-out running time: 0.000100 s.",
+            "[2026-12-08 20:11:35] [info]: End of fan-out.",
+            "[2026-12-08 20:11:35] [info]: PCB Score: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Routabitity: 12.500000%",
+            "[2026-12-08 20:11:35] [info]: Added vars: 0 vars",
+            "[2026-12-08 20:11:35] [info]: Added traces: 0 traces",
+            "[2026-12-08 20:11:35] [info]: Total length of all traces: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Running time: 0.000500 s.",
+            "[2026-12-08 20:11:35] [info]: End of route.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 22/30 finished, completed: true, time: 0.000500 s.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 23/30 started.",
+            "[2026-12-08 20:11:35] [info]: Starting auto-routing...",
+            "[2026-12-08 20:11:35] [info]: Auto fan-out running...",
+            "[2026-12-08 20:11:35] [info]: Fan-out running time: 0.000000 s.",
+            "[2026-12-08 20:11:35] [info]: End of fan-out.",
+            "[2026-12-08 20:11:35] [info]: PCB Score: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Routabitity: 12.500000%",
+            "[2026-12-08 20:11:35] [info]: Added vars: 0 vars",
+            "[2026-12-08 20:11:35] [info]: Added traces: 0 traces",
+            "[2026-12-08 20:11:35] [info]: Total length of all traces: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Running time: 0.000500 s.",
+            "[2026-12-08 20:11:35] [info]: End of route.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 23/30 finished, completed: true, time: 0.000500 s.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 24/30 started.",
+            "[2026-12-08 20:11:35] [info]: Starting auto-routing...",
+            "[2026-12-08 20:11:35] [info]: Auto fan-out running...",
+            "[2026-12-08 20:11:35] [info]: Fan-out running time: 0.000100 s.",
+            "[2026-12-08 20:11:35] [info]: End of fan-out.",
+            "[2026-12-08 20:11:35] [info]: PCB Score: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Routabitity: 12.500000%",
+            "[2026-12-08 20:11:35] [info]: Added vars: 0 vars",
+            "[2026-12-08 20:11:35] [info]: Added traces: 0 traces",
+            "[2026-12-08 20:11:35] [info]: Total length of all traces: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Running time: 0.000500 s.",
+            "[2026-12-08 20:11:35] [info]: End of route.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 24/30 finished, completed: true, time: 0.000500 s.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 25/30 started.",
+            "[2026-12-08 20:11:35] [info]: Starting auto-routing...",
+            "[2026-12-08 20:11:35] [info]: Auto fan-out running...",
+            "[2026-12-08 20:11:35] [info]: Fan-out running time: 0.000100 s.",
+            "[2026-12-08 20:11:35] [info]: End of fan-out.",
+            "[2026-12-08 20:11:35] [info]: PCB Score: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Routabitity: 12.500000%",
+            "[2026-12-08 20:11:35] [info]: Added vars: 0 vars",
+            "[2026-12-08 20:11:35] [info]: Added traces: 0 traces",
+            "[2026-12-08 20:11:35] [info]: Total length of all traces: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Running time: 0.000500 s.",
+            "[2026-12-08 20:11:35] [info]: End of route.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 25/30 finished, completed: true, time: 0.000500 s.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 26/30 started.",
+            "[2026-12-08 20:11:35] [info]: Starting auto-routing...",
+            "[2026-12-08 20:11:35] [info]: Auto fan-out running...",
+            "[2026-12-08 20:11:35] [info]: Fan-out running time: 0.000000 s.",
+            "[2026-12-08 20:11:35] [info]: End of fan-out.",
+            "[2026-12-08 20:11:35] [info]: PCB Score: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Routabitity: 12.500000%",
+            "[2026-12-08 20:11:35] [info]: Added vars: 0 vars",
+            "[2026-12-08 20:11:35] [info]: Added traces: 0 traces",
+            "[2026-12-08 20:11:35] [info]: Total length of all traces: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Running time: 0.000500 s.",
+            "[2026-12-08 20:11:35] [info]: End of route.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 26/30 finished, completed: true, time: 0.000500 s.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 27/30 started.",
+            "[2026-12-08 20:11:35] [info]: Starting auto-routing...",
+            "[2026-12-08 20:11:35] [info]: Auto fan-out running...",
+            "[2026-12-08 20:11:35] [info]: Fan-out running time: 0.000100 s.",
+            "[2026-12-08 20:11:35] [info]: End of fan-out.",
+            "[2026-12-08 20:11:35] [info]: PCB Score: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Routabitity: 12.500000%",
+            "[2026-12-08 20:11:35] [info]: Added vars: 0 vars",
+            "[2026-12-08 20:11:35] [info]: Added traces: 0 traces",
+            "[2026-12-08 20:11:35] [info]: Total length of all traces: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Running time: 0.000400 s.",
+            "[2026-12-08 20:11:35] [info]: End of route.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 27/30 finished, completed: true, time: 0.000400 s.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 28/30 started.",
+            "[2026-12-08 20:11:35] [info]: Starting auto-routing...",
+            "[2026-12-08 20:11:35] [info]: Auto fan-out running...",
+            "[2026-12-08 20:11:35] [info]: Fan-out running time: 0.000000 s.",
+            "[2026-12-08 20:11:35] [info]: End of fan-out.",
+            "[2026-12-08 20:11:35] [info]: PCB Score: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Routabitity: 12.500000%",
+            "[2026-12-08 20:11:35] [info]: Added vars: 0 vars",
+            "[2026-12-08 20:11:35] [info]: Added traces: 0 traces",
+            "[2026-12-08 20:11:35] [info]: Total length of all traces: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Running time: 0.000400 s.",
+            "[2026-12-08 20:11:35] [info]: End of route.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 28/30 finished, completed: true, time: 0.000400 s.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 29/30 started.",
+            "[2026-12-08 20:11:35] [info]: Starting auto-routing...",
+            "[2026-12-08 20:11:35] [info]: Auto fan-out running...",
+            "[2026-12-08 20:11:35] [info]: Fan-out running time: 0.000000 s.",
+            "[2026-12-08 20:11:35] [info]: End of fan-out.",
+            "[2026-12-08 20:11:35] [info]: PCB Score: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Routabitity: 12.500000%",
+            "[2026-12-08 20:11:35] [info]: Added vars: 0 vars",
+            "[2026-12-08 20:11:35] [info]: Added traces: 0 traces",
+            "[2026-12-08 20:11:35] [info]: Total length of all traces: 0.000000",
+            "[2026-12-08 20:11:35] [info]: Running time: 0.000300 s.",
+            "[2026-12-08 20:11:35] [info]: End of route.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 29/30 finished, completed: true, time: 0.000300 s.",
+            "[2026-12-08 20:11:35] [info]: Autoroute iteration 30/30 started."
+          ]
+        }
+      },
+      "drcAfterRetry": false,
+      "saved": true
+    },
+    "pcb_export": {
+      "exports": {
+        "gerber": true,
+        "pnp": true,
+        "pdf": true,
+        "step": true
+      },
+      "drc": {
+        "state": "failed",
+        "totalCount": 20,
+        "failedItems": 0,
+        "violations": [
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 119.677,
+              "y": -332.2604000000002
+            },
+            "obj1": "9f5f1d327c7ac2f8e15",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err40"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 198.44850000000022,
+              "y": -648.5294000000006
+            },
+            "obj1": "dbb9d9e5a9add685e25",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err41"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 515.2675000000007,
+              "y": -235.42540000000002
+            },
+            "obj1": "8ad0986971415545e15",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err42"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              12
+            ],
+            "position": {
+              "x": 925.7735000000002,
+              "y": -889.9204256855746
+            },
+            "obj1": "ae3f3bd72c59f356e13",
+            "obj1Type": "TH Pad",
+            "explanation": "Common",
+            "globalIndex": "err43"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 119.67700000000022,
+              "y": -747.3894000000009
+            },
+            "obj1": "d7733d963033fec3e10",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err44"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 248.44850000000022,
+              "y": -648.5294000000006
+            },
+            "obj1": "dbb9d9e5a9add685e26",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err45"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 298.4485000000002,
+              "y": -430.5894000000006
+            },
+            "obj1": "dbb9d9e5a9add685e31",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err46"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 40.93700000000002,
+              "y": -332.2604000000002
+            },
+            "obj1": "9f5f1d327c7ac2f8e16",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err47"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 436.5275000000007,
+              "y": -235.42540000000002
+            },
+            "obj1": "8ad0986971415545e16",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err48"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 348.4485000000002,
+              "y": -430.5894000000006
+            },
+            "obj1": "dbb9d9e5a9add685e32",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err49"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              12
+            ],
+            "position": {
+              "x": 825.7735000000002,
+              "y": -889.9204256855746
+            },
+            "obj1": "ae3f3bd72c59f356e14",
+            "obj1Type": "TH Pad",
+            "explanation": "Common",
+            "globalIndex": "err50"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 687.5955000000015,
+              "y": -889.9204256855751
+            },
+            "obj1": "5e7caf627cceaf67e10",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err51"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 109.96700000000004,
+              "y": -977.7194256855744
+            },
+            "obj1": "e9aa53bd51e6931fe7",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err52"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 40.93700000000027,
+              "y": -747.3894000000009
+            },
+            "obj1": "d7733d963033fec3e11",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err53"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 248.44850000000022,
+              "y": -430.5894000000006
+            },
+            "obj1": "dbb9d9e5a9add685e30",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err54"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 348.4485000000002,
+              "y": -648.5294000000006
+            },
+            "obj1": "dbb9d9e5a9add685e28",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err55"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 198.44850000000022,
+              "y": -430.5894000000006
+            },
+            "obj1": "dbb9d9e5a9add685e29",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err56"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 50.64700000000009,
+              "y": -977.7194256855744
+            },
+            "obj1": "e9aa53bd51e6931fe8",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err57"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 608.8555000000015,
+              "y": -889.9204256855751
+            },
+            "obj1": "5e7caf627cceaf67e11",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err58"
+          },
+          {
+            "ruleName": "Common",
+            "errorType": "No Connection",
+            "layerIds": [
+              1
+            ],
+            "position": {
+              "x": 298.4485000000002,
+              "y": -648.5294000000006
+            },
+            "obj1": "dbb9d9e5a9add685e27",
+            "obj1Type": "SMD Pad",
+            "explanation": "Common",
+            "globalIndex": "err59"
+          }
+        ],
+        "checkedAt": 1796731900442
+      },
+      "dfmAvailability": {
+        "available": false,
+        "reason": "NOT_PRIVATE",
+        "buildType": "unknown"
+      }
+    }
+  },
+  "routes": {
+    "wires": [],
+    "flags": [
+      {
+        "net": "VCC",
+        "type": "Power",
+        "x": 650,
+        "y": 350,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "type": "Ground",
+        "x": 540,
+        "y": 350,
+        "rotation": 0
+      }
+    ],
+    "labels": [
+      {
+        "net": "VCC",
+        "x": 650,
+        "y": 350,
+        "rotation": 0
+      },
+      {
+        "net": "VCC",
+        "x": 540,
+        "y": 320,
+        "rotation": 0
+      },
+      {
+        "net": "VCC",
+        "x": 330,
+        "y": 180,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 540,
+        "y": 350,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 370,
+        "y": 400,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 740,
+        "y": 450,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 970,
+        "y": 250,
+        "rotation": 0
+      },
+      {
+        "net": "DISCH",
+        "x": 650,
+        "y": 340,
+        "rotation": 0
+      },
+      {
+        "net": "DISCH",
+        "x": 370,
+        "y": 180,
+        "rotation": 0
+      },
+      {
+        "net": "DISCH",
+        "x": 330,
+        "y": 280,
+        "rotation": 0
+      },
+      {
+        "net": "THR_TRIG",
+        "x": 650,
+        "y": 330,
+        "rotation": 0
+      },
+      {
+        "net": "THR_TRIG",
+        "x": 540,
+        "y": 340,
+        "rotation": 0
+      },
+      {
+        "net": "THR_TRIG",
+        "x": 370,
+        "y": 280,
+        "rotation": 0
+      },
+      {
+        "net": "THR_TRIG",
+        "x": 330,
+        "y": 400,
+        "rotation": 0
+      },
+      {
+        "net": "CONT",
+        "x": 650,
+        "y": 320,
+        "rotation": 0
+      },
+      {
+        "net": "CONT",
+        "x": 700,
+        "y": 450,
+        "rotation": 0
+      },
+      {
+        "net": "OUT",
+        "x": 540,
+        "y": 330,
+        "rotation": 0
+      },
+      {
+        "net": "OUT",
+        "x": 800,
+        "y": 250,
+        "rotation": 0
+      },
+      {
+        "net": "LED_A",
+        "x": 840,
+        "y": 250,
+        "rotation": 0
+      },
+      {
+        "net": "LED_A",
+        "x": 930,
+        "y": 250,
+        "rotation": 0
+      }
+    ]
+  },
+  "dfm": {
+    "available": false,
+    "reason": "NOT_PRIVATE",
+    "buildType": "unknown"
+  },
+  "evidence": {
+    "netlist": "repair_round1_unplaced.net",
+    "bom": "repair_round1_unplaced_bom.csv",
+    "png": "repair_round1_unplaced_schematic.png",
+    "gerber": "repair_round1_unplaced_gerber.zip",
+    "pnp": "repair_round1_unplaced_pnp.csv",
+    "pcb_pdf": "repair_round1_unplaced_pcb.pdf",
+    "step": "repair_round1_unplaced_3d.step",
+    "eprj3": "repair_round1_unplaced_eprj3.zip",
+    "pcb_png": "repair_round1_unplaced_pcb.png"
+  },
+  "checks": {
+    "netlist_saved": true,
+    "bom_saved": true,
+    "png_saved": true,
+    "eprj3_saved": true,
+    "sch_drc_no_error": true,
+    "pcb_created": true,
+    "pcb_imported": true,
+    "pcb_outline": true,
+    "pcb_route_job_completed": true,
+    "pcb_route_drc_gate": false,
+    "pcb_drc_no_error": false,
+    "gerber_saved": true,
+    "pnp_saved": true,
+    "pcb_pdf_saved": true,
+    "designator:U1": true,
+    "designator:R1": true,
+    "designator:R2": true,
+    "designator:C1": true,
+    "designator:C2": true,
+    "designator:R3": true,
+    "designator:D1": true,
+    "net:VCC": true,
+    "net_membership:VCC": true,
+    "net:GND": true,
+    "net_membership:GND": true,
+    "net:DISCH": true,
+    "net_membership:DISCH": true,
+    "net:THR_TRIG": true,
+    "net_membership:THR_TRIG": true,
+    "net:CONT": true,
+    "net_membership:CONT": true,
+    "net:OUT": true,
+    "net_membership:OUT": true,
+    "net:LED_A": true,
+    "net_membership:LED_A": true,
+    "gerber_layers_ok": true,
+    "pnp_designators_ok": true
+  },
+  "fab": {
+    "gerber": {
+      "file_count": 13,
+      "files": [
+        "Gerber_TopLayer.GTL",
+        "Gerber_BottomLayer.GBL",
+        "Gerber_TopSilkscreenLayer.GTO",
+        "Gerber_BottomSilkscreenLayer.GBO",
+        "Gerber_TopSolderMaskLayer.GTS",
+        "Gerber_BottomSolderMaskLayer.GBS",
+        "Gerber_TopPasteMaskLayer.GTP",
+        "Gerber_BoardOutlineLayer.GKO",
+        "Gerber_DocumentLayer.GDL",
+        "Gerber_DrillDrawingLayer.GDD",
+        "Drill_PTH_Through.DRL",
+        "FlyingProbeTesting.json",
+        "PCB下单必读.txt"
+      ],
+      "layers": {
+        "top_copper": [
+          "Gerber_TopLayer.GTL"
+        ],
+        "bottom_copper": [
+          "Gerber_BottomLayer.GBL"
+        ],
+        "top_silkscreen": [
+          "Gerber_TopSilkscreenLayer.GTO"
+        ],
+        "bottom_silkscreen": [
+          "Gerber_BottomSilkscreenLayer.GBO"
+        ],
+        "top_solder_mask": [
+          "Gerber_TopSolderMaskLayer.GTS"
+        ],
+        "bottom_solder_mask": [
+          "Gerber_BottomSolderMaskLayer.GBS"
+        ],
+        "board_outline": [
+          "Gerber_BoardOutlineLayer.GKO"
+        ],
+        "drill": [
+          "Drill_PTH_Through.DRL"
+        ]
+      },
+      "missing": [],
+      "ok": true
+    },
+    "pnp": {
+      "encoding": "utf-16le",
+      "rows": 7,
+      "designators": [
+        "C1",
+        "C2",
+        "D1",
+        "R1",
+        "R2",
+        "R3",
+        "U1"
+      ],
+      "positions": [
+        {
+          "designator": "C1",
+          "x_mm": 2.04,
+          "y_mm": -8.439
+        },
+        {
+          "designator": "C2",
+          "x_mm": 12.088,
+          "y_mm": -5.98
+        },
+        {
+          "designator": "D1",
+          "x_mm": 22.245,
+          "y_mm": -22.604
+        },
+        {
+          "designator": "R1",
+          "x_mm": 2.04,
+          "y_mm": -24.834
+        },
+        {
+          "designator": "R2",
+          "x_mm": 2.04,
+          "y_mm": -18.984
+        },
+        {
+          "designator": "R3",
+          "x_mm": 16.465,
+          "y_mm": -22.604
+        },
+        {
+          "designator": "U1",
+          "x_mm": 6.946,
+          "y_mm": -13.705
+        }
+      ],
+      "ok": true
+    },
+    "pnp_inside_board": false
+  },
+  "planner_feedback": {
+    "status": "blocked",
+    "summary": {
+      "errors": 3,
+      "warnings": 1,
+      "affected_designators": [
+        "C1",
+        "C2",
+        "D1",
+        "R1",
+        "R2",
+        "R3",
+        "U1"
+      ],
+      "affected_nets": []
+    },
+    "diagnostics": [
+      {
+        "source": "manufacturing",
+        "severity": "error",
+        "rule": "PNP_OUTLINE",
+        "message": "Pick&Place 器件超出板框",
+        "designators": [
+          "C1",
+          "C2",
+          "D1",
+          "R1",
+          "R2",
+          "R3",
+          "U1"
+        ],
+        "nets": [],
+        "count": 1
+      },
+      {
+        "source": "pcb-drc",
+        "severity": "error",
+        "rule": "No Connection",
+        "message": "No Connection SMD Pad",
+        "designators": [],
+        "nets": [],
+        "count": 18
+      },
+      {
+        "source": "pcb-drc",
+        "severity": "error",
+        "rule": "No Connection",
+        "message": "No Connection TH Pad",
+        "designators": [],
+        "nets": [],
+        "count": 2
+      },
+      {
+        "source": "dfm",
+        "severity": "warning",
+        "rule": "DFM_UNAVAILABLE",
+        "message": "DFM 检查当前不可用: NOT_PRIVATE",
+        "designators": [],
+        "nets": [],
+        "count": 1
+      }
+    ],
+    "constraints_to_preserve": {
+      "locked_parts": [],
+      "locked_nets": [],
+      "interfaces": [],
+      "note": "锁定项来自 constraints.lock.json；没有锁文件时，规划器仍必须保持原 spec 的板框、接口和关键网络。"
+    },
+    "recheck": [
+      "ERC",
+      "DRC",
+      "DFM"
+    ],
+    "planner_instructions": [
+      "只修复诊断指向的问题，避免无关重排；",
+      "保留锁定器件、锁定网络、外部接口和板框尺寸；",
+      "输出修复后的完整 BoardPilot spec JSON；",
+      "修复后重新运行管线，并通过 verify 与 review 复验 ERC/DRC/DFM、网表/BOM、.eprj3 归档和制造文件。"
+    ],
+    "pipeline_next": [
+      "python -m boardpilot run <revised-spec> --evidence evidence/<case>",
+      "python -m boardpilot verify evidence/<case>",
+      "python -m boardpilot review evidence/<case> --matrix evidence/matrix"
+    ],
+    "boundary": "BoardPilot 只结构化诊断、影响对象、约束保留要求和复验流程；自由文本到修复 spec 的转换由规划器/Agent 完成，修复结果必须再次通过管线校核。",
+    "planner_prompt": "你是 BoardPilot 硬件设计规划器。上一版 spec 存在未解决诊断，请在不破坏约束的前提下提出修复后的完整 spec JSON。\n\n必须保留的约束：\n- 锁定器件: 未在锁文件中列出\n- 锁定网络: 未在锁文件中列出\n- 外部接口: 保持原 spec 接口\n\n未解决诊断：\n- [error] manufacturing/PNP_OUTLINE: Pick&Place 器件超出板框；涉及 C1, C2, D1, R1, R2, R3, U1\n- [error] pcb-drc/No Connection: No Connection SMD Pad（18 处）\n- [error] pcb-drc/No Connection: No Connection TH Pad（2 处）\n- [warning] dfm/DFM_UNAVAILABLE: DFM 检查当前不可用: NOT_PRIVATE\n\n修复要求：\n1. 只修改诊断指向的器件、网络或布局约束，不重排无关部分；\n2. 不得替换锁定器件、删除锁定网络或改变板框/外部接口；\n3. 若诊断无法在现有约束内修复，在 spec.description 中说明冲突，不要伪造通过；\n4. 输出 BoardPilot spec 字段的完整 JSON，不要输出 Markdown 或解释。"
+  },
+  "diagnostics": [
+    {
+      "source": "manufacturing",
+      "severity": "error",
+      "rule": "PNP_OUTLINE",
+      "message": "Pick&Place 器件超出板框",
+      "designators": [
+        "C1",
+        "C2",
+        "D1",
+        "R1",
+        "R2",
+        "R3",
+        "U1"
+      ],
+      "nets": [],
+      "count": 1
+    },
+    {
+      "source": "pcb-drc",
+      "severity": "error",
+      "rule": "No Connection",
+      "message": "No Connection SMD Pad",
+      "designators": [],
+      "nets": [],
+      "count": 18
+    },
+    {
+      "source": "pcb-drc",
+      "severity": "error",
+      "rule": "No Connection",
+      "message": "No Connection TH Pad",
+      "designators": [],
+      "nets": [],
+      "count": 2
+    },
+    {
+      "source": "dfm",
+      "severity": "warning",
+      "rule": "DFM_UNAVAILABLE",
+      "message": "DFM 检查当前不可用: NOT_PRIVATE",
+      "designators": [],
+      "nets": [],
+      "count": 1
+    }
+  ],
+  "ok": false,
+  "duration_s": 37.81
+}

@@ -1,0 +1,133 @@
+{
+  "name": "repair_round2_shelf",
+  "friendly_name": "BoardPilot repair demo round 2 (shelf)",
+  "description": "修复演示第 2 轮：候选修复 spec 只加入确定性货架布局（shelf），板框/器件/网络保持不变，用于复验修复效果。",
+  "connectivity": "labels",
+  "pcb": true,
+  "pcb_auto": true,
+  "board_width": 1200,
+  "board_height": 900,
+  "parts": [
+    {
+      "ref": "U1",
+      "lcsc": "C504549",
+      "x": 600,
+      "y": 330
+    },
+    {
+      "ref": "R1",
+      "lcsc": "C25804",
+      "x": 350,
+      "y": 180
+    },
+    {
+      "ref": "R2",
+      "lcsc": "C17407",
+      "x": 350,
+      "y": 280
+    },
+    {
+      "ref": "C1",
+      "lcsc": "C15850",
+      "x": 350,
+      "y": 400
+    },
+    {
+      "ref": "C2",
+      "lcsc": "C1711",
+      "x": 720,
+      "y": 450
+    },
+    {
+      "ref": "R3",
+      "lcsc": "C17408",
+      "x": 820,
+      "y": 250
+    },
+    {
+      "ref": "D1",
+      "lcsc": "C9900015665",
+      "x": 950,
+      "y": 250
+    }
+  ],
+  "nets": [
+    {
+      "name": "VCC",
+      "kind": "power",
+      "pins": [
+        "U1.8",
+        "U1.4",
+        "R1.1"
+      ],
+      "trunk": "above",
+      "margin": 60
+    },
+    {
+      "name": "GND",
+      "kind": "ground",
+      "pins": [
+        "U1.1",
+        "C1.2",
+        "C2.2",
+        "D1.2"
+      ],
+      "trunk": "below",
+      "margin": 30
+    },
+    {
+      "name": "DISCH",
+      "pins": [
+        "U1.7",
+        "R1.2",
+        "R2.1"
+      ],
+      "trunk": "above",
+      "margin": 60
+    },
+    {
+      "name": "THR_TRIG",
+      "pins": [
+        "U1.6",
+        "U1.2",
+        "R2.2",
+        "C1.1"
+      ],
+      "trunk": "below",
+      "margin": 80
+    },
+    {
+      "name": "CONT",
+      "pins": [
+        "U1.5",
+        "C2.1"
+      ],
+      "trunk": "above",
+      "margin": 60
+    },
+    {
+      "name": "OUT",
+      "pins": [
+        "U1.3",
+        "R3.1"
+      ],
+      "trunk": "above",
+      "margin": 60
+    },
+    {
+      "name": "LED_A",
+      "pins": [
+        "R3.2",
+        "D1.1"
+      ],
+      "trunk": "above"
+    }
+  ],
+  "exports": {
+    "netlist": "repair_round2_shelf.net",
+    "bom": "repair_round2_shelf_bom.csv",
+    "png": "repair_round2_shelf_schematic.png"
+  },
+  "pcb_placement": "shelf",
+  "board_margin": 150
+}

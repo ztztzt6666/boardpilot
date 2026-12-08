@@ -74,6 +74,7 @@ def main() -> int:
         )
 
     ensure_clean_git_path("committed review scorecards", "evidence", env, suffix="review.json")
+    run("repair cycle audit", [PYTHON, "scripts/check_repair_cycle.py"], env)
     run("submission compliance", [PYTHON, "scripts/check_compliance.py"], env)
     run("unit tests", [PYTHON, "-m", "unittest", "discover", "-s", "tests", "-v"], env)
     run("BoardBench", [PYTHON, "scripts/benchmark.py"], env)

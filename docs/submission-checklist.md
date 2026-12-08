@@ -24,6 +24,7 @@
 - [x] 失败运行证据：管线异常时仍写入 `result.json`，记录错误类型、错误信息、会话和耗时
 - [x] DRC/DFM 问题回灌：`boardpilot feedback` 结构化诊断、影响对象、锁定项保留要求和规划器修复提示
 - [x] 修复复验计划：`boardpilot repair` 绑定原始诊断、候选 spec、约束影响面和第二轮独立证据复验命令
+- [x] 修复闭环实跑：`evidence/repair/` 记录真实失败轮、计划、第二轮 38/38 复验与 `cycle.json` 摘要，`scripts/check_repair_cycle.py` 离线审计
 - [x] 复现说明（`docs/reproduction.md`）
 - [x] 架构说明（`docs/architecture.md`）
 - [x] 演示视频脚本（`docs/demo-script.md`）
@@ -58,7 +59,7 @@ git push -u origin main
 ## 后续加分项
 
 - 多模型矩阵：补充第二家及以上真实厂商，同一版本 + 同一测试集，保留运行日志；
-- 修复闭环：规划器输出修复 spec 后自动接回管线，并记录第二轮 verify/review 复验证据；
+- 修复闭环：已补一次真实第二轮 EDA 复验；下一步把规划器输出自动接回管线，并支持约束内局部重排；
 - 实物打样与上电视频。
 
 ## 注意

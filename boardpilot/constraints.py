@@ -155,12 +155,39 @@ def diff_specs(base: DesignSpec, new: DesignSpec) -> dict[str, Any]:
             impacted_parts.add(pin_ref.split(".", 1)[0])
 
     checks = ["ERC"]
+
+    def _need(name: str) -> None:
+        if name not in checks:
+            checks.append(name)
+
+    layout_before = {
+        "placement": base.pcb_placement,
+        "board_margin": base.board_margin,
+        "board_gap": base.board_gap,
+        "board": [base.board_width, base.board_height],
+    }
+    layout_after = {
+        "placement": new.pcb_placement,
+        "board_margin": new.board_margin,
+        "board_gap": new.board_gap,
+        "board": [new.board_width, new.board_height],
+    }
+    layout_changes = {
+        key: {"before": layout_before[key], "after": layout_after[key]}
+        for key in layout_before
+        if layout_before[key] != layout_after[key]
+    }
+    if layout_changes:
+        # A layout-policy change moves every footprint, so it is board-wide.
+        impacted_parts.update(base_parts)
+        _need("DRC")
+
     if changed_nets or removed_nets or added_nets or changed_parts:
-        checks.append("DRC")
+        _need("DRC")
     if changed_parts or added_parts or removed_parts or (
         (base.board_width, base.board_height) != (new.board_width, new.board_height)
-    ):
-        checks.append("DFM")
+    ) or layout_changes:
+        _need("DFM")
 
     return {
         "parts": {
@@ -173,6 +200,7 @@ def diff_specs(base: DesignSpec, new: DesignSpec) -> dict[str, Any]:
             "removed": removed_nets,
             "changed": changed_nets,
         },
+        "layout": layout_changes,
         "impacted_parts": sorted(impacted_parts),
         "impacted_nets": sorted(set(changed_nets) | set(added_nets) | set(removed_nets)),
         "recheck": checks,

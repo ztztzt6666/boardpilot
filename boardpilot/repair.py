@@ -25,6 +25,7 @@ def build_repair_plan(
     lock: Path,
     request: str | None = None,
     out: Path | None = None,
+    second_round: Path | None = None,
 ) -> dict[str, Any]:
     evidence_dir = evidence_dir.resolve()
     base = base.resolve()
@@ -41,7 +42,11 @@ def build_repair_plan(
     feedback = json.loads(feedback_path.read_text(encoding="utf-8")) if feedback_path.exists() else {}
 
     source_diagnostics = feedback.get("diagnostics") or result.get("diagnostics") or []
-    second_round_dir = ((out / "second-round") if out else evidence_dir / "repair").resolve()
+    second_round_dir = (
+        second_round.resolve()
+        if second_round
+        else ((out / "second-round") if out else evidence_dir / "repair")
+    ).resolve()
 
     manifest: dict[str, Any] = {
         "version": 1,
@@ -67,6 +72,7 @@ def build_repair_plan(
             "status": "blocked" if report["violations"] or candidate_invalid else "needs-revalidation",
             "impacted_parts": report["diff"]["impacted_parts"],
             "impacted_nets": report["diff"]["impacted_nets"],
+            "layout": report["diff"].get("layout", {}),
             "recheck": report["diff"]["recheck"],
             "violations": report["violations"],
             "blocked_reasons": report["violations"] + [

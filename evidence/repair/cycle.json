@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "scenario": "repair-demo",
+  "request": "器件按原理图坐标导入后未布局直接布线，PNP 超出板框且 20 个焊盘未连通；候选修复仅加入确定性货架布局，板框与器件/网络保持不变",
+  "generated_at": "2026-12-08T20:12:21+08:00",
+  "duration_s": 74.35,
+  "commands": [
+    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot run E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\round1_spec.json --evidence evidence/repair/round1",
+    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot feedback evidence/repair/round1 --lock E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\constraints.lock.json",
+    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot repair --evidence evidence/repair/round1 --base E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\round1_spec.json --new E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\candidate_spec.json --lock E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\constraints.lock.json --request 器件按原理图坐标导入后未布局直接布线，PNP 超出板框且 20 个焊盘未连通；候选修复仅加入确定性货架布局，板框与器件/网络保持不变 --out evidence/repair --second-round evidence/repair/round2",
+    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot run E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\candidate_spec.json --evidence evidence/repair/round2",
+    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot verify evidence/repair/round2",
+    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot feedback evidence/repair/round2 --lock E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\constraints.lock.json",
+    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot review evidence/repair/round2 --matrix evidence/matrix --out evidence/repair/round2/review.json"
+  ],
+  "round1": {
+    "evidence": "evidence/repair/round1",
+    "spec": "demo/repair/round1_spec.json",
+    "spec_sha256": "9304fbdbd59574d61be9bbb6474060e2d9f5fffa8ea2d65f06ac37ae6980c548",
+    "ok": false,
+    "drc_state": "failed",
+    "drc_violations": 20,
+    "diagnostics_errors": 3,
+    "feedback_status": "blocked",
+    "cli": "lceda-pro.EXE",
+    "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
+    "finished_at": "2026-12-08T20:12:21+08:00"
+  },
+  "plan": {
+    "path": "evidence/repair/repair-plan.json",
+    "status": "needs-revalidation",
+    "recheck": [
+      "ERC",
+      "DRC",
+      "DFM"
+    ],
+    "layout": {
+      "placement": {
+        "before": "none",
+        "after": "shelf"
+      },
+      "board_margin": {
+        "before": 100.0,
+        "after": 150.0
+      }
+    },
+    "candidate_spec_sha256": "6ac877f0361322997d9770f46a5e606297cba5d18d1c8d25ab2b96864a1a15b9",
+    "second_round_evidence": "evidence/repair/round2"
+  },
+  "round2": {
+    "evidence": "evidence/repair/round2",
+    "spec": "demo/repair/candidate_spec.json",
+    "spec_sha256": "6ac877f0361322997d9770f46a5e606297cba5d18d1c8d25ab2b96864a1a15b9",
+    "candidate_spec_sha256": "6ac877f0361322997d9770f46a5e606297cba5d18d1c8d25ab2b96864a1a15b9",
+    "ok": true,
+    "checks_total": 38,
+    "checks_failed": [],
+    "drc_state": "passed",
+    "drc_after_route": true,
+    "placement_strategy": "shelf",
+    "placement_parts": 7,
+    "placement_skipped": [],
+    "feedback_status": "review",
+    "review_status": "pass",
+    "review_score": 100.0,
+    "cli": "lceda-pro.EXE",
+    "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
+    "finished_at": "2026-12-08T20:12:21+08:00"
+  },
+  "timings_s": {
+    "round1": 38.06,
+    "feedback1": 0.19,
+    "plan": 0.19,
+    "round2": 35.31,
+    "verify": 0.21,
+    "feedback2": 0.19,
+    "review": 0.2
+  }
+}

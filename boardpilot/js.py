@@ -254,10 +254,6 @@ async function placeComponents() {
 
   const margin = a.boardMargin || 100;
   const gap = a.boardGap || 150;
-  const left = margin;
-  const right = (a.boardWidth || 0) - margin;
-  const bottom = margin;
-  const top = (a.boardHeight || 0) - margin;
 
   const items = [];
   for (const comp of comps) {
@@ -286,7 +282,22 @@ async function placeComponents() {
     // pad extent does not cover, so reserve extra keep-out around them.
     const isConnector = /^(J|BT|USB|SW|DC|CON)/i.test(String(comp.getState_Designator() || ''));
     const pad = isConnector ? (a.connectorPad || 400) : 0;
-    items.push({ id, comp, bbox, w: w + pad, h: h + pad, connector: isConnector });
+    // Keep origin->pad-center offset so a re-placement can be computed from the
+    // live origin without re-measuring the footprint after every move.
+    const originX = comp.getState_X();
+    const originY = comp.getState_Y();
+    const centerX = bbox ? (bbox.minX + bbox.maxX) / 2 : originX;
+    const centerY = bbox ? (bbox.minY + bbox.maxY) / 2 : originY;
+    items.push({
+      id,
+      comp,
+      w: w + pad,
+      h: h + pad,
+      connector: isConnector,
+      offsetX: originX - centerX,
+      offsetY: originY - centerY,
+      measurable: !!bbox
+    });
   }
 
   // Tall parts first keeps rows compact; connectors lead so their keep-out is
@@ -297,43 +308,85 @@ async function placeComponents() {
     String(p.comp.getState_Designator()).localeCompare(String(q.comp.getState_Designator()))
   );
 
-  const placed = [];
-  const skipped = [];
-  let cursorX = left;
-  let cursorY = top;
-  let rowHeight = 0;
+  async function pack(cfgMargin, cfgGap) {
+    const left = cfgMargin;
+    const right = (a.boardWidth || 0) - cfgMargin;
+    const bottom = cfgMargin;
+    const top = (a.boardHeight || 0) - cfgMargin;
+    const placed = [];
+    const skipped = [];
+    let cursorX = left;
+    let cursorY = top;
+    let rowHeight = 0;
 
-  for (const item of items) {
-    const cellW = item.w + gap;
-    const cellH = item.h + gap;
-    if (cursorX + cellW > right) {
-      cursorX = left;
-      cursorY -= rowHeight;
-      rowHeight = 0;
+    for (const item of items) {
+      const cellW = item.w + cfgGap;
+      const cellH = item.h + cfgGap;
+      if (cursorX > left && cursorX + cellW > right) {
+        cursorX = left;
+        cursorY -= rowHeight;
+        rowHeight = 0;
+      }
+      if (!item.measurable || cursorX + cellW > right || cursorY - cellH < bottom) {
+        skipped.push(item.comp.getState_Designator());
+        continue;
+      }
+      const targetX = cursorX + item.w / 2 + cfgGap / 2;
+      const targetY = cursorY - item.h / 2 - cfgGap / 2;
+      await eda.pcb_PrimitiveComponent.modify(item.id, {
+        x: targetX + item.offsetX,
+        y: targetY + item.offsetY,
+        rotation: item.comp.getState_Rotation()
+      });
+      placed.push({ designator: item.comp.getState_Designator(), x: targetX, y: targetY });
+      cursorX += cellW;
+      rowHeight = Math.max(rowHeight, cellH);
     }
-    if (cursorY - cellH < bottom) {
-      skipped.push(item.comp.getState_Designator());
-      continue;
-    }
-    if (!item.bbox) {
-      skipped.push(item.comp.getState_Designator());
-      continue;
-    }
-    const centerX = (item.bbox.minX + item.bbox.maxX) / 2;
-    const centerY = (item.bbox.minY + item.bbox.maxY) / 2;
-    const targetX = cursorX + item.w / 2 + gap / 2;
-    const targetY = cursorY - item.h / 2 - gap / 2;
-    await eda.pcb_PrimitiveComponent.modify(item.id, {
-      x: item.comp.getState_X() + (targetX - centerX),
-      y: item.comp.getState_Y() + (targetY - centerY),
-      rotation: item.comp.getState_Rotation()
-    });
-    placed.push({ designator: item.comp.getState_Designator(), x: targetX, y: targetY });
-    cursorX += cellW;
-    rowHeight = Math.max(rowHeight, cellH);
+    return { placed, skipped, margin: cfgMargin, gap: cfgGap };
   }
 
-  return { strategy: 'shelf', placed: placed.length, skipped, parts: placed };
+  // Never hand a half-placed board to the router: tighten spacing step by step
+  // and fall back to the built-in layout only if nothing fits.
+  const configs = [
+    [margin, gap],
+    [Math.max(20, margin * 0.6), Math.max(20, gap * 0.5)],
+    [10, 10]
+  ];
+  let best = null;
+  for (const [cfgMargin, cfgGap] of configs) {
+    const attempt = await pack(cfgMargin, cfgGap);
+    if (!attempt.skipped.length) { best = attempt; break; }
+    if (!best || attempt.skipped.length < best.skipped.length) best = attempt;
+  }
+  if (best && !best.skipped.length) {
+    return {
+      strategy: 'shelf',
+      placed: best.placed.length,
+      margin: best.margin,
+      gap: best.gap,
+      skipped: [],
+      parts: best.placed
+    };
+  }
+  try {
+    const job = await eda.pcb_Document.startAutoLayout();
+    return {
+      strategy: 'shelf->auto',
+      fallback: true,
+      skipped: best ? best.skipped : [],
+      ...(await waitJob(job.jobId, a.layoutBudgetMs || 180000))
+    };
+  } catch (e) {
+    return {
+      strategy: 'shelf',
+      placed: best ? best.placed.length : 0,
+      margin: best ? best.margin : margin,
+      gap: best ? best.gap : gap,
+      skipped: best ? best.skipped : ['all'],
+      parts: best ? best.placed : [],
+      fallbackError: String(e)
+    };
+  }
 }
 
 out.placement = null;

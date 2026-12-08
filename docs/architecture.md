@@ -68,7 +68,9 @@ BoardPilot 全部使用 Source API：
 - `.net`：Protel 网表，可独立检查网络与引脚；
 - `_bom.csv`：立创 C 编号、封装、位号；
 - `.png`：原理图渲染快照；
-- `feedback.json`：DRC/DFM 诊断、影响对象、锁定项保留要求和规划器提示。
+- `feedback.json`：DRC/DFM 诊断、影响对象、锁定项保留要求和规划器提示；
+- `review.json`：验收记分卡，按运行记录、程序化校核、导出证据、证据完整性和模型矩阵分类；
+- `evidence/repair/`：修复闭环两轮证据（失败轮、计划、复验轮、`cycle.json` 摘要）。
 
 校核项是程序化断言，不依赖人工目测：
 
@@ -102,8 +104,8 @@ BoardPilot 全部使用 Source API：
 
 ## 7. 下一阶段
 
-- **Agent 修复闭环**：`boardpilot feedback` 已把 DRC/ERC/DFM 和制造问题结构化，列出影响对象、锁定项保留要求、复验项和规划器提示；`boardpilot repair` 记录候选修复 spec、约束影响面和第二轮独立证据复验命令；下一步是把规划器输出自动接回管线并记录第二轮复验结果；
-- **PCB**：通过 `DMT_Pcb` 建板、`PCB_Document.importChanges` 导入变更，再用 `startAutoLayout` 作业摆放器件、`startAutoRouting({optimization: 2})` 启动作业化布线并轮询作业状态；布完立即跑 `PCB_Drc.check`，未通过则清线换保布通率引擎重试一次，两次结果与日志尾都写进 `result.json`。可选 `pcb_placement: "shelf"` 走确定性货架摆放，但默认仍是自动布局；
+- **Agent 修复闭环**：`boardpilot feedback` 把 DRC/ERC/DFM 和制造问题结构化（规则名、对象类型、聚合计数、影响对象、锁定项保留要求）；`boardpilot repair` 记录候选修复 spec、约束影响面（含布局策略变化）和第二轮独立证据复验命令；`evidence/repair/` 已真实跑通一轮「失败 → 计划 → 第二轮 EDA 复验 → 离线审计」，下一步是把规划器输出自动接回管线、并支持约束内局部重排；
+- **PCB**：通过 `DMT_Pcb` 建板、`PCB_Document.importChanges` 导入变更，再用 `startAutoLayout` 作业摆放器件、`startAutoRouting({optimization: 2})` 启动作业化布线并轮询作业状态；布完立即跑 `PCB_Drc.check`，未通过则清线换保布通率引擎重试一次，两次结果与日志尾都写进 `result.json`。可选 `pcb_placement: "shelf"` 走确定性货架摆放：板子放不下时按 `margin/gap` 逐级收紧，最后回退官方自动布局，`pcb_placement_complete` 校核要求没有被跳过的器件；默认仍是自动布局；
 - **成本与结构约束**：当前仅在 spec/锁文件中记录板框、接口和关键约束，尚未接入供应商价格、机械结构或装配公差校验；
 - **多模型矩阵**：继续用同一 spec、同一测试集补充真实厂商模型实测，未运行记录不计为通过；
 - **硬件验证**：实物打样与上电测试尚未完成。
