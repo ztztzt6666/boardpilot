@@ -28,7 +28,7 @@ python -m pip install -e .
 python scripts/offline_check.py
 ```
 
-`offline_check.py` 不打开嘉立创EDA客户端，只复验仓库中已提交的 spec、ECO 证据、四个案例 review、合规规则、单元测试、BoardBench 和 HTML 报告。评委或新机器可以先用这一条命令确认作品可复现；重新生成工程证据才需要桌面客户端。
+`offline_check.py` 不打开嘉立创EDA客户端，只复验仓库中已提交的 spec、ECO 证据、四个案例 review、合规规则、单元测试、BoardBench 和 HTML 报告；在 Git 检出中还会比对重新生成的 ECO 报告与已提交证据是否一致。CI 成功后会把 `report/` 作为 `boardpilot-offline-report` 制品上传。评委或新机器可以先用这一条命令确认作品可复现；重新生成工程证据才需要桌面客户端。
 
 如果 `lceda-pro` 不在 `PATH`，把环境变量指向本机实际安装路径：
 

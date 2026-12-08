@@ -18,3 +18,9 @@ jobs:
         run: python -m compileall boardpilot
       - name: Offline verification
         run: python scripts/offline_check.py
+      - name: Upload offline report
+        uses: actions/upload-artifact@v4
+        with:
+          name: boardpilot-offline-report
+          path: report/
+          if-no-files-found: error

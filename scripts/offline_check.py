@@ -28,6 +28,8 @@ def main() -> int:
 
     run("validate case specs", [PYTHON, "scripts/validate_specs.py"], env)
     run("regenerate local ECO evidence", [PYTHON, "scripts/run_eco_evidence.py"], env)
+    if (ROOT / ".git").exists():
+        run("verify committed ECO evidence matches generator", ["git", "diff", "--exit-code", "--", "evidence/eco"], env)
 
     for case in cases:
         run(
