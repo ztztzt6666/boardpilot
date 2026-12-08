@@ -682,6 +682,7 @@ class Pipeline:
                     # the outline or on top of each other.
                     checks["pcb_placement_complete"] = int(placement.get("remaining_overlaps") or 0) == 0
                     checks["pcb_placement_inside_board"] = int(placement.get("outside_board") or 0) == 0
+                    checks["pcb_placement_no_oversize"] = not placement.get("oversize")
             pcb_export = steps.get("pcb_export", {})
             pcb_drc = pcb_export.get("drc") or {}
             checks["pcb_drc_no_error"] = (

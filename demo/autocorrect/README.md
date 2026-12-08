@@ -9,5 +9,6 @@ python -m boardpilot run demo/autocorrect/02_autocorrect.json --evidence /tmp/bp
 python -m boardpilot review /tmp/bp-autocorrect
 ```
 
-已提交的实测证据在 `evidence/autocorrect/`，对应 39/39 校核、57 次收纳 + 21 次压实、0 重叠、0 越界、布线后 DRC 0 违规。设计与边界说明见 [docs/autocorrect.md](../../docs/autocorrect.md)。
+已提交的实测证据在 `evidence/autocorrect/`，对应 40/40 校核、57 次收纳 + 21 次压实、0 重叠、0 越界、布线后 DRC 0 违规。设计与边界说明见 [docs/autocorrect.md](../../docs/autocorrect.md)。
+
 

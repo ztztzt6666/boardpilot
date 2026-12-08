@@ -382,6 +382,16 @@ async function autocorrectPlacement() {
   const moves = [];
   let iterations = 0;
   let unresolved = 0;
+  const oversize = [];
+  for (const item of items) {
+    // A battery holder or long connector can be wider than the board itself;
+    // pushing it "inside" is impossible, so surface it instead of pretending.
+    if ((item.bbox.maxX - item.bbox.minX) + 2 * edge > boardW ||
+        (item.bbox.maxY - item.bbox.minY) + 2 * edge > boardH) {
+      item.oversize = true;
+      oversize.push(item.designator);
+    }
+  }
 
   async function shift(item, dx, dy) {
     if (!dx && !dy) return;
@@ -406,6 +416,7 @@ async function autocorrectPlacement() {
 
     // 1. Pull every footprint back inside the outline.
     for (const item of items) {
+      if (item.oversize) continue;
       let dx = 0;
       let dy = 0;
       if (item.bbox.minX < edge) dx = edge - item.bbox.minX;
@@ -423,6 +434,7 @@ async function autocorrectPlacement() {
       for (let j = i + 1; j < items.length; j++) {
         const p = items[i];
         const q = items[j];
+        if (p.oversize || q.oversize) continue;
         const overlapX = Math.min(p.bbox.maxX + clearance, q.bbox.maxX + clearance) - Math.max(p.bbox.minX - clearance, q.bbox.minX - clearance);
         const overlapY = Math.min(p.bbox.maxY + clearance, q.bbox.maxY + clearance) - Math.max(p.bbox.minY - clearance, q.bbox.minY - clearance);
         if (overlapX <= 0 || overlapY <= 0) continue;
@@ -442,6 +454,7 @@ async function autocorrectPlacement() {
 
     // 3. Final containment after separation.
     for (const item of items) {
+      if (item.oversize) continue;
       let dx = 0;
       let dy = 0;
       if (item.bbox.minX < edge) dx = edge - item.bbox.minX;
@@ -470,6 +483,7 @@ async function autocorrectPlacement() {
   }
 
   function boxFits(item, dx, dy) {
+    if (item.oversize) return false;
     const minX = item.bbox.minX + dx;
     const maxX = item.bbox.maxX + dx;
     const minY = item.bbox.minY + dy;
@@ -559,6 +573,7 @@ async function autocorrectPlacement() {
     compact_moves: compactMoves,
     span_before: spanBefore,
     span_after: spanAfter,
+    oversize,
     remaining_overlaps: unresolvedVerified,
     outside_board: outsideVerified,
     axis_sign: { x: signX, y: signY },

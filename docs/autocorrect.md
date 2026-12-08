@@ -30,7 +30,7 @@ python -m boardpilot review evidence/autocorrect --out evidence/autocorrect/revi
 
 | 指标 | 结果 |
 |---|---|
-| 校核 | 39/39 通过 |
+| 校核 | 40/40 通过 |
 | 几何修复 | 57 次移动，9 轮收敛，0 重叠，0 越界 |
 | 压实 | 21 次回拉，包围盒跨度 776 × 461 → 656 × 461（宽度收窄 15%） |
 | 布线后 DRC | 0 违规（`drcAfterRoute=true`） |
@@ -42,5 +42,8 @@ python -m boardpilot review evidence/autocorrect --out evidence/autocorrect/revi
 
 - 它保证“在框内、互不重叠、尽量收拢、能布通”，但**不做线长或信号完整性优化**。压实只是局部回拉，不是全局最优排版；需要短线的板子仍应优先用 `shelf`（按连通性排序）或官方自动布局。
 - 压实按面积排序、只朝板中心回拉，遇到阻挡就换轴或停手，因此不会为了收面积牺牲合法性；板框太小时仍可能挤在边缘，`contain_margin` 低于 60 会触发 `SMALL_CONTAIN_MARGIN` 警告。
+- 器件比板框还宽（如电池座、长连接器）时不会硬推，而是列进 `placement.oversize`，让校核项 `pcb_placement_no_oversize` 失败，提示先改板框。
+- 只按焊盘中心建模，**看不到连接器的槽区、屏蔽壳和孔位**。在案例 04（Type-C + 电池座，3400 × 2200 板框）上实测：0 重叠、0 越界、几何收敛，但布线后仍有 8 处 `No Connection` 与 6 处槽区/孔位 `Safe Spacing`，说明这类连接器仍需官方自动布局或人工确认槽区。
 - PCB Source API 仍属 alpha；坐标轴校准是对当前客户端行为的实测兜底，客户端升级后应重跑本案例确认 `axis_sign` 仍为 `1/1`。
 - 不替代 DRC。它降低的是“几何脏数据导致的假失败”，真实间距、载流、层叠问题仍由 DRC/DFM 判定。
+
