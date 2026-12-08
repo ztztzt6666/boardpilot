@@ -393,6 +393,41 @@ async function autocorrectPlacement() {
     }
   }
 
+  let boardAdvice = null;
+  {
+    // When the board cannot hold the parts, say how big it needs to be instead
+    // of only naming the offender. The estimate is the larger of "fit the
+    // widest part" and "give the total pad area 25% breathing room".
+    let maxW = 0;
+    let maxH = 0;
+    let totalArea = 0;
+    for (const item of items) {
+      const w = Math.max(60, item.bbox.maxX - item.bbox.minX);
+      const h = Math.max(60, item.bbox.maxY - item.bbox.minY);
+      maxW = Math.max(maxW, w);
+      maxH = Math.max(maxH, h);
+      totalArea += (w + 60) * (h + 60);
+    }
+    const usable = Math.max(1, (boardW - 2 * edge) * (boardH - 2 * edge));
+    const needArea = totalArea * 1.25;
+    if (oversize.length || needArea > usable) {
+      const ratio = boardW / boardH;
+      const areaW = Math.sqrt(needArea * ratio);
+      const areaH = areaW / ratio;
+      const minWidth = Math.ceil(Math.max(maxW + 2 * edge, areaW, boardW) / 100) * 100;
+      const minHeight = Math.ceil(Math.max(maxH + 2 * edge, areaH, boardH) / 100) * 100;
+      boardAdvice = {
+        reason: oversize.length ? 'oversize' : 'density',
+        min_width: minWidth,
+        min_height: minHeight,
+        oversize: oversize.slice(),
+        current_width: boardW,
+        current_height: boardH,
+        note: '按焊盘包围盒与 1.25 倍面积余量估算的下界，槽区/屏蔽壳仍需人工确认'
+      };
+    }
+  }
+
   async function shift(item, dx, dy) {
     if (!dx && !dy) return;
     // The component handle keeps its pre-move state, so accumulate the origin
@@ -844,6 +879,7 @@ async function autocorrectPlacement() {
     drc_spacing_after: drcEnd,
     drc_unresolved: drcUnresolved,
     oversize,
+    board_advice: boardAdvice,
     remaining_overlaps: unresolvedVerified,
     outside_board: outsideVerified,
     axis_sign: { x: signX, y: signY },

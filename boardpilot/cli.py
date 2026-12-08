@@ -38,6 +38,16 @@ def _run(args: argparse.Namespace) -> int:
     print(f"[BoardPilot] 校核: {passed}/{len(checks)} 通过")
     print(f"[BoardPilot] 证据: {evidence / 'result.json'}")
     failed = [name for name, value in checks.items() if not value]
+    advice = (
+        ((result.get("steps", {}).get("pcb_auto") or {}).get("placement") or {})
+        .get("board_advice")
+    )
+    if advice:
+        print(
+            f"[BoardPilot] 板框建议: {advice['current_width']}×{advice['current_height']}"
+            f" 不足，至少 {advice['min_width']}×{advice['min_height']}"
+            f"（原因: {advice['reason']}）"
+        )
     if failed:
         print(f"[BoardPilot] 未通过: {', '.join(failed)}", file=sys.stderr)
         return 1
