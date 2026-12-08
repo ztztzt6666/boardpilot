@@ -205,6 +205,32 @@ class ReviewScorecardTests(unittest.TestCase):
         self.assertEqual(report["summary"]["readiness"], "needs-work")
         self.assertTrue(any("反馈" in item for item in report["summary"]["failed"]))
 
+    def test_passed_matrix_record_without_evidence_is_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            evidence_dir = root / "evidence"
+            evidence_dir.mkdir()
+            _write_result(evidence_dir)
+
+            matrix_dir = root / "matrix"
+            matrix_dir.mkdir()
+            (matrix_dir / "matrix.json").write_text(
+                json.dumps(
+                    {
+                        "models": {
+                            "reference": {"case": {"status": "passed"}},
+                            "glm": {"case": {"status": "passed", "evidence": "missing/result.json"}},
+                        }
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            report = score_evidence(evidence_dir, matrix_dir=matrix_dir)
+
+        self.assertEqual(report["summary"]["readiness"], "needs-work")
+        self.assertTrue(any("模型实测证据" in item for item in report["summary"]["failed"]))
+
     def test_spec_hash_mismatch_is_failure(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -238,7 +264,7 @@ class ReviewScorecardTests(unittest.TestCase):
                     {
                         "models": {
                             "reference": {"case": {"status": "passed"}},
-                            "glm": {"case": {"status": "passed"}},
+                            "glm": {"case": {"status": "passed", "evidence": "evidence/result.json"}},
                             "doubao": {"case": {"status": "skipped"}},
                         }
                     },
@@ -246,6 +272,8 @@ class ReviewScorecardTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
+            (matrix_dir / "evidence").mkdir()
+            (matrix_dir / "evidence" / "result.json").write_text("{}", encoding="utf-8")
             report = score_evidence(evidence_dir, matrix_dir=matrix_dir, require_model=True)
 
         self.assertEqual(report["summary"]["readiness"], "pass")

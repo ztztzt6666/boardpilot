@@ -290,25 +290,49 @@ def _model_items(matrix_dir: Path | None, require_model: bool) -> list[dict[str,
     report = json.loads(matrix_path.read_text(encoding="utf-8"))
     providers: list[str] = []
     details: list[str] = []
+    items: list[dict[str, Any]] = []
     for provider, cases in report.get("models", {}).items():
         statuses = [info.get("status") for info in cases.values()]
         all_passed = bool(statuses) and all(status == "passed" for status in statuses)
         details.append(f"{provider}: {len(statuses)} 个案例，{'全部通过' if all_passed else '未全部通过'}")
-        if all_passed and provider != "reference":
+        if provider == "reference":
+            continue
+        for case_name, info in cases.items():
+            if info.get("status") != "passed":
+                continue
+            stored = info.get("evidence")
+            candidates = []
+            if stored:
+                stored_path = Path(stored)
+                candidates.append(stored_path if stored_path.is_absolute() else ROOT / stored_path)
+                candidates.append(matrix_dir / stored_path)
+            evidence_path = next((candidate for candidate in candidates if candidate.exists()), None)
+            if not evidence_path:
+                items.append(
+                    _item(
+                        STATUS_FAIL,
+                        "模型实测证据",
+                        f"{provider}/{case_name} 标记为 passed，但找不到结果证据: {stored or '<未记录>'}",
+                    )
+                )
+        if all_passed:
             providers.append(provider)
 
     if providers:
-        return [
+        items.append(
             _item(
                 STATUS_PASS,
                 "已实测模型厂商",
                 "通过: " + "、".join(providers),
                 _repo_display_path(matrix_path),
             )
-        ]
+        )
+
+    if providers:
+        return items
 
     status = STATUS_FAIL if require_model else STATUS_WARN
-    return [
+    return items + [
         _item(
             status,
             "已实测模型厂商",
