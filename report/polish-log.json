@@ -181,6 +181,21 @@
       "rules": [],
       "offline_check": "pass",
       "bench_mean": 1.0
+    },
+    {
+      "round": 13,
+      "version": "0.21.0",
+      "label": "v0.21 board advice",
+      "at": "2026-12-08T22:40:53+08:00",
+      "duration_s": 2.9,
+      "findings": {
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [],
+      "offline_check": "pass",
+      "bench_mean": 1.0
     }
   ]
 }
