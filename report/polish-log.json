@@ -166,6 +166,21 @@
       "rules": [],
       "offline_check": "pass",
       "bench_mean": 1.0
+    },
+    {
+      "round": 12,
+      "version": "0.20.0",
+      "label": "v0.20 evidence slimming",
+      "at": "2026-12-08T22:32:38+08:00",
+      "duration_s": 2.9,
+      "findings": {
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [],
+      "offline_check": "pass",
+      "bench_mean": 1.0
     }
   ]
 }
