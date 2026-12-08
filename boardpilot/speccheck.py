@@ -15,6 +15,7 @@ SEVERITY_ERROR = "error"
 SEVERITY_WARNING = "warning"
 
 VALID_NET_KINDS = {"signal", "power", "ground"}
+VALID_PCB_PLACEMENT = {"auto", "shelf", "none", "autocorrect"}
 KNOWN_EXPORT_KEYS = {"netlist", "bom", "png"}
 
 
@@ -223,6 +224,31 @@ def check_spec_data(data: dict[str, Any]) -> list[dict[str, Any]]:
             issues.append(_issue(SEVERITY_ERROR, "PCB_MISSING_BOARD_SIZE", "PCB 案例必须提供数值板宽和板高"))
         elif float(width) <= 0 or float(height) <= 0:
             issues.append(_issue(SEVERITY_ERROR, "INVALID_BOARD_SIZE", "板框尺寸必须为正数"))
+
+        placement = data.get("pcb_placement", "auto")
+        if placement not in VALID_PCB_PLACEMENT:
+            issues.append(
+                _issue(
+                    SEVERITY_ERROR,
+                    "INVALID_PCB_PLACEMENT",
+                    f"pcb_placement 无效: {placement}（可选: {', '.join(sorted(VALID_PCB_PLACEMENT))}）",
+                )
+            )
+        if placement == "autocorrect":
+            # The containment/overlap pass works in board units; a margin below
+            # the 1.18 mm outline clearance still trips Safe Spacing after routing.
+            margin = data.get("contain_margin", 150)
+            clearance = data.get("overlap_clearance", 30)
+            if not isinstance(margin, (int, float)) or float(margin) < 60:
+                issues.append(
+                    _issue(
+                        SEVERITY_WARNING,
+                        "SMALL_CONTAIN_MARGIN",
+                        f"contain_margin={margin} 低于 60，焊盘可能压到板框边线导致 Safe Spacing",
+                    )
+                )
+            if not isinstance(clearance, (int, float)) or float(clearance) < 0:
+                issues.append(_issue(SEVERITY_ERROR, "INVALID_OVERLAP_CLEARANCE", "overlap_clearance 不能为负数"))
 
     return issues
 

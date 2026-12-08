@@ -243,18 +243,7 @@ function summarizeLog(log) {
 // Deterministic shelf placement: pack components by pad extent inside the board
 // outline instead of trusting the built-in auto layout. Pad coordinates are the
 // only footprint extent the CLI exposes without parsing footprints ourselves.
-async function placeComponents() {
-  if (!a.placement || a.placement === 'none') return null;
-  if (a.placement === 'auto') {
-    const job = await eda.pcb_Document.startAutoLayout();
-    return { strategy: 'auto', ...(await waitJob(job.jobId, a.layoutBudgetMs || 180000)) };
-  }
-  const comps = await eda.pcb_PrimitiveComponent.getAll();
-  if (!comps || !comps.length) return { strategy: 'shelf', placed: 0, skipped: ['no components'] };
-
-  const margin = a.boardMargin || 100;
-  const gap = a.boardGap || 150;
-
+async function measure(comps) {
   const items = [];
   for (const comp of comps) {
     const id = comp.getState_PrimitiveId();
@@ -265,8 +254,19 @@ async function placeComponents() {
         const xs = [];
         const ys = [];
         for (const pad of pads) {
-          xs.push(pad.getState_X());
-          ys.push(pad.getState_Y());
+          const x = pad.getState_X();
+          const y = pad.getState_Y();
+          // Pad origin is the centre; copper extends beyond it. Without the
+          // half-size a part "inside the outline" can still touch the edge and
+          // fail Safe Spacing, so grow the box by the pad radius.
+          let half = 0;
+          try {
+            const pw = Number(pad.getState_Width ? pad.getState_Width() : 0) || 0;
+            const ph = Number(pad.getState_Height ? pad.getState_Height() : 0) || 0;
+            half = Math.max(pw, ph) / 2;
+          } catch (e) { half = 0; }
+          xs.push(x - half, x + half);
+          ys.push(y - half, y + half);
         }
         bbox = {
           minX: Math.min.apply(null, xs),
@@ -294,12 +294,224 @@ async function placeComponents() {
       designator: String(comp.getState_Designator() || ''),
       w: w + pad,
       h: h + pad,
+      bbox,
       connector: isConnector,
       offsetX: originX - centerX,
       offsetY: originY - centerY,
+      originX,
+      originY,
       measurable: !!bbox
     });
   }
+  return items;
+}
+
+async function liveBoxes(comps) {
+  const map = new Map();
+  for (const comp of comps) {
+    const id = comp.getState_PrimitiveId();
+    let bbox = null;
+    try {
+      const pads = await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id);
+      if (pads && pads.length) {
+        const xs = [];
+        const ys = [];
+        for (const pad of pads) {
+          xs.push(pad.getState_X());
+          ys.push(pad.getState_Y());
+        }
+        bbox = {
+          minX: Math.min.apply(null, xs),
+          maxX: Math.max.apply(null, xs),
+          minY: Math.min.apply(null, ys),
+          maxY: Math.max.apply(null, ys)
+        };
+      }
+    } catch (e) { bbox = null; }
+    map.set(id, bbox);
+  }
+  return map;
+}
+
+async function autocorrectPlacement() {
+  const comps = await eda.pcb_PrimitiveComponent.getAll();
+  if (!comps || !comps.length) return { strategy: 'autocorrect', moved: [], iterations: 0 };
+  const items = await measure(comps);
+  for (const item of items) {
+    if (!item.bbox) {
+      item.bbox = {
+        minX: item.comp.getState_X() - 100,
+        maxX: item.comp.getState_X() + 100,
+        minY: item.comp.getState_Y() - 100,
+        maxY: item.comp.getState_Y() + 100
+      };
+    }
+  }
+
+  // Calibrate the sign of PCB_PrimitiveComponent.modify against measured pad
+  // motion. On some boards/imports the y axis grows the other way, and nudging
+  // in the wrong direction silently pins footprints to the outline edge.
+  let signX = 1;
+  let signY = 1;
+  const probe = items.find((item) => item.measurable);
+  if (probe) {
+    const originX = probe.comp.getState_X();
+    const originY = probe.comp.getState_Y();
+    const before = await liveBoxes(comps);
+    const b0 = before.get(probe.id);
+    try {
+      await eda.pcb_PrimitiveComponent.modify(probe.id, { x: originX + 100, y: originY + 100, rotation: probe.comp.getState_Rotation() });
+      const after = await liveBoxes(await eda.pcb_PrimitiveComponent.getAll());
+      const b1 = after.get(probe.id);
+      if (b0 && b1) {
+        if (Math.abs(b1.minX - b0.minX) > 1) signX = (b1.minX - b0.minX) >= 0 ? 1 : -1;
+        if (Math.abs(b1.minY - b0.minY) > 1) signY = (b1.minY - b0.minY) >= 0 ? 1 : -1;
+      }
+    } catch (e) { /* keep default sign */ }
+    await eda.pcb_PrimitiveComponent.modify(probe.id, { x: originX, y: originY, rotation: probe.comp.getState_Rotation() });
+    if (b0) probe.bbox = { minX: b0.minX, maxX: b0.maxX, minY: b0.minY, maxY: b0.maxY };
+    probe.originX = originX;
+    probe.originY = originY;
+  }
+
+  const boardW = a.boardWidth || 0;
+  const boardH = a.boardHeight || 0;
+  const edge = a.containMargin || 20;
+  const clearance = a.overlapClearance || 30;
+  const maxIterations = Math.min(40, a.autocorrectIterations || 24);
+  const moves = [];
+  let iterations = 0;
+  let unresolved = 0;
+
+  async function shift(item, dx, dy) {
+    if (!dx && !dy) return;
+    // The component handle keeps its pre-move state, so accumulate the origin
+    // ourselves; reading getState_X() again would undo every earlier nudge.
+    item.originX += dx;
+    item.originY += dy;
+    await eda.pcb_PrimitiveComponent.modify(item.id, {
+      x: item.originX + (signX < 0 ? -2 * dx : 0),
+      y: item.originY + (signY < 0 ? -2 * dy : 0),
+      rotation: item.comp.getState_Rotation()
+    });
+    item.bbox.minX += dx;
+    item.bbox.maxX += dx;
+    item.bbox.minY += dy;
+    item.bbox.maxY += dy;
+    moves.push({ designator: item.designator, dx: Math.round(dx * 100) / 100, dy: Math.round(dy * 100) / 100 });
+  }
+
+  for (iterations = 1; iterations <= maxIterations; iterations++) {
+    let changed = false;
+
+    // 1. Pull every footprint back inside the outline.
+    for (const item of items) {
+      let dx = 0;
+      let dy = 0;
+      if (item.bbox.minX < edge) dx = edge - item.bbox.minX;
+      if (item.bbox.maxX + dx > boardW - edge) dx = boardW - edge - item.bbox.maxX;
+      if (item.bbox.minY < edge) dy = edge - item.bbox.minY;
+      if (item.bbox.maxY + dy > boardH - edge) dy = boardH - edge - item.bbox.maxY;
+      if (dx || dy) {
+        await shift(item, dx, dy);
+        changed = true;
+      }
+    }
+
+    // 2. Separate overlapping footprints along the cheaper axis.
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const p = items[i];
+        const q = items[j];
+        const overlapX = Math.min(p.bbox.maxX + clearance, q.bbox.maxX + clearance) - Math.max(p.bbox.minX - clearance, q.bbox.minX - clearance);
+        const overlapY = Math.min(p.bbox.maxY + clearance, q.bbox.maxY + clearance) - Math.max(p.bbox.minY - clearance, q.bbox.minY - clearance);
+        if (overlapX <= 0 || overlapY <= 0) continue;
+        const push = Math.min(overlapX, overlapY) / 2 + 4;
+        if (overlapX <= overlapY) {
+          const dir = (p.bbox.minX + p.bbox.maxX) <= (q.bbox.minX + q.bbox.maxX) ? -1 : 1;
+          await shift(p, dir * push, 0);
+          await shift(q, -dir * push, 0);
+        } else {
+          const dir = (p.bbox.minY + p.bbox.maxY) <= (q.bbox.minY + q.bbox.maxY) ? -1 : 1;
+          await shift(p, 0, dir * push);
+          await shift(q, 0, -dir * push);
+        }
+        changed = true;
+      }
+    }
+
+    // 3. Final containment after separation.
+    for (const item of items) {
+      let dx = 0;
+      let dy = 0;
+      if (item.bbox.minX < edge) dx = edge - item.bbox.minX;
+      if (item.bbox.maxX + dx > boardW - edge) dx = boardW - edge - item.bbox.maxX;
+      if (item.bbox.minY < edge) dy = edge - item.bbox.minY;
+      if (item.bbox.maxY + dy > boardH - edge) dy = boardH - edge - item.bbox.maxY;
+      if (dx || dy) await shift(item, dx, dy);
+    }
+
+    if (!changed) break;
+  }
+
+  // Trust the silicon, not the bookkeeping: re-read pad positions after the
+  // final nudge so the reported geometry is what DRC will actually see.
+  const verified = await liveBoxes(await eda.pcb_PrimitiveComponent.getAll());
+  let unresolvedVerified = 0;
+  let outsideVerified = 0;
+  const boxes = [];
+  for (const item of items) {
+    const real = verified.get(item.id);
+    const box = real || item.bbox;
+    if (!real) continue;
+    boxes.push({ designator: item.designator, bbox: box });
+    if (box.minX < 0 || box.minY < 0 || box.maxX > boardW || box.maxY > boardH) outsideVerified += 1;
+  }
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const p = boxes[i].bbox;
+      const q = boxes[j].bbox;
+      const overlapX = Math.min(p.maxX, q.maxX) - Math.max(p.minX, q.minX);
+      const overlapY = Math.min(p.maxY, q.maxY) - Math.max(p.minY, q.minY);
+      if (overlapX > 0 && overlapY > 0) unresolvedVerified += 1;
+    }
+  }
+
+  return {
+    strategy: 'autocorrect',
+    moved: moves.length,
+    parts: boxes.map((entry) => ({
+      designator: entry.designator,
+      minX: Math.round(entry.bbox.minX * 100) / 100,
+      maxX: Math.round(entry.bbox.maxX * 100) / 100,
+      minY: Math.round(entry.bbox.minY * 100) / 100,
+      maxY: Math.round(entry.bbox.maxY * 100) / 100
+    })),
+    iterations: iterations - 1,
+    remaining_overlaps: unresolvedVerified,
+    outside_board: outsideVerified,
+    axis_sign: { x: signX, y: signY },
+    edge_clearance: edge,
+    moves: moves.slice(0, 60)
+  };
+}
+
+async function placeComponents() {
+  if (!a.placement || a.placement === 'none') return null;
+  if (a.placement === 'auto') {
+    const job = await eda.pcb_Document.startAutoLayout();
+    return { strategy: 'auto', ...(await waitJob(job.jobId, a.layoutBudgetMs || 180000)) };
+  }
+  if (a.placement === 'autocorrect') {
+    return await autocorrectPlacement();
+  }
+  const comps = await eda.pcb_PrimitiveComponent.getAll();
+  if (!comps || !comps.length) return { strategy: 'shelf', placed: 0, skipped: ['no components'] };
+
+  const margin = a.boardMargin || 100;
+  const gap = a.boardGap || 150;
+
+  const items = await measure(comps);
 
   // Connectivity-aware order: pack parts that share nets next to each other so
   // the router has short runs instead of a purely geometric shelf.

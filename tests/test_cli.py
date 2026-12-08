@@ -35,6 +35,20 @@ class CliTests(unittest.TestCase):
             )
             self.assertEqual(main(["speccheck", str(bad)]), 1)
 
+    def test_speccheck_accepts_autocorrect_placement(self) -> None:
+        self.assertEqual(main(["speccheck", str(ROOT / "demo" / "autocorrect" / "02_autocorrect.json")]), 0)
+
+    def test_speccheck_rejects_unknown_placement(self) -> None:
+        spec = json.loads(VALID_SPEC.read_text(encoding="utf-8"))
+        spec["pcb"] = True
+        spec["board_width"] = 1200
+        spec["board_height"] = 900
+        spec["pcb_placement"] = "magic"
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "bad.json"
+            bad.write_text(json.dumps(spec), encoding="utf-8")
+            self.assertEqual(main(["speccheck", str(bad)]), 1)
+
     def test_repair_wires_second_round_override(self) -> None:
         demo = ROOT / "demo" / "repair"
         with tempfile.TemporaryDirectory() as tmp:

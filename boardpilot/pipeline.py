@@ -68,6 +68,9 @@ class DesignSpec:
     board_margin: float = 100
     board_gap: float = 150
     route_budget_s: int = 600
+    contain_margin: float = 20
+    overlap_clearance: float = 30
+    autocorrect_iterations: int = 24
     no_connect: list[str] = field(default_factory=list)
 
     @classmethod
@@ -92,6 +95,9 @@ class DesignSpec:
             board_margin=float(data.get("board_margin", 100)),
             board_gap=float(data.get("board_gap", 150)),
             route_budget_s=int(data.get("route_budget_s", 600)),
+            contain_margin=float(data.get("contain_margin", 20)),
+            overlap_clearance=float(data.get("overlap_clearance", 30)),
+            autocorrect_iterations=int(data.get("autocorrect_iterations", 24)),
             no_connect=list(data.get("no_connect", [])),
         )
 
@@ -442,6 +448,9 @@ class Pipeline:
                                 "boardHeight": spec.board_height,
                                 "boardMargin": spec.board_margin,
                                 "boardGap": spec.board_gap,
+                                "containMargin": spec.contain_margin,
+                                "overlapClearance": spec.overlap_clearance,
+                                "autocorrectIterations": spec.autocorrect_iterations,
                                 "nets": [{"name": net.name, "pins": list(net.pins)} for net in spec.nets],
                                 "layoutBudgetMs": min(180, per_attempt) * 1000,
                                 "routeBudgetMs": per_attempt * 1000,
@@ -659,6 +668,11 @@ class Pipeline:
                         not placement.get("skipped")
                         and int(placement.get("placed") or 0) >= len(spec.parts)
                     ) or placement.get("strategy") == "shelf->auto"
+                if placement.get("strategy") == "autocorrect":
+                    # Containment/overlap repair must not leave footprints outside
+                    # the outline or on top of each other.
+                    checks["pcb_placement_complete"] = int(placement.get("remaining_overlaps") or 0) == 0
+                    checks["pcb_placement_inside_board"] = int(placement.get("outside_board") or 0) == 0
             pcb_export = steps.get("pcb_export", {})
             pcb_drc = pcb_export.get("drc") or {}
             checks["pcb_drc_no_error"] = (
