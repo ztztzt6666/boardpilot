@@ -23,13 +23,11 @@
 ## 评委 3 分钟验证路径
 
 ```powershell
-python -m unittest discover -s tests -v
-python scripts/check_compliance.py
-python -m boardpilot verify evidence/04_type_c_555
-python -m boardpilot review evidence/04_type_c_555 --matrix evidence/matrix
-python scripts/benchmark.py
-python scripts/build_report.py
+python -m pip install -e .
+python scripts/offline_check.py
 ```
+
+`offline_check.py` 不依赖 EDA 客户端，会依次运行 spec 校验、ECO 证据、四个案例 review、合规检查、单元测试、BoardBench 和 HTML 报告构建。
 
 打开 `report/index.html` 可看到四个案例的原理图、PCB、制造文件链接与 BoardBench 评分。
 

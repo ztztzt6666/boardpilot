@@ -8,7 +8,7 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 
 **项目定位**：BoardPilot 聚焦约束锁定、增量 ECO 和闭环复验，重点演示改版后如何保留设计意图、分析影响面并留下可复验证据；当前案例覆盖低频小型电路、嘉立创 EDA 工程生成和制造文件导出。
 
-当前仓库已完成 **v0.6**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
+当前仓库已完成 **v0.9**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌和 repair 第二轮复验计划；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -51,26 +51,24 @@ BoardPilot 用 `constraints.lock.json` 记录设计意图，用确定性引擎�
 
 环境要求：
 
-- 嘉立创EDA专业版桌面客户端 **v4.1.70+**（本项目在 v4.1.123 验证）
-- Python 3.11+
-- Windows（CLI 桥接目前只在桌面客户端可用）
+- 离线复验已提交证据：只需 Python 3.11+，不需要安装或打开嘉立创EDA客户端
+- 重新生成工程证据：需要嘉立创EDA专业版桌面客户端 **v4.1.70+**（本项目在 v4.1.123 验证）和 Windows（CLI 桥接目前只在桌面客户端可用）
 
 ```powershell
-# 1. 确认客户端与 CLI
-lceda-pro --help
-lceda-pro doctor
-
-# 2. 安装本项目
+# 1. 安装本项目
 python -m pip install -e .
 
-# 3. 跑一个案例（会打开无头编辑器会话）
+# 2. 离线复验已提交证据：不需要打开嘉立创EDA客户端
+#    包含 spec 校验、ECO 证据、四个案例 review、合规检查、单元测试、BoardBench 和 HTML 报告
+python scripts/offline_check.py
+
+# 3. 如需重新生成工程证据，再确认客户端并跑案例（会打开无头编辑器会话）
+lceda-pro --help
+lceda-pro doctor
 python -m boardpilot run cases/01_led_series/spec.json --evidence evidence/01_led_series
 
 # 或一次跑完全部案例
 powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
-
-# 生成查看用 HTML 报告；项目主体是 Python CLI、确定性管线和证据链
-python scripts/build_report.py
 ```
 
 详细步骤与排障见 [docs/reproduction.md](docs/reproduction.md)。
@@ -117,6 +115,7 @@ python scripts/build_report.py
 | 增量 ECO | 差异分析、影响面、约束冲突检测、允许改版与违规改版证据 | ✅ | `boardpilot eco`、`evidence/eco/` |
 | 改版计划 | 记录原始改版需求、影响器件/网络、复验项和约束冲突，生成可复核计划 | ✅ | `boardpilot revise`、`evidence/eco/revision-plan.json` |
 | 验收记分卡 | 离线汇总运行记录、程序化校核、导出证据和模型矩阵记录 | ✅ | `boardpilot review` |
+| 离线复验 | 不打开 EDA 客户端即可复跑 spec 校验、案例 review、合规检查、单元测试、BoardBench 和报告 | ✅ | `python scripts/offline_check.py` |
 | 问题回灌 | DRC/DFM 问题结构化、影响器件/网络、锁定项保留要求和规划器修复提示 | ✅ | `boardpilot feedback`、`evidence/<case>/feedback.json` |
 | 修复复验计划 | 关联原始诊断与候选修复 spec，预检候选 spec 并检查约束影响面，要求第二轮独立证据复验 | ✅ | `boardpilot repair`、`evidence/eco/repair-plan.json` |
 | 多模型矩阵 | 至少 1 家真实厂商可复现运行记录 | ✅ GLM-4-Flash（3/3） | `evidence/matrix/glm/` |
@@ -244,9 +243,10 @@ boardpilot/
 - [x] v0.4 约束锁与增量 ECO（原型 + 单元测试）
 - [x] v0.5 多模型矩阵（GLM-4-Flash 3/3）与 BoardBench
 - [x] v0.6 Type-C + TP4056 案例 PCB
-- [x] v0.7 演示视频随公开仓库保存并回填 README；最终作品提交待立项审核通过后在赛事表单填写
+- [x] v0.7 演示视频随公开仓库保存并回填 README；官方作品表单已于 2026-12-07 提交
 - [x] v0.8 离线 spec 预检、失败运行证据、spec SHA-256 复核、`.eprj3`/Gerber/PnP/feedback 完整性检查
 - [x] v0.9 DRC/DFM feedback 回灌与 repair 第二轮独立复验计划
+- [x] v0.10 单命令离线复验入口，CI 与本地使用同一套检查流程
 - [ ] v1.0 打样验证与上电视频
 
 ## 参赛材料

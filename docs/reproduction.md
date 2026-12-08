@@ -20,13 +20,15 @@ lceda-pro doctor
 
 `doctor` 返回 `connected:false` 表示当前没有打开的编辑器窗口；流水线会自行用 `open --headless true` 创建会话。
 
-## 2. 安装
+## 2. 安装与离线复验
 
 ```powershell
 cd boardpilot
 python -m pip install -e .
-python -m boardpilot doctor
+python scripts/offline_check.py
 ```
+
+`offline_check.py` 不打开嘉立创EDA客户端，只复验仓库中已提交的 spec、ECO 证据、四个案例 review、合规规则、单元测试、BoardBench 和 HTML 报告。评委或新机器可以先用这一条命令确认作品可复现；重新生成工程证据才需要桌面客户端。
 
 如果 `lceda-pro` 不在 `PATH`，把环境变量指向本机实际安装路径：
 
@@ -36,7 +38,7 @@ $env:LCEDA_PRO_EXE = "C:\Program Files\lceda-pro\lceda-pro.exe"
 
 `result.json` 里的 `cli` 字段记录生成证据时的本机安装路径；离线复核不依赖该路径，换机器运行时按本机实际位置设置 `LCEDA_PRO_EXE` 即可。
 
-## 3. 运行全部案例
+## 3. 重新生成全部案例工程证据（需要 EDA 客户端）
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
@@ -113,6 +115,8 @@ python -m boardpilot repair `
 - `repair` 把原始诊断、候选修复 spec、候选 spec 预检结果、约束影响面和第二轮 `run/verify/feedback/review` 命令写入 `repair-plan.json`；候选方案必须在独立证据目录复验，不能覆盖原始案例证据。
 
 ### 单元测试与报告
+
+上面的 `python scripts/offline_check.py` 已依次运行 spec 校验、ECO 证据、案例 review、合规检查、单元测试、BoardBench 和报告构建。单独排障时可分步执行：
 
 ```powershell
 python -m unittest discover -s tests -v

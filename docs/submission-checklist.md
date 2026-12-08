@@ -19,6 +19,7 @@
 - [x] ECO 允许改版与违规改版证据：`evidence/eco/eco-report.json`、`evidence/eco/violation-report.json`
 - [x] 改版计划证据：`evidence/eco/revision-plan.json`（原始需求、影响面、复验项、约束冲突）
 - [x] 离线验收记分卡：`boardpilot review` 汇总运行记录、校核项、导出证据、归档完整性、制造检查和模型矩阵记录
+- [x] 单命令离线复验：`python scripts/offline_check.py` 不依赖 EDA 客户端即可复跑 review、合规、测试、BoardBench 和报告
 - [x] spec 离线预检：重复位号/网络、未知引脚、引脚短接、no-connect 冲突和板框尺寸等问题在打开 EDA 前阻断
 - [x] 失败运行证据：管线异常时仍写入 `result.json`，记录错误类型、错误信息、会话和耗时
 - [x] DRC/DFM 问题回灌：`boardpilot feedback` 结构化诊断、影响对象、锁定项保留要求和规划器修复提示

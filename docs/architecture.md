@@ -98,7 +98,7 @@ BoardPilot 全部使用 Source API：
 
 这让「改一个电阻」不再是一次重新生成，而是一次可审计的工程变更。
 
-`boardpilot revise` 在 ECO 报告之外补充原始改版需求、批准/阻断状态、影响器件/网络、复验项和后续 `verify`/`review` 命令；`boardpilot review` 离线汇总运行记录、程序化校核、导出证据和可选模型矩阵记录，供评委不重新打开 EDA 桌面客户端也能复核。
+`boardpilot revise` 在 ECO 报告之外补充原始改版需求、批准/阻断状态、影响器件/网络、复验项和后续 `verify`/`review` 命令；`boardpilot review` 离线汇总运行记录、程序化校核、导出证据和可选模型矩阵记录。`scripts/offline_check.py` 把这些离线复核、合规检查、单元测试、BoardBench 和报告构建串成同一命令，供评委不重新打开 EDA 桌面客户端也能复现。
 
 ## 7. 下一阶段
 
