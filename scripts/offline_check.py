@@ -49,6 +49,8 @@ def main() -> int:
     run("submission compliance", [PYTHON, "scripts/check_compliance.py"], env)
     run("unit tests", [PYTHON, "-m", "unittest", "discover", "-s", "tests", "-v"], env)
     run("BoardBench", [PYTHON, "scripts/benchmark.py"], env)
+    if (ROOT / ".git").exists():
+        run("verify committed benchmark baseline matches current evidence", ["git", "diff", "--exit-code", "--", "report/benchmark.json"], env)
     run("build HTML report", [PYTHON, "scripts/build_report.py"], env)
 
     print("\n[offline-check] PASS: offline verification completed successfully.")
