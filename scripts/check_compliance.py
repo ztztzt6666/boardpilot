@@ -51,6 +51,7 @@ def main() -> int:
         "docs/architecture.md",
         "docs/demo-script.md",
         "docs/submission-checklist.md",
+        "evidence/README.md",
         "LICENSE",
     ]
     for rel in required_docs:

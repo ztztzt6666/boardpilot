@@ -77,7 +77,7 @@ powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
 
 产物：
 
-- `evidence/<case>/result.json`：每一步的 CLI 返回与校验结果
+- `evidence/<case>/result.json`：每一步的 CLI 返回与校验结果；`review.json` 为离线验收记分卡，`feedback.json` 为 DRC/DFM 回灌记录。字段说明见 [evidence/README.md](evidence/README.md)
 - `evidence/<case>/*_schematic.png`：原理图截图
 - `evidence/<case>/*_pcb.pdf` / `*_pcb.png`：PCB 装配图
 - `evidence/<case>/*.net` / `*_bom.csv`：网表与 BOM

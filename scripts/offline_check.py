@@ -22,19 +22,29 @@ def run(label: str, command: list[str], env: dict[str, str]) -> None:
     subprocess.run(command, cwd=ROOT, env=env, check=True)
 
 
-def ensure_clean_git_path(label: str, path: str, env: dict[str, str]) -> None:
+def ensure_clean_git_path(label: str, path: str, env: dict[str, str], suffix: str | None = None) -> None:
     if not (ROOT / ".git").exists():
         return
     status = subprocess.run(
-        ["git", "status", "--porcelain", "--", path],
+        ["git", "status", "--porcelain"],
         cwd=ROOT,
         env=env,
         capture_output=True,
         text=True,
         check=True,
-    ).stdout.strip()
-    if status:
-        raise SystemExit(f"[offline-check] ERROR: {label} contains uncommitted changes:\n{status}")
+    ).stdout.splitlines()
+    target = Path(path)
+    offending: list[str] = []
+    for line in status:
+        if len(line) < 4:
+            continue
+        changed = Path(line[3:].split(" -> ")[-1].strip('"'))
+        in_target = changed == target or changed.is_relative_to(target)
+        matches_suffix = suffix is None or changed.name.endswith(suffix)
+        if in_target and matches_suffix:
+            offending.append(line)
+    if offending:
+        raise SystemExit(f"[offline-check] ERROR: {label} contains uncommitted changes:\n" + "\n".join(offending))
     print(f"\n[offline-check] {label}: committed state is clean")
 
 
@@ -63,7 +73,7 @@ def main() -> int:
             env,
         )
 
-    ensure_clean_git_path("committed review scorecards", "evidence", env)
+    ensure_clean_git_path("committed review scorecards", "evidence", env, suffix="review.json")
     run("submission compliance", [PYTHON, "scripts/check_compliance.py"], env)
     run("unit tests", [PYTHON, "-m", "unittest", "discover", "-s", "tests", "-v"], env)
     run("BoardBench", [PYTHON, "scripts/benchmark.py"], env)

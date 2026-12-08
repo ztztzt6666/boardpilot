@@ -1,31 +1,44 @@
-# 运行证据
+# BoardPilot 证据目录说明
 
-本目录由 `python -m boardpilot run ...` 自动生成，请勿手工修改。重新运行案例会覆盖对应子目录。
+本目录保存可离线复核的证据，不要求评委重新打开嘉立创EDA桌面客户端。完整复验入口是仓库根目录的：
 
-## 结构
-
-```text
-evidence/<case>/
-  result.json             完整运行记录（CLI 版本、工程 UUID、引脚几何、路由、校核）
-  <case>.net              Protel 网表
-  <case>_bom.csv          BOM（立创 C 编号、封装、位号、数量）
-  <case>_schematic.png    原理图渲染快照
+```powershell
+python scripts/offline_check.py
 ```
 
-## 校核口径
+## 案例证据：`evidence/<case>/`
 
-`result.json` 的 `checks` 字段是程序化断言：
+| 文件 | 作用 |
+|---|---|
+| `result.json` | 管线运行记录：spec 路径、CLI/版本、工程 UUID、器件与网络、逐项校核、产物路径、spec 预检与 SHA-256、运行错误（如有）。 |
+| `review.json` | 离线验收记分卡：按分类列出通过、警告、失败项、分数和失败明细；合规检查要求该记分卡为 `pass`。 |
+| `feedback.json` | DRC/DFM/制造检查问题的结构化回灌：诊断明细、影响器件/网络、summary 计数、锁定项保留要求和规划器修复提示。 |
+| `*.net` | Protel 网表，供离线核对网络成员与连接关系。 |
+| `*_bom.csv` | BOM 位号、器件型号和封装记录。 |
+| `*_pnp.csv` | Pick&Place 坐标文件；离线复核会检查位号和板框内坐标。 |
+| `*_gerber.zip` | Gerber 制造层文件；离线复核会检查必备层是否齐全。 |
+| `*_eprj3.zip` | 嘉立创EDA Pro `.eprj3` 工程归档；复核会确认归档可打开、不含绝对路径或 `..`，且工程描述 JSON 可解析。 |
+| `*_schematic.png` / `*_pcb.png` / `*_pcb.pdf` | 原理图、PCB 截图和 PDF 快照，便于不打开工程时浏览。 |
 
-- `netlist_saved` / `bom_saved` / `png_saved`：产物已落盘；
-- `designator:<REF>`：位号出现在网表中；
-- `net:<NAME>`：≥2 个器件引脚的网络出现在网表中。
+`review.json` 由 `boardpilot review --out evidence/<case>/review.json` 生成；它只复核已提交证据的完整性、一致性和校核记录，不把旧证据补写成新的 EDA 运行结果。
 
 > Protel 网表不列出只有 1 个器件引脚的电源网络；这类网络由网络符号表示，属正常现象。
 
-## 复现
+## ECO 与修复复验：`evidence/eco/`
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
-```
+| 文件 | 作用 |
+|---|---|
+| `eco-report.json` | 允许的 R2 改版示例：约束锁检查通过，记录影响器件、网络和复验项。 |
+| `violation-report.json` | 锁定器件被替换的违规示例：约束锁拒绝变更，并记录冲突原因。 |
+| `revision-plan.json` | 改版计划：原始需求、批准/阻断状态、影响面、复验项和后续 `verify`/`review` 命令。 |
+| `repair-plan.json` | 基于 `feedback.json` 的修复复验计划：原始诊断、候选修复 spec、候选 spec 预检结果、约束影响面和第二轮独立证据目录要求。 |
 
-工程源文件位于 `%USERPROFILE%\Documents\LCEDA-Pro\projects\<friendly name>\`，可用嘉立创EDA专业版直接打开。
+`repair-plan.json` 不代表候选方案已经修复成功；第二轮必须通过独立证据目录重新运行 `run`、`verify`、`feedback` 和 `review`。
+
+## 模型矩阵：`evidence/matrix/`
+
+模型矩阵记录同一 spec、同一测试集下的运行命令、模型名称/版本、时间戳、用量和结果。`reference` 是确定性基线，不计入商业模型厂商；未运行或未实测的模型不会被记录为通过。
+
+## 边界
+
+这些证据支持离线审计、规格一致性、产物完整性、ECO 影响面和闭环复验流程演示；它们不替代实物打样、上电测试或高速板卡信号完整性验证。
