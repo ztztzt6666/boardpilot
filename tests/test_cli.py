@@ -37,6 +37,9 @@ class CliTests(unittest.TestCase):
 
     def test_speccheck_accepts_autocorrect_placement(self) -> None:
         self.assertEqual(main(["speccheck", str(ROOT / "demo" / "autocorrect" / "02_autocorrect.json")]), 0)
+        self.assertEqual(
+            main(["speccheck", str(ROOT / "demo" / "autocorrect" / "04_type_c_autocorrect.json")]), 0
+        )
 
     def test_speccheck_rejects_unknown_placement(self) -> None:
         spec = json.loads(VALID_SPEC.read_text(encoding="utf-8"))

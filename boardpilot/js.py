@@ -498,11 +498,98 @@ async function autocorrectPlacement() {
     return true;
   }
 
+  function overlapsBox(box, other) {
+    const overlapX = Math.min(box.maxX, other.bbox.maxX) - Math.max(box.minX, other.bbox.minX);
+    const overlapY = Math.min(box.maxY, other.bbox.maxY) - Math.max(box.minY, other.bbox.minY);
+    return overlapX > 0 && overlapY > 0;
+  }
+
+  // A DRC fix on a crowded board often has no legal single step: the part is
+  // boxed in by neighbours. Temporarily shift up to two blockers sideways, take
+  // the move, and roll the blockers back if it still does not fit.
+  async function tryMoveWithEscort(item, dx, dy) {
+    if (item.oversize || (!dx && !dy)) return false;
+    if (boxFits(item, dx, dy)) {
+      await shift(item, dx, dy);
+      return true;
+    }
+    const target = {
+      minX: item.bbox.minX + dx,
+      maxX: item.bbox.maxX + dx,
+      minY: item.bbox.minY + dy,
+      maxY: item.bbox.maxY + dy
+    };
+    const pad = 80;
+    const near = {
+      minX: target.minX - pad,
+      maxX: target.maxX + pad,
+      minY: target.minY - pad,
+      maxY: target.maxY + pad
+    };
+    const blockers = items
+      .filter((other) => other !== item && !other.oversize && overlapsBox(near, other))
+      .slice(0, 2);
+    if (!blockers.length) return false;
+
+    const horizontal = Math.abs(dx) >= Math.abs(dy);
+    const itemCx = (item.bbox.minX + item.bbox.maxX) / 2;
+    const itemCy = (item.bbox.minY + item.bbox.maxY) / 2;
+    const undone = [];
+    for (const blocker of blockers) {
+      const bcx = (blocker.bbox.minX + blocker.bbox.maxX) / 2;
+      const bcy = (blocker.bbox.minY + blocker.bbox.maxY) / 2;
+      const step = horizontal
+        ? Math.max(60, blocker.bbox.maxY - blocker.bbox.minY)
+        : Math.max(60, blocker.bbox.maxX - blocker.bbox.minX);
+      const sx = horizontal ? 0 : (bcx >= itemCx ? 1 : -1) * step;
+      const sy = horizontal ? (bcy >= itemCy ? 1 : -1) * step : 0;
+      if (boxFits(blocker, sx, sy)) {
+        await shift(blocker, sx, sy);
+        undone.push([blocker, -sx, -sy]);
+      }
+    }
+    if (boxFits(item, dx, dy)) {
+      await shift(item, dx, dy);
+      escortMoves += undone.length;
+      return true;
+    }
+    for (const [blocker, sx, sy] of undone) await shift(blocker, sx, sy);
+    return false;
+  }
+
+  // Last resort for a part that is wedged between neighbours: scan the board
+  // for the nearest free slot and relocate it there. This trades wire length
+  // for legality, which is the right call when DRC is otherwise stuck.
+  async function relocate(item) {
+    if (item.oversize) return false;
+    const step = 200;
+    const candidates = [];
+    for (let x = edge; x <= boardW - edge; x += step) {
+      for (let y = edge; y <= boardH - edge; y += step) {
+        const dx = x - item.bbox.minX;
+        const dy = y - item.bbox.minY;
+        candidates.push([dx, dy, Math.abs(dx) + Math.abs(dy)]);
+      }
+    }
+    candidates.sort((p, q) => p[2] - q[2]);
+    for (const [dx, dy] of candidates.slice(0, 200)) {
+      if (dx === 0 && dy === 0) continue;
+      if (boxFits(item, dx, dy)) {
+        await shift(item, dx, dy);
+        relocationMoves += 1;
+        return true;
+      }
+    }
+    return false;
+  }
+
   // Compaction: the separation pass only pushes parts apart, so a dirty import
   // can end up spread thin across the whole board. Pull large parts toward the
   // centre in small steps, accepting only moves that keep every box legal.
   const spanBefore = span(items);
   let compactMoves = 0;
+  let escortMoves = 0;
+  let relocationMoves = 0;
   if (a.autocorrectCompact !== false && items.length > 1) {
     const step = Math.max(10, a.compactStep || 40);
     const maxRounds = Math.min(8, a.compactRounds || 3);
@@ -568,9 +655,25 @@ async function autocorrectPlacement() {
     const dxb = -dxa;
     const dyb = -dya;
     let acted = false;
-    if (boxFits(a, dxa, dya)) { await shift(a, dxa, dya); acted = true; }
-    if (boxFits(b, dxb, dyb)) { await shift(b, dxb, dyb); acted = true; }
+    if (await tryMoveWithEscort(a, dxa, dya)) acted = true;
+    if (await tryMoveWithEscort(b, dxb, dyb)) acted = true;
     return acted;
+  }
+
+  function rectDistance(box, x, y) {
+    const dx = Math.max(box.minX - x, 0, x - box.maxX);
+    const dy = Math.max(box.minY - y, 0, y - box.maxY);
+    return Math.hypot(dx, dy);
+  }
+
+  // If the pad-id map is unavailable (alpha API), fall back to the geometry:
+  // the violation point sits on the copper that is too close, so the nearest
+  // footprints are the ones that must move.
+  function nearestOwners(pos, count) {
+    return items
+      .slice()
+      .sort((p, q) => rectDistance(p.bbox, pos.x, pos.y) - rectDistance(q.bbox, pos.x, pos.y))
+      .slice(0, count);
   }
 
   for (let pass = 0; pass < maxDrcPasses; pass++) {
@@ -586,11 +689,19 @@ async function autocorrectPlacement() {
 
     let acted = 0;
     for (const v of spacing) {
-      const aItem = padOwners.get(v.obj1);
-      const bItem = padOwners.get(v.obj2);
       const pos = v.position || { x: 0, y: 0 };
+      let aItem = padOwners.get(v.obj1);
+      let bItem = padOwners.get(v.obj2);
+      if (!aItem && !bItem) {
+        const near = nearestOwners(pos, 2);
+        aItem = near[0];
+        bItem = near[1];
+      }
+      const outline = v.obj1Type === 'Board Outline' || v.obj2Type === 'Board Outline';
 
-      if (v.obj1Type === 'Board Outline' && bItem && !bItem.oversize) {
+      if (outline) {
+        const target = v.obj1Type === 'Board Outline' ? (bItem || aItem) : (aItem || bItem);
+        if (!target || target.oversize) continue;
         // Position sits on the edge that is too close; move along the normal.
         let dx = 0;
         let dy = 0;
@@ -598,17 +709,18 @@ async function autocorrectPlacement() {
         else if (pos.y >= boardH - edge - 2) dy = -80;
         if (pos.x <= edge + 2) dx = 80;
         else if (pos.x >= boardW - edge - 2) dx = -80;
-        if ((dx || dy) && boxFits(bItem, dx, dy)) {
-          await shift(bItem, dx, dy);
-          acted += 1;
-        }
+        if ((dx || dy) && (await tryMoveWithEscort(target, dx, dy))) acted += 1;
         continue;
       }
       if (aItem && bItem && aItem !== bItem) {
-        if (await pushAway(aItem, bItem, 50)) acted += 1;
+        if (await pushAway(aItem, bItem, 50)) { acted += 1; continue; }
+        // Neither side can move in place: relocate the smaller part.
+        const smaller = (aItem.bbox.maxX - aItem.bbox.minX) * (aItem.bbox.maxY - aItem.bbox.minY) <=
+          (bItem.bbox.maxX - bItem.bbox.minX) * (bItem.bbox.maxY - bItem.bbox.minY) ? aItem : bItem;
+        if (await relocate(smaller)) acted += 1;
         continue;
       }
-      // Both objects belong to the same footprint (pad vs its own hole/slot):
+      // Both objects point at the same footprint (pad vs its own hole/slot):
       // moving the part cannot separate them, so do not burn passes on it.
       if (aItem && bItem) continue;
       // A single owned pad against an unowned primitive (slot, hole, track).
@@ -619,10 +731,7 @@ async function autocorrectPlacement() {
         const horizontal = Math.abs(cx - pos.x) >= Math.abs(cy - pos.y);
         const dx = horizontal ? (cx >= pos.x ? 60 : -60) : 0;
         const dy = horizontal ? 0 : (cy >= pos.y ? 60 : -60);
-        if (boxFits(owner, dx, dy)) {
-          await shift(owner, dx, dy);
-          acted += 1;
-        }
+        if ((dx || dy) && (await tryMoveWithEscort(owner, dx, dy))) acted += 1;
       }
     }
     if (!acted) break;
@@ -684,6 +793,8 @@ async function autocorrectPlacement() {
     })),
     iterations: iterations - 1,
     compact_moves: compactMoves,
+    escort_moves: escortMoves,
+    relocation_moves: relocationMoves,
     span_before: spanBefore,
     span_after: spanAfter,
     drc_passes: drcPasses,

@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -128,12 +129,22 @@ class LcedaCLI:
             "eda",
             "--timeout",
             str(timeout_ms),
-            "--code",
-            code,
         ]
         if args is not None:
             cmd += ["--args", json.dumps(args, ensure_ascii=False)]
-        return self._run(*cmd, timeout=max(self.timeout, timeout_ms / 1000 + 30))["value"]
+        # Generated sources now exceed the Windows ~32 KB command line; the CLI
+        # accepts --code-file for exactly this case.
+        handle = tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8")
+        try:
+            handle.write(code)
+            handle.close()
+            cmd += ["--code-file", handle.name]
+            return self._run(*cmd, timeout=max(self.timeout, timeout_ms / 1000 + 30))["value"]
+        finally:
+            try:
+                os.unlink(handle.name)
+            except OSError:
+                pass
 
     def close(self, session: str) -> None:
         try:

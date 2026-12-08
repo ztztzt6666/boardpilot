@@ -1,0 +1,61 @@
+{
+  "status": "review",
+  "summary": {
+    "errors": 0,
+    "warnings": 2,
+    "affected_designators": [
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "affected_nets": []
+  },
+  "diagnostics": [
+    {
+      "source": "dfm",
+      "severity": "warning",
+      "rule": "DFM_UNAVAILABLE",
+      "message": "DFM 检查当前不可用: NOT_PRIVATE",
+      "designators": [],
+      "nets": [],
+      "count": 1
+    },
+    {
+      "source": "schematic-drc",
+      "severity": "warning",
+      "rule": "ATTRMATCHCODE",
+      "message": "ATTRMATCHCODE",
+      "designators": [
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "nets": [],
+      "count": 1
+    }
+  ],
+  "constraints_to_preserve": {
+    "locked_parts": [],
+    "locked_nets": [],
+    "interfaces": [],
+    "note": "锁定项来自 constraints.lock.json；没有锁文件时，规划器仍必须保持原 spec 的板框、接口和关键网络。"
+  },
+  "recheck": [
+    "ERC",
+    "DRC",
+    "DFM"
+  ],
+  "planner_instructions": [
+    "只修复诊断指向的问题，避免无关重排；",
+    "保留锁定器件、锁定网络、外部接口和板框尺寸；",
+    "输出修复后的完整 BoardPilot spec JSON；",
+    "修复后重新运行管线，并通过 verify 与 review 复验 ERC/DRC/DFM、网表/BOM、.eprj3 归档和制造文件。"
+  ],
+  "pipeline_next": [
+    "python -m boardpilot run <revised-spec> --evidence evidence/<case>",
+    "python -m boardpilot verify evidence/<case>",
+    "python -m boardpilot review evidence/<case> --matrix evidence/matrix"
+  ],
+  "boundary": "BoardPilot 只结构化诊断、影响对象、约束保留要求和复验流程；自由文本到修复 spec 的转换由规划器/Agent 完成，修复结果必须再次通过管线校核。",
+  "planner_prompt": "你是 BoardPilot 硬件设计规划器。上一版 spec 存在未解决诊断，请在不破坏约束的前提下提出修复后的完整 spec JSON。\n\n必须保留的约束：\n- 锁定器件: 未在锁文件中列出\n- 锁定网络: 未在锁文件中列出\n- 外部接口: 保持原 spec 接口\n\n未解决诊断：\n- [warning] dfm/DFM_UNAVAILABLE: DFM 检查当前不可用: NOT_PRIVATE\n- [warning] schematic-drc/ATTRMATCHCODE: ATTRMATCHCODE；涉及 R4, R5, R6\n\n修复要求：\n1. 只修改诊断指向的器件、网络或布局约束，不重排无关部分；\n2. 不得替换锁定器件、删除锁定网络或改变板框/外部接口；\n3. 若诊断无法在现有约束内修复，在 spec.description 中说明冲突，不要伪造通过；\n4. 输出 BoardPilot spec 字段的完整 JSON，不要输出 Markdown 或解释。"
+}
