@@ -1144,12 +1144,17 @@ if (out.dfmAvailability && out.dfmAvailability.available) {
   try { out.dfm = await eda.pcb_Dfm.checkDfm(); } catch (e) { out.dfmError = String(e); }
 }
 try {
-  const step = await eda.pcb_ManufactureData.get3DFile(
-    a.name + '_3D', 'step', ['Component Model'], 'Outfit', true
-  );
-  out.exports.step = step
-    ? await eda.sys_FileSystem.saveFileToFileSystem(a.projectDir + a.stepFile, step)
-    : false;
+  if (a.skip3d) {
+    out.exports.step = false;
+    out.stepSkipped = true;
+  } else {
+    const step = await eda.pcb_ManufactureData.get3DFile(
+      a.name + '_3D', 'step', ['Component Model'], 'Outfit', true
+    );
+    out.exports.step = step
+      ? await eda.sys_FileSystem.saveFileToFileSystem(a.projectDir + a.stepFile, step)
+      : false;
+  }
 } catch (e) { out.stepError = String(e); }
 return out;
 """

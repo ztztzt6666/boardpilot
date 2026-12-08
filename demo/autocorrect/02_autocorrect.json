@@ -130,5 +130,6 @@
   "board_width": 1600,
   "board_height": 1200,
   "overlap_clearance": 40,
-  "contain_margin": 150
+  "contain_margin": 150,
+  "export_3d": false
 }

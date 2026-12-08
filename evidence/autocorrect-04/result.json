@@ -2,17 +2,17 @@
   "case": "04_type_c_autocorrect",
   "cli": "lceda-pro.EXE",
   "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
-  "session": "4d34c156-98ce-494f-b5da-acbc9c0f8a56",
+  "session": "7e5cb4b0-82bb-47f1-938d-100b255d08a6",
   "spec": "demo/autocorrect/04_type_c_autocorrect.json",
-  "spec_sha256": "e00ee4e0f288807379138fe1bb8a955871978f9ef6efb64d9dc06b1e36531d49",
+  "spec_sha256": "313a96fa9f2cbcce94c1584252531291d6a1f8a4d8df0be345257394ad11e861",
   "spec_check": [],
   "steps": {
     "bootstrap": {
-      "projectId": "7ac9b48096290e5214b88ed942cb89ceaeabeb7f93e13dfeb301b667ead01570",
-      "schematicUuid": "4623db3facfb5c90",
+      "projectId": "e9b2a1b7939e9febbb1934c9e36724714bf250b76951c3cf2944ed88dc847765",
+      "schematicUuid": "c9ba31b8f84617dd",
       "schematicName": "Schematic1",
       "pageName": "P1",
-      "tabId": "988824c4ce8e7696@7ac9b48096290e5214b88ed942cb89ceaeabeb7f93e13dfeb301b667ead01570",
+      "tabId": "556488103869a0ea@e9b2a1b7939e9febbb1934c9e36724714bf250b76951c3cf2944ed88dc847765",
       "docReady": true,
       "projectDir": "[local LCEDA-Pro project directory]"
     },
@@ -90,70 +90,70 @@
     },
     "added": {
       "J1": {
-        "primitiveId": "a3a4fd4bf2b28fe8",
+        "primitiveId": "ce658f3f6ba7293d",
         "designator": "J1"
       },
       "U2": {
-        "primitiveId": "c24bef83bc4e727d",
+        "primitiveId": "48f8801f9e64e9a7",
         "designator": "U2"
       },
       "BT1": {
-        "primitiveId": "6a27eeca923a23c6",
+        "primitiveId": "5c7fa314d6621cd4",
         "designator": "BT1"
       },
       "C3": {
-        "primitiveId": "199315a43c0214e7",
+        "primitiveId": "802f50b4fbf05aa2",
         "designator": "C3"
       },
       "C4": {
-        "primitiveId": "41668bcace6f3d2d",
+        "primitiveId": "197cb89cef910baa",
         "designator": "C4"
       },
       "R4": {
-        "primitiveId": "32078f792c786453",
+        "primitiveId": "633f9867cb980a80",
         "designator": "R4"
       },
       "R5": {
-        "primitiveId": "2c7e77c1d2e9bf28",
+        "primitiveId": "3e331096b46fd8a7",
         "designator": "R5"
       },
       "R6": {
-        "primitiveId": "7047aafbcaf64439",
+        "primitiveId": "cdbdcb9fb4158a45",
         "designator": "R6"
       },
       "U1": {
-        "primitiveId": "5dc473170a23f8f2",
+        "primitiveId": "e69239b90066ca16",
         "designator": "U1"
       },
       "R1": {
-        "primitiveId": "a1b2a43ff0b895d7",
+        "primitiveId": "d175b4bb6f6aa6f7",
         "designator": "R1"
       },
       "R2": {
-        "primitiveId": "7b5892b7389868b1",
+        "primitiveId": "15586cb24d1c01fa",
         "designator": "R2"
       },
       "C1": {
-        "primitiveId": "71580380558ce7dc",
+        "primitiveId": "53c2efa9c2249416",
         "designator": "C1"
       },
       "C2": {
-        "primitiveId": "b0103fe39439c58c",
+        "primitiveId": "e9dd126c2af9e415",
         "designator": "C2"
       },
       "R3": {
-        "primitiveId": "163e8e227e86d86e",
+        "primitiveId": "131a6be165c84053",
         "designator": "R3"
       },
       "D1": {
-        "primitiveId": "2025c79f8fdb1738",
+        "primitiveId": "9d841afdb270c961",
         "designator": "D1"
       }
     },
     "pins": {
       "J1": [
         {
-          "pinId": "a3a4fd4bf2b28fe8-e3",
+          "pinId": "ce658f3f6ba7293d-e3",
           "pinNumber": "15",
           "pinName": "GND",
           "x": 235,
@@ -169,7 +169,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e7",
+          "pinId": "ce658f3f6ba7293d-e7",
           "pinNumber": "14",
           "pinName": "GND",
           "x": 235,
@@ -185,7 +185,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e11",
+          "pinId": "ce658f3f6ba7293d-e11",
           "pinNumber": "13",
           "pinName": "GND",
           "x": 235,
@@ -201,7 +201,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e15",
+          "pinId": "ce658f3f6ba7293d-e15",
           "pinNumber": "12",
           "pinName": "GND",
           "x": 235,
@@ -217,7 +217,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e19",
+          "pinId": "ce658f3f6ba7293d-e19",
           "pinNumber": "B8",
           "pinName": "SBU2",
           "x": 135,
@@ -233,7 +233,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e23",
+          "pinId": "ce658f3f6ba7293d-e23",
           "pinNumber": "B7",
           "pinName": "DN2",
           "x": 135,
@@ -249,7 +249,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e27",
+          "pinId": "ce658f3f6ba7293d-e27",
           "pinNumber": "B6",
           "pinName": "DP2",
           "x": 135,
@@ -265,7 +265,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e31",
+          "pinId": "ce658f3f6ba7293d-e31",
           "pinNumber": "B5",
           "pinName": "CC2",
           "x": 135,
@@ -281,7 +281,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e35",
+          "pinId": "ce658f3f6ba7293d-e35",
           "pinNumber": "B4A9",
           "pinName": "VBUS",
           "x": 135,
@@ -297,7 +297,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e39",
+          "pinId": "ce658f3f6ba7293d-e39",
           "pinNumber": "B1A12",
           "pinName": "GND",
           "x": 135,
@@ -313,7 +313,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e43",
+          "pinId": "ce658f3f6ba7293d-e43",
           "pinNumber": "A8",
           "pinName": "SBU1",
           "x": 135,
@@ -329,7 +329,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e47",
+          "pinId": "ce658f3f6ba7293d-e47",
           "pinNumber": "A7",
           "pinName": "DN1",
           "x": 135,
@@ -345,7 +345,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e51",
+          "pinId": "ce658f3f6ba7293d-e51",
           "pinNumber": "A6",
           "pinName": "DP1",
           "x": 135,
@@ -361,7 +361,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e55",
+          "pinId": "ce658f3f6ba7293d-e55",
           "pinNumber": "A5",
           "pinName": "CC1",
           "x": 135,
@@ -377,7 +377,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e59",
+          "pinId": "ce658f3f6ba7293d-e59",
           "pinNumber": "A4B9",
           "pinName": "VBUS",
           "x": 135,
@@ -393,7 +393,7 @@
           }
         },
         {
-          "pinId": "a3a4fd4bf2b28fe8-e63",
+          "pinId": "ce658f3f6ba7293d-e63",
           "pinNumber": "A1B12",
           "pinName": "GND",
           "x": 135,
@@ -411,7 +411,7 @@
       ],
       "U2": [
         {
-          "pinId": "c24bef83bc4e727d-e3",
+          "pinId": "48f8801f9e64e9a7-e3",
           "pinNumber": "9",
           "pinName": "EP",
           "x": 520,
@@ -427,7 +427,7 @@
           }
         },
         {
-          "pinId": "c24bef83bc4e727d-e7",
+          "pinId": "48f8801f9e64e9a7-e7",
           "pinNumber": "8",
           "pinName": "CE",
           "x": 520,
@@ -443,7 +443,7 @@
           }
         },
         {
-          "pinId": "c24bef83bc4e727d-e11",
+          "pinId": "48f8801f9e64e9a7-e11",
           "pinNumber": "7",
           "pinName": "CHRG",
           "x": 520,
@@ -459,7 +459,7 @@
           }
         },
         {
-          "pinId": "c24bef83bc4e727d-e15",
+          "pinId": "48f8801f9e64e9a7-e15",
           "pinNumber": "6",
           "pinName": "STDBY",
           "x": 520,
@@ -475,7 +475,7 @@
           }
         },
         {
-          "pinId": "c24bef83bc4e727d-e19",
+          "pinId": "48f8801f9e64e9a7-e19",
           "pinNumber": "5",
           "pinName": "BAT",
           "x": 520,
@@ -491,7 +491,7 @@
           }
         },
         {
-          "pinId": "c24bef83bc4e727d-e23",
+          "pinId": "48f8801f9e64e9a7-e23",
           "pinNumber": "4",
           "pinName": "VCC",
           "x": 420,
@@ -507,7 +507,7 @@
           }
         },
         {
-          "pinId": "c24bef83bc4e727d-e27",
+          "pinId": "48f8801f9e64e9a7-e27",
           "pinNumber": "3",
           "pinName": "GND",
           "x": 420,
@@ -523,7 +523,7 @@
           }
         },
         {
-          "pinId": "c24bef83bc4e727d-e31",
+          "pinId": "48f8801f9e64e9a7-e31",
           "pinNumber": "2",
           "pinName": "PROG",
           "x": 420,
@@ -539,7 +539,7 @@
           }
         },
         {
-          "pinId": "c24bef83bc4e727d-e35",
+          "pinId": "48f8801f9e64e9a7-e35",
           "pinNumber": "1",
           "pinName": "TEMP",
           "x": 420,
@@ -557,7 +557,7 @@
       ],
       "BT1": [
         {
-          "pinId": "6a27eeca923a23c6-e3",
+          "pinId": "5c7fa314d6621cd4-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 490,
@@ -573,7 +573,7 @@
           }
         },
         {
-          "pinId": "6a27eeca923a23c6-e7",
+          "pinId": "5c7fa314d6621cd4-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 450,
@@ -591,7 +591,7 @@
       ],
       "C3": [
         {
-          "pinId": "199315a43c0214e7-e4",
+          "pinId": "802f50b4fbf05aa2-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 340,
@@ -607,7 +607,7 @@
           }
         },
         {
-          "pinId": "199315a43c0214e7-e10",
+          "pinId": "802f50b4fbf05aa2-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 300,
@@ -625,7 +625,7 @@
       ],
       "C4": [
         {
-          "pinId": "41668bcace6f3d2d-e4",
+          "pinId": "197cb89cef910baa-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 640,
@@ -641,7 +641,7 @@
           }
         },
         {
-          "pinId": "41668bcace6f3d2d-e10",
+          "pinId": "197cb89cef910baa-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 600,
@@ -659,7 +659,7 @@
       ],
       "R4": [
         {
-          "pinId": "32078f792c786453-e1",
+          "pinId": "633f9867cb980a80-e1",
           "pinNumber": "2",
           "pinName": "2",
           "x": 340,
@@ -675,7 +675,7 @@
           }
         },
         {
-          "pinId": "32078f792c786453-e5",
+          "pinId": "633f9867cb980a80-e5",
           "pinNumber": "1",
           "pinName": "1",
           "x": 300,
@@ -693,7 +693,7 @@
       ],
       "R5": [
         {
-          "pinId": "2c7e77c1d2e9bf28-e1",
+          "pinId": "3e331096b46fd8a7-e1",
           "pinNumber": "2",
           "pinName": "2",
           "x": 200,
@@ -709,7 +709,7 @@
           }
         },
         {
-          "pinId": "2c7e77c1d2e9bf28-e5",
+          "pinId": "3e331096b46fd8a7-e5",
           "pinNumber": "1",
           "pinName": "1",
           "x": 160,
@@ -727,7 +727,7 @@
       ],
       "R6": [
         {
-          "pinId": "7047aafbcaf64439-e1",
+          "pinId": "cdbdcb9fb4158a45-e1",
           "pinNumber": "2",
           "pinName": "2",
           "x": 200,
@@ -743,7 +743,7 @@
           }
         },
         {
-          "pinId": "7047aafbcaf64439-e5",
+          "pinId": "cdbdcb9fb4158a45-e5",
           "pinNumber": "1",
           "pinName": "1",
           "x": 160,
@@ -761,7 +761,7 @@
       ],
       "U1": [
         {
-          "pinId": "5dc473170a23f8f2-e3",
+          "pinId": "e69239b90066ca16-e3",
           "pinNumber": "8",
           "pinName": "VCC",
           "x": 920,
@@ -777,7 +777,7 @@
           }
         },
         {
-          "pinId": "5dc473170a23f8f2-e7",
+          "pinId": "e69239b90066ca16-e7",
           "pinNumber": "7",
           "pinName": "DISCH",
           "x": 920,
@@ -793,7 +793,7 @@
           }
         },
         {
-          "pinId": "5dc473170a23f8f2-e11",
+          "pinId": "e69239b90066ca16-e11",
           "pinNumber": "6",
           "pinName": "THRES",
           "x": 920,
@@ -809,7 +809,7 @@
           }
         },
         {
-          "pinId": "5dc473170a23f8f2-e15",
+          "pinId": "e69239b90066ca16-e15",
           "pinNumber": "5",
           "pinName": "CONT",
           "x": 920,
@@ -825,7 +825,7 @@
           }
         },
         {
-          "pinId": "5dc473170a23f8f2-e19",
+          "pinId": "e69239b90066ca16-e19",
           "pinNumber": "4",
           "pinName": "RESET",
           "x": 810,
@@ -841,7 +841,7 @@
           }
         },
         {
-          "pinId": "5dc473170a23f8f2-e23",
+          "pinId": "e69239b90066ca16-e23",
           "pinNumber": "3",
           "pinName": "OUT",
           "x": 810,
@@ -857,7 +857,7 @@
           }
         },
         {
-          "pinId": "5dc473170a23f8f2-e27",
+          "pinId": "e69239b90066ca16-e27",
           "pinNumber": "2",
           "pinName": "TRIG",
           "x": 810,
@@ -873,7 +873,7 @@
           }
         },
         {
-          "pinId": "5dc473170a23f8f2-e31",
+          "pinId": "e69239b90066ca16-e31",
           "pinNumber": "1",
           "pinName": "GND",
           "x": 810,
@@ -891,7 +891,7 @@
       ],
       "R1": [
         {
-          "pinId": "a1b2a43ff0b895d7-e3",
+          "pinId": "d175b4bb6f6aa6f7-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 800,
@@ -907,7 +907,7 @@
           }
         },
         {
-          "pinId": "a1b2a43ff0b895d7-e7",
+          "pinId": "d175b4bb6f6aa6f7-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 760,
@@ -925,7 +925,7 @@
       ],
       "R2": [
         {
-          "pinId": "7b5892b7389868b1-e3",
+          "pinId": "15586cb24d1c01fa-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 700,
@@ -941,7 +941,7 @@
           }
         },
         {
-          "pinId": "7b5892b7389868b1-e7",
+          "pinId": "15586cb24d1c01fa-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 660,
@@ -959,7 +959,7 @@
       ],
       "C1": [
         {
-          "pinId": "71580380558ce7dc-e4",
+          "pinId": "53c2efa9c2249416-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 700,
@@ -975,7 +975,7 @@
           }
         },
         {
-          "pinId": "71580380558ce7dc-e10",
+          "pinId": "53c2efa9c2249416-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 660,
@@ -993,7 +993,7 @@
       ],
       "C2": [
         {
-          "pinId": "b0103fe39439c58c-e4",
+          "pinId": "e9dd126c2af9e415-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 990,
@@ -1009,7 +1009,7 @@
           }
         },
         {
-          "pinId": "b0103fe39439c58c-e10",
+          "pinId": "e9dd126c2af9e415-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 950,
@@ -1027,7 +1027,7 @@
       ],
       "R3": [
         {
-          "pinId": "163e8e227e86d86e-e3",
+          "pinId": "131a6be165c84053-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 1040,
@@ -1043,7 +1043,7 @@
           }
         },
         {
-          "pinId": "163e8e227e86d86e-e7",
+          "pinId": "131a6be165c84053-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 1000,
@@ -1061,7 +1061,7 @@
       ],
       "D1": [
         {
-          "pinId": "2025c79f8fdb1738-e5",
+          "pinId": "9d841afdb270c961-e5",
           "pinNumber": "2",
           "pinName": "-",
           "x": 1110,
@@ -1077,7 +1077,7 @@
           }
         },
         {
-          "pinId": "2025c79f8fdb1738-e11",
+          "pinId": "9d841afdb270c961-e11",
           "pinNumber": "1",
           "pinName": "+",
           "x": 1070,
@@ -1097,252 +1097,252 @@
     "wires": [],
     "flags": [
       {
-        "primitiveId": "ddd80fa300e55d80"
+        "primitiveId": "481abbbd678c1d06"
       },
       {
-        "primitiveId": "4742804cad0347c8"
+        "primitiveId": "c28a9c0115b26a82"
       },
       {
-        "primitiveId": "727ddc7a3aefb952"
+        "primitiveId": "f0800bba25640ef5"
       }
     ],
     "labels": [
       {
-        "primitiveId": "394b97c0492e703e",
+        "primitiveId": "3e6f7b6e4db34e6b",
         "net": "VBUS"
       },
       {
-        "primitiveId": "c4c99b5d77762ced",
+        "primitiveId": "2f2e6e83a8b5b68f",
         "net": "VBUS"
       },
       {
-        "primitiveId": "2b3d8992fd49416d",
+        "primitiveId": "5c1b61608f350cea",
         "net": "VBUS"
       },
       {
-        "primitiveId": "b4f5ef947bb155fb",
+        "primitiveId": "f4a526fdbc94dda4",
         "net": "VBUS"
       },
       {
-        "primitiveId": "885a1e5576514405",
+        "primitiveId": "c123754fa1c2ac1f",
         "net": "VBUS"
       },
       {
-        "primitiveId": "1b2222954ad72808",
+        "primitiveId": "5c27920de8e00f34",
         "net": "GND"
       },
       {
-        "primitiveId": "17dcdcbae4605f6e",
+        "primitiveId": "9d650e1bc9e1e9e8",
         "net": "GND"
       },
       {
-        "primitiveId": "b6b7fea811245842",
+        "primitiveId": "82e7bccdada834a2",
         "net": "GND"
       },
       {
-        "primitiveId": "e07c0a29eb32f8f4",
+        "primitiveId": "8989ce28bbd3e805",
         "net": "GND"
       },
       {
-        "primitiveId": "9fef86ee28d5578f",
+        "primitiveId": "77e81f0a643c9bc7",
         "net": "GND"
       },
       {
-        "primitiveId": "b8b6c08ab47037a0",
+        "primitiveId": "a69c91ec9e9a30a8",
         "net": "GND"
       },
       {
-        "primitiveId": "7e241a5d0e9ac0d3",
+        "primitiveId": "43e0ce45e450dc36",
         "net": "GND"
       },
       {
-        "primitiveId": "b0aa5b1dadb7c94a",
+        "primitiveId": "329e12e3be444e8a",
         "net": "GND"
       },
       {
-        "primitiveId": "24c4f1074fed5d9e",
+        "primitiveId": "1b6a732158332241",
         "net": "GND"
       },
       {
-        "primitiveId": "740b4f8a72580a4c",
+        "primitiveId": "60d203962a252442",
         "net": "GND"
       },
       {
-        "primitiveId": "357faad074d6255c",
+        "primitiveId": "c0157476ed95de3e",
         "net": "GND"
       },
       {
-        "primitiveId": "ef1dd9c468210c42",
+        "primitiveId": "708d5e71fbca2b03",
         "net": "GND"
       },
       {
-        "primitiveId": "a865446a20093be2",
+        "primitiveId": "19edb910d2bcc8d0",
         "net": "GND"
       },
       {
-        "primitiveId": "2a682430f224efd6",
+        "primitiveId": "f44107e18ed761cf",
         "net": "GND"
       },
       {
-        "primitiveId": "4d055d09c15f61f2",
+        "primitiveId": "5921209cfd764151",
         "net": "GND"
       },
       {
-        "primitiveId": "2ab1892d8cf75279",
+        "primitiveId": "c88b5741bb68dcc8",
         "net": "GND"
       },
       {
-        "primitiveId": "6a78d57cba61c606",
+        "primitiveId": "a70b9b89df7a8630",
         "net": "GND"
       },
       {
-        "primitiveId": "56432166aad9822d",
+        "primitiveId": "2d1f152b8f116649",
         "net": "GND"
       },
       {
-        "primitiveId": "af79c226f053fc4d",
+        "primitiveId": "ea774c53a9834106",
         "net": "GND"
       },
       {
-        "primitiveId": "bd5957e7a2bd88dd",
+        "primitiveId": "52f7f169eb753294",
         "net": "CC1"
       },
       {
-        "primitiveId": "6616e1f331c6b9da",
+        "primitiveId": "b3355cd3215f0816",
         "net": "CC1"
       },
       {
-        "primitiveId": "d9e7738666068de6",
+        "primitiveId": "d111b69014a3175c",
         "net": "CC2"
       },
       {
-        "primitiveId": "54f4261260a1cba9",
+        "primitiveId": "ce48ffd7e60f5239",
         "net": "CC2"
       },
       {
-        "primitiveId": "81f2d7d9363060e5",
+        "primitiveId": "9e65e75bd374db5a",
         "net": "VBAT"
       },
       {
-        "primitiveId": "86c93f96857718f5",
+        "primitiveId": "7ecdf1234f4afb92",
         "net": "VBAT"
       },
       {
-        "primitiveId": "e981c147e3383d2c",
+        "primitiveId": "0fb5c87d7901fd9e",
         "net": "VBAT"
       },
       {
-        "primitiveId": "c1cc8730075f559f",
+        "primitiveId": "72766a0dcef670a4",
         "net": "VBAT"
       },
       {
-        "primitiveId": "5406f19484691c22",
+        "primitiveId": "eb0e5b89603b659c",
         "net": "VBAT"
       },
       {
-        "primitiveId": "a8ec3372dbde2c24",
+        "primitiveId": "37a0f69acf913151",
         "net": "VBAT"
       },
       {
-        "primitiveId": "75a882f8483a7d41",
+        "primitiveId": "3f7a953b24edfb9b",
         "net": "PROG"
       },
       {
-        "primitiveId": "47674620de95f183",
+        "primitiveId": "ff79b5976f14279d",
         "net": "PROG"
       },
       {
-        "primitiveId": "2941c8acc4f0f22d",
+        "primitiveId": "b0e29108a71380e6",
         "net": "DISCH"
       },
       {
-        "primitiveId": "73ca35aaaa67636b",
+        "primitiveId": "25aa48744adec2be",
         "net": "DISCH"
       },
       {
-        "primitiveId": "2bd1eef4714969a0",
+        "primitiveId": "100c581347e37fa2",
         "net": "DISCH"
       },
       {
-        "primitiveId": "aba95fc37f8456a4",
+        "primitiveId": "30855f1f957227ce",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "b2bff8a3ac35966a",
+        "primitiveId": "eaba950943a43d3f",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "856062c1b8945afa",
+        "primitiveId": "ffc0e0f4f7704df1",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "216b171b907861bd",
+        "primitiveId": "9414ba76b64a11f7",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "126039b633aa98c8",
+        "primitiveId": "54c33332a430fdb1",
         "net": "CONT"
       },
       {
-        "primitiveId": "eb88b9b127383830",
+        "primitiveId": "d613e6261abd0dd0",
         "net": "CONT"
       },
       {
-        "primitiveId": "9ef9a351de549669",
+        "primitiveId": "f2cba44f49e62185",
         "net": "OUT"
       },
       {
-        "primitiveId": "6d79578c79ac2203",
+        "primitiveId": "4b27a3eaa43e374e",
         "net": "OUT"
       },
       {
-        "primitiveId": "54446518f6b2d765",
+        "primitiveId": "14957054b5e33c87",
         "net": "LED_A"
       },
       {
-        "primitiveId": "54446518f6b2d765",
+        "primitiveId": "14957054b5e33c87",
         "net": "LED_A"
       }
     ],
     "no_connect": [
       {
-        "primitiveId": "a3a4fd4bf2b28fe8",
-        "pinId": "a3a4fd4bf2b28fe8-e19",
+        "primitiveId": "ce658f3f6ba7293d",
+        "pinId": "ce658f3f6ba7293d-e19",
         "noConnect": true
       },
       {
-        "primitiveId": "a3a4fd4bf2b28fe8",
-        "pinId": "a3a4fd4bf2b28fe8-e23",
+        "primitiveId": "ce658f3f6ba7293d",
+        "pinId": "ce658f3f6ba7293d-e23",
         "noConnect": true
       },
       {
-        "primitiveId": "a3a4fd4bf2b28fe8",
-        "pinId": "a3a4fd4bf2b28fe8-e27",
+        "primitiveId": "ce658f3f6ba7293d",
+        "pinId": "ce658f3f6ba7293d-e27",
         "noConnect": true
       },
       {
-        "primitiveId": "a3a4fd4bf2b28fe8",
-        "pinId": "a3a4fd4bf2b28fe8-e43",
+        "primitiveId": "ce658f3f6ba7293d",
+        "pinId": "ce658f3f6ba7293d-e43",
         "noConnect": true
       },
       {
-        "primitiveId": "a3a4fd4bf2b28fe8",
-        "pinId": "a3a4fd4bf2b28fe8-e47",
+        "primitiveId": "ce658f3f6ba7293d",
+        "pinId": "ce658f3f6ba7293d-e47",
         "noConnect": true
       },
       {
-        "primitiveId": "a3a4fd4bf2b28fe8",
-        "pinId": "a3a4fd4bf2b28fe8-e51",
+        "primitiveId": "ce658f3f6ba7293d",
+        "pinId": "ce658f3f6ba7293d-e51",
         "noConnect": true
       },
       {
-        "primitiveId": "c24bef83bc4e727d",
-        "pinId": "c24bef83bc4e727d-e15",
+        "primitiveId": "48f8801f9e64e9a7",
+        "pinId": "48f8801f9e64e9a7-e15",
         "noConnect": true
       },
       {
-        "primitiveId": "c24bef83bc4e727d",
-        "pinId": "c24bef83bc4e727d-e11",
+        "primitiveId": "48f8801f9e64e9a7",
+        "pinId": "48f8801f9e64e9a7-e11",
         "noConnect": true
       }
     ],
@@ -1367,8 +1367,8 @@
       "consistent": {
         "ok": true,
         "timeout": false,
-        "startTime": 1796739544367,
-        "endTime": 1796739544392
+        "startTime": 1796740256788,
+        "endTime": 1796740256810
       }
     },
     "drc": {
@@ -1381,18 +1381,18 @@
           "rule": "ATTRMATCHCODE",
           "primitives": [
             {
-              "primitiveId": "32078f792c786453",
-              "sheet": "988824c4ce8e7696",
+              "primitiveId": "633f9867cb980a80",
+              "sheet": "556488103869a0ea",
               "name": "R4($1I7)"
             },
             {
-              "primitiveId": "2c7e77c1d2e9bf28",
-              "sheet": "988824c4ce8e7696",
+              "primitiveId": "3e331096b46fd8a7",
+              "sheet": "556488103869a0ea",
               "name": "R5($1I8)"
             },
             {
-              "primitiveId": "7047aafbcaf64439",
-              "sheet": "988824c4ce8e7696",
+              "primitiveId": "cdbdcb9fb4158a45",
+              "sheet": "556488103869a0ea",
               "name": "R6($1I9)"
             }
           ]
@@ -1400,12 +1400,12 @@
       ]
     },
     "pcb_create": {
-      "pcbUuid": "11c8c96f945d6f2a",
+      "pcbUuid": "a32e287d72f403ca",
       "boardName": "Board1_1",
-      "tabId": "11c8c96f945d6f2a@7ac9b48096290e5214b88ed942cb89ceaeabeb7f93e13dfeb301b667ead01570",
+      "tabId": "a32e287d72f403ca@e9b2a1b7939e9febbb1934c9e36724714bf250b76951c3cf2944ed88dc847765",
       "docReady": true,
       "imported": true,
-      "outline": "63e253dac4bcae83",
+      "outline": "47cea0f7a4adbbc1",
       "saved": true
     },
     "pcb_auto": {
@@ -1854,9 +1854,9 @@
       "route": {
         "engine": "ultra-fast",
         "optimization": 2,
-        "jobId": "fe-auto-mxescgnc-5adglx",
+        "jobId": "fe-auto-mxesrq8p-6ru4k7",
         "status": {
-          "jobId": "fe-auto-mxescgnc-5adglx",
+          "jobId": "fe-auto-mxesrq8p-6ru4k7",
           "state": "completed",
           "progress": 100,
           "partial": false
@@ -1871,14 +1871,14 @@
             "布线计算 20%",
             "   0.1 grid 1733 x 1124 pitch 1.9685 routing layers 1,2 nets 11 pairs 0 width tiers 5/8.5/10",
             "   0.1 auto-cal: mm->mil clr 5.9843/5.9843 neck 5 via 24.0158/12.0078 minPadGap 7.8 ",
-            "   0.1 sealed precheck: none (7ms)",
+            "   0.1 sealed precheck: none (5ms)",
             "   0.1 thermal pad vias 0 reserved pin escapes 20",
             "   0.1 decoupling: bound 0 failed ",
             "   0.1 local nets 0 failed ",
             "   0.1 pairs done, edges 0 failed 0 pair states 0",
-            "   1.1 net round 0 open -",
-            "   1.1 segs 255 vias 16 len 14684 violations 0 open - planeOpen - expanded 1690704 -> routes.json",
-            "布线算法已在 Worker 内完成，耗时 1129ms",
+            "   1.0 net round 0 open -",
+            "   1.0 segs 255 vias 16 len 14684 violations 0 open - planeOpen - expanded 1690704 -> routes.json",
+            "布线算法已在 Worker 内完成，耗时 1032ms",
             "布线完成，共 9 条过程日志",
             "几何清洗 88%",
             "几何清洗：折叠极短段 0，合并共线段 44",
@@ -1900,8 +1900,8 @@
         "length": 14684
       },
       "docReady": true,
-      "tabId": "11c8c96f945d6f2a@7ac9b48096290e5214b88ed942cb89ceaeabeb7f93e13dfeb301b667ead01570",
-      "jobId": "fe-auto-mxescgnc-5adglx",
+      "tabId": "a32e287d72f403ca@e9b2a1b7939e9febbb1934c9e36724714bf250b76951c3cf2944ed88dc847765",
+      "jobId": "fe-auto-mxesrq8p-6ru4k7",
       "drcAfterRoute": false,
       "routeRetry": {
         "engine": "completion-first",
@@ -1913,129 +1913,129 @@
           "progress": 100
         },
         "log": {
-          "total": 448,
+          "total": 455,
           "truncated": true,
           "tail": [
-            "[2026-12-08 22:19:43] [info]: Routabitity: 100.000000%",
-            "[2026-12-08 22:19:43] [info]: Added vars: 9 vars",
-            "[2026-12-08 22:19:43] [info]: Added traces: 57 traces",
-            "[2026-12-08 22:19:43] [info]: Total length of all traces: 401.184672",
-            "[2026-12-08 22:19:43] [info]: Running time: 0.524600 s.",
-            "[2026-12-08 22:19:43] [info]: End of route.",
-            "[2026-12-08 22:19:43] [info]: Autoroute iteration 22/30 finished, completed: true, time: 0.524700 s.",
-            "[2026-12-08 22:19:43] [info]: Autoroute iteration 23/30 started.",
-            "[2026-12-08 22:19:43] [info]: Starting auto-routing...",
-            "[2026-12-08 22:19:43] [info]: Auto fan-out running...",
-            "[2026-12-08 22:19:43] [info]: Fan-out running time: 0.000200 s.",
-            "[2026-12-08 22:19:43] [info]: End of fan-out.",
-            "[2026-12-08 22:19:43] [info]: PCB Score: 913.065554",
-            "[2026-12-08 22:19:43] [info]: PCB Score: 912.672588",
-            "[2026-12-08 22:19:43] [info]: PCB Score: 939.132786",
-            "[2026-12-08 22:19:43] [info]: PCB Score: 938.326540",
-            "[2026-12-08 22:19:43] [info]: Window best score: 939.132786; converged: no",
-            "[2026-12-08 22:19:43] [info]: Routabitity: 100.000000%",
-            "[2026-12-08 22:19:43] [info]: Added vars: 4 vars",
-            "[2026-12-08 22:19:43] [info]: Added traces: 52 traces",
-            "[2026-12-08 22:19:43] [info]: Total length of all traces: 429.925690",
-            "[2026-12-08 22:19:43] [info]: Running time: 0.582700 s.",
-            "[2026-12-08 22:19:43] [info]: End of route.",
-            "[2026-12-08 22:19:43] [info]: Autoroute iteration 23/30 finished, completed: true, time: 0.582900 s.",
-            "[2026-12-08 22:19:43] [info]: Autoroute iteration 24/30 started.",
-            "[2026-12-08 22:19:43] [info]: Starting auto-routing...",
-            "[2026-12-08 22:19:43] [info]: Auto fan-out running...",
-            "[2026-12-08 22:19:43] [info]: Fan-out running time: 0.000200 s.",
-            "[2026-12-08 22:19:43] [info]: End of fan-out.",
-            "[2026-12-08 22:19:43] [info]: PCB Score: 808.948859",
-            "[2026-12-08 22:19:44] [info]: PCB Score: 885.225639",
-            "[2026-12-08 22:19:44] [info]: Routabitity: 100.000000%",
-            "[2026-12-08 22:19:44] [info]: Added vars: 9 vars",
-            "[2026-12-08 22:19:44] [info]: Added traces: 55 traces",
-            "[2026-12-08 22:19:44] [info]: Total length of all traces: 401.834056",
-            "[2026-12-08 22:19:44] [info]: Running time: 0.709400 s.",
-            "[2026-12-08 22:19:44] [info]: End of route.",
-            "[2026-12-08 22:19:44] [info]: Autoroute iteration 24/30 finished, completed: true, time: 0.709500 s.",
-            "[2026-12-08 22:19:44] [info]: Autoroute iteration 25/30 started.",
-            "[2026-12-08 22:19:44] [info]: Starting auto-routing...",
-            "[2026-12-08 22:19:44] [info]: Auto fan-out running...",
-            "[2026-12-08 22:19:44] [info]: Fan-out running time: 0.000100 s.",
-            "[2026-12-08 22:19:44] [info]: End of fan-out.",
-            "[2026-12-08 22:19:44] [info]: PCB Score: 938.613489",
-            "[2026-12-08 22:19:44] [info]: PCB Score: 963.823648",
-            "[2026-12-08 22:19:44] [info]: PCB Score: 937.880964",
-            "[2026-12-08 22:19:44] [info]: Routabitity: 100.000000%",
-            "[2026-12-08 22:19:44] [info]: Added vars: 5 vars",
-            "[2026-12-08 22:19:44] [info]: Added traces: 53 traces",
-            "[2026-12-08 22:19:44] [info]: Total length of all traces: 409.712146",
-            "[2026-12-08 22:19:44] [info]: Running time: 0.568700 s.",
-            "[2026-12-08 22:19:44] [info]: End of route.",
-            "[2026-12-08 22:19:44] [info]: Autoroute iteration 25/30 finished, completed: true, time: 0.568900 s.",
-            "[2026-12-08 22:19:44] [info]: Autoroute iteration 26/30 started.",
-            "[2026-12-08 22:19:44] [info]: Starting auto-routing...",
-            "[2026-12-08 22:19:44] [info]: Auto fan-out running...",
-            "[2026-12-08 22:19:44] [info]: Fan-out running time: 0.000000 s.",
-            "[2026-12-08 22:19:44] [info]: End of fan-out.",
-            "[2026-12-08 22:19:45] [info]: PCB Score: 886.765031",
-            "[2026-12-08 22:19:45] [info]: PCB Score: 937.238674",
-            "[2026-12-08 22:19:45] [info]: Routabitity: 100.000000%",
-            "[2026-12-08 22:19:45] [info]: Added vars: 8 vars",
-            "[2026-12-08 22:19:45] [info]: Added traces: 55 traces",
-            "[2026-12-08 22:19:45] [info]: Total length of all traces: 403.987966",
-            "[2026-12-08 22:19:45] [info]: Running time: 0.603600 s.",
-            "[2026-12-08 22:19:45] [info]: End of route.",
-            "[2026-12-08 22:19:45] [info]: Autoroute iteration 26/30 finished, completed: true, time: 0.603700 s.",
-            "[2026-12-08 22:19:45] [info]: Autoroute iteration 27/30 started.",
-            "[2026-12-08 22:19:45] [info]: Starting auto-routing...",
-            "[2026-12-08 22:19:45] [info]: Auto fan-out running...",
-            "[2026-12-08 22:19:45] [info]: Fan-out running time: 0.000100 s.",
-            "[2026-12-08 22:19:45] [info]: End of fan-out.",
-            "[2026-12-08 22:19:45] [info]: PCB Score: 861.462680",
-            "[2026-12-08 22:19:45] [info]: PCB Score: 912.198250",
-            "[2026-12-08 22:19:46] [info]: PCB Score: 938.275242",
-            "[2026-12-08 22:19:46] [info]: PCB Score: 911.977453",
-            "[2026-12-08 22:19:46] [info]: Window best score: 938.275242; converged: no",
-            "[2026-12-08 22:19:46] [info]: Routabitity: 100.000000%",
-            "[2026-12-08 22:19:46] [info]: Added vars: 5 vars",
-            "[2026-12-08 22:19:46] [info]: Added traces: 54 traces",
-            "[2026-12-08 22:19:46] [info]: Total length of all traces: 420.615520",
-            "[2026-12-08 22:19:46] [info]: Running time: 0.675700 s.",
-            "[2026-12-08 22:19:46] [info]: End of route.",
-            "[2026-12-08 22:19:46] [info]: Autoroute iteration 27/30 finished, completed: true, time: 0.675900 s.",
-            "[2026-12-08 22:19:46] [info]: Autoroute iteration 28/30 started.",
-            "[2026-12-08 22:19:46] [info]: Starting auto-routing...",
-            "[2026-12-08 22:19:46] [info]: Auto fan-out running...",
-            "[2026-12-08 22:19:46] [info]: Fan-out running time: 0.000200 s.",
-            "[2026-12-08 22:19:46] [info]: End of fan-out.",
-            "[2026-12-08 22:19:46] [info]: PCB Score: 938.613174",
-            "[2026-12-08 22:19:46] [info]: PCB Score: 963.923277",
-            "[2026-12-08 22:19:46] [info]: Routabitity: 100.000000%",
-            "[2026-12-08 22:19:46] [info]: Added vars: 7 vars",
-            "[2026-12-08 22:19:46] [info]: Added traces: 55 traces",
-            "[2026-12-08 22:19:46] [info]: Total length of all traces: 411.112522",
-            "[2026-12-08 22:19:46] [info]: Running time: 0.512100 s.",
-            "[2026-12-08 22:19:46] [info]: End of route.",
-            "[2026-12-08 22:19:46] [info]: Autoroute iteration 28/30 finished, completed: true, time: 0.512200 s.",
-            "[2026-12-08 22:19:46] [info]: Autoroute iteration 29/30 started.",
-            "[2026-12-08 22:19:46] [info]: Starting auto-routing...",
-            "[2026-12-08 22:19:46] [info]: Auto fan-out running...",
-            "[2026-12-08 22:19:46] [info]: Fan-out running time: 0.000100 s.",
-            "[2026-12-08 22:19:46] [info]: End of fan-out.",
-            "[2026-12-08 22:19:46] [info]: PCB Score: 912.392319",
-            "[2026-12-08 22:19:47] [info]: PCB Score: 963.384845",
-            "[2026-12-08 22:19:47] [info]: Routabitity: 100.000000%",
-            "[2026-12-08 22:19:47] [info]: Added vars: 6 vars",
-            "[2026-12-08 22:19:47] [info]: Added traces: 51 traces",
-            "[2026-12-08 22:19:47] [info]: Total length of all traces: 444.964515",
-            "[2026-12-08 22:19:47] [info]: Running time: 0.526500 s.",
-            "[2026-12-08 22:19:47] [info]: End of route.",
-            "[2026-12-08 22:19:47] [info]: Autoroute iteration 29/30 finished, completed: true, time: 0.526700 s.",
-            "[2026-12-08 22:19:47] [info]: Autoroute iteration 30/30 started.",
-            "[2026-12-08 22:19:47] [info]: Starting auto-routing...",
-            "[2026-12-08 22:19:47] [info]: Auto fan-out running...",
-            "[2026-12-08 22:19:47] [info]: Fan-out running time: 0.000100 s.",
-            "[2026-12-08 22:19:47] [info]: End of fan-out.",
-            "[2026-12-08 22:19:47] [info]: PCB Score: 912.554792",
-            "[2026-12-08 22:19:47] [info]: PCB Score: 859.727031",
-            "[2026-12-08 22:19:47] [info]: PCB Score: 937.977524"
+            "[2026-12-08 22:31:35] [info]: Routabitity: 100.000000%",
+            "[2026-12-08 22:31:35] [info]: Added vars: 4 vars",
+            "[2026-12-08 22:31:35] [info]: Added traces: 52 traces",
+            "[2026-12-08 22:31:35] [info]: Total length of all traces: 440.779109",
+            "[2026-12-08 22:31:35] [info]: Running time: 0.556600 s.",
+            "[2026-12-08 22:31:35] [info]: End of route.",
+            "[2026-12-08 22:31:35] [info]: Autoroute iteration 22/30 finished, completed: true, time: 0.556800 s.",
+            "[2026-12-08 22:31:35] [info]: Autoroute iteration 23/30 started.",
+            "[2026-12-08 22:31:35] [info]: Starting auto-routing...",
+            "[2026-12-08 22:31:35] [info]: Auto fan-out running...",
+            "[2026-12-08 22:31:35] [info]: Fan-out running time: 0.000000 s.",
+            "[2026-12-08 22:31:35] [info]: End of fan-out.",
+            "[2026-12-08 22:31:35] [info]: PCB Score: 808.359426",
+            "[2026-12-08 22:31:35] [info]: PCB Score: 910.977688",
+            "[2026-12-08 22:31:35] [info]: PCB Score: 936.781478",
+            "[2026-12-08 22:31:35] [info]: PCB Score: 962.308185",
+            "[2026-12-08 22:31:35] [info]: Window best score: 962.308185; converged: no",
+            "[2026-12-08 22:31:36] [info]: Routabitity: 100.000000%",
+            "[2026-12-08 22:31:36] [info]: Added vars: 13 vars",
+            "[2026-12-08 22:31:36] [info]: Added traces: 63 traces",
+            "[2026-12-08 22:31:36] [info]: Total length of all traces: 405.222523",
+            "[2026-12-08 22:31:36] [info]: Running time: 0.947100 s.",
+            "[2026-12-08 22:31:36] [info]: End of route.",
+            "[2026-12-08 22:31:36] [info]: Autoroute iteration 23/30 finished, completed: true, time: 0.947300 s.",
+            "[2026-12-08 22:31:36] [info]: Autoroute iteration 24/30 started.",
+            "[2026-12-08 22:31:36] [info]: Starting auto-routing...",
+            "[2026-12-08 22:31:36] [info]: Auto fan-out running...",
+            "[2026-12-08 22:31:36] [info]: Fan-out running time: 0.000100 s.",
+            "[2026-12-08 22:31:36] [info]: End of fan-out.",
+            "[2026-12-08 22:31:36] [info]: PCB Score: 834.161537",
+            "[2026-12-08 22:31:36] [info]: PCB Score: 936.993314",
+            "[2026-12-08 22:31:36] [info]: PCB Score: 910.275831",
+            "[2026-12-08 22:31:36] [info]: Routabitity: 100.000000%",
+            "[2026-12-08 22:31:36] [info]: Added vars: 11 vars",
+            "[2026-12-08 22:31:36] [info]: Added traces: 57 traces",
+            "[2026-12-08 22:31:36] [info]: Total length of all traces: 416.558749",
+            "[2026-12-08 22:31:36] [info]: Running time: 0.786500 s.",
+            "[2026-12-08 22:31:36] [info]: End of route.",
+            "[2026-12-08 22:31:36] [info]: Autoroute iteration 24/30 finished, completed: true, time: 0.786700 s.",
+            "[2026-12-08 22:31:36] [info]: Autoroute iteration 25/30 started.",
+            "[2026-12-08 22:31:36] [info]: Starting auto-routing...",
+            "[2026-12-08 22:31:36] [info]: Auto fan-out running...",
+            "[2026-12-08 22:31:36] [info]: Fan-out running time: 0.000200 s.",
+            "[2026-12-08 22:31:36] [info]: End of fan-out.",
+            "[2026-12-08 22:31:37] [info]: PCB Score: 859.952987",
+            "[2026-12-08 22:31:37] [info]: PCB Score: 884.149826",
+            "[2026-12-08 22:31:37] [info]: Routabitity: 100.000000%",
+            "[2026-12-08 22:31:37] [info]: Added vars: 11 vars",
+            "[2026-12-08 22:31:37] [info]: Added traces: 57 traces",
+            "[2026-12-08 22:31:37] [info]: Total length of all traces: 415.745180",
+            "[2026-12-08 22:31:37] [info]: Running time: 0.801000 s.",
+            "[2026-12-08 22:31:37] [info]: End of route.",
+            "[2026-12-08 22:31:37] [info]: Autoroute iteration 25/30 finished, completed: true, time: 0.801200 s.",
+            "[2026-12-08 22:31:37] [info]: Autoroute iteration 26/30 started.",
+            "[2026-12-08 22:31:37] [info]: Starting auto-routing...",
+            "[2026-12-08 22:31:37] [info]: Auto fan-out running...",
+            "[2026-12-08 22:31:37] [info]: Fan-out running time: 0.000200 s.",
+            "[2026-12-08 22:31:37] [info]: End of fan-out.",
+            "[2026-12-08 22:31:37] [info]: PCB Score: 809.028808",
+            "[2026-12-08 22:31:38] [info]: PCB Score: 937.231925",
+            "[2026-12-08 22:31:38] [info]: PCB Score: 937.170399",
+            "[2026-12-08 22:31:38] [info]: PCB Score: 962.962930",
+            "[2026-12-08 22:31:38] [info]: Window best score: 962.962930; converged: no",
+            "[2026-12-08 22:31:38] [info]: PCB Score: 963.309830",
+            "[2026-12-08 22:31:38] [info]: PCB Score: 962.962969",
+            "[2026-12-08 22:31:38] [info]: Routabitity: 100.000000%",
+            "[2026-12-08 22:31:38] [info]: Added vars: 11 vars",
+            "[2026-12-08 22:31:38] [info]: Added traces: 57 traces",
+            "[2026-12-08 22:31:38] [info]: Total length of all traces: 407.428896",
+            "[2026-12-08 22:31:38] [info]: Running time: 0.742400 s.",
+            "[2026-12-08 22:31:38] [info]: End of route.",
+            "[2026-12-08 22:31:38] [info]: Autoroute iteration 26/30 finished, completed: true, time: 0.742600 s.",
+            "[2026-12-08 22:31:38] [info]: Autoroute iteration 27/30 started.",
+            "[2026-12-08 22:31:38] [info]: Starting auto-routing...",
+            "[2026-12-08 22:31:38] [info]: Auto fan-out running...",
+            "[2026-12-08 22:31:38] [info]: Fan-out running time: 0.000100 s.",
+            "[2026-12-08 22:31:38] [info]: End of fan-out.",
+            "[2026-12-08 22:31:38] [info]: PCB Score: 886.979503",
+            "[2026-12-08 22:31:38] [info]: PCB Score: 937.682697",
+            "[2026-12-08 22:31:38] [info]: Routabitity: 100.000000%",
+            "[2026-12-08 22:31:38] [info]: Added vars: 5 vars",
+            "[2026-12-08 22:31:38] [info]: Added traces: 55 traces",
+            "[2026-12-08 22:31:38] [info]: Total length of all traces: 420.510731",
+            "[2026-12-08 22:31:38] [info]: Running time: 0.570100 s.",
+            "[2026-12-08 22:31:38] [info]: End of route.",
+            "[2026-12-08 22:31:38] [info]: Autoroute iteration 27/30 finished, completed: true, time: 0.570300 s.",
+            "[2026-12-08 22:31:38] [info]: Autoroute iteration 28/30 started.",
+            "[2026-12-08 22:31:38] [info]: Starting auto-routing...",
+            "[2026-12-08 22:31:38] [info]: Auto fan-out running...",
+            "[2026-12-08 22:31:38] [info]: Fan-out running time: 0.000100 s.",
+            "[2026-12-08 22:31:38] [info]: End of fan-out.",
+            "[2026-12-08 22:31:39] [info]: PCB Score: 887.248420",
+            "[2026-12-08 22:31:39] [info]: PCB Score: 938.234595",
+            "[2026-12-08 22:31:39] [info]: Routabitity: 100.000000%",
+            "[2026-12-08 22:31:39] [info]: Added vars: 6 vars",
+            "[2026-12-08 22:31:39] [info]: Added traces: 56 traces",
+            "[2026-12-08 22:31:39] [info]: Total length of all traces: 420.070867",
+            "[2026-12-08 22:31:39] [info]: Running time: 0.589400 s.",
+            "[2026-12-08 22:31:39] [info]: End of route.",
+            "[2026-12-08 22:31:39] [info]: Autoroute iteration 28/30 finished, completed: true, time: 0.589500 s.",
+            "[2026-12-08 22:31:39] [info]: Autoroute iteration 29/30 started.",
+            "[2026-12-08 22:31:39] [info]: Starting auto-routing...",
+            "[2026-12-08 22:31:39] [info]: Auto fan-out running...",
+            "[2026-12-08 22:31:39] [info]: Fan-out running time: 0.000200 s.",
+            "[2026-12-08 22:31:39] [info]: End of fan-out.",
+            "[2026-12-08 22:31:39] [info]: PCB Score: 860.787794",
+            "[2026-12-08 22:31:40] [info]: PCB Score: 910.943488",
+            "[2026-12-08 22:31:40] [info]: Routabitity: 100.000000%",
+            "[2026-12-08 22:31:40] [info]: Added vars: 8 vars",
+            "[2026-12-08 22:31:40] [info]: Added traces: 55 traces",
+            "[2026-12-08 22:31:40] [info]: Total length of all traces: 415.956919",
+            "[2026-12-08 22:31:40] [info]: Running time: 0.729200 s.",
+            "[2026-12-08 22:31:40] [info]: End of route.",
+            "[2026-12-08 22:31:40] [info]: Autoroute iteration 29/30 finished, completed: true, time: 0.729400 s.",
+            "[2026-12-08 22:31:40] [info]: Autoroute iteration 30/30 started.",
+            "[2026-12-08 22:31:40] [info]: Starting auto-routing...",
+            "[2026-12-08 22:31:40] [info]: Auto fan-out running...",
+            "[2026-12-08 22:31:40] [info]: Fan-out running time: 0.000200 s.",
+            "[2026-12-08 22:31:40] [info]: End of fan-out.",
+            "[2026-12-08 22:31:40] [info]: PCB Score: 912.264417"
           ]
         }
       },
@@ -2047,20 +2047,21 @@
         "gerber": true,
         "pnp": true,
         "pdf": true,
-        "step": true
+        "step": false
       },
       "drc": {
         "state": "passed",
         "totalCount": 0,
         "failedItems": 0,
         "violations": [],
-        "checkedAt": 1796739592212
+        "checkedAt": 1796740305437
       },
       "dfmAvailability": {
         "available": false,
         "reason": "NOT_PRIVATE",
         "buildType": "unknown"
-      }
+      },
+      "stepSkipped": true
     }
   },
   "routes": {
@@ -2397,7 +2398,7 @@
     "gerber": "04_type_c_autocorrect_gerber.zip",
     "pnp": "04_type_c_autocorrect_pnp.csv",
     "pcb_pdf": "04_type_c_autocorrect_pcb.pdf",
-    "step": "04_type_c_autocorrect_3d.step",
+    "step": null,
     "eprj3": "04_type_c_autocorrect_eprj3.zip",
     "pcb_png": "04_type_c_autocorrect_pcb.png"
   },
@@ -2697,5 +2698,5 @@
     }
   ],
   "ok": true,
-  "duration_s": 74.55
+  "duration_s": 70.53
 }

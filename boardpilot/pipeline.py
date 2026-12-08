@@ -90,6 +90,7 @@ class DesignSpec:
     compact_step: float = 40
     compact_rounds: int = 3
     drc_repair_passes: int = 3
+    export_3d: bool = True
     no_connect: list[str] = field(default_factory=list)
 
     @classmethod
@@ -121,6 +122,7 @@ class DesignSpec:
             compact_step=float(data.get("compact_step", 40)),
             compact_rounds=int(data.get("compact_rounds", 3)),
             drc_repair_passes=int(data.get("drc_repair_passes", 3)),
+            export_3d=bool(data.get("export_3d", True)),
             no_connect=list(data.get("no_connect", [])),
         )
 
@@ -501,6 +503,7 @@ class Pipeline:
                                 "pnpFile": f"{spec.name}_pnp.csv",
                                 "pdfFile": f"{spec.name}_pcb.pdf",
                                 "stepFile": f"{spec.name}_3d.step",
+                                "skip3d": not spec.export_3d,
                             },
                             timeout_ms=300_000,
                         )
@@ -726,6 +729,8 @@ class Pipeline:
                 expected = {alias.get(pin, pin) for pin in net.pins}
                 checks[f"net_membership:{net.name}"] = expected == parsed.get(net.name, set())
         return checks
+
+
 
 
 

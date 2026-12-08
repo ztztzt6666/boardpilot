@@ -10,7 +10,7 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 
 **项目定位**：BoardPilot 聚焦约束锁定、增量 ECO 和闭环复验，重点演示改版后如何保留设计意图、分析影响面并留下可复验证据；当前案例覆盖低频小型电路、嘉立创 EDA 工程生成和制造文件导出。
 
-当前仓库已完成 **v0.19**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局，以及外部视角的挑刺审计与打磨轮次日志；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
+当前仓库已完成 **v0.20**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局，以及外部视角的挑刺审计与打磨轮次日志；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -294,6 +294,7 @@ boardpilot/
 - [x] v0.17 布线前 DRC 引导修复：按违规焊盘反查器件定向推开，案例 04 间距违规 6 → 3，仍未通过，边界已记录
 - [x] v0.18 邻居让位 + 就近搬迁：04 间距 6 → 0，重试后 DRC 0 违规、56/56 通过；生成源码改走 `--code-file`，不再撞命令行长度上限
 - [x] v0.19 搬迁代价核算：记录 HPWL 三段值与真实布线线长，02 −16.5%、04 −0.4%，并给出 +25% 的接受阈值
+- [x] v0.20 证据瘦身：`export_3d:false` 让反复重跑的演示证据不再携带 6 MB STEP，两份合计 1.1 MB，记分卡仍 100
 - [ ] v1.0 打样验证与上电视频
 
 ## 参赛材料
@@ -305,6 +306,7 @@ boardpilot/
 ## 许可
 
 MIT
+
 
 
 

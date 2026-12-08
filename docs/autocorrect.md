@@ -63,6 +63,8 @@ python -m boardpilot review evidence/autocorrect --out evidence/autocorrect/revi
 
 生成源码变长后会撞上 Windows 约 32 KB 的命令行上限；`boardpilot/eda.py` 现在统一把 JS 源码写临时文件，用 `--code-file` 传给 EDA CLI，不再依赖 `--code` 内联。
 
+两个 demo 都设置了 `export_3d: false`：3D STEP 每次重跑都会重新生成约 6 MB 二进制，但几何修复的验收并不需要它。关掉后两份证据目录合计约 1.1 MB，验收记分卡仍是 100 分（32 通过 / 2 警告）。主线案例仍照常导出 STEP，只有这类反复重跑的演示证据才跳过。
+
 ## 边界
 
 - 它保证“在框内、互不重叠、尽量收拢、能布通”，但**不做线长或信号完整性优化**。压实只是局部回拉，不是全局最优排版；需要短线的板子仍应优先用 `shelf`（按连通性排序）或官方自动布局。
