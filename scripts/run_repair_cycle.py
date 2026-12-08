@@ -41,6 +41,7 @@ def run(label: str, args: list[str], expect: int = 0) -> dict:
     commands.append(" ".join(command))
     print(f"\n[repair-cycle] {label}\n  $ {' '.join(command)}", flush=True)
     started = time.time()
+    started_at = now()
     proc = subprocess.run(
         command,
         cwd=ROOT,
@@ -59,7 +60,7 @@ def run(label: str, args: list[str], expect: int = 0) -> dict:
         raise SystemExit(
             f"[repair-cycle] {label} 返回 {proc.returncode}，期望 {expect}"
         )
-    return {"exit": proc.returncode, "duration_s": elapsed}
+    return {"exit": proc.returncode, "duration_s": elapsed, "started_at": started_at, "finished_at": now()}
 
 
 def load(path: Path) -> dict:
@@ -68,6 +69,10 @@ def load(path: Path) -> dict:
 
 def now() -> str:
     return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+
+
+def mtime_iso(path: Path) -> str:
+    return datetime.fromtimestamp(path.stat().st_mtime).astimezone().isoformat(timespec="seconds")
 
 
 def main() -> int:
@@ -158,7 +163,7 @@ def main() -> int:
             "feedback_status": feedback1.get("status"),
             "cli": round1.get("cli"),
             "cli_version": round1.get("cli_version"),
-            "finished_at": now(),
+            "finished_at": mtime_iso(ROUND1 / "result.json"),
         },
         "plan": {
             "path": "evidence/repair/repair-plan.json",
@@ -188,7 +193,7 @@ def main() -> int:
             "review_score": (review2.get("summary") or {}).get("score"),
             "cli": round2.get("cli"),
             "cli_version": round2.get("cli_version"),
-            "finished_at": now(),
+            "finished_at": mtime_iso(ROUND2 / "result.json"),
         },
         "timings_s": timings,
     }
