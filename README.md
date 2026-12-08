@@ -10,7 +10,7 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 
 **项目定位**：BoardPilot 聚焦约束锁定、增量 ECO 和闭环复验，重点演示改版后如何保留设计意图、分析影响面并留下可复验证据；当前案例覆盖低频小型电路、嘉立创 EDA 工程生成和制造文件导出。
 
-当前仓库已完成 **v0.14**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局，以及外部视角的挑刺审计与打磨轮次日志；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
+当前仓库已完成 **v0.15**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局，以及外部视角的挑刺审计与打磨轮次日志；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -134,7 +134,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 修复复验计划 | 关联原始诊断与候选修复 spec，预检候选 spec 并检查约束影响面，要求第二轮独立证据复验 | ✅ | `boardpilot repair`、`evidence/repair/repair-plan.json` |
 | 修复闭环实跑 | 第 1 轮真实失败（PNP 超板框 + 20 处 No Connection）→ 计划拒绝冒充修复 → 第 2 轮真实 EDA 复验 38/38、记分卡 100 | ✅ | `evidence/repair/cycle.json`、`scripts/run_repair_cycle.py` |
 | 自审与打磨 | 外部视角规则审计（死链、绝对路径、过期证据、假命令、版本不一致、闭环摘要漂移），每轮全量离线复验并记账 | ✅ | `report/polish-log.json`、`docs/polish-loop.md` |
-| 几何自愈布局 | `pcb_placement:"autocorrect"`：不做布局直接导入后，把器件拉回板框内、按间距分离重叠、最多 N 轮，并回读真实焊盘坐标复核；02 实测 57 次移动、0 重叠、0 越界、DRC 0 违规 | ✅ | `demo/autocorrect/`、`evidence/autocorrect/`、`docs/autocorrect.md` |
+| 几何自愈布局 | `pcb_placement:"autocorrect"`：不做布局直接导入后，把器件拉回板框内、按间距分离重叠、朝板中心压实，并回读真实焊盘坐标复核；02 实测 57 次收纳 + 21 次压实、跨度收窄 15%、0 重叠、0 越界、DRC 0 违规 | ✅ | `demo/autocorrect/`、`evidence/autocorrect/`、`docs/autocorrect.md` |
 | 多模型矩阵 | 至少 1 家真实厂商可复现运行记录 | ✅ GLM-4-Flash（3/3） | `evidence/matrix/glm/` |
 
 ### 适用边界
@@ -289,6 +289,7 @@ boardpilot/
 - [x] v0.12 修复闭环真实跑通：失败证据 → 计划 → 第二轮 EDA 复验 → 离线审计
 - [x] v0.13 外部视角挑刺审计 + 打磨轮次日志（死链、绝对路径、过期证据、假命令、版本漂移）
 - [x] v0.14 几何自愈布局：无布局导入后自动收进板框、分离重叠，并回读真实坐标复核
+- [x] v0.15 朝向板中心压实：分离后按面积回拉，案例 02 跨度宽度收窄 15%，DRC 仍为 0
 - [ ] v1.0 打样验证与上电视频
 
 ## 参赛材料
@@ -300,3 +301,4 @@ boardpilot/
 ## 许可
 
 MIT
+

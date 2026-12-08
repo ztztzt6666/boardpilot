@@ -62,15 +62,18 @@ class DesignSpec:
     connectivity: str = "wires"  # wires | labels
     pcb: bool = False
     pcb_auto: bool = False
-    pcb_placement: str = "auto"  # auto | shelf | none
+    pcb_placement: str = "auto"  # auto | shelf | none | autocorrect
     board_width: float = 1000
     board_height: float = 800
     board_margin: float = 100
     board_gap: float = 150
     route_budget_s: int = 600
-    contain_margin: float = 20
+    contain_margin: float = 150
     overlap_clearance: float = 30
     autocorrect_iterations: int = 24
+    autocorrect_compact: bool = True
+    compact_step: float = 40
+    compact_rounds: int = 3
     no_connect: list[str] = field(default_factory=list)
 
     @classmethod
@@ -98,6 +101,9 @@ class DesignSpec:
             contain_margin=float(data.get("contain_margin", 20)),
             overlap_clearance=float(data.get("overlap_clearance", 30)),
             autocorrect_iterations=int(data.get("autocorrect_iterations", 24)),
+            autocorrect_compact=bool(data.get("autocorrect_compact", True)),
+            compact_step=float(data.get("compact_step", 40)),
+            compact_rounds=int(data.get("compact_rounds", 3)),
             no_connect=list(data.get("no_connect", [])),
         )
 
@@ -451,6 +457,9 @@ class Pipeline:
                                 "containMargin": spec.contain_margin,
                                 "overlapClearance": spec.overlap_clearance,
                                 "autocorrectIterations": spec.autocorrect_iterations,
+                                "autocorrectCompact": spec.autocorrect_compact,
+                                "compactStep": spec.compact_step,
+                                "compactRounds": spec.compact_rounds,
                                 "nets": [{"name": net.name, "pins": list(net.pins)} for net in spec.nets],
                                 "layoutBudgetMs": min(180, per_attempt) * 1000,
                                 "routeBudgetMs": per_attempt * 1000,
@@ -696,3 +705,4 @@ class Pipeline:
                 expected = {alias.get(pin, pin) for pin in net.pins}
                 checks[f"net_membership:{net.name}"] = expected == parsed.get(net.name, set())
         return checks
+

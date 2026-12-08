@@ -1,4 +1,5 @@
 """BoardPilot: constraint-locked hardware design agent for JLCEDA Pro."""
 
-__version__ = "0.14.0"
+__version__ = "0.15.0"
+
 

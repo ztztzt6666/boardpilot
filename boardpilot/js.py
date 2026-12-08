@@ -454,6 +454,74 @@ async function autocorrectPlacement() {
     if (!changed) break;
   }
 
+  function span(list) {
+    if (!list.length) return { width: 0, height: 0 };
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const item of list) {
+      minX = Math.min(minX, item.bbox.minX);
+      minY = Math.min(minY, item.bbox.minY);
+      maxX = Math.max(maxX, item.bbox.maxX);
+      maxY = Math.max(maxY, item.bbox.maxY);
+    }
+    return { width: Math.round(maxX - minX), height: Math.round(maxY - minY) };
+  }
+
+  function boxFits(item, dx, dy) {
+    const minX = item.bbox.minX + dx;
+    const maxX = item.bbox.maxX + dx;
+    const minY = item.bbox.minY + dy;
+    const maxY = item.bbox.maxY + dy;
+    if (minX < edge || minY < edge || maxX > boardW - edge || maxY > boardH - edge) return false;
+    for (const other of items) {
+      if (other === item) continue;
+      const overlapX = Math.min(maxX, other.bbox.maxX) - Math.max(minX, other.bbox.minX);
+      const overlapY = Math.min(maxY, other.bbox.maxY) - Math.max(minY, other.bbox.minY);
+      if (overlapX > 0 && overlapY > 0) return false;
+    }
+    return true;
+  }
+
+  // Compaction: the separation pass only pushes parts apart, so a dirty import
+  // can end up spread thin across the whole board. Pull large parts toward the
+  // centre in small steps, accepting only moves that keep every box legal.
+  const spanBefore = span(items);
+  let compactMoves = 0;
+  if (a.autocorrectCompact !== false && items.length > 1) {
+    const step = Math.max(10, a.compactStep || 40);
+    const maxRounds = Math.min(8, a.compactRounds || 3);
+    const order = items.slice().sort((p, q) =>
+      (q.bbox.maxX - q.bbox.minX) * (q.bbox.maxY - q.bbox.minY) -
+      (p.bbox.maxX - p.bbox.minX) * (p.bbox.maxY - p.bbox.minY));
+    const cx = boardW / 2;
+    const cy = boardH / 2;
+    for (let round = 0; round < maxRounds; round++) {
+      let moved = false;
+      for (const item of order) {
+        const deltaX = (item.bbox.minX + item.bbox.maxX) / 2 - cx;
+        const deltaY = (item.bbox.minY + item.bbox.maxY) / 2 - cy;
+        const dirX = deltaX > 0 ? -1 : 1;
+        const dirY = deltaY > 0 ? -1 : 1;
+        const axes = Math.abs(deltaX) >= Math.abs(deltaY)
+          ? [[dirX * step, 0], [0, dirY * step]]
+          : [[0, dirY * step], [dirX * step, 0]];
+        for (const [dx, dy] of axes) {
+          if (!dx && !dy) continue;
+          if (boxFits(item, dx, dy)) {
+            await shift(item, dx, dy);
+            compactMoves += 1;
+            moved = true;
+            break;
+          }
+        }
+      }
+      if (!moved) break;
+    }
+  }
+  const spanAfter = span(items);
+
   // Trust the silicon, not the bookkeeping: re-read pad positions after the
   // final nudge so the reported geometry is what DRC will actually see.
   const verified = await liveBoxes(await eda.pcb_PrimitiveComponent.getAll());
@@ -488,6 +556,9 @@ async function autocorrectPlacement() {
       maxY: Math.round(entry.bbox.maxY * 100) / 100
     })),
     iterations: iterations - 1,
+    compact_moves: compactMoves,
+    span_before: spanBefore,
+    span_after: spanAfter,
     remaining_overlaps: unresolvedVerified,
     outside_board: outsideVerified,
     axis_sign: { x: signX, y: signY },
