@@ -103,7 +103,7 @@ BoardPilot 全部使用 Source API：
 ## 7. 下一阶段
 
 - **Agent 修复闭环**：`boardpilot feedback` 已把 DRC/ERC/DFM 和制造问题结构化，列出影响对象、锁定项保留要求、复验项和规划器提示；`boardpilot repair` 记录候选修复 spec、约束影响面和第二轮独立证据复验命令；下一步是把规划器输出自动接回管线并记录第二轮复验结果；
-- **PCB**：当前通过 `DMT_Pcb` + 官方 `PCB_Document.autoLayout/autoRouting` 完成布局布线并输出 Gerber/坐标文件；自研 PCB 布局布线算法尚未实现；
+- **PCB**：通过 `DMT_Pcb` 建板、`PCB_Document.importChanges` 导入变更，再用 `startAutoLayout` 作业摆放器件、`startAutoRouting({optimization: 2})` 启动作业化布线并轮询作业状态；布完立即跑 `PCB_Drc.check`，未通过则清线换保布通率引擎重试一次，两次结果与日志尾都写进 `result.json`。可选 `pcb_placement: "shelf"` 走确定性货架摆放，但默认仍是自动布局；
 - **成本与结构约束**：当前仅在 spec/锁文件中记录板框、接口和关键约束，尚未接入供应商价格、机械结构或装配公差校验；
 - **多模型矩阵**：继续用同一 spec、同一测试集补充真实厂商模型实测，未运行记录不计为通过；
 - **硬件验证**：实物打样与上电测试尚未完成。

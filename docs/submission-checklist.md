@@ -12,7 +12,7 @@
 - [x] 4 个可运行测试案例（`cases/01`、`02`、`03`、`04`）
 - [x] 每个案例的真实产物与证据（`evidence/`）
 - [x] 原理图 DRC（案例 01/02/03/04 均 0 error）
-- [x] PCB 创建、自动布局/布线、PCB DRC（案例 01/02/04 通过）
+- [x] PCB 创建、布局作业、布线作业与 PCB DRC（案例 01/02/04 通过；04 首轮极速布线触发 DRC 闸门后自动重试）
 - [x] Gerber / Pick&Place / PCB PDF 制造文件
 - [x] 每个案例的 `.eprj3` 工程归档：`evidence/<case>/*_eprj3.zip`
 - [x] 约束锁 `constraints.lock.json` 与增量 ECO（含单元测试）

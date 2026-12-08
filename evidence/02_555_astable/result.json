@@ -1,16 +1,18 @@
 {
   "case": "02_555_astable",
-  "cli": "lceda-pro.exe",
-  "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
-  "session": "b79fbbdb-4bd7-47ba-8090-7dd50d5dc246",
+  "cli": "lceda-pro.EXE",
+  "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
+  "session": "6494cffe-a871-469c-aec8-6b5cce37462e",
   "spec": "cases/02_555_astable/spec.json",
+  "spec_sha256": "dde7b0735d94855b586c0b7da822aa493e90a634caf7d8965f69ab0933888523",
+  "spec_check": [],
   "steps": {
     "bootstrap": {
-      "projectId": "008cdfbedb85a2054bf661b8bf38e740630b843ca6688fc381855b2cd21e7c81",
-      "schematicUuid": "f4da61602b6eb8d4",
+      "projectId": "18d009afaf0db1baed0980844a0f3c2ee53d42854cac389ad87e14e98dd853e2",
+      "schematicUuid": "6c2b26b5c8124975",
       "schematicName": "Schematic1",
       "pageName": "P1",
-      "tabId": "06f22bc50ce24b94@008cdfbedb85a2054bf661b8bf38e740630b843ca6688fc381855b2cd21e7c81",
+      "tabId": "72b2479442a1a4f3@18d009afaf0db1baed0980844a0f3c2ee53d42854cac389ad87e14e98dd853e2",
       "docReady": true,
       "projectDir": "[local LCEDA-Pro project directory]"
     },
@@ -61,38 +63,38 @@
     },
     "added": {
       "U1": {
-        "primitiveId": "7a1231089ef00362",
+        "primitiveId": "6b365fc022b87e37",
         "designator": "U1"
       },
       "R1": {
-        "primitiveId": "b8503e8ab0ef96d1",
+        "primitiveId": "4c673751db74b823",
         "designator": "R1"
       },
       "R2": {
-        "primitiveId": "356a04d67bb14e86",
+        "primitiveId": "fd8846233a3cd6de",
         "designator": "R2"
       },
       "C1": {
-        "primitiveId": "898090b897a08430",
+        "primitiveId": "9d9bac60ca649308",
         "designator": "C1"
       },
       "C2": {
-        "primitiveId": "851e04030e46dcfb",
+        "primitiveId": "eeb60e5757c2b5eb",
         "designator": "C2"
       },
       "R3": {
-        "primitiveId": "2f3787e8708e4fd8",
+        "primitiveId": "261aa9924213981b",
         "designator": "R3"
       },
       "D1": {
-        "primitiveId": "58e869cc21086e9f",
+        "primitiveId": "ad8b27c6a6358e7c",
         "designator": "D1"
       }
     },
     "pins": {
       "U1": [
         {
-          "pinId": "7a1231089ef00362-e3",
+          "pinId": "6b365fc022b87e37-e3",
           "pinNumber": "8",
           "pinName": "VCC",
           "x": 650,
@@ -108,7 +110,7 @@
           }
         },
         {
-          "pinId": "7a1231089ef00362-e7",
+          "pinId": "6b365fc022b87e37-e7",
           "pinNumber": "7",
           "pinName": "DISCH",
           "x": 650,
@@ -124,7 +126,7 @@
           }
         },
         {
-          "pinId": "7a1231089ef00362-e11",
+          "pinId": "6b365fc022b87e37-e11",
           "pinNumber": "6",
           "pinName": "THRES",
           "x": 650,
@@ -140,7 +142,7 @@
           }
         },
         {
-          "pinId": "7a1231089ef00362-e15",
+          "pinId": "6b365fc022b87e37-e15",
           "pinNumber": "5",
           "pinName": "CONT",
           "x": 650,
@@ -156,7 +158,7 @@
           }
         },
         {
-          "pinId": "7a1231089ef00362-e19",
+          "pinId": "6b365fc022b87e37-e19",
           "pinNumber": "4",
           "pinName": "RESET",
           "x": 540,
@@ -172,7 +174,7 @@
           }
         },
         {
-          "pinId": "7a1231089ef00362-e23",
+          "pinId": "6b365fc022b87e37-e23",
           "pinNumber": "3",
           "pinName": "OUT",
           "x": 540,
@@ -188,7 +190,7 @@
           }
         },
         {
-          "pinId": "7a1231089ef00362-e27",
+          "pinId": "6b365fc022b87e37-e27",
           "pinNumber": "2",
           "pinName": "TRIG",
           "x": 540,
@@ -204,7 +206,7 @@
           }
         },
         {
-          "pinId": "7a1231089ef00362-e31",
+          "pinId": "6b365fc022b87e37-e31",
           "pinNumber": "1",
           "pinName": "GND",
           "x": 540,
@@ -222,7 +224,7 @@
       ],
       "R1": [
         {
-          "pinId": "b8503e8ab0ef96d1-e3",
+          "pinId": "4c673751db74b823-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 370,
@@ -238,7 +240,7 @@
           }
         },
         {
-          "pinId": "b8503e8ab0ef96d1-e7",
+          "pinId": "4c673751db74b823-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 330,
@@ -256,7 +258,7 @@
       ],
       "R2": [
         {
-          "pinId": "356a04d67bb14e86-e3",
+          "pinId": "fd8846233a3cd6de-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 370,
@@ -272,7 +274,7 @@
           }
         },
         {
-          "pinId": "356a04d67bb14e86-e7",
+          "pinId": "fd8846233a3cd6de-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 330,
@@ -290,7 +292,7 @@
       ],
       "C1": [
         {
-          "pinId": "898090b897a08430-e4",
+          "pinId": "9d9bac60ca649308-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 370,
@@ -306,7 +308,7 @@
           }
         },
         {
-          "pinId": "898090b897a08430-e10",
+          "pinId": "9d9bac60ca649308-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 330,
@@ -324,7 +326,7 @@
       ],
       "C2": [
         {
-          "pinId": "851e04030e46dcfb-e4",
+          "pinId": "eeb60e5757c2b5eb-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 740,
@@ -340,7 +342,7 @@
           }
         },
         {
-          "pinId": "851e04030e46dcfb-e10",
+          "pinId": "eeb60e5757c2b5eb-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 700,
@@ -358,7 +360,7 @@
       ],
       "R3": [
         {
-          "pinId": "2f3787e8708e4fd8-e3",
+          "pinId": "261aa9924213981b-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 840,
@@ -374,7 +376,7 @@
           }
         },
         {
-          "pinId": "2f3787e8708e4fd8-e7",
+          "pinId": "261aa9924213981b-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 800,
@@ -392,7 +394,7 @@
       ],
       "D1": [
         {
-          "pinId": "58e869cc21086e9f-e5",
+          "pinId": "ad8b27c6a6358e7c-e5",
           "pinNumber": "2",
           "pinName": "-",
           "x": 970,
@@ -408,7 +410,7 @@
           }
         },
         {
-          "pinId": "58e869cc21086e9f-e11",
+          "pinId": "ad8b27c6a6358e7c-e11",
           "pinNumber": "1",
           "pinName": "+",
           "x": 930,
@@ -428,91 +430,91 @@
     "wires": [],
     "flags": [
       {
-        "primitiveId": "18de845a9e6e2e2d"
+        "primitiveId": "9d7700d4031ef28a"
       },
       {
-        "primitiveId": "82dc975c79724b9c"
+        "primitiveId": "3ba749e48aeaa4e4"
       }
     ],
     "labels": [
       {
-        "primitiveId": "ecb90c1cbd8b97f0",
+        "primitiveId": "0149989730ea58ec",
         "net": "VCC"
       },
       {
-        "primitiveId": "64c5e16945e3c8cf",
+        "primitiveId": "17a0a5d3e6f52679",
         "net": "VCC"
       },
       {
-        "primitiveId": "23ff712e8211f0f0",
+        "primitiveId": "3a16e421ea5e2803",
         "net": "VCC"
       },
       {
-        "primitiveId": "f761f294fb907acc",
+        "primitiveId": "75e30937019c0ee3",
         "net": "GND"
       },
       {
-        "primitiveId": "c947a0d69fa77c0a",
+        "primitiveId": "97c3585eedb96778",
         "net": "GND"
       },
       {
-        "primitiveId": "0d8a5321e297b524",
+        "primitiveId": "ffa7d99b8fecbc2b",
         "net": "GND"
       },
       {
-        "primitiveId": "a66e9de51f22cc0a",
+        "primitiveId": "8918ddf2f0b97789",
         "net": "GND"
       },
       {
-        "primitiveId": "9fb0ae43bbed7e0d",
+        "primitiveId": "68c3c39370674cf1",
         "net": "DISCH"
       },
       {
-        "primitiveId": "b75fe65d36769ab4",
+        "primitiveId": "af14de962cba0b1a",
         "net": "DISCH"
       },
       {
-        "primitiveId": "1295c3ad7ea4ce9f",
+        "primitiveId": "7de1c53915c08fbc",
         "net": "DISCH"
       },
       {
-        "primitiveId": "7b489e1bae3358e0",
+        "primitiveId": "b50bb6a3df389c71",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "3b323b467f13c460",
+        "primitiveId": "8d513e21839dbb27",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "774de5af2c7957b0",
+        "primitiveId": "9e05f5c01b37c87c",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "4a905f82a5e73d7d",
+        "primitiveId": "e1623982860cd1ef",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "c4bf46ebe27edcd3",
+        "primitiveId": "9dd425bd0cfeb492",
         "net": "CONT"
       },
       {
-        "primitiveId": "b4871c52cde0240a",
+        "primitiveId": "5f062159f578c6c8",
         "net": "CONT"
       },
       {
-        "primitiveId": "ddf183902e8c0705",
+        "primitiveId": "772bf3b2b8daf98b",
         "net": "OUT"
       },
       {
-        "primitiveId": "3d4f01473f53551c",
+        "primitiveId": "9b8e05b29c0a6c51",
         "net": "OUT"
       },
       {
-        "primitiveId": "6df516ff0524084e",
+        "primitiveId": "311d9ac4d23a9911",
         "net": "LED_A"
       },
       {
-        "primitiveId": "4275f6383a00fd82",
+        "primitiveId": "54125ffd8c8390fe",
         "net": "LED_A"
       }
     ],
@@ -537,8 +539,8 @@
       "consistent": {
         "ok": true,
         "timeout": false,
-        "startTime": 1796312674522,
-        "endTime": 1796312674546
+        "startTime": 1796730463906,
+        "endTime": 1796730463928
       }
     },
     "drc": {
@@ -548,29 +550,79 @@
       "violations": []
     },
     "pcb_create": {
-      "pcbUuid": "1fb3d7314cdba98c",
+      "pcbUuid": "422af128ddc5bd40",
       "boardName": "Board1_1",
-      "tabId": "1fb3d7314cdba98c@008cdfbedb85a2054bf661b8bf38e740630b843ca6688fc381855b2cd21e7c81",
+      "tabId": "422af128ddc5bd40@18d009afaf0db1baed0980844a0f3c2ee53d42854cac389ad87e14e98dd853e2",
       "docReady": true,
       "imported": true,
-      "outline": "49cb428e50d36b79",
+      "outline": "b9f29a4b6dee9941",
       "saved": true
     },
     "pcb_auto": {
-      "layout": {
-        "success": true,
-        "totalComponentsCount": 0,
-        "successComponentsCount": 7,
-        "failedComponents": [],
-        "duration": 1115
+      "placement": {
+        "strategy": "auto",
+        "jobId": "autoroute-1",
+        "status": {
+          "jobId": "autoroute-1",
+          "state": "completed",
+          "progress": 100
+        },
+        "log": {
+          "total": 0,
+          "truncated": false,
+          "tail": []
+        }
       },
+      "layout": null,
       "route": {
-        "success": true,
-        "totalNetsCount": 7,
-        "successNetsCount": 7,
-        "failedNets": [],
-        "duration": 4236
+        "engine": "ultra-fast",
+        "optimization": 2,
+        "jobId": "fe-auto-mxemxp9a-4ve3vt",
+        "status": {
+          "jobId": "fe-auto-mxemxp9a-4ve3vt",
+          "state": "completed",
+          "progress": 100,
+          "partial": false
+        },
+        "log": {
+          "total": 28,
+          "truncated": false,
+          "tail": [
+            "读取板模型 2%",
+            "板模型就绪：2 层、20 焊盘、7 网络",
+            "布线计算 10%",
+            "布线计算 20%",
+            "   0.0 grid 615 x 464 pitch 1.9685 routing layers 1,2 nets 7 pairs 0 width tiers 10",
+            "   0.0 auto-cal: mm->mil clr 5.9843/5.9843 neck 10 via 24.0158/12.0078 minPadGap 27.4 ",
+            "   0.1 sealed precheck: none (3ms)",
+            "   0.1 thermal pad vias 0 reserved pin escapes 8",
+            "   0.1 decoupling: bound 0 failed ",
+            "   0.1 local nets 1 failed ",
+            "   0.1 pairs done, edges 0 failed 0 pair states 0",
+            "   0.3 net round 0 open -",
+            "   0.4 segs 91 vias 5 len 4448 violations 0 open - planeOpen - expanded 394692 -> routes.json",
+            "布线算法已在 Worker 内完成，耗时 362ms",
+            "布线完成，共 9 条过程日志",
+            "几何清洗 88%",
+            "几何清洗：折叠极短段 0，合并共线段 14",
+            "写回画布 92%",
+            "写回-delete 92%",
+            "写回-createVias 93%",
+            "写回-createVias 93%",
+            "写回-createLines 96%",
+            "写回-createLines 96%",
+            "写回-createLines 98%",
+            "写回-pour 99%",
+            "写回-done 100%",
+            "已写回：过孔 5、导线 76、新建铺铜 0、重建铺铜 0",
+            "极速引擎布线完成"
+          ]
+        }
       },
+      "docReady": true,
+      "tabId": "422af128ddc5bd40@18d009afaf0db1baed0980844a0f3c2ee53d42854cac389ad87e14e98dd853e2",
+      "jobId": "fe-auto-mxemxp9a-4ve3vt",
+      "drcAfterRoute": true,
       "saved": true
     },
     "pcb_export": {
@@ -585,7 +637,7 @@
         "totalCount": 0,
         "failedItems": 0,
         "violations": [],
-        "checkedAt": 1796312691844
+        "checkedAt": 1796730482782
       },
       "dfmAvailability": {
         "available": false,
@@ -748,17 +800,20 @@
     "pnp": "02_555_astable_pnp.csv",
     "pcb_pdf": "02_555_astable_pcb.pdf",
     "step": "02_555_astable_3d.step",
-    "pcb_png": "02_555_astable_pcb.png",
-    "eprj3": "02_555_astable_eprj3.zip"
+    "eprj3": "02_555_astable_eprj3.zip",
+    "pcb_png": "02_555_astable_pcb.png"
   },
   "checks": {
     "netlist_saved": true,
     "bom_saved": true,
     "png_saved": true,
+    "eprj3_saved": true,
     "sch_drc_no_error": true,
     "pcb_created": true,
     "pcb_imported": true,
     "pcb_outline": true,
+    "pcb_route_job_completed": true,
+    "pcb_route_drc_gate": true,
     "pcb_drc_no_error": true,
     "gerber_saved": true,
     "pnp_saved": true,
@@ -785,8 +840,7 @@
     "net:LED_A": true,
     "net_membership:LED_A": true,
     "gerber_layers_ok": true,
-    "pnp_designators_ok": true,
-    "eprj3_saved": true
+    "pnp_designators_ok": true
   },
   "fab": {
     "gerber": {
@@ -852,44 +906,97 @@
       "positions": [
         {
           "designator": "C1",
-          "x_mm": 11.215,
-          "y_mm": 13.369
+          "x_mm": 16.705,
+          "y_mm": 15.404
         },
         {
           "designator": "C2",
-          "x_mm": 11.215,
-          "y_mm": 10.909
+          "x_mm": 14.245,
+          "y_mm": 15.404
         },
         {
           "designator": "D1",
-          "x_mm": 6.548,
-          "y_mm": 10.854
+          "x_mm": 16.089,
+          "y_mm": 4.69
         },
         {
           "designator": "R1",
-          "x_mm": 20.538,
-          "y_mm": 10.938
+          "x_mm": 19.646,
+          "y_mm": 14.101
         },
         {
           "designator": "R2",
-          "x_mm": 15.648,
-          "y_mm": 6.213
+          "x_mm": 9.179,
+          "y_mm": 11.08
         },
         {
           "designator": "R3",
-          "x_mm": 11.417,
-          "y_mm": 15.842
+          "x_mm": 9.179,
+          "y_mm": 13.566
         },
         {
           "designator": "U1",
-          "x_mm": 16.357,
-          "y_mm": 11.492
+          "x_mm": 15.302,
+          "y_mm": 10.262
         }
       ],
       "ok": true
     },
     "pnp_inside_board": true
   },
+  "planner_feedback": {
+    "status": "review",
+    "summary": {
+      "errors": 0,
+      "warnings": 1,
+      "affected_designators": [],
+      "affected_nets": []
+    },
+    "diagnostics": [
+      {
+        "source": "dfm",
+        "severity": "warning",
+        "rule": "DFM_UNAVAILABLE",
+        "message": "DFM 检查当前不可用: NOT_PRIVATE",
+        "designators": [],
+        "nets": []
+      }
+    ],
+    "constraints_to_preserve": {
+      "locked_parts": [],
+      "locked_nets": [],
+      "interfaces": [],
+      "note": "锁定项来自 constraints.lock.json；没有锁文件时，规划器仍必须保持原 spec 的板框、接口和关键网络。"
+    },
+    "recheck": [
+      "ERC",
+      "DRC",
+      "DFM"
+    ],
+    "planner_instructions": [
+      "只修复诊断指向的问题，避免无关重排；",
+      "保留锁定器件、锁定网络、外部接口和板框尺寸；",
+      "输出修复后的完整 BoardPilot spec JSON；",
+      "修复后重新运行管线，并通过 verify 与 review 复验 ERC/DRC/DFM、网表/BOM、.eprj3 归档和制造文件。"
+    ],
+    "pipeline_next": [
+      "python -m boardpilot run <revised-spec> --evidence evidence/<case>",
+      "python -m boardpilot verify evidence/<case>",
+      "python -m boardpilot review evidence/<case> --matrix evidence/matrix"
+    ],
+    "boundary": "BoardPilot 只结构化诊断、影响对象、约束保留要求和复验流程；自由文本到修复 spec 的转换由规划器/Agent 完成，修复结果必须再次通过管线校核。",
+    "planner_prompt": "你是 BoardPilot 硬件设计规划器。上一版 spec 存在未解决诊断，请在不破坏约束的前提下提出修复后的完整 spec JSON。\n\n必须保留的约束：\n- 锁定器件: 未在锁文件中列出\n- 锁定网络: 未在锁文件中列出\n- 外部接口: 保持原 spec 接口\n\n未解决诊断：\n- [warning] dfm/DFM_UNAVAILABLE: DFM 检查当前不可用: NOT_PRIVATE\n\n修复要求：\n1. 只修改诊断指向的器件、网络或布局约束，不重排无关部分；\n2. 不得替换锁定器件、删除锁定网络或改变板框/外部接口；\n3. 若诊断无法在现有约束内修复，在 spec.description 中说明冲突，不要伪造通过；\n4. 输出 BoardPilot spec 字段的完整 JSON，不要输出 Markdown 或解释。"
+  },
+  "diagnostics": [
+    {
+      "source": "dfm",
+      "severity": "warning",
+      "rule": "DFM_UNAVAILABLE",
+      "message": "DFM 检查当前不可用: NOT_PRIVATE",
+      "designators": [],
+      "nets": []
+    }
+  ],
   "ok": true,
-  "duration_s": 36.71
+  "duration_s": 45.93
 }

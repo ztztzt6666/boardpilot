@@ -1,7 +1,7 @@
 {
   "summary": {
-    "pass": 29,
-    "warn": 3,
+    "pass": 34,
+    "warn": 1,
     "fail": 0,
     "score": 100.0,
     "readiness": "pass",
@@ -21,7 +21,7 @@
         {
           "status": "pass",
           "title": "EDA CLI",
-          "detail": "lceda-pro.exe",
+          "detail": "lceda-pro.EXE",
           "evidence": null
         },
         {
@@ -33,7 +33,7 @@
         {
           "status": "pass",
           "title": "运行时长",
-          "detail": "36.71 秒",
+          "detail": "45.93 秒",
           "evidence": null
         }
       ]
@@ -119,6 +119,24 @@
           "title": "DFM 记录",
           "detail": "PCB 案例未记录 DFM 可用性；复核时应确认官方 DFM 检查结果。",
           "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "器件摆放",
+          "detail": "自动布局作业 completed",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "自动布线作业",
+          "detail": "ultra-fast 引擎完成",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "布线后 DRC 闸门",
+          "detail": "首轮布线后 DRC 通过",
+          "evidence": null
         }
       ]
     },
@@ -175,21 +193,21 @@
       "title": "证据完整性",
       "items": [
         {
-          "status": "warn",
-          "title": "spec 预检记录",
-          "detail": "result.json 未记录离线 spec 预检结果（旧证据）",
-          "evidence": null
-        },
-        {
-          "status": "warn",
-          "title": "spec 哈希",
-          "detail": "result.json 未记录 spec SHA-256；旧证据不参与哈希复核",
+          "status": "pass",
+          "title": "spec 预检",
+          "detail": "离线 spec 一致性检查无错误",
           "evidence": null
         },
         {
           "status": "pass",
+          "title": "spec 哈希",
+          "detail": "证据记录与当前 spec 哈希一致",
+          "evidence": "cases/02_555_astable/spec.json"
+        },
+        {
+          "status": "pass",
           "title": ".eprj3 归档完整性",
-          "detail": "归档包含 8 个工程文件",
+          "detail": "归档包含 9 个工程文件",
           "evidence": "02_555_astable_eprj3.zip"
         },
         {

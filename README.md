@@ -10,7 +10,7 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 
 **项目定位**：BoardPilot 聚焦约束锁定、增量 ECO 和闭环复验，重点演示改版后如何保留设计意图、分析影响面并留下可复验证据；当前案例覆盖低频小型电路、嘉立创 EDA 工程生成和制造文件导出。
 
-当前仓库已完成 **v0.10**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 第二轮复验计划和单命令离线复验；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
+当前仓库已完成 **v0.11**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 第二轮复验计划、单命令离线复验，以及作业模型布线 + 布线后 DRC 闸门；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -108,7 +108,7 @@ powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
 | 网络标签 | 多网络场景用标签连接，避免画面杂乱 | ✅ | 案例 02/04 |
 | 原理图 DRC | 0 error；warning 可解释 | ✅ | `steps.drc` |
 | PCB 创建/导入 | 原理图变更导入 PCB，板框生成 | ✅ | `steps.pcb_create` |
-| PCB 自动布局布线 | 自动布局 + 自动布线 + DRC 0 error | ✅ | 案例 01/02/04 |
+| PCB 自动布局布线 | 布局作业 + 极速布线作业 + 布线后 DRC 闸门（失败自动清线重试） | ✅ | 案例 01/02/04 |
 | 制造文件 | Gerber / Pick&Place / PCB PDF | ✅ | `evidence/` |
 | 程序化校核 | 位号/网络/产物/DRC 逐项断言 | ✅ | `checks` |
 | spec 离线预检 | 重复位号/网络、未知引脚、引脚短接、no-connect 冲突、板框尺寸等一致性检查 | ✅ | `boardpilot speccheck`、`result.spec_check` |
@@ -118,6 +118,7 @@ powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
 | 改版计划 | 记录原始改版需求、影响器件/网络、复验项和约束冲突，生成可复核计划 | ✅ | `boardpilot revise`、`evidence/eco/revision-plan.json` |
 | 验收记分卡 | 离线汇总运行记录、程序化校核、导出证据和模型矩阵记录，并固化为 `review.json` | ✅ | `boardpilot review --out evidence/<case>/review.json` |
 | 离线复验 | 不打开 EDA 客户端即可复跑 spec 校验、案例 review、合规检查、单元测试、BoardBench 和报告 | ✅ | `python scripts/offline_check.py` |
+| 布线作业与 DRC 闸门 | 极速引擎布线失败时自动清线重试，两次状态和日志都留痕 | ✅ | `steps.pcb_auto` |
 | 问题回灌 | DRC/DFM 问题结构化、影响器件/网络、锁定项保留要求和规划器修复提示 | ✅ | `boardpilot feedback`、`evidence/<case>/feedback.json` |
 | 修复复验计划 | 关联原始诊断与候选修复 spec，预检候选 spec 并检查约束影响面，要求第二轮独立证据复验 | ✅ | `boardpilot repair`、`evidence/eco/repair-plan.json` |
 | 多模型矩阵 | 至少 1 家真实厂商可复现运行记录 | ✅ GLM-4-Flash（3/3） | `evidence/matrix/glm/` |
@@ -125,7 +126,7 @@ powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
 ### 适用边界
 
 - 当前验证对象是低频、小型原型电路；更复杂的硬件场景留待后续扩展。
-- PCB 布局布线环节调用嘉立创EDA官方自动布局/布线能力，项目重点放在约束锁、ECO 差异分析和复验证据链。
+- PCB 布局布线走官方 CLI 的作业模型（`startAutoRouting` + `getAutoJobStatus`），案例 04 首轮极速布线会压到 Type-C 槽区，程序会自动清线换保布通率引擎重试，两次结果都留在 `result.json`；官方 CLI 指引的对齐细节见 [docs/eda-cli-alignment.md](docs/eda-cli-alignment.md)。
 - 模型矩阵目前仅 GLM-4-Flash 有可复现实测记录。
 - 实物打样与上电验证尚未完成。
 

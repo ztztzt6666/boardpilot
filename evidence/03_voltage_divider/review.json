@@ -1,7 +1,7 @@
 {
   "summary": {
-    "pass": 16,
-    "warn": 2,
+    "pass": 18,
+    "warn": 0,
     "fail": 0,
     "score": 100.0,
     "readiness": "pass",
@@ -21,7 +21,7 @@
         {
           "status": "pass",
           "title": "EDA CLI",
-          "detail": "lceda-pro.exe",
+          "detail": "lceda-pro.EXE",
           "evidence": null
         },
         {
@@ -33,7 +33,7 @@
         {
           "status": "pass",
           "title": "运行时长",
-          "detail": "16.6 秒",
+          "detail": "22.23 秒",
           "evidence": null
         }
       ]
@@ -109,16 +109,16 @@
       "title": "证据完整性",
       "items": [
         {
-          "status": "warn",
-          "title": "spec 预检记录",
-          "detail": "result.json 未记录离线 spec 预检结果（旧证据）",
+          "status": "pass",
+          "title": "spec 预检",
+          "detail": "离线 spec 一致性检查无错误",
           "evidence": null
         },
         {
-          "status": "warn",
+          "status": "pass",
           "title": "spec 哈希",
-          "detail": "result.json 未记录 spec SHA-256；旧证据不参与哈希复核",
-          "evidence": null
+          "detail": "证据记录与当前 spec 哈希一致",
+          "evidence": "cases/03_voltage_divider/spec.json"
         },
         {
           "status": "pass",

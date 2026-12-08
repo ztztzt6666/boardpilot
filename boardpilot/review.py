@@ -49,6 +49,61 @@ def _item(status: str, title: str, detail: str = "", evidence: str | None = None
     return {"status": status, "title": title, "detail": detail, "evidence": evidence}
 
 
+def _route_items(pcb_auto: dict[str, Any]) -> list[dict[str, Any]]:
+    """Summarize the PCB placement/routing stage from its job evidence."""
+    if not pcb_auto:
+        return []
+    if pcb_auto.get("error"):
+        return [_item(STATUS_FAIL, "PCB 布局布线", f"阶段失败: {pcb_auto['error']}")]
+
+    items: list[dict[str, Any]] = []
+    placement = pcb_auto.get("placement")
+    if isinstance(placement, dict):
+        strategy = placement.get("strategy")
+        if strategy == "shelf":
+            skipped = placement.get("skipped") or []
+            detail = f"确定性货架摆放 {placement.get('placed', 0)} 个器件"
+            if skipped:
+                detail += f"，跳过 {', '.join(map(str, skipped))}"
+            items.append(_item(STATUS_PASS if placement.get("placed") else STATUS_WARN, "器件摆放", detail))
+        elif strategy == "auto":
+            state = (placement.get("status") or {}).get("state")
+            items.append(
+                _item(
+                    STATUS_PASS if state == "completed" else STATUS_WARN,
+                    "器件摆放",
+                    f"自动布局作业 {state or placement.get('error', 'unknown')}",
+                )
+            )
+
+    route = pcb_auto.get("route") or {}
+    state = (route.get("status") or {}).get("state")
+    if state == "completed":
+        engine = route.get("engine", "auto")
+        items.append(_item(STATUS_PASS, "自动布线作业", f"{engine} 引擎完成"))
+    elif pcb_auto.get("routeFallback"):
+        items.append(_item(STATUS_PASS, "自动布线作业", "回退到阻塞式自动布线"))
+    else:
+        detail = route.get("error") or f"状态 {state or 'unknown'}"
+        items.append(_item(STATUS_FAIL, "自动布线作业", detail))
+
+    gate = pcb_auto.get("drcAfterRoute")
+    retry = pcb_auto.get("routeRetry")
+    if gate is True:
+        items.append(_item(STATUS_PASS, "布线后 DRC 闸门", "首轮布线后 DRC 通过"))
+    elif isinstance(retry, dict) and pcb_auto.get("drcAfterRetry") is True:
+        items.append(
+            _item(
+                STATUS_PASS,
+                "布线后 DRC 闸门",
+                "首轮布线未通过 DRC，已清除走线并用保布通率引擎重试，复检通过",
+            )
+        )
+    elif gate is False:
+        items.append(_item(STATUS_FAIL, "布线后 DRC 闸门", "重试后 DRC 仍未通过"))
+    return items
+
+
 def _check_items(
     checks: dict[str, Any],
     required: list[str],
@@ -410,6 +465,7 @@ def score_evidence(
         if dfm_available:
             baseline_checks.append("dfm_no_issue")
     check_items = _check_items(result.get("checks", {}), baseline_checks, pcb_expected, dfm_available)
+    check_items += _route_items(steps.get("pcb_auto") or {})
     categories.append({"id": "checks", "title": "程序化校核", "items": check_items})
     categories.append(
         {

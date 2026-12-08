@@ -188,9 +188,214 @@ return out;
 """
 
 PCB_AUTO = r"""
-const out = {};
-try { out.layout = await eda.pcb_Document.autoLayout(); } catch (e) { out.layoutError = String(e); }
-try { out.route = await eda.pcb_Document.autoRouting(); } catch (e) { out.routeError = String(e); }
+const a = __CLI__.args || {};
+const out = { placement: null, layout: null, route: null };
+
+function sleep(ms) {
+  return new Promise((resolve, reject) => {
+    const token = 'bp-route-' + Math.random().toString(36).slice(2);
+    if (!eda.sys_Timer.setTimeoutTimer(token, ms, resolve)) reject(new Error('timer failed'));
+  });
+}
+
+async function waitJob(jobId, budgetMs) {
+  const started = Date.now();
+  let last = null;
+  while (Date.now() - started < budgetMs) {
+    const status = await eda.pcb_Document.getAutoJobStatus(jobId);
+    if (!status) return { jobId, missing: true, last };
+    last = status;
+    if (status.state === 'completed' || status.state === 'failed' || status.state === 'canceled') {
+      let log = null;
+      try { log = await eda.pcb_Document.getAutoJobLog(jobId); } catch (e) { log = { error: String(e) }; }
+      return { jobId, status: summarizeStatus(status), log: summarizeLog(log) };
+    }
+    await sleep(1000);
+  }
+  return { jobId, timeout: true, last: summarizeStatus(last) };
+}
+
+function summarizeStatus(status) {
+  if (!status) return status;
+  return {
+    jobId: status.jobId,
+    state: status.state,
+    progress: status.progress,
+    partial: status.partial,
+    error: status.error
+  };
+}
+
+// Legacy engines return a large result payload with every placed pad; keep the
+// message tail only so result.json stays reviewable.
+function summarizeLog(log) {
+  if (!log) return null;
+  if (log.error) return { error: log.error };
+  const entries = log.logs || [];
+  const total = entries.length;
+  const tail = entries.slice(-120).map((entry) => {
+    if (typeof entry === 'string') return entry;
+    return String((entry && entry.message) || '');
+  }).filter(Boolean);
+  return { total, truncated: total > tail.length, tail };
+}
+
+// Deterministic shelf placement: pack components by pad extent inside the board
+// outline instead of trusting the built-in auto layout. Pad coordinates are the
+// only footprint extent the CLI exposes without parsing footprints ourselves.
+async function placeComponents() {
+  if (!a.placement || a.placement === 'none') return null;
+  if (a.placement === 'auto') {
+    const job = await eda.pcb_Document.startAutoLayout();
+    return { strategy: 'auto', ...(await waitJob(job.jobId, a.layoutBudgetMs || 180000)) };
+  }
+  const comps = await eda.pcb_PrimitiveComponent.getAll();
+  if (!comps || !comps.length) return { strategy: 'shelf', placed: 0, skipped: ['no components'] };
+
+  const margin = a.boardMargin || 100;
+  const gap = a.boardGap || 150;
+  const left = margin;
+  const right = (a.boardWidth || 0) - margin;
+  const bottom = margin;
+  const top = (a.boardHeight || 0) - margin;
+
+  const items = [];
+  for (const comp of comps) {
+    const id = comp.getState_PrimitiveId();
+    let bbox = null;
+    try {
+      const pads = await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id);
+      if (pads && pads.length) {
+        const xs = [];
+        const ys = [];
+        for (const pad of pads) {
+          xs.push(pad.getState_X());
+          ys.push(pad.getState_Y());
+        }
+        bbox = {
+          minX: Math.min.apply(null, xs),
+          maxX: Math.max.apply(null, xs),
+          minY: Math.min.apply(null, ys),
+          maxY: Math.max.apply(null, ys)
+        };
+      }
+    } catch (e) { bbox = null; }
+    const w = bbox ? Math.max(60, bbox.maxX - bbox.minX) : 200;
+    const h = bbox ? Math.max(60, bbox.maxY - bbox.minY) : 200;
+    // Connectors and battery holders carry mounting slots or a shield that the
+    // pad extent does not cover, so reserve extra keep-out around them.
+    const isConnector = /^(J|BT|USB|SW|DC|CON)/i.test(String(comp.getState_Designator() || ''));
+    const pad = isConnector ? (a.connectorPad || 400) : 0;
+    items.push({ id, comp, bbox, w: w + pad, h: h + pad, connector: isConnector });
+  }
+
+  // Tall parts first keeps rows compact; connectors lead so their keep-out is
+  // reserved before small passives are packed around them.
+  items.sort((p, q) =>
+    (q.connector ? 1 : 0) - (p.connector ? 1 : 0) ||
+    q.h - p.h ||
+    String(p.comp.getState_Designator()).localeCompare(String(q.comp.getState_Designator()))
+  );
+
+  const placed = [];
+  const skipped = [];
+  let cursorX = left;
+  let cursorY = top;
+  let rowHeight = 0;
+
+  for (const item of items) {
+    const cellW = item.w + gap;
+    const cellH = item.h + gap;
+    if (cursorX + cellW > right) {
+      cursorX = left;
+      cursorY -= rowHeight;
+      rowHeight = 0;
+    }
+    if (cursorY - cellH < bottom) {
+      skipped.push(item.comp.getState_Designator());
+      continue;
+    }
+    if (!item.bbox) {
+      skipped.push(item.comp.getState_Designator());
+      continue;
+    }
+    const centerX = (item.bbox.minX + item.bbox.maxX) / 2;
+    const centerY = (item.bbox.minY + item.bbox.maxY) / 2;
+    const targetX = cursorX + item.w / 2 + gap / 2;
+    const targetY = cursorY - item.h / 2 - gap / 2;
+    await eda.pcb_PrimitiveComponent.modify(item.id, {
+      x: item.comp.getState_X() + (targetX - centerX),
+      y: item.comp.getState_Y() + (targetY - centerY),
+      rotation: item.comp.getState_Rotation()
+    });
+    placed.push({ designator: item.comp.getState_Designator(), x: targetX, y: targetY });
+    cursorX += cellW;
+    rowHeight = Math.max(rowHeight, cellH);
+  }
+
+  return { strategy: 'shelf', placed: placed.length, skipped, parts: placed };
+}
+
+out.placement = null;
+
+// Routing only acts on the active PCB document; re-open it so a stale tab
+// cannot leave the job stuck in fan-out.
+if (a.pcbUuid) {
+  try {
+    const tabId = await eda.dmt_EditorControl.openDocument(a.pcbUuid);
+    out.docReady = tabId ? await eda.dmt_EditorControl.waitForDocumentReady(tabId, 30000) : false;
+    out.tabId = tabId;
+  } catch (e) { out.docError = String(e); }
+}
+
+out.placement = await placeComponents();
+
+async function routeWith(optimization, engine) {
+  const job = await eda.pcb_Document.startAutoRouting({
+    optimization,
+    existingPrimitiveMode: 'remove'
+  });
+  const result = { engine, optimization, jobId: job.jobId, ...(await waitJob(job.jobId, a.routeBudgetMs || 600000)) };
+  const completed = !!result.status && result.status.state === 'completed';
+  return { result, completed };
+}
+
+async function drcPassed() {
+  try { return await eda.pcb_Drc.check(true, false, false); } catch (e) { out.drcError = String(e); return null; }
+}
+
+let routed = false;
+try {
+  const first = await routeWith(2, 'ultra-fast');
+  out.route = first.result;
+  out.jobId = first.result.jobId;
+  routed = first.completed;
+} catch (e) {
+  out.route = { engine: 'ultra-fast', error: String(e) };
+}
+
+if (!routed) {
+  try {
+    out.routeFallback = await eda.pcb_Document.autoRouting();
+    routed = true;
+  } catch (e) { out.routeFallbackError = String(e); }
+}
+
+// The fast engine can cross keep-outs the router does not model (for example
+// connector slots). Route once, check DRC, and retry with the completion-first
+// engine before handing a violating board to the caller.
+out.drcAfterRoute = await drcPassed();
+if (out.drcAfterRoute === false) {
+  try {
+    await eda.pcb_Document.clearRouting();
+    const retry = await routeWith(1, 'completion-first');
+    out.routeRetry = retry.result;
+    out.drcAfterRetry = await drcPassed();
+  } catch (e) {
+    out.routeRetryError = String(e);
+  }
+}
+
 try { out.saved = await eda.pcb_Document.save(); } catch (e) { out.saveError = String(e); }
 return out;
 """

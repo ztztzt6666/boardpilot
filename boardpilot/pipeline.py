@@ -62,8 +62,12 @@ class DesignSpec:
     connectivity: str = "wires"  # wires | labels
     pcb: bool = False
     pcb_auto: bool = False
+    pcb_placement: str = "auto"  # auto | shelf | none
     board_width: float = 1000
     board_height: float = 800
+    board_margin: float = 100
+    board_gap: float = 150
+    route_budget_s: int = 600
     no_connect: list[str] = field(default_factory=list)
 
     @classmethod
@@ -82,8 +86,12 @@ class DesignSpec:
             connectivity=data.get("connectivity", "wires"),
             pcb=bool(data.get("pcb", False)),
             pcb_auto=bool(data.get("pcb_auto", False)),
+            pcb_placement=str(data.get("pcb_placement", "auto")),
             board_width=float(data.get("board_width", 1000)),
             board_height=float(data.get("board_height", 800)),
+            board_margin=float(data.get("board_margin", 100)),
+            board_gap=float(data.get("board_gap", 150)),
+            route_budget_s=int(data.get("route_budget_s", 600)),
             no_connect=list(data.get("no_connect", [])),
         )
 
@@ -419,9 +427,25 @@ class Pipeline:
                     result["steps"]["pcb_create"] = {"error": str(exc)}
 
                 if spec.pcb_auto and result["steps"]["pcb_create"].get("imported"):
+                    # Two routing attempts share the budget: fast engine first,
+                    # completion-first engine only if DRC rejects the first.
+                    total_budget = max(180, min(spec.route_budget_s, 780))
+                    per_attempt = max(120, total_budget // 2)
                     try:
                         result["steps"]["pcb_auto"] = self.cli.invoke(
-                            session, js.PCB_AUTO, {}, timeout_ms=900_000
+                            session,
+                            js.PCB_AUTO,
+                            {
+                                "pcbUuid": result["steps"]["pcb_create"].get("pcbUuid"),
+                                "placement": spec.pcb_placement,
+                                "boardWidth": spec.board_width,
+                                "boardHeight": spec.board_height,
+                                "boardMargin": spec.board_margin,
+                                "boardGap": spec.board_gap,
+                                "layoutBudgetMs": min(180, per_attempt) * 1000,
+                                "routeBudgetMs": per_attempt * 1000,
+                            },
+                            timeout_ms=min(total_budget + 60, 880) * 1000,
                         )
                     except EdaError as exc:
                         result["steps"]["pcb_auto"] = {"error": str(exc)}
@@ -615,6 +639,17 @@ class Pipeline:
             checks["pcb_created"] = bool(pcb_create.get("pcbUuid"))
             checks["pcb_imported"] = bool(pcb_create.get("imported"))
             checks["pcb_outline"] = bool(pcb_create.get("outline"))
+            pcb_auto = steps.get("pcb_auto") or {}
+            if spec.pcb_auto:
+                route = pcb_auto.get("route") or {}
+                checks["pcb_route_job_completed"] = bool(
+                    (route.get("status") or {}).get("state") == "completed"
+                    or pcb_auto.get("routeFallback")
+                )
+                checks["pcb_route_drc_gate"] = bool(
+                    pcb_auto.get("drcAfterRoute") is True
+                    or pcb_auto.get("drcAfterRetry") is True
+                )
             pcb_export = steps.get("pcb_export", {})
             pcb_drc = pcb_export.get("drc") or {}
             checks["pcb_drc_no_error"] = (

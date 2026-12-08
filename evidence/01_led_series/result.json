@@ -1,16 +1,18 @@
 {
   "case": "01_led_series",
-  "cli": "lceda-pro.exe",
-  "cli_version": "JLCEDA Pro 4.1.123.e61f456f",
-  "session": "956ff33a-2547-40ec-99f1-db6448e7817f",
+  "cli": "lceda-pro.EXE",
+  "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
+  "session": "d013dd6a-3589-4e24-a65c-e4130d5112fa",
   "spec": "cases/01_led_series/spec.json",
+  "spec_sha256": "c64d9dc196b8ccdc0e51c0451afd6bb7210889dd9c7d0b5c23ee6794656c501c",
+  "spec_check": [],
   "steps": {
     "bootstrap": {
-      "projectId": "bc77db56d4e1e601e2ff3532e58e7938bb870cdbcc77fb4a0de895e6bbed49d6",
-      "schematicUuid": "23ecc9f030768641",
+      "projectId": "e1a773e7f16210e9999d29c256587854c14065dac14c251189568778d5f09cc0",
+      "schematicUuid": "75655aba853535c5",
       "schematicName": "Schematic1",
       "pageName": "P1",
-      "tabId": "72aa40a310831895@bc77db56d4e1e601e2ff3532e58e7938bb870cdbcc77fb4a0de895e6bbed49d6",
+      "tabId": "5ab73744a89bb3a5@e1a773e7f16210e9999d29c256587854c14065dac14c251189568778d5f09cc0",
       "docReady": true,
       "projectDir": "[local LCEDA-Pro project directory]"
     },
@@ -32,18 +34,18 @@
     },
     "added": {
       "R1": {
-        "primitiveId": "f220c6f733fad20e",
+        "primitiveId": "4eb2c08d5efbdf0f",
         "designator": "R1"
       },
       "D1": {
-        "primitiveId": "bf0e8de298ef572d",
+        "primitiveId": "ebc5faed568c1312",
         "designator": "D1"
       }
     },
     "pins": {
       "R1": [
         {
-          "pinId": "f220c6f733fad20e-e3",
+          "pinId": "4eb2c08d5efbdf0f-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 320,
@@ -59,7 +61,7 @@
           }
         },
         {
-          "pinId": "f220c6f733fad20e-e7",
+          "pinId": "4eb2c08d5efbdf0f-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 280,
@@ -77,7 +79,7 @@
       ],
       "D1": [
         {
-          "pinId": "bf0e8de298ef572d-e5",
+          "pinId": "ebc5faed568c1312-e5",
           "pinNumber": "2",
           "pinName": "-",
           "x": 620,
@@ -93,7 +95,7 @@
           }
         },
         {
-          "pinId": "bf0e8de298ef572d-e11",
+          "pinId": "ebc5faed568c1312-e11",
           "pinNumber": "1",
           "pinName": "+",
           "x": 580,
@@ -114,19 +116,19 @@
     "flags": [],
     "labels": [
       {
-        "primitiveId": "3973343fb9be0396",
+        "primitiveId": "679b10b0f972aad5",
         "net": "VCC"
       },
       {
-        "primitiveId": "82591b06e5acf8ce",
+        "primitiveId": "1db8376a08c46bb8",
         "net": "GND"
       },
       {
-        "primitiveId": "65968f9560f76501",
+        "primitiveId": "351d30cf0a4533df",
         "net": "LED_A"
       },
       {
-        "primitiveId": "c31aebad80293a85",
+        "primitiveId": "0ddbca6ba657f69f",
         "net": "LED_A"
       }
     ],
@@ -151,8 +153,8 @@
       "consistent": {
         "ok": true,
         "timeout": false,
-        "startTime": 1796311683549,
-        "endTime": 1796311683558
+        "startTime": 1796730413826,
+        "endTime": 1796730413840
       }
     },
     "drc": {
@@ -165,8 +167,8 @@
           "rule": "SHOWDANDLING",
           "primitives": [
             {
-              "primitiveId": "770b8754c84ba997",
-              "sheet": "72aa40a310831895",
+              "primitiveId": "feb8c527f3b309c8",
+              "sheet": "5ab73744a89bb3a5",
               "name": "$1N2"
             }
           ]
@@ -176,8 +178,8 @@
           "rule": "SHOWDANDLING",
           "primitives": [
             {
-              "primitiveId": "5dce8f444fcd1709",
-              "sheet": "72aa40a310831895",
+              "primitiveId": "afec5cc4315d2211",
+              "sheet": "5ab73744a89bb3a5",
               "name": "$1N1"
             }
           ]
@@ -185,46 +187,92 @@
       ]
     },
     "pcb_create": {
-      "pcbUuid": "df2a38799e4ebec6",
+      "pcbUuid": "11f1524a3e33c63d",
       "boardName": "Board1_1",
-      "tabId": "df2a38799e4ebec6@bc77db56d4e1e601e2ff3532e58e7938bb870cdbcc77fb4a0de895e6bbed49d6",
+      "tabId": "11f1524a3e33c63d@e1a773e7f16210e9999d29c256587854c14065dac14c251189568778d5f09cc0",
       "docReady": true,
       "imported": true,
-      "outline": "6f0e62afaa6971ac",
+      "outline": "b1b03115714466a4",
       "saved": true
     },
     "pcb_auto": {
-      "layout": {
-        "success": true,
-        "totalComponentsCount": 0,
-        "successComponentsCount": 2,
-        "failedComponents": [],
-        "duration": 176
+      "placement": {
+        "strategy": "auto",
+        "jobId": "autoroute-1",
+        "status": {
+          "jobId": "autoroute-1",
+          "state": "completed",
+          "progress": 100
+        },
+        "log": {
+          "total": 0,
+          "truncated": false,
+          "tail": []
+        }
       },
+      "layout": null,
       "route": {
-        "success": true,
-        "totalNetsCount": 3,
-        "successNetsCount": 1,
-        "failedNets": [
-          "GND",
-          "VCC"
-        ],
-        "duration": 182
+        "engine": "ultra-fast",
+        "optimization": 2,
+        "jobId": "fe-auto-mxemwlek-4vb9pc",
+        "status": {
+          "jobId": "fe-auto-mxemwlek-4vb9pc",
+          "state": "completed",
+          "progress": 100,
+          "partial": false
+        },
+        "log": {
+          "total": 26,
+          "truncated": false,
+          "tail": [
+            "读取板模型 2%",
+            "板模型就绪：2 层、4 焊盘、3 网络",
+            "布线计算 10%",
+            "布线计算 20%",
+            "   0.0 grid 514 x 413 pitch 1.9685 routing layers 1,2 nets 3 pairs 0 width tiers 10",
+            "   0.0 auto-cal: mm->mil clr 5.9843/5.9843 neck 10 via 24.0158/12.0078  ",
+            "   0.0 sealed precheck: none (2ms)",
+            "   0.0 thermal pad vias 0 reserved pin escapes 0",
+            "   0.0 decoupling: bound 0 failed ",
+            "   0.0 local nets 1 failed ",
+            "   0.0 pairs done, edges 0 failed 0 pair states 0",
+            "   0.0 net round 0 open -",
+            "   0.0 segs 5 vias 0 len 166 violations 0 open - planeOpen - expanded 5982 -> routes.json",
+            "布线算法已在 Worker 内完成，耗时 61ms",
+            "布线完成，共 9 条过程日志",
+            "几何清洗 88%",
+            "几何清洗：折叠极短段 0，合并共线段 2",
+            "写回画布 92%",
+            "写回-delete 92%",
+            "写回-createVias 93%",
+            "写回-createLines 96%",
+            "写回-createLines 96%",
+            "写回-pour 99%",
+            "写回-done 100%",
+            "已写回：过孔 0、导线 3、新建铺铜 0、重建铺铜 0",
+            "极速引擎布线完成"
+          ]
+        }
       },
+      "docReady": true,
+      "tabId": "11f1524a3e33c63d@e1a773e7f16210e9999d29c256587854c14065dac14c251189568778d5f09cc0",
+      "jobId": "fe-auto-mxemwlek-4vb9pc",
+      "drcAfterRoute": true,
       "saved": true
     },
     "pcb_export": {
       "exports": {
         "gerber": true,
         "pnp": true,
-        "pdf": true
+        "pdf": true,
+        "step": true
       },
       "drc": {
         "state": "passed",
         "totalCount": 0,
         "failedItems": 0,
         "violations": [],
-        "checkedAt": 1796311696057
+        "checkedAt": 1796730430514
       },
       "dfmAvailability": {
         "available": false,
@@ -275,17 +323,21 @@
     "gerber": "01_led_series_gerber.zip",
     "pnp": "01_led_series_pnp.csv",
     "pcb_pdf": "01_led_series_pcb.pdf",
-    "pcb_png": "01_led_series_pcb.png",
-    "eprj3": "01_led_series_eprj3.zip"
+    "step": "01_led_series_3d.step",
+    "eprj3": "01_led_series_eprj3.zip",
+    "pcb_png": "01_led_series_pcb.png"
   },
   "checks": {
     "netlist_saved": true,
     "bom_saved": true,
     "png_saved": true,
+    "eprj3_saved": true,
     "sch_drc_no_error": true,
     "pcb_created": true,
     "pcb_imported": true,
     "pcb_outline": true,
+    "pcb_route_job_completed": true,
+    "pcb_route_drc_gate": true,
     "pcb_drc_no_error": true,
     "gerber_saved": true,
     "pnp_saved": true,
@@ -295,8 +347,7 @@
     "net:LED_A": true,
     "net_membership:LED_A": true,
     "gerber_layers_ok": true,
-    "pnp_designators_ok": true,
-    "eprj3_saved": true
+    "pnp_designators_ok": true
   },
   "fab": {
     "gerber": {
@@ -352,9 +403,91 @@
         "D1",
         "R1"
       ],
+      "positions": [
+        {
+          "designator": "D1",
+          "x_mm": 12.906,
+          "y_mm": 9.535
+        },
+        {
+          "designator": "R1",
+          "x_mm": 9.286,
+          "y_mm": 11.248
+        }
+      ],
       "ok": true
-    }
+    },
+    "pnp_inside_board": true
   },
+  "planner_feedback": {
+    "status": "review",
+    "summary": {
+      "errors": 0,
+      "warnings": 2,
+      "affected_designators": [],
+      "affected_nets": []
+    },
+    "diagnostics": [
+      {
+        "source": "dfm",
+        "severity": "warning",
+        "rule": "DFM_UNAVAILABLE",
+        "message": "DFM 检查当前不可用: NOT_PRIVATE",
+        "designators": [],
+        "nets": []
+      },
+      {
+        "source": "schematic-drc",
+        "severity": "warning",
+        "rule": "SHOWDANDLING",
+        "message": "SHOWDANDLING",
+        "designators": [],
+        "nets": []
+      }
+    ],
+    "constraints_to_preserve": {
+      "locked_parts": [],
+      "locked_nets": [],
+      "interfaces": [],
+      "note": "锁定项来自 constraints.lock.json；没有锁文件时，规划器仍必须保持原 spec 的板框、接口和关键网络。"
+    },
+    "recheck": [
+      "ERC",
+      "DRC",
+      "DFM"
+    ],
+    "planner_instructions": [
+      "只修复诊断指向的问题，避免无关重排；",
+      "保留锁定器件、锁定网络、外部接口和板框尺寸；",
+      "输出修复后的完整 BoardPilot spec JSON；",
+      "修复后重新运行管线，并通过 verify 与 review 复验 ERC/DRC/DFM、网表/BOM、.eprj3 归档和制造文件。"
+    ],
+    "pipeline_next": [
+      "python -m boardpilot run <revised-spec> --evidence evidence/<case>",
+      "python -m boardpilot verify evidence/<case>",
+      "python -m boardpilot review evidence/<case> --matrix evidence/matrix"
+    ],
+    "boundary": "BoardPilot 只结构化诊断、影响对象、约束保留要求和复验流程；自由文本到修复 spec 的转换由规划器/Agent 完成，修复结果必须再次通过管线校核。",
+    "planner_prompt": "你是 BoardPilot 硬件设计规划器。上一版 spec 存在未解决诊断，请在不破坏约束的前提下提出修复后的完整 spec JSON。\n\n必须保留的约束：\n- 锁定器件: 未在锁文件中列出\n- 锁定网络: 未在锁文件中列出\n- 外部接口: 保持原 spec 接口\n\n未解决诊断：\n- [warning] dfm/DFM_UNAVAILABLE: DFM 检查当前不可用: NOT_PRIVATE\n- [warning] schematic-drc/SHOWDANDLING: SHOWDANDLING\n\n修复要求：\n1. 只修改诊断指向的器件、网络或布局约束，不重排无关部分；\n2. 不得替换锁定器件、删除锁定网络或改变板框/外部接口；\n3. 若诊断无法在现有约束内修复，在 spec.description 中说明冲突，不要伪造通过；\n4. 输出 BoardPilot spec 字段的完整 JSON，不要输出 Markdown 或解释。"
+  },
+  "diagnostics": [
+    {
+      "source": "dfm",
+      "severity": "warning",
+      "rule": "DFM_UNAVAILABLE",
+      "message": "DFM 检查当前不可用: NOT_PRIVATE",
+      "designators": [],
+      "nets": []
+    },
+    {
+      "source": "schematic-drc",
+      "severity": "warning",
+      "rule": "SHOWDANDLING",
+      "message": "SHOWDANDLING",
+      "designators": [],
+      "nets": []
+    }
+  ],
   "ok": true,
-  "duration_s": 28.76
+  "duration_s": 40.57
 }
