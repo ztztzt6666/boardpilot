@@ -1,0 +1,21 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "version": "0.13.0",
+      "label": "建立外部挑刺审计；修复演示视频死链与闭环摘要绝对路径；补 CLI 测试",
+      "at": "2026-12-08T20:47:22+08:00",
+      "duration_s": 1.3,
+      "findings": {
+        "error": 1,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [
+        "dead-link"
+      ],
+      "offline_check": "fail",
+      "bench_mean": 1.0
+    }
+  ]
+}

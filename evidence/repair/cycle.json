@@ -2,16 +2,16 @@
   "version": 1,
   "scenario": "repair-demo",
   "request": "器件按原理图坐标导入后未布局直接布线，PNP 超出板框且 20 个焊盘未连通；候选修复仅加入确定性货架布局，板框与器件/网络保持不变",
-  "generated_at": "2026-12-08T20:27:01+08:00",
-  "duration_s": 73.88,
+  "generated_at": "2026-12-08T20:45:35+08:00",
+  "duration_s": 73.87,
   "commands": [
-    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot run E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\round1_spec.json --evidence evidence/repair/round1",
-    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot feedback evidence/repair/round1 --lock E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\constraints.lock.json",
-    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot repair --evidence evidence/repair/round1 --base E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\round1_spec.json --new E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\candidate_spec.json --lock E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\constraints.lock.json --request 器件按原理图坐标导入后未布局直接布线，PNP 超出板框且 20 个焊盘未连通；候选修复仅加入确定性货架布局，板框与器件/网络保持不变 --out evidence/repair --second-round evidence/repair/round2",
-    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot run E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\candidate_spec.json --evidence evidence/repair/round2",
-    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot verify evidence/repair/round2",
-    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot feedback evidence/repair/round2 --lock E:\\MovedData\\Temp\\boardpilot-latest\\demo\\repair\\constraints.lock.json",
-    "C:\\Users\\Z\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\ca52cca8393ceb2a8741a52854fa7fa0\\python\\python.exe -m boardpilot review evidence/repair/round2 --matrix evidence/matrix --out evidence/repair/round2/review.json"
+    "python -m boardpilot run demo/repair/round1_spec.json --evidence evidence/repair/round1",
+    "python -m boardpilot feedback evidence/repair/round1 --lock demo/repair/constraints.lock.json",
+    "python -m boardpilot repair --evidence evidence/repair/round1 --base demo/repair/round1_spec.json --new demo/repair/candidate_spec.json --lock demo/repair/constraints.lock.json --request 器件按原理图坐标导入后未布局直接布线，PNP 超出板框且 20 个焊盘未连通；候选修复仅加入确定性货架布局，板框与器件/网络保持不变 --out evidence/repair --second-round evidence/repair/round2",
+    "python -m boardpilot run demo/repair/candidate_spec.json --evidence evidence/repair/round2",
+    "python -m boardpilot verify evidence/repair/round2",
+    "python -m boardpilot feedback evidence/repair/round2 --lock demo/repair/constraints.lock.json",
+    "python -m boardpilot review evidence/repair/round2 --matrix evidence/matrix --out evidence/repair/round2/review.json"
   ],
   "round1": {
     "evidence": "evidence/repair/round1",
@@ -24,7 +24,7 @@
     "feedback_status": "blocked",
     "cli": "lceda-pro.EXE",
     "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
-    "finished_at": "2026-12-08T20:26:24+08:00"
+    "finished_at": "2026-12-08T20:44:58+08:00"
   },
   "plan": {
     "path": "evidence/repair/repair-plan.json",
@@ -65,15 +65,15 @@
     "review_score": 100.0,
     "cli": "lceda-pro.EXE",
     "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
-    "finished_at": "2026-12-08T20:27:00+08:00"
+    "finished_at": "2026-12-08T20:45:34+08:00"
   },
   "timings_s": {
-    "round1": 37.61,
-    "feedback1": 0.19,
-    "plan": 0.19,
-    "round2": 35.28,
-    "verify": 0.21,
-    "feedback2": 0.18,
-    "review": 0.21
+    "round1": 37.37,
+    "feedback1": 0.2,
+    "plan": 0.2,
+    "round2": 35.48,
+    "verify": 0.2,
+    "feedback2": 0.19,
+    "review": 0.23
   }
 }

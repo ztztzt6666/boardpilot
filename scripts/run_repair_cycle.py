@@ -25,9 +25,9 @@ from boardpilot.spechash import normalized_spec_hash  # noqa: E402
 ROUND1 = ROOT / "evidence/repair/round1"
 ROUND2 = ROOT / "evidence/repair/round2"
 PLAN_OUT = ROOT / "evidence/repair"
-ROUND1_SPEC = ROOT / "demo/repair/round1_spec.json"
-CANDIDATE = ROOT / "demo/repair/candidate_spec.json"
-LOCK = ROOT / "demo/repair/constraints.lock.json"
+ROUND1_SPEC = "demo/repair/round1_spec.json"
+CANDIDATE = "demo/repair/candidate_spec.json"
+LOCK = "demo/repair/constraints.lock.json"
 REQUEST = (
     "器件按原理图坐标导入后未布局直接布线，PNP 超出板框且 20 个焊盘未连通；"
     "候选修复仅加入确定性货架布局，板框与器件/网络保持不变"
@@ -38,8 +38,9 @@ commands: list[str] = []
 
 def run(label: str, args: list[str], expect: int = 0) -> dict:
     command = [PYTHON, "-m", "boardpilot", *args]
-    commands.append(" ".join(command))
-    print(f"\n[repair-cycle] {label}\n  $ {' '.join(command)}", flush=True)
+    display = " ".join(["python", "-m", "boardpilot", *args])
+    commands.append(display)
+    print(f"\n[repair-cycle] {label}\n  $ {display}", flush=True)
     started = time.time()
     started_at = now()
     proc = subprocess.run(
@@ -81,12 +82,12 @@ def main() -> int:
 
     timings["round1"] = run(
         "round 1: unplaced board (expected failure)",
-        ["run", str(ROUND1_SPEC), "--evidence", "evidence/repair/round1"],
+        ["run", ROUND1_SPEC, "--evidence", "evidence/repair/round1"],
         expect=1,
     )["duration_s"]
     timings["feedback1"] = run(
         "round 1: planner feedback",
-        ["feedback", "evidence/repair/round1", "--lock", str(LOCK)],
+        ["feedback", "evidence/repair/round1", "--lock", LOCK],
         expect=1,
     )["duration_s"]
     timings["plan"] = run(
@@ -96,11 +97,11 @@ def main() -> int:
             "--evidence",
             "evidence/repair/round1",
             "--base",
-            str(ROUND1_SPEC),
+            ROUND1_SPEC,
             "--new",
-            str(CANDIDATE),
+            CANDIDATE,
             "--lock",
-            str(LOCK),
+            LOCK,
             "--request",
             REQUEST,
             "--out",
@@ -111,14 +112,14 @@ def main() -> int:
     )["duration_s"]
     timings["round2"] = run(
         "round 2: repaired spec",
-        ["run", str(CANDIDATE), "--evidence", "evidence/repair/round2"],
+        ["run", CANDIDATE, "--evidence", "evidence/repair/round2"],
     )["duration_s"]
     timings["verify"] = run(
         "round 2: verify", ["verify", "evidence/repair/round2"]
     )["duration_s"]
     timings["feedback2"] = run(
         "round 2: feedback",
-        ["feedback", "evidence/repair/round2", "--lock", str(LOCK)],
+        ["feedback", "evidence/repair/round2", "--lock", LOCK],
     )["duration_s"]
     timings["review"] = run(
         "round 2: review",
@@ -177,7 +178,7 @@ def main() -> int:
             "evidence": "evidence/repair/round2",
             "spec": "demo/repair/candidate_spec.json",
             "spec_sha256": round2.get("spec_sha256"),
-            "candidate_spec_sha256": normalized_spec_hash(CANDIDATE),
+            "candidate_spec_sha256": normalized_spec_hash(ROOT / CANDIDATE),
             "ok": round2.get("ok"),
             "checks_total": len(round2.get("checks") or {}),
             "checks_failed": [

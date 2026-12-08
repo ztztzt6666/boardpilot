@@ -40,7 +40,7 @@
 
 - [x] 已在赛事页面提交报名立项并通过审核（2026-12-07）
 - [x] 创建 GitHub 公开仓库并推送：https://github.com/ztztzt6666/boardpilot
-- [x] 演示成片已保存到仓库：[`docs/boardpilot-demo.mp4`](docs/boardpilot-demo.mp4)（片尾包含复现命令、适用边界和隐私说明）
+- [x] 演示成片已保存到仓库：[`docs/boardpilot-demo.mp4`](boardpilot-demo.mp4)（片尾包含复现命令、适用边界和隐私说明）
 - [x] 演示视频已通过公开 GitHub Release 附件和仓库文件页提供 MP4 下载链接，评审期间无需特殊权限即可获取
 - [x] 视频片尾与 README 均保留话题 `#嘉立创EDA AI生态热身赛`
 - [x] README 已回填仓库内成片公开链接（未使用第三方视频平台）
