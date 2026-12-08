@@ -138,6 +138,10 @@ def _review(args: argparse.Namespace) -> int:
         require_model=args.require_model,
     )
     summary = report["summary"]
+    if args.out:
+        out_path = Path(args.out).resolve()
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
@@ -286,6 +290,7 @@ def main(argv: list[str] | None = None) -> int:
     review_parser.add_argument("evidence", help="evidence/<case> 目录")
     review_parser.add_argument("--matrix", help="模型矩阵目录，默认不复核矩阵记录")
     review_parser.add_argument("--require-model", action="store_true", help="把非 reference 模型实测记录作为必填项")
+    review_parser.add_argument("--out", help="把 JSON 验收记分卡写入指定路径")
     review_parser.add_argument("--json", action="store_true", help="输出 JSON 记分卡")
 
     revise_parser = sub.add_parser("revise", help="生成改版计划并做约束/ECO 检查")

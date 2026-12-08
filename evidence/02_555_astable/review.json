@@ -1,0 +1,234 @@
+{
+  "summary": {
+    "pass": 29,
+    "warn": 3,
+    "fail": 0,
+    "score": 100.0,
+    "readiness": "pass",
+    "failed": []
+  },
+  "categories": [
+    {
+      "id": "run",
+      "title": "运行记录",
+      "items": [
+        {
+          "status": "pass",
+          "title": "案例名称",
+          "detail": "02_555_astable",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "EDA CLI",
+          "detail": "lceda-pro.exe",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "spec 路径",
+          "detail": "cases/02_555_astable/spec.json",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "运行时长",
+          "detail": "36.71 秒",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "title": "程序化校核",
+      "items": [
+        {
+          "status": "pass",
+          "title": "网表已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "BOM 已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "原理图截图已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": ".eprj3 工程归档已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "原理图 DRC 无错误",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "PCB 已创建",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "原理图已导入 PCB",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "PCB 板框已生成",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "PCB DRC 无错误",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "Gerber 已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "Pick&Place 文件已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "PCB PDF 已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "warn",
+          "title": "DFM 记录",
+          "detail": "PCB 案例未记录 DFM 可用性；复核时应确认官方 DFM 检查结果。",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "artifacts",
+      "title": "导出证据",
+      "items": [
+        {
+          "status": "pass",
+          "title": "网表文件",
+          "detail": "",
+          "evidence": "02_555_astable.net"
+        },
+        {
+          "status": "pass",
+          "title": "BOM 文件",
+          "detail": "",
+          "evidence": "02_555_astable_bom.csv"
+        },
+        {
+          "status": "pass",
+          "title": "原理图截图",
+          "detail": "",
+          "evidence": "02_555_astable_schematic.png"
+        },
+        {
+          "status": "pass",
+          "title": ".eprj3 工程归档",
+          "detail": "",
+          "evidence": "02_555_astable_eprj3.zip"
+        },
+        {
+          "status": "pass",
+          "title": "Gerber 制造文件",
+          "detail": "",
+          "evidence": "02_555_astable_gerber.zip"
+        },
+        {
+          "status": "pass",
+          "title": "Pick&Place 坐标文件",
+          "detail": "",
+          "evidence": "02_555_astable_pnp.csv"
+        },
+        {
+          "status": "pass",
+          "title": "PCB PDF",
+          "detail": "",
+          "evidence": "02_555_astable_pcb.pdf"
+        }
+      ]
+    },
+    {
+      "id": "integrity",
+      "title": "证据完整性",
+      "items": [
+        {
+          "status": "warn",
+          "title": "spec 预检记录",
+          "detail": "result.json 未记录离线 spec 预检结果（旧证据）",
+          "evidence": null
+        },
+        {
+          "status": "warn",
+          "title": "spec 哈希",
+          "detail": "result.json 未记录 spec SHA-256；旧证据不参与哈希复核",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": ".eprj3 归档完整性",
+          "detail": "归档包含 8 个工程文件",
+          "evidence": "02_555_astable_eprj3.zip"
+        },
+        {
+          "status": "pass",
+          "title": "Gerber 层完整性",
+          "detail": "识别 14 个层文件",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "PnP 位号记录",
+          "detail": "识别 7 个贴装位号",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "PnP 坐标在板框内",
+          "detail": "所有贴装坐标位于板框允许范围内",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "规划器反馈记录",
+          "detail": "feedback.json 诊断、影响对象和计数一致",
+          "evidence": "feedback.json"
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "模型矩阵",
+      "items": [
+        {
+          "status": "pass",
+          "title": "已实测模型厂商",
+          "detail": "通过: glm",
+          "evidence": "evidence/matrix/matrix.json"
+        }
+      ]
+    }
+  ]
+}

@@ -110,7 +110,7 @@ python -m boardpilot repair `
 - `spec.eco.json`：把 R2 换成 4.7kΩ，应输出「约束全部保留」；
 - `spec.violation.json`：把锁定的 U1 换掉，应以退出码 1 报「锁定器件被替换」；
 - `revise` 会把原始改版需求、影响器件/网络、复验项和约束冲突写入 `evidence/eco/revision-plan.json`；
-- `review` 离线复核运行记录、程序化校核、导出证据、`.eprj3` 归档完整性、Gerber/PnP 离线检查、feedback 一致性和模型矩阵记录；未发现失败项时退出码为 0；
+- `review` 离线复核运行记录、程序化校核、导出证据、`.eprj3` 归档完整性、Gerber/PnP 离线检查、feedback 一致性和模型矩阵记录；`--out` 可把 JSON 记分卡写入 `evidence/<case>/review.json`；未发现失败项时退出码为 0；
 - `feedback` 把 DRC/DFM/制造检查问题、影响器件网络、锁定项保留要求和规划器修复提示写入 `feedback.json`；错误未解决时退出码为 1；
 - `repair` 把原始诊断、候选修复 spec、候选 spec 预检结果、约束影响面和第二轮 `run/verify/feedback/review` 命令写入 `repair-plan.json`；候选方案必须在独立证据目录复验，不能覆盖原始案例证据。
 
@@ -134,7 +134,8 @@ python scripts/build_report.py
 - 器件解析结果与引脚几何；
 - 实际写入的导线/网络标签/电源符号；
 - 导出文件是否落盘；
-- 逐项校核结果。
+- 逐项校核结果；
+- `review.json` 是离线验收记分卡，记录通过/警告/失败项、分数、影响分类和失败明细。
 
 ## 5. 查看工程
 

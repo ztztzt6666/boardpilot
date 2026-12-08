@@ -85,6 +85,13 @@ def main() -> int:
                 path = result.get("evidence", {}).get(key)
                 if not path or resolve_artifact(evidence, path) is None:
                     errors.append(f"{spec.parent.name}: 缺少 {key} 产物")
+            review_path = evidence.parent / "review.json"
+            if not review_path.exists():
+                errors.append(f"{spec.parent.name}: 缺少 review.json 验收记分卡")
+            else:
+                review = json.loads(review_path.read_text(encoding="utf-8"))
+                if review.get("summary", {}).get("readiness") != "pass":
+                    errors.append(f"{spec.parent.name}: review.json 验收未通过")
         else:
             failed = [name for name, value in checks.items() if not value]
             warnings.append(f"{spec.parent.name}: 未通过 {failed}")

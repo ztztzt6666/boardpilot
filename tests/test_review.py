@@ -9,6 +9,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
+from boardpilot.cli import main
 from boardpilot.review import score_evidence
 
 
@@ -92,6 +93,19 @@ class ReviewScorecardTests(unittest.TestCase):
         self.assertEqual(report["summary"]["readiness"], "pass")
         self.assertEqual(report["summary"]["fail"], 0)
         self.assertGreaterEqual(report["summary"]["warn"], 1)
+
+    def test_review_cli_writes_scorecard(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            evidence_dir = Path(tmp)
+            _write_result(evidence_dir)
+            out_path = evidence_dir / "review.json"
+
+            code = main(["review", str(evidence_dir), "--out", str(out_path)])
+            saved = json.loads(out_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(code, 0)
+        self.assertEqual(saved["summary"]["readiness"], "pass")
+        self.assertEqual(saved["summary"]["fail"], 0)
 
     def test_missing_artifact_is_a_fail(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

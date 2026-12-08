@@ -57,6 +57,15 @@ def image_data(path: Path, crop: bool = False, mask_title_block: bool = False) -
     return f"data:image/png;base64,{encoded}"
 
 
+def review_meta(review: dict) -> str:
+    if not review:
+        return ""
+    return (
+        f" · 记分卡 {review.get('score', 0):.1f} 分"
+        f" · 通过 {review.get('pass', 0)} / 警告 {review.get('warn', 0)} / 失败 {review.get('fail', 0)}"
+    )
+
+
 def main() -> int:
     cases = []
     for spec_path in sorted((ROOT / "cases").glob("*/spec.json")):
@@ -65,6 +74,8 @@ def main() -> int:
         evidence = ROOT / "evidence" / name
         result_path = evidence / "result.json"
         result = json.loads(result_path.read_text(encoding="utf-8")) if result_path.exists() else {}
+        review_path = evidence / "review.json"
+        review = json.loads(review_path.read_text(encoding="utf-8")) if review_path.exists() else {}
         checks = result.get("checks", {})
         passed = sum(1 for value in checks.values() if value)
         total = len(checks)
@@ -85,6 +96,7 @@ def main() -> int:
                 "nets": len(spec.get("nets", [])),
                 "checks": f"{passed}/{total}" if total else "—",
                 "ok": bool(checks) and passed == total,
+                "review": review.get("summary", {}),
                 "evidence": evidence,
                 "images": images,
                 "files": sorted(p.name for p in evidence.glob("*") if p.is_file()),
@@ -140,7 +152,7 @@ def main() -> int:
             <section class="card">
               <h3>{html.escape(case['title'])} <span class="chip">{html.escape(case['name'])}</span></h3>
               <p>{html.escape(case['description'])}</p>
-              <p class="meta">器件 {case['parts']} · 网络 {case['nets']} · 校核 {case['checks']}</p>
+              <p class="meta">器件 {case['parts']} · 网络 {case['nets']} · 校核 {case['checks']}{review_meta(case['review'])}</p>
               <div class="images">{images}</div>
               <p class="links">{links}</p>
             </section>

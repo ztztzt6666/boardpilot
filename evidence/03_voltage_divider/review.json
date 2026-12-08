@@ -1,0 +1,150 @@
+{
+  "summary": {
+    "pass": 16,
+    "warn": 2,
+    "fail": 0,
+    "score": 100.0,
+    "readiness": "pass",
+    "failed": []
+  },
+  "categories": [
+    {
+      "id": "run",
+      "title": "运行记录",
+      "items": [
+        {
+          "status": "pass",
+          "title": "案例名称",
+          "detail": "03_voltage_divider",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "EDA CLI",
+          "detail": "lceda-pro.exe",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "spec 路径",
+          "detail": "cases/03_voltage_divider/spec.json",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "运行时长",
+          "detail": "16.6 秒",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "title": "程序化校核",
+      "items": [
+        {
+          "status": "pass",
+          "title": "网表已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "BOM 已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "原理图截图已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": ".eprj3 工程归档已保存",
+          "detail": "",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": "原理图 DRC 无错误",
+          "detail": "",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "artifacts",
+      "title": "导出证据",
+      "items": [
+        {
+          "status": "pass",
+          "title": "网表文件",
+          "detail": "",
+          "evidence": "03_voltage_divider.net"
+        },
+        {
+          "status": "pass",
+          "title": "BOM 文件",
+          "detail": "",
+          "evidence": "03_voltage_divider_bom.csv"
+        },
+        {
+          "status": "pass",
+          "title": "原理图截图",
+          "detail": "",
+          "evidence": "03_voltage_divider_schematic.png"
+        },
+        {
+          "status": "pass",
+          "title": ".eprj3 工程归档",
+          "detail": "",
+          "evidence": "03_voltage_divider_eprj3.zip"
+        }
+      ]
+    },
+    {
+      "id": "integrity",
+      "title": "证据完整性",
+      "items": [
+        {
+          "status": "warn",
+          "title": "spec 预检记录",
+          "detail": "result.json 未记录离线 spec 预检结果（旧证据）",
+          "evidence": null
+        },
+        {
+          "status": "warn",
+          "title": "spec 哈希",
+          "detail": "result.json 未记录 spec SHA-256；旧证据不参与哈希复核",
+          "evidence": null
+        },
+        {
+          "status": "pass",
+          "title": ".eprj3 归档完整性",
+          "detail": "归档包含 8 个工程文件",
+          "evidence": "03_voltage_divider_eprj3.zip"
+        },
+        {
+          "status": "pass",
+          "title": "规划器反馈记录",
+          "detail": "feedback.json 诊断、影响对象和计数一致",
+          "evidence": "feedback.json"
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "模型矩阵",
+      "items": [
+        {
+          "status": "pass",
+          "title": "已实测模型厂商",
+          "detail": "通过: glm",
+          "evidence": "evidence/matrix/matrix.json"
+        }
+      ]
+    }
+  ]
+}

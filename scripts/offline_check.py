@@ -22,14 +22,29 @@ def run(label: str, command: list[str], env: dict[str, str]) -> None:
     subprocess.run(command, cwd=ROOT, env=env, check=True)
 
 
+def ensure_clean_git_path(label: str, path: str, env: dict[str, str]) -> None:
+    if not (ROOT / ".git").exists():
+        return
+    status = subprocess.run(
+        ["git", "status", "--porcelain", "--", path],
+        cwd=ROOT,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    if status:
+        raise SystemExit(f"[offline-check] ERROR: {label} contains uncommitted changes:\n{status}")
+    print(f"\n[offline-check] {label}: committed state is clean")
+
+
 def main() -> int:
     env = {**os.environ, "PYTHONPATH": str(ROOT)}
     cases = sorted(path.parent.name for path in ROOT.glob("cases/*/spec.json"))
 
     run("validate case specs", [PYTHON, "scripts/validate_specs.py"], env)
     run("regenerate local ECO evidence", [PYTHON, "scripts/run_eco_evidence.py"], env)
-    if (ROOT / ".git").exists():
-        run("verify committed ECO evidence matches generator", ["git", "diff", "--exit-code", "--", "evidence/eco"], env)
+    ensure_clean_git_path("committed ECO evidence", "evidence/eco", env)
 
     for case in cases:
         run(
@@ -42,15 +57,17 @@ def main() -> int:
                 f"evidence/{case}",
                 "--matrix",
                 "evidence/matrix",
+                "--out",
+                f"evidence/{case}/review.json",
             ],
             env,
         )
 
+    ensure_clean_git_path("committed review scorecards", "evidence", env)
     run("submission compliance", [PYTHON, "scripts/check_compliance.py"], env)
     run("unit tests", [PYTHON, "-m", "unittest", "discover", "-s", "tests", "-v"], env)
     run("BoardBench", [PYTHON, "scripts/benchmark.py"], env)
-    if (ROOT / ".git").exists():
-        run("verify committed benchmark baseline matches current evidence", ["git", "diff", "--exit-code", "--", "report/benchmark.json"], env)
+    ensure_clean_git_path("committed benchmark baseline", "report/benchmark.json", env)
     run("build HTML report", [PYTHON, "scripts/build_report.py"], env)
 
     print("\n[offline-check] PASS: offline verification completed successfully.")
