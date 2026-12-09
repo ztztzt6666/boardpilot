@@ -1,0 +1,25 @@
+{
+  "schema": "boardpilot-placement-v1",
+  "strategy": "auto",
+  "board": {
+    "width": 1000.0,
+    "height": 800.0,
+    "edge": 150.0
+  },
+  "parts": [
+    {
+      "designator": "D1",
+      "minX": 390.52,
+      "maxX": 608.54,
+      "minY": 315.19,
+      "maxY": 482.67
+    },
+    {
+      "designator": "R1",
+      "minX": 395.58,
+      "maxX": 540.25,
+      "minY": 217.29,
+      "maxY": 295.5
+    }
+  ]
+}

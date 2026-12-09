@@ -384,12 +384,19 @@ async function liveBoxes(comps) {
 
 async function auditBodies() {
   const comps = await eda.pcb_PrimitiveComponent.getAll();
-  if (!comps || !comps.length) return { parts: [], overlaps: 0 };
+  if (!comps || !comps.length) return { parts: [], overlaps: 0, outside: 0, missing: 0 };
   const boxes = await liveBoxes(comps);
   const parts = [];
+  const boardW = Number(a.boardWidth || 0);
+  const boardH = Number(a.boardHeight || 0);
+  let outside = 0;
   for (const comp of comps) {
     const box = boxes.get(comp.getState_PrimitiveId());
     if (!box) continue;
+    if (boardW > 0 && boardH > 0 &&
+        (box.minX < 0 || box.minY < 0 || box.maxX > boardW || box.maxY > boardH)) {
+      outside += 1;
+    }
     parts.push({
       designator: String(comp.getState_Designator() || ''),
       minX: Math.round(box.minX * 100) / 100,
@@ -409,7 +416,10 @@ async function auditBodies() {
       }
     }
   }
-  return { parts, overlaps };
+  // missing counts components for which liveBoxes could not produce a real
+  // two-dimensional box.  A dropped part must fail the completeness check;
+  // otherwise all() over the remaining boxes is a false green.
+  return { parts, overlaps, outside, missing: comps.length - parts.length };
 }
 
 async function autocorrectPlacement() {

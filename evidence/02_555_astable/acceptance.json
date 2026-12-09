@@ -1,7 +1,7 @@
 {
   "status": "pass",
   "summary": {
-    "pass": 23,
+    "pass": 24,
     "fail": 0,
     "not_checked": 0
   },
@@ -70,7 +70,7 @@
       "id": "manifest",
       "title": "产物哈希清单",
       "status": "pass",
-      "detail": "10 个产物字节与 manifest.json 一致"
+      "detail": "12 个产物字节与 manifest.json 一致"
     },
     {
       "id": "netlist_designators",
@@ -119,6 +119,12 @@
       "title": "Gerber",
       "status": "pass",
       "detail": "14 个层文件齐全"
+    },
+    {
+      "id": "placement",
+      "title": "布局几何",
+      "status": "pass",
+      "detail": "7 个器件盒独立复算：无重叠、无出界、无零尺寸盒"
     },
     {
       "id": "archive",

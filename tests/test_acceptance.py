@@ -11,6 +11,7 @@ from pathlib import Path
 
 from boardpilot.acceptance import accept_evidence
 from boardpilot.cli import main
+from boardpilot.manifest import write_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 CASE = ROOT / "evidence" / "01_led_series"
@@ -25,6 +26,7 @@ ARTIFACTS = (
     "01_led_series_pnp.csv",
     "01_led_series_pcb.pdf",
     "01_led_series_pcb.png",
+    "01_led_series_placement.json",
     "01_led_series_3d.step",
     "feedback.json",
     "manifest.json",
@@ -54,10 +56,29 @@ class AcceptanceTests(unittest.TestCase):
             result["checks"] = {"netlist_saved": False}
             result["ok"] = False
             result_path.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+            write_manifest(evidence)
 
             report = accept_evidence(evidence, spec)
             self.assertEqual(report["status"], "pass", report)
             self.assertEqual(report["summary"]["fail"], 0)
+
+    def test_placement_overlap_tamper_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            evidence, spec = _fixture(Path(tmp))
+            path = evidence / "01_led_series_placement.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            data["parts"][1]["minX"] = data["parts"][0]["minX"] + 10
+            data["parts"][1]["maxX"] = data["parts"][0]["maxX"] - 10
+            data["parts"][1]["minY"] = data["parts"][0]["minY"] + 10
+            data["parts"][1]["maxY"] = data["parts"][0]["maxY"] - 10
+            path.write_text(json.dumps(data), encoding="utf-8")
+            write_manifest(evidence)
+            report = accept_evidence(evidence, spec)
+            self.assertEqual(report["status"], "fail")
+            placement_items = [item for item in report["checks"] if item["title"] == "布局几何"]
+            self.assertTrue(placement_items)
+            self.assertEqual(placement_items[0]["status"], "fail")
+            self.assertIn("重叠", placement_items[0]["detail"])
 
     def test_cli_writes_acceptance_json(self):
         with tempfile.TemporaryDirectory() as tmp:

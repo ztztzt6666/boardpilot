@@ -8,8 +8,8 @@
     },
     {
       "name": "04_type_c_555_3d.step",
-      "sha256": "6c9a9b3a1cdc0b07669eada0473096ed4aefff64bbc7e1a4c8eb861dc8807dca",
-      "bytes": 11134713
+      "sha256": "9ff0ef9e6194e491e84b9ab7472b9631f04a7f511fcf534cc5c01fa8d8322b42",
+      "bytes": 11134227
     },
     {
       "name": "04_type_c_555_bom.csv",
@@ -18,38 +18,48 @@
     },
     {
       "name": "04_type_c_555_eprj3.zip",
-      "sha256": "a1bc799adde557f251c84293eca533ba17b8dff7b7b067857a8c8f07563da104",
-      "bytes": 113564
+      "sha256": "8f206855536d03e2eecc1b45ec49fed05ee84a043d2ae6bc0feb97086416c8f5",
+      "bytes": 113516
     },
     {
       "name": "04_type_c_555_gerber.zip",
-      "sha256": "6b26206755515eb1f148085cadd3922cfadd0e5ca6a09f976008cd035fd8120c",
-      "bytes": 47853
+      "sha256": "ef9d10b9efb9fe06d83b9decb09b80220c9c41a8494e0c5ce4f01da3532720e1",
+      "bytes": 47755
     },
     {
       "name": "04_type_c_555_pcb.pdf",
-      "sha256": "0e33d56e5c2f9465345536d5a1ce68175c4c4cc99b73a749d62fe37c9715d8ab",
-      "bytes": 76147
+      "sha256": "598dbedf635447b78f2196af776376448510489f2205f25ef2378493403b6fa8",
+      "bytes": 76956
     },
     {
       "name": "04_type_c_555_pcb.png",
-      "sha256": "1d950bbb9bf92416c803787835747fc32e128cae50ef72cc33e01b9998b57a54",
-      "bytes": 15179
+      "sha256": "d24c9f0fef42595f19ca01e72eddf8fbeeb0c8cd31c902b8d67ffe7330d3a708",
+      "bytes": 14219
+    },
+    {
+      "name": "04_type_c_555_placement.json",
+      "sha256": "6d87d1d2579ade3980ae5dfa5ef18b62a88c07f79cb0ded9fbbc982eb3781e61",
+      "bytes": 2070
     },
     {
       "name": "04_type_c_555_pnp.csv",
-      "sha256": "ef747060a55c27b1730532de46a4981a78f62f6e1eaa2a4b00d462956ff8fada",
-      "bytes": 3247
+      "sha256": "9823d207bddc1158de8aeded17a74f5243631d0f8df2bb5d0c2e92eba618f4a4",
+      "bytes": 3232
     },
     {
       "name": "04_type_c_555_schematic.png",
-      "sha256": "fcddc00b730ca794672a31b63a61ebc915cd1adb9576e4709601d5c7a5c52612",
-      "bytes": 330072
+      "sha256": "cef2bdb47f4bbca353cee75134a6e9097c56b6465a2a682e556fd6fe67259a2c",
+      "bytes": 329651
     },
     {
       "name": "feedback.json",
       "sha256": "148187eeb767ea260a58cab1bfa8a55884a5aafcc5ad71d4b355875582d63034",
       "bytes": 3015
+    },
+    {
+      "name": "result.json",
+      "sha256": "7685f00b045b98515a46f7d3a63822953a3a0ee275d68ccc4159e8e795dcbd63",
+      "bytes": 62385
     }
   ],
   "artifacts": {
@@ -59,6 +69,7 @@
     "netlist": "04_type_c_555.net",
     "pcb_pdf": "04_type_c_555_pcb.pdf",
     "pcb_png": "04_type_c_555_pcb.png",
+    "placement": "04_type_c_555_placement.json",
     "png": "04_type_c_555_schematic.png",
     "pnp": "04_type_c_555_pnp.csv",
     "step": "04_type_c_555_3d.step"

@@ -2,17 +2,17 @@
   "case": "01_led_series",
   "cli": "lceda-pro.EXE",
   "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
-  "session": "f8404965-2e56-41f9-854f-93e18cbb3802",
+  "session": "85396f35-2108-471e-8058-9a0b84d45e01",
   "spec": "cases/01_led_series/spec.json",
   "spec_sha256": "126bb4e7f403ecc55e1b01ec347e992bfa171bf17e97a68a0a5717ef94408c1f",
   "spec_check": [],
   "steps": {
     "bootstrap": {
-      "projectId": "7e30db1428e7688e224d4280f24e9be360f7a57e2f3a45fb6b2caaa5acf2b723",
-      "schematicUuid": "573e33db4dec6087",
+      "projectId": "74a9722a41be9c7e25c6c7778702ac114637aded5d7f6e4549788b0f6a2f24d5",
+      "schematicUuid": "03646c2cc4b6b61b",
       "schematicName": "Schematic1",
       "pageName": "P1",
-      "tabId": "a45281d762f43bff@7e30db1428e7688e224d4280f24e9be360f7a57e2f3a45fb6b2caaa5acf2b723",
+      "tabId": "8e790358d8ebd1a5@74a9722a41be9c7e25c6c7778702ac114637aded5d7f6e4549788b0f6a2f24d5",
       "docReady": true,
       "projectDir": "[local LCEDA-Pro project directory]"
     },
@@ -34,18 +34,18 @@
     },
     "added": {
       "R1": {
-        "primitiveId": "c898337d5e2d181d",
+        "primitiveId": "016f89b93e0cc704",
         "designator": "R1"
       },
       "D1": {
-        "primitiveId": "3a04f6eff781d4e5",
+        "primitiveId": "af3ef00f5dbedc20",
         "designator": "D1"
       }
     },
     "pins": {
       "R1": [
         {
-          "pinId": "c898337d5e2d181d-e3",
+          "pinId": "016f89b93e0cc704-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 320,
@@ -61,7 +61,7 @@
           }
         },
         {
-          "pinId": "c898337d5e2d181d-e7",
+          "pinId": "016f89b93e0cc704-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 280,
@@ -79,7 +79,7 @@
       ],
       "D1": [
         {
-          "pinId": "3a04f6eff781d4e5-e5",
+          "pinId": "af3ef00f5dbedc20-e5",
           "pinNumber": "2",
           "pinName": "-",
           "x": 620,
@@ -95,7 +95,7 @@
           }
         },
         {
-          "pinId": "3a04f6eff781d4e5-e11",
+          "pinId": "af3ef00f5dbedc20-e11",
           "pinNumber": "1",
           "pinName": "+",
           "x": 580,
@@ -116,19 +116,19 @@
     "flags": [],
     "labels": [
       {
-        "primitiveId": "3a1519bde788b8f1",
+        "primitiveId": "9f706d933a4f01da",
         "net": "VCC"
       },
       {
-        "primitiveId": "d4df73b48b1ced83",
+        "primitiveId": "d126ec00e6b529b5",
         "net": "GND"
       },
       {
-        "primitiveId": "782036bc3d8c212e",
+        "primitiveId": "932782ed0307811b",
         "net": "LED_A"
       },
       {
-        "primitiveId": "f87f5c9292e84fc9",
+        "primitiveId": "430450d682336c01",
         "net": "LED_A"
       }
     ],
@@ -153,8 +153,8 @@
       "consistent": {
         "ok": true,
         "timeout": false,
-        "startTime": 1796820551241,
-        "endTime": 1796820551261
+        "startTime": 1796822694687,
+        "endTime": 1796822694695
       }
     },
     "drc": {
@@ -167,8 +167,8 @@
           "rule": "SHOWDANDLING",
           "primitives": [
             {
-              "primitiveId": "e032d1d4c4d67ab4",
-              "sheet": "a45281d762f43bff",
+              "primitiveId": "949609028f50a439",
+              "sheet": "8e790358d8ebd1a5",
               "name": "$1N2"
             }
           ]
@@ -178,8 +178,8 @@
           "rule": "SHOWDANDLING",
           "primitives": [
             {
-              "primitiveId": "5085842cf5555821",
-              "sheet": "a45281d762f43bff",
+              "primitiveId": "2f4ee371c55b6bca",
+              "sheet": "8e790358d8ebd1a5",
               "name": "$1N1"
             }
           ]
@@ -187,12 +187,12 @@
       ]
     },
     "pcb_create": {
-      "pcbUuid": "da28cfbfb77e3ff9",
+      "pcbUuid": "6974ca30eca29820",
       "boardName": "Board1_1",
-      "tabId": "da28cfbfb77e3ff9@7e30db1428e7688e224d4280f24e9be360f7a57e2f3a45fb6b2caaa5acf2b723",
+      "tabId": "6974ca30eca29820@74a9722a41be9c7e25c6c7778702ac114637aded5d7f6e4549788b0f6a2f24d5",
       "docReady": true,
       "imported": true,
-      "outline": "7b46085bddb079cc",
+      "outline": "1206184ad621c5d2",
       "mountingHoles": [],
       "mountingHoleCount": 0,
       "saved": true
@@ -215,29 +215,31 @@
           "parts": [
             {
               "designator": "D1",
-              "minX": 409.09,
-              "maxX": 576.57,
-              "minY": 288.69,
-              "maxY": 506.72
+              "minX": 390.52,
+              "maxX": 608.54,
+              "minY": 315.19,
+              "maxY": 482.67
             },
             {
               "designator": "R1",
-              "minX": 596.25,
-              "maxX": 674.47,
-              "minY": 265.06,
-              "maxY": 409.73
+              "minX": 395.58,
+              "maxX": 540.25,
+              "minY": 217.29,
+              "maxY": 295.5
             }
           ],
-          "overlaps": 0
+          "overlaps": 0,
+          "outside": 0,
+          "missing": 0
         }
       },
       "layout": null,
       "route": {
         "engine": "ultra-fast",
         "optimization": 2,
-        "jobId": "fe-auto-mxg4kjc2-vjkg9u",
+        "jobId": "fe-auto-mxg5ugn0-u78hq7",
         "status": {
-          "jobId": "fe-auto-mxg4kjc2-vjkg9u",
+          "jobId": "fe-auto-mxg5ugn0-u78hq7",
           "state": "completed",
           "progress": 100,
           "partial": false
@@ -250,19 +252,19 @@
             "板模型就绪：2 层、4 焊盘、3 网络",
             "布线计算 10%",
             "布线计算 20%",
-            "   0.0 grid 514 x 413 pitch 1.9685 routing layers 1,2 nets 3 pairs 0 width tiers 10",
+            "   0.0 grid 514 x 412 pitch 1.9685 routing layers 1,2 nets 3 pairs 0 width tiers 10",
             "   0.0 auto-cal: mm->mil clr 5.9843/5.9843 neck 10 via 24.0158/12.0078  ",
-            "   0.0 sealed precheck: none (1ms)",
+            "   0.0 sealed precheck: none (2ms)",
             "   0.0 thermal pad vias 0 reserved pin escapes 0",
             "   0.0 decoupling: bound 0 failed ",
             "   0.0 local nets 1 failed ",
             "   0.0 pairs done, edges 0 failed 0 pair states 0",
             "   0.0 net round 0 open -",
-            "   0.0 segs 5 vias 0 len 175 violations 0 open - planeOpen - expanded 6291 -> routes.json",
-            "布线算法已在 Worker 内完成，耗时 53ms",
+            "   0.0 segs 5 vias 0 len 149 violations 0 open - planeOpen - expanded 4436 -> routes.json",
+            "布线算法已在 Worker 内完成，耗时 49ms",
             "布线完成，共 9 条过程日志",
             "几何清洗 88%",
-            "几何清洗：折叠极短段 0，合并共线段 2",
+            "几何清洗：折叠极短段 0，合并共线段 1",
             "写回画布 92%",
             "写回-delete 92%",
             "写回-createVias 93%",
@@ -270,15 +272,15 @@
             "写回-createLines 96%",
             "写回-pour 99%",
             "写回-done 100%",
-            "已写回：过孔 0、导线 3、新建铺铜 0、重建铺铜 0",
+            "已写回：过孔 0、导线 4、新建铺铜 0、重建铺铜 0",
             "极速引擎布线完成"
           ]
         },
-        "length": 175
+        "length": 149
       },
       "docReady": true,
-      "tabId": "da28cfbfb77e3ff9@7e30db1428e7688e224d4280f24e9be360f7a57e2f3a45fb6b2caaa5acf2b723",
-      "jobId": "fe-auto-mxg4kjc2-vjkg9u",
+      "tabId": "6974ca30eca29820@74a9722a41be9c7e25c6c7778702ac114637aded5d7f6e4549788b0f6a2f24d5",
+      "jobId": "fe-auto-mxg5ugn0-u78hq7",
       "drcAfterRoute": true,
       "saved": true
     },
@@ -294,7 +296,7 @@
         "totalCount": 0,
         "failedItems": 0,
         "violations": [],
-        "checkedAt": 1796820567068
+        "checkedAt": 1796822709396
       },
       "dfmAvailability": {
         "available": false,
@@ -347,7 +349,8 @@
     "pcb_pdf": "01_led_series_pcb.pdf",
     "step": "01_led_series_3d.step",
     "eprj3": "01_led_series_eprj3.zip",
-    "pcb_png": "01_led_series_pcb.png"
+    "pcb_png": "01_led_series_pcb.png",
+    "placement": "01_led_series_placement.json"
   },
   "checks": {
     "netlist_saved": true,
@@ -362,6 +365,8 @@
     "pcb_route_drc_gate": true,
     "pcb_placement_body_box": true,
     "pcb_placement_no_body_overlap": true,
+    "pcb_placement_body_count": true,
+    "pcb_placement_body_inside_board": true,
     "pcb_drc_no_error": true,
     "gerber_saved": true,
     "pnp_saved": true,
@@ -430,13 +435,13 @@
       "positions": [
         {
           "designator": "D1",
-          "x_mm": 12.518,
-          "y_mm": 10.775
+          "x_mm": 12.015,
+          "y_mm": 10.133
         },
         {
           "designator": "R1",
-          "x_mm": 16.138,
-          "y_mm": 8.57
+          "x_mm": 11.885,
+          "y_mm": 6.512
         }
       ],
       "ok": true
@@ -517,5 +522,5 @@
     }
   ],
   "ok": true,
-  "duration_s": 37.18
+  "duration_s": 34.97
 }

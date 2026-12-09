@@ -25,6 +25,11 @@
       "name": "feedback.json",
       "sha256": "4247648a5cee2ed9dd091b98c1c79aa59f642d7e9a05a7554b2b93ff581b7bef",
       "bytes": 2212
+    },
+    {
+      "name": "result.json",
+      "sha256": "1a5a9b7155c3fdf117536d4f511785a9cb99cf591d59ffcbb5661a19ee780c55",
+      "bytes": 8029
     }
   ],
   "artifacts": {

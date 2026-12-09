@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from .fab import inspect_gerber, inspect_pnp
+from .geometry import check_placement_file
 from .manifest import verify_manifest
 from .netlist import parse_designator_list, parse_protel, pin_alias
 from .speccheck import check_spec_data
@@ -273,6 +274,44 @@ def _check_pnp(evidence_dir: Path, result: dict[str, Any], spec: dict[str, Any])
     ]
 
 
+def _check_placement(
+    evidence_dir: Path,
+    result: dict[str, Any],
+    spec: dict[str, Any],
+) -> list[dict[str, Any]]:
+    if not bool(spec.get("pcb")):
+        return [_item("placement", "布局几何", STATUS_NOT_CHECKED, "该案例不生成 PCB")]
+    stored = (result.get("evidence") or {}).get("placement")
+    resolved = _resolve(evidence_dir, stored)
+    if not stored or not resolved:
+        return [
+            _item(
+                "placement",
+                "布局几何",
+                STATUS_NOT_CHECKED,
+                "旧证据未导出 placement.json；无法独立复算本体盒重叠",
+            )
+        ]
+    expected_refs = {str(part.get("ref")) for part in spec.get("parts") or [] if part.get("ref")}
+    report = check_placement_file(
+        resolved,
+        expected_refs,
+        float(spec.get("board_width") or 0),
+        float(spec.get("board_height") or 0),
+    )
+    if report.get("ok"):
+        return [
+            _item(
+                "placement",
+                "布局几何",
+                STATUS_PASS,
+                f"{report['parts']} 个器件盒独立复算：无重叠、无出界、无零尺寸盒",
+            )
+        ]
+    detail = "；".join(report.get("errors") or ["未知几何错误"])
+    return [_item("placement", "布局几何", STATUS_FAIL, detail)]
+
+
 def _check_gerber(evidence_dir: Path, result: dict[str, Any]) -> list[dict[str, Any]]:
     stored = (result.get("evidence") or {}).get("gerber")
     resolved = _resolve(evidence_dir, stored)
@@ -398,9 +437,11 @@ def accept_evidence(
     if bool(spec.get("pcb")):
         checks.extend(_check_pnp(evidence_dir, result, spec))
         checks.extend(_check_gerber(evidence_dir, result))
+        checks.extend(_check_placement(evidence_dir, result, spec))
     else:
         checks.append(_item("pnp", "PnP", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
         checks.append(_item("gerber", "Gerber", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
+        checks.append(_item("placement", "布局几何", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
     checks.extend(_check_archive(evidence_dir, result))
     checks.extend(_check_drc(result, spec))
 

@@ -16,6 +16,7 @@ python scripts/offline_check.py
 | `*.net` | Protel 网表，供离线核对网络成员与连接关系。 |
 | `*_bom.csv` | BOM 位号、器件型号和封装记录。 |
 | `*_pnp.csv` | Pick&Place 坐标文件；离线复核会检查位号和板框内坐标。 |
+| `*_placement.json` | 最终布局的器件本体盒原始几何；`accept` 会独立复算重叠、出界、零尺寸盒和位号完整性，不读取管线自报的 overlap 计数。旧证据没有该文件时记为 `not_checked`。 |
 | `*_gerber.zip` | Gerber 制造层文件；离线复核会检查必备层是否齐全。 |
 | `*_eprj3.zip` | 嘉立创EDA Pro `.eprj3` 工程归档；复核会确认归档可打开、不含绝对路径或 `..`，且工程描述 JSON 可解析。 |
 | `*_schematic.png` / `*_pcb.png` / `*_pcb.pdf` | 原理图、PCB 截图和 PDF 快照，便于不打开工程时浏览。 |

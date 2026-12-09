@@ -585,6 +585,45 @@ class Pipeline:
                     # The PDF is the required artifact; PNG is a convenience preview.
                     copied["pcb_png"] = None
 
+            # Export the body boxes as raw geometry, not just as a self-reported
+            # overlap count.  acceptance can then re-derive overlap/containment
+            # from this file without reopening the EDA session.
+            placement = ((result["steps"].get("pcb_auto") or {}).get("placement") or {})
+            if spec.pcb and isinstance(placement, dict):
+                body = placement.get("body") or {}
+                geometry_parts = body.get("parts") or placement.get("parts") or []
+                boxes = [
+                    {
+                        "designator": str(item.get("designator") or ""),
+                        "minX": item.get("minX"),
+                        "maxX": item.get("maxX"),
+                        "minY": item.get("minY"),
+                        "maxY": item.get("maxY"),
+                    }
+                    for item in geometry_parts
+                    if isinstance(item, dict) and item.get("designator")
+                ]
+                if boxes:
+                    placement_name = f"{spec.name}_placement.json"
+                    (evidence_dir / placement_name).write_text(
+                        json.dumps(
+                            {
+                                "schema": "boardpilot-placement-v1",
+                                "strategy": placement.get("strategy"),
+                                "board": {
+                                    "width": spec.board_width,
+                                    "height": spec.board_height,
+                                    "edge": spec.contain_margin,
+                                },
+                                "parts": boxes,
+                            },
+                            ensure_ascii=False,
+                            indent=2,
+                        ),
+                        encoding="utf-8",
+                    )
+                    copied["placement"] = placement_name
+
             result["evidence"] = copied
 
             netlist_text = ""
@@ -736,10 +775,12 @@ class Pipeline:
                 if placement.get("strategy") in {"shelf", "shelf->auto"}:
                     # A silently half-placed board routes badly and reports
                     # confusing No Connection errors, so verify every part landed.
+                    # A shelf->auto fallback must prove the auto layout produced
+                    # boxes for every part; the strategy name alone is not proof.
                     checks["pcb_placement_complete"] = (
                         not placement.get("skipped")
                         and int(placement.get("placed") or 0) >= len(spec.parts)
-                    ) or placement.get("strategy") == "shelf->auto"
+                    ) if placement.get("strategy") == "shelf" else False
                 if placement.get("strategy") == "autocorrect":
                     # Containment/overlap repair must not leave footprints outside
                     # the outline or on top of each other.
@@ -767,6 +808,18 @@ class Pipeline:
                         for p in body_parts
                     )
                     checks["pcb_placement_no_body_overlap"] = int(body.get("overlaps") or 0) == 0
+                    # A dropped part used to disappear from the audit: all() over
+                    # the remaining boxes still passed.  Require the count and
+                    # the outside-board count to agree.
+                    checks["pcb_placement_body_count"] = (
+                        int(body.get("missing") or 0) == 0
+                        and len(body_parts) >= len(spec.parts)
+                    )
+                    checks["pcb_placement_body_inside_board"] = int(body.get("outside") or 0) == 0
+                    if placement.get("strategy") == "shelf->auto":
+                        checks["pcb_placement_complete"] = checks["pcb_placement_body_count"]
+                elif placement.get("strategy") in {"auto", "shelf", "shelf->auto"}:
+                    checks["pcb_placement_body_count"] = False
             pcb_export = steps.get("pcb_export", {})
             pcb_drc = pcb_export.get("drc") or {}
             checks["pcb_drc_no_error"] = (

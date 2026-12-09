@@ -8,7 +8,7 @@
 
 这个项目的强项不是“功能多”，而是**证据链完整**：每个案例都留下 spec 哈希、网表、BOM、Gerber、PnP、PDF、`.eprj3`、manifest 和独立验收报告；DRC/DFM 回灌、约束锁、第二轮复验也不是口头描述，而是有命令和产物。
 
-但这套体系有一个结构性弱点：**几何正确性仍然由 EDA 会话内的同一段 JS 自己度量、自己修复、自己报告，Python 侧只复核它交回来的数字。** 所以它能证明“这次运行记录了什么”，还不能完全证明“这块板从制造文件反推也一定没有压叠”。本轮修掉了若干会制造假绿或让 CLI 直接崩溃的具体缺陷；仍有三项属于架构级问题，单独立项处理。
+但这套体系有一个结构性弱点：**几何正确性仍然由 EDA 会话内的同一段 JS 自己度量、自己修复、自己报告。** 本轮已经把最终布局的本体盒导出为独立 `placement.json`，让 `accept` 脱离 EDA 重新计算重叠/出界/缺件；但“JS 侧怎么修”仍然只有 E2E 证据，没有纯函数单测。
 
 ## 本轮已修
 
@@ -84,25 +84,21 @@ manifest 原来只哈希证据产物和 `feedback.json`。`result.json` 里的 `
 
 已同步为“器件本体 + 焊盘完整包围盒”，避免后来的人按旧假设改代码。
 
-## 仍未修的三项架构问题
+### 13. `auto`/`shelf` 的审计会漏掉“没量到的器件”和“出界器件”
 
-### A. `auto` / `shelf` 的本体审计仍可能漏件、漏出界
+`auditBodies()` 原来只返回 `{parts, overlaps}`：某个器件 `fullBBox()` 失败时，`parts` 少一项，`all()` 对剩下的项仍然成立；也没有统计器件是否在板框外；`shelf->auto` 回退时 `pcb_placement_complete` 直接判 true。
 
-`auditBodies()` 只返回 `{parts, overlaps}`：
+现已让 `auditBodies()` 返回 `missing` 和 `outside`；管线新增 `pcb_placement_body_count`、`pcb_placement_body_inside_board`，并要求 `shelf->auto` 的 `pcb_placement_complete` 以真实器件盒数量为准。
 
-- 某个器件 `fullBBox()` 失败时，`parts` 会少一项，`pipeline._checks()` 里的 `all(...)` 只对剩下的项成立；
-- 没有统计“器件是否在板框外”；
-- `shelf->auto` 回退时，`pcb_placement_complete` 目前直接判 true，没有要求回退后的自动布局真的落下了全部器件。
+### 14. 独立验收没有几何输入，只能相信管线自报
 
-这是比“重叠计数”更隐蔽的假绿：**不是盒子算错，而是少了一个盒子就当成通过。** 修复本身不复杂，但会新增校核项、改变 canonical 证据的计数，必须重跑 01/02/04 三块 PCB 并重新封存 manifest/acceptance/benchmark，所以本轮只记录，不半改。
+`acceptance` 原来能重算网表、BOM、PnP、Gerber、归档，但本体压叠只能读 `result.json` 里管线自己写的 placement。
 
-### B. 独立验收仍不能独立复算几何
+现已让管线把最终本体盒导出为 `*_placement.json`（schema `boardpilot-placement-v1`，含 designator 和 min/max），并让 `accept` 用 `geometry.py` 独立复算：位号是否齐全、盒是否零尺寸、是否出界、两两是否重叠。新证据 acceptance 从 23 项变成 24 项；旧证据没有该文件时明确记为 `not_checked`，不伪装成通过。
 
-`acceptance` 能脱离 EDA 重算 spec 哈希、网表成员、BOM 数量、PnP 坐标、Gerber 层和归档完整性；但“器件本体是否压叠、是否在板框内”仍只能读 `result.json` 里管线自己写的 `placement.parts`。PnP 只有贴装原点，没有封装体尺寸，无法替代本体盒。
+## 仍未修的架构问题
 
-要做到真正独立，需要把最终布局的每个器件本体盒导出成独立几何文件（例如 `placement.json`，含 designator、min/max、rotation、footprint），让 `acceptance` 只读这个文件并重算两两重叠。这会改变证据契约，应作为下一版的主线改造，而不是塞进一次代码清理。
-
-### C. `js.py` 的 52 KB 内嵌 JS 没有单元测试安全网
+### 仍保留：`js.py` 的 52 KB 内嵌 JS 没有单元测试安全网
 
 轴方向校准、`modify()` 的正负号、单位换算、DRC 引导修复、escort/relocate 的终止条件，全部只能在真实 EDA 里跑。Python 单测覆盖不到这些逻辑；一旦 API 行为变化，最先坏的就是这里，而离线 CI 仍然全绿。
 
@@ -124,8 +120,8 @@ python scripts/polish_audit.py
 
 结果：
 
-- 143 个单测全部通过（本轮新增 7 个回归测试）；
-- `offline_check.py` PASS：4 个案例复核、ECO、review、manifest、acceptance、repair cycle、advice cycle、repeat audit、BoardBench 1.00；
+- 150 个单测全部通过（本轮新增 7 个回归测试）；
+- `offline_check.py` PASS：4 个案例复核、ECO、review、manifest、acceptance、repair cycle、advice cycle、repeat audit、BoardBench 1.00；01/02/04 重跑后的校核计数为 24/41/57，独立验收为 24/24、24/24、16/16（03 无 PCB）；
 - `polish_audit.py` 0 error / 0 warn。
 
-这些验证证明的是“离线代码与已提交证据仍然自洽”，不证明“真实 EDA 会话里不会出现新的几何假绿”。后者需要 A/B 两项改造完成后再做一次全量 EDA 重跑。
+这些验证证明的是“离线代码与已提交证据仍然自洽”，也证明新 `placement.json` 能被 `accept` 独立复算。它仍不证明“真实 EDA 会话里不会出现新的几何假绿”；后者需要把内嵌 JS 的几何函数抽出来做固定输入测试，并在 API 变化后重跑 E2E。

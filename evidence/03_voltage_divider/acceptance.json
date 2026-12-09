@@ -3,7 +3,7 @@
   "summary": {
     "pass": 16,
     "fail": 0,
-    "not_checked": 3
+    "not_checked": 4
   },
   "checks": [
     {
@@ -52,7 +52,7 @@
       "id": "manifest",
       "title": "产物哈希清单",
       "status": "pass",
-      "detail": "5 个产物字节与 manifest.json 一致"
+      "detail": "6 个产物字节与 manifest.json 一致"
     },
     {
       "id": "netlist_designators",
@@ -93,6 +93,12 @@
     {
       "id": "gerber",
       "title": "Gerber",
+      "status": "not_checked",
+      "detail": "该案例不生成 PCB"
+    },
+    {
+      "id": "placement",
+      "title": "布局几何",
       "status": "not_checked",
       "detail": "该案例不生成 PCB"
     },
