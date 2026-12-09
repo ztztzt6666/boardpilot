@@ -20,7 +20,7 @@ PCB 侧另有 `pcb_placement:"autocorrect"` 几何自愈：无坐标导入后把
 
 验收侧新增独立入口 `boardpilot accept`：不读取主流程写入的 `checks`/`ok`，重新读取 spec 与网表、BOM、PnP、Gerber、`.eprj3` 归档做第二遍取证，并核对 `manifest.json` 的 SHA-256 产物哈希；网表位号/连接、BOM 位号/料号、PnP 板框、Gerber 层、工程归档、spec 哈希或任一产物字节被改动，验收都会失败。四个案例的 `acceptance.json` 与 `manifest.json` 已随证据提交，并纳入 `offline_check.py` 与 CI。
 
-机械侧新增 `boardpilot fit`：打开 EDA 前核对板框加边距是否小于外壳内腔、安装孔是否越界或重叠、连接器禁布区方向与深度是否合法；错误同时并入 `speccheck`，避免板子画完才发现塞不进外壳。
+机械侧新增 `boardpilot fit`：打开 EDA 前核对板框加边距是否小于外壳内腔、安装孔是否越界或重叠、连接器禁布区方向与深度是否合法；错误同时并入 `speccheck`，避免板子画完才发现塞不进外壳。当 `autocorrect` 给出建议板框时，结果会附带 `required_inner_width_mm/height_mm` 和 `shortfall`，明确说明外壳还差多少，而不是把建议尺寸偷偷缩小。
 
 当前边界：项目聚焦低频小型原型与改版复验闭环，更复杂的硬件场景验证留待后续扩展。模型矩阵目前仅 GLM-4-Flash 有可复现实测记录；实物打样与上电验证尚未完成。复现命令、测试样例、预期结果和证据路径均见 README 与 `evidence/`。
 

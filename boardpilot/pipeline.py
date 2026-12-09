@@ -16,6 +16,7 @@ from . import js
 from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
 from .netlist import parse_protel, pin_alias
+from .mechanical import evaluate_board_advice
 from .speccheck import check_spec_data, has_error
 from .spechash import normalized_spec_hash
 
@@ -82,6 +83,7 @@ class DesignSpec:
     board_height: float = 800
     board_margin: float = 100
     board_gap: float = 150
+    mechanical: dict[str, Any] = field(default_factory=dict)
     route_budget_s: int = 600
     contain_margin: float = 150
     overlap_clearance: float = 30
@@ -114,6 +116,7 @@ class DesignSpec:
             board_height=float(data.get("board_height", 800)),
             board_margin=float(data.get("board_margin", 100)),
             board_gap=float(data.get("board_gap", 150)),
+            mechanical=dict(data.get("mechanical") or {}),
             route_budget_s=int(data.get("route_budget_s", 600)),
             contain_margin=float(data.get("contain_margin", 20)),
             overlap_clearance=float(data.get("overlap_clearance", 30)),
@@ -490,6 +493,20 @@ class Pipeline:
                         result["steps"]["pcb_auto"] = {"error": str(exc)}
                     if isinstance(result["steps"].get("pcb_auto"), dict):
                         _attach_route_length(result["steps"]["pcb_auto"])
+                        placement = result["steps"]["pcb_auto"].get("placement")
+                        if isinstance(placement, dict) and spec.mechanical:
+                            advice = placement.get("board_advice")
+                            verdict = evaluate_board_advice(
+                                advice if isinstance(advice, dict) else None,
+                                spec.board_width,
+                                spec.board_height,
+                                spec.mechanical,
+                            )
+                            if verdict:
+                                if isinstance(advice, dict):
+                                    advice["enclosure"] = verdict
+                                else:
+                                    placement["mechanical"] = verdict
 
                 if result["steps"]["pcb_create"].get("pcbUuid"):
                     try:

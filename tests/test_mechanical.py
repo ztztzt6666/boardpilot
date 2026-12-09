@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from boardpilot.mechanical import check_mechanical, mechanical_report
+from boardpilot.mechanical import check_mechanical, evaluate_board_advice, mechanical_report
 from boardpilot.speccheck import check_spec_data
 
 
@@ -98,6 +98,41 @@ class MechanicalTests(unittest.TestCase):
         self.assertFalse(report["configured"])
         self.assertIsNone(report["enclosure_mm"])
         self.assertTrue(report["fit"])
+
+    def test_board_advice_fits_enclosure(self):
+        verdict = evaluate_board_advice(
+            {"min_width": 3400, "min_height": 1300},
+            3400,
+            1300,
+            {"enclosure_inner_width_mm": 90, "enclosure_inner_height_mm": 60, "edge_clearance_mm": 1},
+        )
+        self.assertIsNotNone(verdict)
+        self.assertTrue(verdict["fit"])
+        self.assertAlmostEqual(verdict["required_inner_width_mm"], 88.36, places=2)
+        self.assertAlmostEqual(verdict["required_inner_height_mm"], 35.02, places=2)
+
+    def test_board_advice_reports_enclosure_shortfall(self):
+        verdict = evaluate_board_advice(
+            {"min_width": 3400, "min_height": 1300},
+            3400,
+            1300,
+            {"enclosure_inner_width_mm": 80, "enclosure_inner_height_mm": 30, "edge_clearance_mm": 1},
+        )
+        self.assertFalse(verdict["fit"])
+        self.assertAlmostEqual(verdict["shortfall_width_mm"], 8.36, places=2)
+        self.assertAlmostEqual(verdict["shortfall_height_mm"], 5.02, places=2)
+
+    def test_board_advice_without_mechanical_is_ignored(self):
+        self.assertIsNone(evaluate_board_advice({"min_width": 3400, "min_height": 1300}, 3400, 1300, None))
+
+    def test_no_advice_checks_current_board_against_enclosure(self):
+        verdict = evaluate_board_advice(
+            None,
+            1000,
+            800,
+            {"enclosure_inner_width_mm": 30, "enclosure_inner_height_mm": 25, "edge_clearance_mm": 1},
+        )
+        self.assertTrue(verdict["fit"])
 
 
 if __name__ == "__main__":

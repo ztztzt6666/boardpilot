@@ -161,6 +161,59 @@ def check_mechanical(data: dict[str, Any]) -> list[dict[str, Any]]:
     return issues
 
 
+def evaluate_board_advice(
+    advice: dict[str, Any] | None,
+    board_width: float,
+    board_height: float,
+    mechanical: dict[str, Any] | None,
+) -> dict[str, Any] | None:
+    """Attach an enclosure verdict to a board-size recommendation.
+
+    The advice is a minimum board size.  If that minimum plus the mechanical
+    edge clearance does not fit the declared enclosure, say how much larger the
+    enclosure must be instead of silently shrinking the recommendation.
+    """
+    if not isinstance(mechanical, dict) or not mechanical:
+        return None
+    edge = _number(mechanical.get("edge_clearance_mm", 1.0)) or 0.0
+    enclosure_w = _number(mechanical.get("enclosure_inner_width_mm"))
+    enclosure_h = _number(mechanical.get("enclosure_inner_height_mm"))
+    if enclosure_w is None or enclosure_h is None:
+        return {
+            "configured": True,
+            "fit": None,
+            "reason": "enclosure_not_declared",
+            "required_inner_width_mm": None,
+            "required_inner_height_mm": None,
+        }
+
+    if isinstance(advice, dict):
+        advised_w = _number(advice.get("min_width")) or board_width
+        advised_h = _number(advice.get("min_height")) or board_height
+    else:
+        advised_w = board_width
+        advised_h = board_height
+    required_w = advised_w * MIL_TO_MM + 2 * edge
+    required_h = advised_h * MIL_TO_MM + 2 * edge
+    fit = required_w <= enclosure_w + 1e-9 and required_h <= enclosure_h + 1e-9
+    result: dict[str, Any] = {
+        "configured": True,
+        "fit": fit,
+        "required_inner_width_mm": round(required_w, 2),
+        "required_inner_height_mm": round(required_h, 2),
+        "enclosure_inner_width_mm": round(enclosure_w, 2),
+        "enclosure_inner_height_mm": round(enclosure_h, 2),
+        "edge_clearance_mm": round(edge, 2),
+    }
+    if fit:
+        result["spare_width_mm"] = round(enclosure_w - required_w, 2)
+        result["spare_height_mm"] = round(enclosure_h - required_h, 2)
+    else:
+        result["shortfall_width_mm"] = round(max(0.0, required_w - enclosure_w), 2)
+        result["shortfall_height_mm"] = round(max(0.0, required_h - enclosure_h), 2)
+    return result
+
+
 def mechanical_report(data: dict[str, Any]) -> dict[str, Any]:
     """Summarize the mechanical envelope for the CLI and docs."""
     mechanical = data.get("mechanical")

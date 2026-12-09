@@ -34,6 +34,34 @@
 - 连接器禁布区方向是否合法，深度是否超过对应板边；
 - 以上错误同时并入 `speccheck`，管线预检会直接拦住。
 
+## 和板框建议联动
+
+`autocorrect` 给出建议板框时，如果 spec 同时声明了 `mechanical`，结果里的 `board_advice` 会多一个 `enclosure` 判定：
+
+```json
+"enclosure": {
+  "configured": true,
+  "fit": true,
+  "required_inner_width_mm": 88.36,
+  "required_inner_height_mm": 35.02,
+  "enclosure_inner_width_mm": 90.0,
+  "enclosure_inner_height_mm": 60.0,
+  "edge_clearance_mm": 1.0,
+  "spare_width_mm": 1.64,
+  "spare_height_mm": 24.98
+}
+```
+
+放不下时不会把建议尺寸改小，而是给出还差多少：
+
+```json
+"fit": false,
+"shortfall_width_mm": 8.36,
+"shortfall_height_mm": 5.02
+```
+
+这样 Agent 可以明确回答“板子需要 88.36×35.02 mm、外壳至少还要宽 8.36 mm”，而不是含糊地说“再大一点”。
+
 ## 命令
 
 ```powershell
