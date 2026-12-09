@@ -88,7 +88,7 @@ def audit(directory: Path) -> list[str]:
                     for item in attempts
                 ]
                 check(
-                    all(a < b for a, b in zip(dims, dims[1:])),
+                    all(a[0] < b[0] and a[1] < b[1] for a, b in zip(dims, dims[1:])),
                     "attempts 尺寸没有严格递增",
                 )
                 check(dims[-1] == (candidate_width, candidate_height), "attempts 末次板框与 candidate 不一致")

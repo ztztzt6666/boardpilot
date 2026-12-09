@@ -8,10 +8,10 @@
       "pcb_drc_no_error",
       "pcb_route_drc_gate"
     ],
-    "drc_total": 16,
+    "drc_total": 8,
     "drc_after_route": false,
     "drc_after_retry": false,
-    "spacing_after": 6
+    "spacing_after": 4
   },
   "advice": {
     "reason": "density",
@@ -25,6 +25,23 @@
   },
   "verified": true,
   "status": "verified",
+  "attempts": [
+    {
+      "attempt": 1,
+      "board_width": 1100,
+      "board_height": 800,
+      "summary": {
+        "passed": 40,
+        "total": 40,
+        "failed": [],
+        "drc_total": 0,
+        "drc_after_route": true,
+        "drc_after_retry": null,
+        "spacing_after": 0
+      },
+      "blocking": []
+    }
+  ],
   "candidate": {
     "board_width": 1100,
     "board_height": 800,

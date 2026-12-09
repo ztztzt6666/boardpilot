@@ -1,0 +1,69 @@
+{
+  "spec": "04_type_c_autocorrect.json",
+  "spec_sha256": "3682215438d716e7924f3abc7f745b76d6f377775316008cbd2d6f3e2c595f6e",
+  "first": {
+    "passed": 52,
+    "total": 56,
+    "failed": [
+      "pcb_drc_no_error",
+      "pcb_placement_inside_board",
+      "pcb_placement_no_oversize",
+      "pcb_route_drc_gate"
+    ],
+    "drc_total": 50,
+    "drc_after_route": false,
+    "drc_after_retry": false,
+    "spacing_after": 10
+  },
+  "advice": {
+    "reason": "oversize",
+    "min_width": 3400,
+    "min_height": 1300,
+    "connector_reserve": {
+      "width": 0,
+      "height": 700
+    },
+    "oversize": [
+      "J1",
+      "U1",
+      "U2"
+    ],
+    "current_width": 3400,
+    "current_height": 450,
+    "note": "焊盘包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认"
+  },
+  "verified": true,
+  "status": "verified",
+  "attempts": [
+    {
+      "attempt": 1,
+      "board_width": 3400,
+      "board_height": 1300,
+      "summary": {
+        "passed": 56,
+        "total": 56,
+        "failed": [],
+        "drc_total": 0,
+        "drc_after_route": false,
+        "drc_after_retry": true,
+        "spacing_after": 0
+      },
+      "blocking": []
+    }
+  ],
+  "candidate": {
+    "board_width": 3400,
+    "board_height": 1300,
+    "spec_sha256": "5063a1eafcaa5bc3e0aafecd523b6acbe86b7cc65d88983b392c0bf3b6918385"
+  },
+  "second": {
+    "passed": 56,
+    "total": 56,
+    "failed": [],
+    "drc_total": 0,
+    "drc_after_route": false,
+    "drc_after_retry": true,
+    "spacing_after": 0
+  },
+  "reasons": []
+}

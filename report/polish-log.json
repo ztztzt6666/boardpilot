@@ -331,6 +331,21 @@
       "rules": [],
       "offline_check": "pass",
       "bench_mean": 1.0
+    },
+    {
+      "round": 23,
+      "version": "0.31.0",
+      "label": "v0.31 width reserve only for wide oversize",
+      "at": "2026-12-09T14:16:00+08:00",
+      "duration_s": 3600,
+      "findings": {
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [],
+      "offline_check": "pass",
+      "bench_mean": 1.0
     }
   ]
 }

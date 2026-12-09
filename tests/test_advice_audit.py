@@ -107,6 +107,46 @@ class AdviceAuditTest(unittest.TestCase):
         payload["candidate"].update({"board_width": 3400, "board_height": 1300})
         self.assertTrue(any("不应列出超框" in item for item in self._audit(payload)))
 
+    def test_escalated_attempts_are_consistent(self):
+        payload = report()
+        payload["advice"].update(
+            {
+                "reason": "density",
+                "min_width": 1000,
+                "min_height": 800,
+                "current_width": 800,
+                "current_height": 600,
+                "oversize": [],
+                "connector_reserve": {"width": 0, "height": 700},
+            }
+        )
+        payload["candidate"].update({"board_width": 1100, "board_height": 900})
+        payload["attempts"] = [
+            {"attempt": 1, "board_width": 1000, "board_height": 800, "summary": {}, "blocking": ["x"]},
+            {"attempt": 2, "board_width": 1100, "board_height": 900, "summary": {}, "blocking": []},
+        ]
+        self.assertEqual(self._audit(payload), [])
+
+    def test_non_increasing_attempts_fail(self):
+        payload = report()
+        payload["advice"].update(
+            {
+                "reason": "density",
+                "min_width": 1000,
+                "min_height": 800,
+                "current_width": 800,
+                "current_height": 600,
+                "oversize": [],
+                "connector_reserve": {"width": 0, "height": 700},
+            }
+        )
+        payload["candidate"].update({"board_width": 1000, "board_height": 800})
+        payload["attempts"] = [
+            {"attempt": 1, "board_width": 1000, "board_height": 800, "summary": {}, "blocking": ["x"]},
+            {"attempt": 2, "board_width": 1000, "board_height": 900, "summary": {}, "blocking": []},
+        ]
+        self.assertTrue(any("严格递增" in item for item in self._audit(payload)))
+
     def test_advice_shrinks_board_fails(self):
         payload = report()
         payload["advice"]["current_width"] = 3600

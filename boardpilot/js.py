@@ -432,10 +432,13 @@ async function autocorrectPlacement() {
       // boxes cannot see. Height reserve is back-fitted from the Type-C case
       // (3400x550 needs 1300, 3400x2200 passes). Width reserve only applies to
       // oversize, because widening a density-only board to 3600 failed again.
-      // Width reserve only applies when a connector itself is oversize. For a
-      // density-only failure the width already cleared maxW + 2*edge, and
-      // widening past 3400 made the 04 case fail again (3600x1300).
-      const reserveW = hasConnector && oversize.length ? (a.connectorReserveWidth || 200) : 0;
+      // Width reserve only applies when a connector is wider than the board.
+      // 04 at 3400x450 has three tall parts oversize but none too wide; adding
+      // 200 pushed it to 3600 and failed, while 3400x1300 passes.
+      const wideOversize = items.some(
+        (item) => item.oversize && (item.bbox.maxX - item.bbox.minX) + 2 * edge > boardW
+      );
+      const reserveW = hasConnector && wideOversize ? (a.connectorReserveWidth || 200) : 0;
       const reserveH = hasConnector ? (a.connectorReserveHeight || 700) : 0;
       const advisedWidth = minWidth + reserveW;
       const advisedHeight = minHeight + reserveH;
