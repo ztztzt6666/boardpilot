@@ -10,7 +10,7 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 
 **项目定位**：BoardPilot 聚焦约束锁定、增量 ECO 和闭环复验，重点演示改版后如何保留设计意图、分析影响面并留下可复验证据；当前案例覆盖低频小型电路、嘉立创 EDA 工程生成和制造文件导出。
 
-当前仓库已完成 **v0.35**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（含经过实跑校准、可用脚本二次验证的板框建议）、独立验收与 SHA-256 产物清单，以及打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
+当前仓库已完成 **v0.36**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（含经过实跑校准、可用脚本二次验证的板框建议，以及不依赖经验系数的器件包围盒物理下界）、独立验收与 SHA-256 产物清单，以及打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -136,13 +136,13 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 修复复验计划 | 关联原始诊断与候选修复 spec，预检候选 spec 并检查约束影响面，要求第二轮独立证据复验 | ✅ | `boardpilot repair`、`evidence/repair/repair-plan.json` |
 | 修复闭环实跑 | 第 1 轮真实失败（PNP 超板框 + 20 处 No Connection）→ 计划拒绝冒充修复 → 第 2 轮真实 EDA 复验 38/38、记分卡 100 | ✅ | `evidence/repair/cycle.json`、`scripts/run_repair_cycle.py` |
 | 自审与打磨 | 外部视角规则审计（死链、绝对路径、过期证据、假命令、版本不一致、闭环摘要漂移），每轮全量离线复验并记账 | ✅ | `report/polish-log.json`、`docs/polish-loop.md` |
-| 几何自愈布局 | `pcb_placement:"autocorrect"`：不做布局直接导入后，把器件拉回板框内、按间距分离重叠、朝板中心压实，再用布线前 DRC 反查违规器件，经单步推开、邻居让位、就近搬迁三级处理，并回读真实焊盘坐标复核；比板框还宽的器件直接点名 `oversize`，并按“器件包围盒 + 面积余量 + 连接器槽区余量”给出经过实跑验证的建议板框（含 density 路径独立证据）。02 与 04 双案例实测：02 跨度收窄 15%、HPWL −16.5%、DRC 0 违规；04 带 Type-C/电池座，1 次搬迁后重试 DRC 0 违规、56/56 通过、HPWL −0.4% | ✅ | `demo/autocorrect/`、`evidence/autocorrect/`、`evidence/autocorrect-04/`、`evidence/advice-check/`、`docs/autocorrect.md` |
+| 几何自愈布局 | `pcb_placement:"autocorrect"`：不做布局直接导入后，把器件拉回板框内、按间距分离重叠、朝板中心压实，再用布线前 DRC 反查违规器件，经单步推开、邻居让位、就近搬迁三级处理，并回读真实焊盘坐标复核；比板框还宽的器件直接点名 `oversize`，并按“器件包围盒 + 面积余量 + 连接器槽区余量”给出经过实跑验证的建议板框（含 density 路径独立证据），同时用 `packing_floor` 记录不依赖经验系数的器件包围盒物理下界并防止建议值低于该下界。02 与 04 双案例实测：02 跨度收窄 15%、HPWL −16.5%、DRC 0 违规；04 带 Type-C/电池座，1 次搬迁后重试 DRC 0 违规、56/56 通过、HPWL −0.4% | ✅ | `demo/autocorrect/`、`evidence/autocorrect/`、`evidence/autocorrect-04/`、`evidence/advice-check/`、`docs/autocorrect.md` |
 | 多模型矩阵 | 至少 1 家真实厂商可复现运行记录 | ✅ GLM-4-Flash（3/3） | `evidence/matrix/glm/` |
 
 ### 适用边界
 
 - 当前验证对象是低频、小型原型电路；更复杂的硬件场景留待后续扩展。
-- 板框建议是**启发式**：连接器槽区高度余量、宽度余量、非连接器面积放大系数都来自本仓库四份真实复验记录（04 宽超框、04 高超框、04 density、02 density），只保证在对应证据上跑通，不保证换封装/换连接器位置后仍成立；`no_growth` 时明确不给建议。
+- 板框建议是**启发式**：连接器槽区高度余量、宽度余量、非连接器面积放大系数都来自本仓库四份真实复验记录（04 宽超框、04 高超框、04 density、02 density），只保证在对应证据上跑通，不保证换封装/换连接器位置后仍成立；`no_growth` 时明确不给建议。`packing_floor` 只说明“物理上不可能小于这个尺寸”，不代表该尺寸能布通；二者不要混为一谈。
 - PCB 布局布线走官方 CLI 的作业模型（`startAutoRouting` + `getAutoJobStatus`），案例 04 首轮极速布线会压到 Type-C 槽区，程序会自动清线换保布通率引擎重试，两次结果都留在 `result.json`；官方 CLI 指引的对齐细节见 [docs/eda-cli-alignment.md](docs/eda-cli-alignment.md)。
 - 模型矩阵目前仅 GLM-4-Flash 有可复现实测记录。
 - 实物打样与上电验证尚未完成。
@@ -313,6 +313,7 @@ boardpilot/
 - [x] v0.33 产物封存：manifest.json 记录每个产物的 SHA-256，PNG/PDF/STEP 等非结构化文件被替换也会被验收拦下
 - [x] v0.34 机械适配预检：板框/外壳内腔/边距/安装孔/连接器禁布区在打开 EDA 前先做几何检查
 - [x] v0.35 建议板框联动外壳：建议尺寸附带 required_inner_* 与 shortfall，放不下时明确告诉外壳还差多少
+- [x] v0.36 板框物理下界：从真实焊盘包围盒算 `packing_floor`，建议值不得低于下界，并记录面积/最大件/边距来源
 - [ ] v1.0 打样验证与上电视频
 
 ## 参赛材料

@@ -17,6 +17,7 @@ from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
 from .netlist import parse_protel, pin_alias
 from .mechanical import evaluate_board_advice
+from .packing import apply_packing_floor
 from .speccheck import check_spec_data, has_error
 from .spechash import normalized_spec_hash
 
@@ -494,19 +495,28 @@ class Pipeline:
                     if isinstance(result["steps"].get("pcb_auto"), dict):
                         _attach_route_length(result["steps"]["pcb_auto"])
                         placement = result["steps"]["pcb_auto"].get("placement")
-                        if isinstance(placement, dict) and spec.mechanical:
+                        if isinstance(placement, dict):
                             advice = placement.get("board_advice")
-                            verdict = evaluate_board_advice(
-                                advice if isinstance(advice, dict) else None,
-                                spec.board_width,
-                                spec.board_height,
-                                spec.mechanical,
-                            )
-                            if verdict:
-                                if isinstance(advice, dict):
-                                    advice["enclosure"] = verdict
-                                else:
-                                    placement["mechanical"] = verdict
+                            if isinstance(advice, dict):
+                                apply_packing_floor(
+                                    advice,
+                                    placement.get("parts") or [],
+                                    spec.contain_margin,
+                                    spec.board_width,
+                                    spec.board_height,
+                                )
+                            if spec.mechanical:
+                                verdict = evaluate_board_advice(
+                                    advice if isinstance(advice, dict) else None,
+                                    spec.board_width,
+                                    spec.board_height,
+                                    spec.mechanical,
+                                )
+                                if verdict:
+                                    if isinstance(advice, dict):
+                                        advice["enclosure"] = verdict
+                                    else:
+                                        placement["mechanical"] = verdict
 
                 if result["steps"]["pcb_create"].get("pcbUuid"):
                     try:
