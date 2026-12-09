@@ -2,23 +2,23 @@
   "spec": "04_type_c_autocorrect.json",
   "spec_sha256": "e1c0d7822c48d88b4b07f6dbb438f7fac3007113c10e83e2168afca3301abd0a",
   "first": {
-    "passed": 52,
-    "total": 56,
+    "passed": 53,
+    "total": 57,
     "failed": [
       "pcb_drc_no_error",
       "pcb_placement_inside_board",
       "pcb_placement_no_oversize",
       "pcb_route_drc_gate"
     ],
-    "drc_total": 22,
+    "drc_total": 4,
     "drc_after_route": false,
     "drc_after_retry": false,
-    "spacing_after": 6
+    "spacing_after": 0
   },
   "advice": {
     "reason": "oversize",
-    "min_width": 3400,
-    "min_height": 2200,
+    "min_width": 3600,
+    "min_height": 2600,
     "connector_reserve": {
       "width": 200,
       "height": 700
@@ -28,18 +28,46 @@
     ],
     "current_width": 2000,
     "current_height": 1500,
-    "note": "焊盘包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认"
+    "note": "焊盘包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认；包围盒物理下界 3400×1800",
+    "packing_floor": {
+      "method": "bbox_area_envelope",
+      "min_width": 3400,
+      "min_height": 1800,
+      "bbox_width": 3072.99,
+      "bbox_height": 832.84,
+      "bbox_area": 2952140.78,
+      "edge": 150.0,
+      "parts": 15
+    },
+    "floor_applied": false
   },
   "verified": true,
   "status": "verified",
+  "attempts": [
+    {
+      "attempt": 1,
+      "board_width": 3600,
+      "board_height": 2600,
+      "summary": {
+        "passed": 57,
+        "total": 57,
+        "failed": [],
+        "drc_total": 0,
+        "drc_after_route": false,
+        "drc_after_retry": true,
+        "spacing_after": 0
+      },
+      "blocking": []
+    }
+  ],
   "candidate": {
-    "board_width": 3400,
-    "board_height": 2200,
-    "spec_sha256": "a6e8ab21716191c4899161e407d1257727063a0adca11eb7bf14e135cf42fa7b"
+    "board_width": 3600,
+    "board_height": 2600,
+    "spec_sha256": "cbcdcaa7468c3337e50d9bdc18a13ce8a67ac8f37ad79b5ec03b00b589059a05"
   },
   "second": {
-    "passed": 56,
-    "total": 56,
+    "passed": 57,
+    "total": 57,
     "failed": [],
     "drc_total": 0,
     "drc_after_route": false,

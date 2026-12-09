@@ -13,33 +13,33 @@
     },
     {
       "name": "02_555_astable_schematic.png",
-      "sha256": "88d7d368b4949f09b818e13db0545b890b107e84dd92c2e4a08152a38bd3879d",
-      "bytes": 284876
+      "sha256": "637132893bc92049e5994b49e4f036e98d605560b132ec6355902abb92cd26dd",
+      "bytes": 285098
     },
     {
       "name": "02_mounting_holes_eprj3.zip",
-      "sha256": "6cdb3d4811c8f76934691a04db05a8db3b88cf13a26b966f5a1ce8f5193e2229",
-      "bytes": 72435
+      "sha256": "545d84d1eb6151efc5c4acfd17598e00886f5d7d175198ebbe7ba47ae0d9600b",
+      "bytes": 72503
     },
     {
       "name": "02_mounting_holes_gerber.zip",
-      "sha256": "2b502b915c96e1f2bc09cd31990af72ebada602984480232b21cbed89a9f6d30",
-      "bytes": 26282
+      "sha256": "a7f053b58a529a9778776da2109f37be8d1bc71e2f00bd95b312693ebae36d6e",
+      "bytes": 26260
     },
     {
       "name": "02_mounting_holes_pcb.pdf",
-      "sha256": "d6a9bbbe92fd03ca71d85440842a554a0756966ed59718fff0456da777e6200e",
-      "bytes": 61011
+      "sha256": "b254d324d56eac2f0e9f42bcb28a85dccb9d98a0ba4bae7ec282006abf6ddab4",
+      "bytes": 60971
     },
     {
       "name": "02_mounting_holes_pcb.png",
-      "sha256": "084a66d554b4f1b8ca6fef1eb7d6e3681f9ebe2232cfef755abafad30d369723",
-      "bytes": 6260
+      "sha256": "f673ec7a76457889d86ba1a3481554945274d6fc700e605a42759a5375e26fca",
+      "bytes": 6465
     },
     {
       "name": "02_mounting_holes_pnp.csv",
-      "sha256": "5341138eedf7393019f273f7a30e658fe0511818f1a8873a0fa0506247789afa",
-      "bytes": 1546
+      "sha256": "14c9fc44a5c8cb712b03ad2e0d69eb9400a98a8f2ff343f10b5b350daf763dc0",
+      "bytes": 1564
     }
   ],
   "artifacts": {

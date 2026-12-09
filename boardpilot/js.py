@@ -766,6 +766,27 @@ async function autocorrectPlacement() {
     }
   }
   const spanAfter = span(items);
+  // If the whole cluster still sits in one corner, centring it is a rigid
+  // translation: it cannot create an overlap, and every part keeps its
+  // orientation. Do this only when no connector is present, because a
+  // connector may be intentionally pinned to an edge (USB, battery holder).
+  let centerShift = null;
+  if (a.autocorrectCenter !== false && items.length > 1 && !items.some((item) => item.connector)) {
+    const minX = Math.min.apply(null, items.map((item) => item.bbox.minX));
+    const maxX = Math.max.apply(null, items.map((item) => item.bbox.maxX));
+    const minY = Math.min.apply(null, items.map((item) => item.bbox.minY));
+    const maxY = Math.max.apply(null, items.map((item) => item.bbox.maxY));
+    const dx = boardW / 2 - (minX + maxX) / 2;
+    const dy = boardH / 2 - (minY + maxY) / 2;
+    const inside = items.every((item) =>
+      item.bbox.minX + dx >= edge && item.bbox.maxX + dx <= boardW - edge &&
+      item.bbox.minY + dy >= edge && item.bbox.maxY + dy <= boardH - edge
+    );
+    if (inside && (Math.abs(dx) > 1 || Math.abs(dy) > 1)) {
+      for (const item of items) await shift(item, dx, dy);
+      centerShift = { dx: Math.round(dx * 100) / 100, dy: Math.round(dy * 100) / 100 };
+    }
+  }
   const hpwlCompact = estimateHpwl(items);
 
   // 4. DRC-guided spacing: pad-centroid boxes cannot see copper size or slot
@@ -950,6 +971,7 @@ async function autocorrectPlacement() {
     relocation_moves: relocationMoves,
     span_before: spanBefore,
     span_after: spanAfter,
+    center_shift: centerShift,
     drc_passes: drcPasses,
     drc_spacing_before: drcStart,
     drc_spacing_after: drcEnd,

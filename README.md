@@ -10,7 +10,7 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 
 **项目定位**：BoardPilot 聚焦约束锁定、增量 ECO 和闭环复验，重点演示改版后如何保留设计意图、分析影响面并留下可复验证据；当前案例覆盖低频小型电路、嘉立创 EDA 工程生成和制造文件导出。
 
-当前仓库已完成 **v0.38**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（含经过实跑校准、可用脚本二次验证的板框建议，以及不依赖经验系数的器件包围盒物理下界）、同一 spec 连续多次运行并记录通过率/DRC 波动的重复运行审计、机械安装孔实际落板与数量校核、独立验收与 SHA-256 产物清单，以及打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
+当前仓库已完成 **v0.39**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（本体包围盒、整簇居中，含经过实跑校准、可用脚本二次验证的板框建议，以及不依赖经验系数的器件包围盒物理下界）、同一 spec 连续多次运行并记录通过率/DRC 波动的重复运行审计、机械安装孔实际落板与数量校核、独立验收与 SHA-256 产物清单，以及打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -137,14 +137,14 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 修复复验计划 | 关联原始诊断与候选修复 spec，预检候选 spec 并检查约束影响面，要求第二轮独立证据复验 | ✅ | `boardpilot repair`、`evidence/repair/repair-plan.json` |
 | 修复闭环实跑 | 第 1 轮真实失败（PNP 超板框 + 20 处 No Connection）→ 计划拒绝冒充修复 → 第 2 轮真实 EDA 复验 38/38、记分卡 100 | ✅ | `evidence/repair/cycle.json`、`scripts/run_repair_cycle.py` |
 | 自审与打磨 | 外部视角规则审计（死链、绝对路径、过期证据、假命令、版本不一致、闭环摘要漂移），每轮全量离线复验并记账 | ✅ | `report/polish-log.json`、`docs/polish-loop.md` |
-| 几何自愈布局 | `pcb_placement:"autocorrect"`：不做布局直接导入后，把器件拉回板框内、按间距分离重叠、朝板中心压实，再用布线前 DRC 反查违规器件，经单步推开、邻居让位、就近搬迁三级处理，并回读真实焊盘坐标复核；比板框还宽的器件直接点名 `oversize`，并按“器件包围盒 + 面积余量 + 连接器槽区余量”给出经过实跑验证的建议板框（含 density 路径独立证据），同时用 `packing_floor` 记录不依赖经验系数的器件包围盒物理下界并防止建议值低于该下界。02 与 04 双案例实测：02 跨度收窄 15%、HPWL −16.5%、DRC 0 违规；04 带 Type-C/电池座，1 次搬迁后重试 DRC 0 违规、56/56 通过、HPWL −0.4% | ✅ | `demo/autocorrect/`、`evidence/autocorrect/`、`evidence/autocorrect-04/`、`evidence/advice-check/`、`docs/autocorrect.md` |
+| 几何自愈布局 | `pcb_placement:"autocorrect"`：不做布局直接导入后，把器件拉回板框内、按间距分离重叠、朝板中心压实，再用布线前 DRC 反查违规器件，经单步推开、邻居让位、就近搬迁三级处理，并回读真实**本体 + 焊盘**包围盒复核；比板框还宽的器件直接点名 `oversize`，并按“器件本体包围盒 + 面积余量 + 连接器槽区余量”给出经过实跑验证的建议板框（含 density 路径独立证据），同时用 `packing_floor` 记录不依赖经验系数的器件包围盒物理下界并防止建议值低于该下界。02 与 04 双案例实测：02 跨度收窄 8.5%、HPWL −14.6%、DRC 0 违规；04 带 Type-C/电池座，0 次搬迁后重试 DRC 0 违规、57/57 通过、HPWL −9.0% | ✅ | `demo/autocorrect/`、`evidence/autocorrect/`、`evidence/autocorrect-04/`、`evidence/advice-check/`、`docs/autocorrect.md` |
 | 重复运行审计 | 同一 spec 连续跑 N 次，每次独立证据目录，汇总通过率、校核波动和导出 DRC 波动，区分“单次通过”与“稳定通过”；摘要由 `check_repeat.py` 对每份 `result.json` 复核 | ✅ | `boardpilot repeat <spec> --times 2`、`evidence/repeat/02_autocorrect/repeat.json` |
 | 多模型矩阵 | 至少 1 家真实厂商可复现运行记录 | ✅ GLM-4-Flash（3/3） | `evidence/matrix/glm/` |
 
 ### 适用边界
 
 - 当前验证对象是低频、小型原型电路；更复杂的硬件场景留待后续扩展。
-- 板框建议是**启发式**：连接器槽区高度余量、宽度余量、非连接器面积放大系数都来自本仓库四份真实复验记录（04 宽超框、04 高超框、04 density、02 density），只保证在对应证据上跑通，不保证换封装/换连接器位置后仍成立；`no_growth` 时明确不给建议。`packing_floor` 只说明“物理上不可能小于这个尺寸”，不代表该尺寸能布通；二者不要混为一谈。同一份 04 spec 在 3400×1300 上重跑时，第二轮曾从 56/56 掉到 54/56（3 个 DRC），因此 `verified` 只表示“至少一次真实第二轮通过”，不是每次重跑必过。
+- 板框建议是**启发式**：连接器槽区高度余量、宽度余量、非连接器面积放大系数都来自本仓库真实复验记录（04 宽超框、04 高超框、04 小板 oversize、02 density），只保证在对应证据上跑通，不保证换封装/换连接器位置后仍成立；`no_growth` 时明确不给建议。`packing_floor` 只说明“物理上不可能小于这个尺寸”，不代表该尺寸能布通；二者不要混为一谈。2026-12-09 改用本体包围盒后，旧的 3400×1300 建议低于新物理下界 1400，已不再作为可行尺寸；四份建议证据已重跑，`verified` 仍只表示“至少一次真实第二轮通过”，不是每次重跑必过。
 - PCB 布局布线走官方 CLI 的作业模型（`startAutoRouting` + `getAutoJobStatus`），案例 04 首轮极速布线会压到 Type-C 槽区，程序会自动清线换保布通率引擎重试，两次结果都留在 `result.json`；官方 CLI 指引的对齐细节见 [docs/eda-cli-alignment.md](docs/eda-cli-alignment.md)。
 - 模型矩阵目前仅 GLM-4-Flash 有可复现实测记录。
 - 实物打样与上电验证尚未完成。
@@ -297,27 +297,28 @@ boardpilot/
 - [x] v0.15 朝向板中心压实：分离后按面积回拉，案例 02 跨度宽度收窄 15%，DRC 仍为 0
 - [x] v0.16 超板框器件识别：比板框还宽的电池座/长连接器不再硬推，校核直接点名 `oversize`
 - [x] v0.17 布线前 DRC 引导修复：按违规焊盘反查器件定向推开，案例 04 间距违规 6 → 3，仍未通过，边界已记录
-- [x] v0.18 邻居让位 + 就近搬迁：04 间距 6 → 0，重试后 DRC 0 违规、56/56 通过；生成源码改走 `--code-file`，不再撞命令行长度上限
+- [x] v0.18 邻居让位 + 就近搬迁：旧焊盘盒度量下 04 间距 6 → 0，重试后 DRC 0 违规、56/56；生成源码改走 `--code-file`，不再撞命令行长度上限
 - [x] v0.19 搬迁代价核算：记录 HPWL 三段值与真实布线线长，02 −16.5%、04 −0.4%，并给出 +25% 的接受阈值
 - [x] v0.20 证据瘦身：`export_3d:false` 让反复重跑的演示证据不再携带 6 MB STEP，两份合计 1.1 MB，记分卡仍 100
-- [x] v0.21 板框建议：装不下时给出建议尺寸（2000×1500 → 3400×2200），并标明需要试跑
+- [x] v0.21 板框建议：装不下时给出建议尺寸（旧焊盘盒度量下 2000×1500 → 3400×2200），并标明需要试跑
 - [x] v0.22 建议值实跑校准：连接器槽区高度余量 +700，建议从理论下界改为已验证起点
 - [x] v0.23 建议二次验证：`scripts/verify_board_advice.py` 按建议尺寸独立重跑并写 `advice-check.json`
 - [x] v0.24 建议报告离线审计：CI 核对两轮摘要、哈希、候选尺寸与 verified 状态
 - [x] v0.25 措辞收紧：3400×1350/700 也能通过，建议值改为“保守起点”而非“至少”
-- [x] v0.26 density 路径：3400×550 → 3400×1300 真实复验通过；density 不再无条件加宽
+- [x] v0.26 density 路径：旧焊盘盒度量下 3400×550 → 3400×1300 复验通过；density 不再无条件加宽
 - [x] v0.27 建议审计收紧：reason 与余量必须匹配，density 不许加宽/列超框件
 - [x] v0.28 无解场景诚实化：建议值等于当前板框时报 `no_growth`，不再冒充已验证
 - [x] v0.29 非连接器 density：按面积缺口等比放大并加 10% 余量，02 800×600 → 1100×800 实测通过
 - [x] v0.30 逐级放大重试：`--max-attempts 3` 每轮 +10%，记录每级摘要，任一通过即停
-- [x] v0.31 宽度余量条件化：只有连接器宽度超框才加宽，04 高超框 3400×450 → 3400×1300 实测通过
+- [x] v0.31 宽度余量条件化：只有连接器宽度超框才加宽，旧焊盘盒度量下 04 高超框 3400×450 → 3400×1300 通过
 - [x] v0.32 独立验收：不信任主流程 checks，重读 spec 与导出产物做第二遍取证；篡改网表/BOM/PnP/Gerber/spec 均会被拦截
 - [x] v0.33 产物封存：manifest.json 记录每个产物的 SHA-256，PNG/PDF/STEP 等非结构化文件被替换也会被验收拦下
 - [x] v0.34 机械适配预检：板框/外壳内腔/边距/安装孔/连接器禁布区在打开 EDA 前先做几何检查
 - [x] v0.35 建议板框联动外壳：建议尺寸附带 required_inner_* 与 shortfall，放不下时明确告诉外壳还差多少
-- [x] v0.36 板框物理下界：从真实焊盘包围盒算 `packing_floor`，建议值不得低于下界，并记录面积/最大件/边距来源
+- [x] v0.36 板框物理下界：从真实器件包围盒算 `packing_floor`，建议值不得低于下界，并记录面积/最大件/边距来源
 - [x] v0.37 重复运行审计：同一 spec 连续跑 N 次，记录通过率与 DRC 波动，避免把单次通过说成稳定通过
 - [x] v0.38 安装孔落板：`mechanical.mounting_holes` 写成非金属化自由焊盘，校核数量/异常；02 演示 4 孔、43/43、DRC 0
+- [x] v0.39 本体包围盒修正：布局/重叠/物理下界改用“本体 + 焊盘”完整盒，零高度假绿不再通过；02 簇居中、04 回归 57/57；旧 3400×1300 建议低于新下界 1400，四份板框建议证据已重跑
 - [ ] v1.0 打样验证与上电视频
 
 ## 参赛材料

@@ -59,10 +59,20 @@ class PackingTests(unittest.TestCase):
     def test_case_04_floor_is_below_verified_advice(self):
         result = json.loads((ROOT / "evidence" / "autocorrect-04" / "result.json").read_text(encoding="utf-8"))
         parts = result["steps"]["pcb_auto"]["placement"]["parts"]
-        floor = bbox_floor(parts, 150, 3400, 1300)
+        floor = bbox_floor(parts, 150, 3400, 2600)
         self.assertIsNotNone(floor)
         self.assertLessEqual(floor["min_width"], 3400)
-        self.assertLessEqual(floor["min_height"], 1300)
+        self.assertLessEqual(floor["min_height"], 2600)
+
+    def test_case_04_floor_rejects_pad_only_1300_height(self):
+        # The old pad-only metric called 3400x1300 "verified"; the body-area
+        # envelope now puts the conservative floor above 1300, so that old
+        # claim has to be revalidated instead of quoted as a guarantee.
+        result = json.loads((ROOT / "evidence" / "autocorrect-04" / "result.json").read_text(encoding="utf-8"))
+        parts = result["steps"]["pcb_auto"]["placement"]["parts"]
+        floor = bbox_floor(parts, 150, 3400, 1300)
+        self.assertIsNotNone(floor)
+        self.assertGreater(floor["min_height"], 1300)
 
 
 if __name__ == "__main__":

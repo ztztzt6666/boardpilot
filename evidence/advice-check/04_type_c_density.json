@@ -2,40 +2,75 @@
   "spec": "04_type_c_autocorrect.json",
   "spec_sha256": "50d6e4e882efd2933b6d42752e2e23c420f60aafd825f4c72cf3904059bbc3ea",
   "first": {
-    "passed": 54,
-    "total": 56,
+    "passed": 53,
+    "total": 57,
     "failed": [
       "pcb_drc_no_error",
+      "pcb_placement_inside_board",
+      "pcb_placement_no_oversize",
       "pcb_route_drc_gate"
     ],
-    "drc_total": 25,
+    "drc_total": 38,
     "drc_after_route": false,
     "drc_after_retry": false,
-    "spacing_after": 11
+    "spacing_after": 0
   },
   "advice": {
-    "reason": "density",
-    "min_width": 3400,
-    "min_height": 1300,
+    "reason": "oversize",
+    "min_width": 5300,
+    "min_height": 1900,
     "connector_reserve": {
       "width": 0,
       "height": 700
     },
-    "oversize": [],
+    "oversize": [
+      "BT1",
+      "J1",
+      "U1",
+      "U2"
+    ],
     "current_width": 3400,
     "current_height": 550,
-    "note": "焊盘包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认"
+    "note": "焊盘包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认；包围盒物理下界 4600×1200",
+    "packing_floor": {
+      "method": "bbox_area_envelope",
+      "min_width": 4600,
+      "min_height": 1200,
+      "bbox_width": 3072.99,
+      "bbox_height": 832.84,
+      "bbox_area": 2952140.01,
+      "edge": 150.0,
+      "parts": 15
+    },
+    "floor_applied": false
   },
   "verified": true,
   "status": "verified",
+  "attempts": [
+    {
+      "attempt": 1,
+      "board_width": 5300,
+      "board_height": 1900,
+      "summary": {
+        "passed": 57,
+        "total": 57,
+        "failed": [],
+        "drc_total": 0,
+        "drc_after_route": false,
+        "drc_after_retry": true,
+        "spacing_after": 0
+      },
+      "blocking": []
+    }
+  ],
   "candidate": {
-    "board_width": 3400,
-    "board_height": 1300,
-    "spec_sha256": "5063a1eafcaa5bc3e0aafecd523b6acbe86b7cc65d88983b392c0bf3b6918385"
+    "board_width": 5300,
+    "board_height": 1900,
+    "spec_sha256": "061eb45a3aefc2bb083c539ffac89a3f2f0120ba4de146c4e155366da62d48ec"
   },
   "second": {
-    "passed": 56,
-    "total": 56,
+    "passed": 57,
+    "total": 57,
     "failed": [],
     "drc_total": 0,
     "drc_after_route": false,

@@ -3,36 +3,48 @@
   "spec_sha256": "824cca2f852f76b81c23c6f5da01fcd94b571666200c1b96d1545077d924661f",
   "first": {
     "passed": 38,
-    "total": 40,
+    "total": 41,
     "failed": [
       "pcb_drc_no_error",
+      "pcb_placement_complete",
       "pcb_route_drc_gate"
     ],
-    "drc_total": 8,
+    "drc_total": 26,
     "drc_after_route": false,
     "drc_after_retry": false,
-    "spacing_after": 4
+    "spacing_after": 12
   },
   "advice": {
     "reason": "density",
-    "min_width": 1100,
-    "min_height": 800,
+    "min_width": 1400,
+    "min_height": 1100,
     "connector_reserve": null,
     "oversize": [],
     "current_width": 800,
     "current_height": 600,
-    "note": "焊盘包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认"
+    "note": "焊盘包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认；包围盒物理下界 800×700",
+    "packing_floor": {
+      "method": "bbox_area_envelope",
+      "min_width": 800,
+      "min_height": 700,
+      "bbox_width": 218.38,
+      "bbox_height": 298.08,
+      "bbox_area": 155698.33,
+      "edge": 150.0,
+      "parts": 7
+    },
+    "floor_applied": false
   },
   "verified": true,
   "status": "verified",
   "attempts": [
     {
       "attempt": 1,
-      "board_width": 1100,
-      "board_height": 800,
+      "board_width": 1400,
+      "board_height": 1100,
       "summary": {
-        "passed": 40,
-        "total": 40,
+        "passed": 41,
+        "total": 41,
         "failed": [],
         "drc_total": 0,
         "drc_after_route": true,
@@ -43,13 +55,13 @@
     }
   ],
   "candidate": {
-    "board_width": 1100,
-    "board_height": 800,
-    "spec_sha256": "abd18c71cd5a84bbd6fe9a6f3c484b3982045dad7bb2a687bcd70017e1a4c199"
+    "board_width": 1400,
+    "board_height": 1100,
+    "spec_sha256": "7d02c623581ecea1295acfe0301e7cd68673d97abd083c97d2d77f247a17fe3b"
   },
   "second": {
-    "passed": 40,
-    "total": 40,
+    "passed": 41,
+    "total": 41,
     "failed": [],
     "drc_total": 0,
     "drc_after_route": true,

@@ -3,45 +3,59 @@
   "spec_sha256": "3682215438d716e7924f3abc7f745b76d6f377775316008cbd2d6f3e2c595f6e",
   "first": {
     "passed": 52,
-    "total": 56,
+    "total": 57,
     "failed": [
       "pcb_drc_no_error",
+      "pcb_placement_complete",
       "pcb_placement_inside_board",
       "pcb_placement_no_oversize",
       "pcb_route_drc_gate"
     ],
-    "drc_total": 50,
+    "drc_total": 41,
     "drc_after_route": false,
     "drc_after_retry": false,
-    "spacing_after": 10
+    "spacing_after": 0
   },
   "advice": {
     "reason": "oversize",
-    "min_width": 3400,
-    "min_height": 1300,
+    "min_width": 5800,
+    "min_height": 1900,
     "connector_reserve": {
       "width": 0,
       "height": 700
     },
     "oversize": [
+      "BT1",
+      "D1",
       "J1",
       "U1",
       "U2"
     ],
     "current_width": 3400,
     "current_height": 450,
-    "note": "焊盘包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认"
+    "note": "焊盘包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认；包围盒物理下界 5100×1200",
+    "packing_floor": {
+      "method": "bbox_area_envelope",
+      "min_width": 5100,
+      "min_height": 1200,
+      "bbox_width": 3072.99,
+      "bbox_height": 832.84,
+      "bbox_area": 2952140.65,
+      "edge": 150.0,
+      "parts": 15
+    },
+    "floor_applied": false
   },
   "verified": true,
   "status": "verified",
   "attempts": [
     {
       "attempt": 1,
-      "board_width": 3400,
-      "board_height": 1300,
+      "board_width": 5800,
+      "board_height": 1900,
       "summary": {
-        "passed": 56,
-        "total": 56,
+        "passed": 57,
+        "total": 57,
         "failed": [],
         "drc_total": 0,
         "drc_after_route": false,
@@ -52,13 +66,13 @@
     }
   ],
   "candidate": {
-    "board_width": 3400,
-    "board_height": 1300,
-    "spec_sha256": "5063a1eafcaa5bc3e0aafecd523b6acbe86b7cc65d88983b392c0bf3b6918385"
+    "board_width": 5800,
+    "board_height": 1900,
+    "spec_sha256": "3cd0eb527335fdd4ead1d1a424cb1ddf84eb4ee110ac1009130be3869bad6cb1"
   },
   "second": {
-    "passed": 56,
-    "total": 56,
+    "passed": 57,
+    "total": 57,
     "failed": [],
     "drc_total": 0,
     "drc_after_route": false,
