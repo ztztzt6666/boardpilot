@@ -1,0 +1,66 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "name": "02_555_astable.net",
+      "sha256": "9132c6c4c456a2af09c00671113cf942da0ce52141e245212811ca36566ea2f0",
+      "bytes": 6586
+    },
+    {
+      "name": "02_555_astable_3d.step",
+      "sha256": "10be957465f9dd0f661c8ee5a3d66c3f286634ad29496cc6e1c0a01225763b37",
+      "bytes": 5964849
+    },
+    {
+      "name": "02_555_astable_bom.csv",
+      "sha256": "6b7a98b7a03c2d3c760ae3071f75868e3aa737f020a6fa477106e5de07173895",
+      "bytes": 1118
+    },
+    {
+      "name": "02_555_astable_eprj3.zip",
+      "sha256": "8995bda27448f39617a5a45125945921474c24b9366aa74ac30100784ff01b53",
+      "bytes": 72207
+    },
+    {
+      "name": "02_555_astable_gerber.zip",
+      "sha256": "16ae3e74729733bc510e773a5c4052daab9786d982ba05d05d7a675a9cbb9e4d",
+      "bytes": 21906
+    },
+    {
+      "name": "02_555_astable_pcb.pdf",
+      "sha256": "1fe6e709242ee957e426eb8adbf443cf91168d038d2dfde6eef5db509b989344",
+      "bytes": 60461
+    },
+    {
+      "name": "02_555_astable_pcb.png",
+      "sha256": "bdeba713732a2edf7b677dc160a713bc9106a67ca225ba7bfb533e620ea733f6",
+      "bytes": 4896
+    },
+    {
+      "name": "02_555_astable_pnp.csv",
+      "sha256": "c95b3aff87c9621c7fe8f246944d7833370158e23c2a0b52e01d7fb389ee1f20",
+      "bytes": 3092
+    },
+    {
+      "name": "02_555_astable_schematic.png",
+      "sha256": "3fbd3bdf2037f87043fa0b05a82de4c89ee69de4a051026d093f00015d82e085",
+      "bytes": 285133
+    },
+    {
+      "name": "feedback.json",
+      "sha256": "0328d0faba366832e5320fe05dc0101d165b9d451da44d66b0ee56907daefdb2",
+      "bytes": 2292
+    }
+  ],
+  "artifacts": {
+    "bom": "02_555_astable_bom.csv",
+    "eprj3": "02_555_astable_eprj3.zip",
+    "gerber": "02_555_astable_gerber.zip",
+    "netlist": "02_555_astable.net",
+    "pcb_pdf": "02_555_astable_pcb.pdf",
+    "pcb_png": "02_555_astable_pcb.png",
+    "png": "02_555_astable_schematic.png",
+    "pnp": "02_555_astable_pnp.csv",
+    "step": "02_555_astable_3d.step"
+  }
+}

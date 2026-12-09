@@ -128,7 +128,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 增量 ECO | 差异分析、影响面、约束冲突检测、允许改版与违规改版证据 | ✅ | `boardpilot eco`、`evidence/eco/` |
 | 改版计划 | 记录原始改版需求、影响器件/网络、复验项和约束冲突，生成可复核计划 | ✅ | `boardpilot revise`、`evidence/eco/revision-plan.json` |
 | 验收记分卡 | 离线汇总运行记录、程序化校核、导出证据和模型矩阵记录，并固化为 `review.json` | ✅ | `boardpilot review --out evidence/<case>/review.json` |
-| 独立验收 | 不读取主流程的 `checks`/`ok`，独立重读 spec、网表、BOM、PnP、Gerber 和 `.eprj3` 归档重新取证；报告写入 `acceptance.json` | ✅ | `boardpilot accept evidence/<case>`、`evidence/<case>/acceptance.json` |
+| 独立验收 | 不读取主流程的 `checks`/`ok`，独立重读 spec、网表、BOM、PnP、Gerber 和 `.eprj3` 归档重新取证，并核对 `manifest.json` 的产物字节哈希；报告写入 `acceptance.json` | ✅ | `boardpilot accept evidence/<case>`、`evidence/<case>/acceptance.json` |
 | 离线复验 | 不打开 EDA 客户端即可复跑 spec 校验、案例 review、合规检查、单元测试、BoardBench 和报告 | ✅ | `python scripts/offline_check.py` |
 | 布线作业与 DRC 闸门 | 极速引擎布线失败时自动清线重试，两次状态和日志都留痕 | ✅ | `steps.pcb_auto` |
 | 问题回灌 | DRC/DFM 问题结构化、影响器件/网络、锁定项保留要求和规划器修复提示 | ✅ | `boardpilot feedback`、`evidence/<case>/feedback.json` |

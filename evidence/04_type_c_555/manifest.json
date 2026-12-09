@@ -1,0 +1,66 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "name": "04_type_c_555.net",
+      "sha256": "0e690ac3901ff40678d673fc0073d6088899d4bb568b52abdabdab3bcee2b369",
+      "bytes": 14704
+    },
+    {
+      "name": "04_type_c_555_3d.step",
+      "sha256": "aa8354de063cb4764e8927c59675a70f2a886ebbcd7dcd235e0cffc84cd6f131",
+      "bytes": 11134351
+    },
+    {
+      "name": "04_type_c_555_bom.csv",
+      "sha256": "b8d9ec7d7dc3872b1309065883cf81028736592b9a44a4cdb067fed87e4170f8",
+      "bytes": 1958
+    },
+    {
+      "name": "04_type_c_555_eprj3.zip",
+      "sha256": "77f84c1062efe1ff65d7e6ed8f85c7a513acdf7d275f8781b900266c181ee9c5",
+      "bytes": 113307
+    },
+    {
+      "name": "04_type_c_555_gerber.zip",
+      "sha256": "a288203c0681b3de4f920f93d469bdc6d8cc4987d48972a61a6e2e362d19a4af",
+      "bytes": 47779
+    },
+    {
+      "name": "04_type_c_555_pcb.pdf",
+      "sha256": "4297602c4015b1b3d6fbe26a6a1105d2764975f28c3f7551f89a2e191c0ee18a",
+      "bytes": 76273
+    },
+    {
+      "name": "04_type_c_555_pcb.png",
+      "sha256": "772e27f53834c813a269b83c996cba302c457b4caa87943255d9cee65d423246",
+      "bytes": 14636
+    },
+    {
+      "name": "04_type_c_555_pnp.csv",
+      "sha256": "8df079463684a765f585f04b08ce77caa5bbbb21143c186a37f59b3aaa76ac89",
+      "bytes": 6368
+    },
+    {
+      "name": "04_type_c_555_schematic.png",
+      "sha256": "aabc571f54c76dcbabd0213e20daef6323d6c34db47fee2acfbc2f54c9dc844f",
+      "bytes": 329875
+    },
+    {
+      "name": "feedback.json",
+      "sha256": "99b21e47bad32330e58e405cb9142a6cd6da75e974efdef8145a50f3a28f4b40",
+      "bytes": 3103
+    }
+  ],
+  "artifacts": {
+    "bom": "04_type_c_555_bom.csv",
+    "eprj3": "04_type_c_555_eprj3.zip",
+    "gerber": "04_type_c_555_gerber.zip",
+    "netlist": "04_type_c_555.net",
+    "pcb_pdf": "04_type_c_555_pcb.pdf",
+    "pcb_png": "04_type_c_555_pcb.png",
+    "png": "04_type_c_555_schematic.png",
+    "pnp": "04_type_c_555_pnp.csv",
+    "step": "04_type_c_555_3d.step"
+  }
+}

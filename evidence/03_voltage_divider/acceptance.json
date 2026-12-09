@@ -1,7 +1,7 @@
 {
   "status": "pass",
   "summary": {
-    "pass": 15,
+    "pass": 16,
     "fail": 0,
     "not_checked": 3
   },
@@ -47,6 +47,12 @@
       "title": "产物 eprj3",
       "status": "pass",
       "detail": "03_voltage_divider_eprj3.zip"
+    },
+    {
+      "id": "manifest",
+      "title": "产物哈希清单",
+      "status": "pass",
+      "detail": "5 个产物字节与 manifest.json 一致"
     },
     {
       "id": "netlist_designators",

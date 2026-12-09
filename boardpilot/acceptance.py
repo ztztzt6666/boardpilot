@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from .fab import inspect_gerber, inspect_pnp
+from .manifest import verify_manifest
 from .netlist import parse_designator_list, parse_protel, pin_alias
 from .speccheck import check_spec_data
 from .spechash import normalized_spec_hash
@@ -383,6 +384,8 @@ def accept_evidence(
         return report
 
     checks.extend(_check_artifacts(evidence_dir, result, spec))
+    ok, detail = verify_manifest(evidence_dir, result)
+    checks.append(_item("manifest", "产物哈希清单", STATUS_PASS if ok else STATUS_FAIL, detail))
     checks.extend(_check_netlist(evidence_dir, result, spec))
     checks.extend(_check_bom(evidence_dir, result, spec))
     if bool(spec.get("pcb")):

@@ -1,7 +1,7 @@
 {
   "status": "pass",
   "summary": {
-    "pass": 22,
+    "pass": 23,
     "fail": 0,
     "not_checked": 0
   },
@@ -65,6 +65,12 @@
       "title": "产物 pcb_pdf",
       "status": "pass",
       "detail": "01_led_series_pcb.pdf"
+    },
+    {
+      "id": "manifest",
+      "title": "产物哈希清单",
+      "status": "pass",
+      "detail": "10 个产物字节与 manifest.json 一致"
     },
     {
       "id": "netlist_designators",

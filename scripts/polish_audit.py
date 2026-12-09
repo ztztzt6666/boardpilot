@@ -80,6 +80,7 @@ def check_cli_commands() -> None:
         "eco",
         "verify",
         "accept",
+        "manifest",
         "matrix",
         "review",
         "revise",

@@ -70,7 +70,8 @@ BoardPilot 全部使用 Source API：
 - `.png`：原理图渲染快照；
 - `feedback.json`：DRC/DFM 诊断、影响对象、锁定项保留要求和规划器提示；
 - `review.json`：验收记分卡，按运行记录、程序化校核、导出证据、证据完整性和模型矩阵分类；
-- `acceptance.json`：独立验收报告，不读取主流程的 `checks`/`ok`，重新读取 spec 与网表、BOM、PnP、Gerber、`.eprj3` 归档并逐项取证；
+- `manifest.json`：产物 SHA-256 清单，封存网表、BOM、PnP、Gerber、PNG、PDF、STEP、`.eprj3` 和 `feedback.json` 的字节；
+- `acceptance.json`：独立验收报告，不读取主流程的 `checks`/`ok`，重新读取 spec 与网表、BOM、PnP、Gerber、`.eprj3` 归档，并核对 `manifest.json` 的产物哈希；
 - `evidence/repair/`：修复闭环两轮证据（失败轮、计划、复验轮、`cycle.json` 摘要）。
 
 校核项是程序化断言，不依赖人工目测：

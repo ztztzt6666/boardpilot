@@ -1,0 +1,36 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "name": "03_voltage_divider.net",
+      "sha256": "46f205c9a012a7c06e9025b41c4ff5075421272187e6fe90c011ff202caf9633",
+      "bytes": 2191
+    },
+    {
+      "name": "03_voltage_divider_bom.csv",
+      "sha256": "66a9dcf2d739089a4191e987f4a0cd64982e870c3c9a4fb3b04c910a9ae0d11a",
+      "bytes": 486
+    },
+    {
+      "name": "03_voltage_divider_eprj3.zip",
+      "sha256": "7aa843329958ae72e263b60ee42e35a2cf8b532ed92f04233adb2abf1b778be3",
+      "bytes": 35292
+    },
+    {
+      "name": "03_voltage_divider_schematic.png",
+      "sha256": "26ab0d1d42546606b44eeb910d9dda667a0c8b4a55f5bc8ecdad9e4b66a58b22",
+      "bytes": 263973
+    },
+    {
+      "name": "feedback.json",
+      "sha256": "f3431bc71f193fd94536c24215b621aae835ee027e729e6b111ea6990206cd20",
+      "bytes": 2254
+    }
+  ],
+  "artifacts": {
+    "bom": "03_voltage_divider_bom.csv",
+    "eprj3": "03_voltage_divider_eprj3.zip",
+    "netlist": "03_voltage_divider.net",
+    "png": "03_voltage_divider_schematic.png"
+  }
+}

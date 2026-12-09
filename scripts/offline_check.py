@@ -74,6 +74,7 @@ def main() -> int:
         )
 
     ensure_clean_git_path("committed review scorecards", "evidence", env, suffix="review.json")
+    ensure_clean_git_path("committed artifact manifests", "evidence", env, suffix="manifest.json")
     for case in cases:
         run(
             f"independent acceptance: {case}",

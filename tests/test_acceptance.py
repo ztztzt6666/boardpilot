@@ -24,6 +24,10 @@ ARTIFACTS = (
     "01_led_series_gerber.zip",
     "01_led_series_pnp.csv",
     "01_led_series_pcb.pdf",
+    "01_led_series_pcb.png",
+    "01_led_series_3d.step",
+    "feedback.json",
+    "manifest.json",
 )
 
 
@@ -164,6 +168,23 @@ class AcceptanceTests(unittest.TestCase):
             report = accept_evidence(evidence, spec)
             self.assertEqual(report["status"], "fail")
             self.assertIn("artifact:pnp", {item["id"] for item in report["checks"]})
+
+    def test_artifact_bytes_tamper_fails_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            evidence, spec = _fixture(Path(tmp))
+            png = evidence / "01_led_series_schematic.png"
+            png.write_bytes(png.read_bytes() + b"\x00")
+            report = accept_evidence(evidence, spec)
+            self.assertEqual(report["status"], "fail")
+            self.assertIn("manifest", {item["id"] for item in report["checks"]})
+
+    def test_missing_manifest_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            evidence, spec = _fixture(Path(tmp))
+            (evidence / "manifest.json").unlink()
+            report = accept_evidence(evidence, spec)
+            self.assertEqual(report["status"], "fail")
+            self.assertIn("manifest", {item["id"] for item in report["checks"]})
 
     def test_not_checked_is_not_a_pass_for_pcb(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -36,7 +36,7 @@ python scripts/offline_check.py
 python -m boardpilot accept evidence/04_type_c_555
 ```
 
-报告落在 `evidence/<case>/acceptance.json`；网表位号/连接、BOM 位号/料号、PnP 板框、Gerber 层、工程归档或 spec 哈希任一被改动，验收都会失败。
+报告落在 `evidence/<case>/acceptance.json`；网表位号/连接、BOM 位号/料号、PnP 板框、Gerber 层、工程归档、spec 哈希或 `manifest.json` 中的任一产物字节被改动，验收都会失败。重新生成证据后，用 `python -m boardpilot manifest evidence/<case>` 重建产物清单。
 
 如果 `lceda-pro` 不在 `PATH`，把环境变量指向本机实际安装路径：
 

@@ -1,0 +1,66 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "name": "01_led_series.net",
+      "sha256": "2f5c46ae6fde48a65778d4e64dcef02f8d3ff2f321ce32903a95fa4b948916b8",
+      "bytes": 1806
+    },
+    {
+      "name": "01_led_series_3d.step",
+      "sha256": "06f24b7bb8ba93e84a37e37b6ceb8a89e51a81ae01e345bb817b8dd6c5c4dcc1",
+      "bytes": 1561985
+    },
+    {
+      "name": "01_led_series_bom.csv",
+      "sha256": "a633e9db9afa96711b2b0fca3441eed1f45a455095d5fd3af251277963da3c81",
+      "bytes": 454
+    },
+    {
+      "name": "01_led_series_eprj3.zip",
+      "sha256": "5de340b7b65c1a8e0de974901ef8e61c21a768c80d29bcf0d42e1fc26e33efb2",
+      "bytes": 49397
+    },
+    {
+      "name": "01_led_series_gerber.zip",
+      "sha256": "823f99374696f6573bd0d95357a5659b3cf35e533e6c07583095090d65dfc840",
+      "bytes": 14749
+    },
+    {
+      "name": "01_led_series_pcb.pdf",
+      "sha256": "2d4d5acb3dec4a3e6656578ae709adfca0fcf300e6dcb710f1f359dcceda2b2b",
+      "bytes": 50673
+    },
+    {
+      "name": "01_led_series_pcb.png",
+      "sha256": "e82909eef8d6511a44a4e7579fc0c1f3fe3bb02ee16db5e5dc7341ae085116aa",
+      "bytes": 1909
+    },
+    {
+      "name": "01_led_series_pnp.csv",
+      "sha256": "c12e924c9da9ef27c0923630d5eed993c1a820f2fc2c147ca30b7887786b875e",
+      "bytes": 1038
+    },
+    {
+      "name": "01_led_series_schematic.png",
+      "sha256": "4264be35ffa8b1d00b8f371f3cbf23ede077e8e6c1d93737cf452eb7162a9d7b",
+      "bytes": 263840
+    },
+    {
+      "name": "feedback.json",
+      "sha256": "98286e36131b0d48ecc7f82de06fc6eda4b1a68d9e75fced93f33ba7b4982dd2",
+      "bytes": 2534
+    }
+  ],
+  "artifacts": {
+    "bom": "01_led_series_bom.csv",
+    "eprj3": "01_led_series_eprj3.zip",
+    "gerber": "01_led_series_gerber.zip",
+    "netlist": "01_led_series.net",
+    "pcb_pdf": "01_led_series_pcb.pdf",
+    "pcb_png": "01_led_series_pcb.png",
+    "png": "01_led_series_schematic.png",
+    "pnp": "01_led_series_pnp.csv",
+    "step": "01_led_series_3d.step"
+  }
+}

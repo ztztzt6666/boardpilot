@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .acceptance import accept_evidence
 from .constraints import Lock, create_lock, eco_report
+from .manifest import write_manifest
 from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
 from .matrix import run_matrix
@@ -289,6 +290,14 @@ def _accept(args: argparse.Namespace) -> int:
     return 0 if report["status"] == "pass" else 1
 
 
+def _manifest(args: argparse.Namespace) -> int:
+    evidence = Path(args.evidence).resolve()
+    out = Path(args.out).resolve() if args.out else None
+    target = write_manifest(evidence, out)
+    print(f"[BoardPilot] 产物清单: {target}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="boardpilot")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -319,6 +328,10 @@ def main(argv: list[str] | None = None) -> int:
     accept_parser.add_argument("--spec", help="spec.json 路径，默认读取 result.json 的记录")
     accept_parser.add_argument("--out", help="验收报告路径，默认写入证据目录的 acceptance.json")
     accept_parser.add_argument("--json", action="store_true", help="输出 JSON 验收报告")
+
+    manifest_parser = sub.add_parser("manifest", help="为证据目录生成 SHA-256 产物清单")
+    manifest_parser.add_argument("evidence", help="evidence/<case> 目录")
+    manifest_parser.add_argument("--out", help="清单路径，默认 evidence/<case>/manifest.json")
 
     matrix_parser = sub.add_parser("matrix", help="运行多模型兼容矩阵")
     matrix_parser.add_argument("--models", default="configs/models.example.json", help="模型配置 JSON")
@@ -378,6 +391,8 @@ def main(argv: list[str] | None = None) -> int:
         return _verify(args)
     if args.command == "accept":
         return _accept(args)
+    if args.command == "manifest":
+        return _manifest(args)
     if args.command == "matrix":
         return _matrix(args)
     if args.command == "review":
