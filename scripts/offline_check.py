@@ -92,6 +92,7 @@ def main() -> int:
     ensure_clean_git_path("committed acceptance reports", "evidence", env, suffix="acceptance.json")
     run("repair cycle audit", [PYTHON, "scripts/check_repair_cycle.py"], env)
     run("board advice audit", [PYTHON, "scripts/check_advice_cycle.py"], env)
+    run("repeat audit", [PYTHON, "scripts/check_repeat.py"], env)
     run("adversarial audit", [PYTHON, "scripts/polish_audit.py"], env)
     run("submission compliance", [PYTHON, "scripts/check_compliance.py"], env)
     run("unit tests", [PYTHON, "-m", "unittest", "discover", "-s", "tests", "-v"], env)

@@ -77,7 +77,7 @@ python -m boardpilot repeat cases/02_555_astable/spec.json --times 2 --out evide
 - 每次运行的 `checks`、`drc_after_route`、`drc_after_retry`、`drc_export_total`；
 - `checks.min/max` 与 `drc_export_total.min/max`，直接看出运行间波动。
 
-任何一次未通过时命令返回 1，但报告仍会落盘。仓库保留了一份 02 的两次运行记录：`evidence/repeat/02_autocorrect/repeat.json`（`run-1/`、`run-2/` 各自独立，2/2 通过、导出 DRC 0）。2026-12-09 本地实测 02 连续两次也是 40/40、DRC 0；04 的 3400×1300 建议值重跑则出现过一次第二轮 54/56、3 个 DRC，详见 [docs/autocorrect.md](autocorrect.md#运行间差异)。因此 `repeat` 的用途是量化稳定性，不是给单次结果背书。
+任何一次未通过时命令返回 1，但报告仍会落盘。仓库保留了一份 02 的两次运行记录：`evidence/repeat/02_autocorrect/repeat.json`（`run-1/`、`run-2/` 各自独立，2/2 通过、导出 DRC 0）。`scripts/check_repeat.py` 会重新读取每个 `run-*/result.json`，核对 `passed/total/ok/drc_export_total`、`pass_rate` 和 `stable` 是否与摘要一致；已接入 `offline_check.py` 和 CI，手改摘要会被拦下。2026-12-09 本地实测 02 连续两次也是 40/40、DRC 0；04 的 3400×1300 建议值重跑则出现过一次第二轮 54/56、3 个 DRC，详见 [docs/autocorrect.md](autocorrect.md#运行间差异)。因此 `repeat` 的用途是量化稳定性，不是给单次结果背书。
 
 ## 4. 预期结果
 
