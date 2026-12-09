@@ -1,0 +1,88 @@
+{
+  "spec": "04_type_c_autocorrect.json",
+  "spec_sha256": "313a96fa9f2cbcce94c1584252531291d6a1f8a4d8df0be345257394ad11e861",
+  "times": 5,
+  "passed_runs": 5,
+  "pass_rate": 1.0,
+  "stable": true,
+  "checks": {
+    "min": 57,
+    "max": 57
+  },
+  "drc_export_total": {
+    "min": 0,
+    "max": 0
+  },
+  "runs": [
+    {
+      "ok": true,
+      "passed": 57,
+      "total": 57,
+      "failed": [],
+      "drc_after_route": false,
+      "drc_after_retry": true,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 60.65,
+      "run": 1,
+      "evidence": "run-1"
+    },
+    {
+      "ok": true,
+      "passed": 57,
+      "total": 57,
+      "failed": [],
+      "drc_after_route": false,
+      "drc_after_retry": true,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 60.48,
+      "run": 2,
+      "evidence": "run-2"
+    },
+    {
+      "ok": true,
+      "passed": 57,
+      "total": 57,
+      "failed": [],
+      "drc_after_route": false,
+      "drc_after_retry": true,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 63.1,
+      "run": 3,
+      "evidence": "run-3"
+    },
+    {
+      "ok": true,
+      "passed": 57,
+      "total": 57,
+      "failed": [],
+      "drc_after_route": false,
+      "drc_after_retry": true,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 63.3,
+      "run": 4,
+      "evidence": "run-4"
+    },
+    {
+      "ok": true,
+      "passed": 57,
+      "total": 57,
+      "failed": [],
+      "drc_after_route": false,
+      "drc_after_retry": true,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 65.65,
+      "run": 5,
+      "evidence": "run-5"
+    }
+  ]
+}

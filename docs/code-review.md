@@ -114,6 +114,12 @@ manifest 原来只哈希证据产物和 `feedback.json`。`result.json` 里的 `
 
 04 修复后 57/57、回读 0 重叠，`relocation_moves=1` 移的是 BT1，J1 仍在板边。
 
+### 17. 单次通过 ≠ 稳定：布线失败要有第二次、第三次重试
+
+04 修复后单跑 57/57，但同一份 spec 连跑 3 次只有 2/3：第三次首轮 `ultra-fast` 和第一次 `completion-first` 重试都留下 2 个 `No Connection`。原实现只重试一次，且失败后仍把布线器“completed”当结束，最终被 DRC 闸门拦下——这次没有假绿，但稳定性不够。
+
+现在首轮 DRC 失败后最多再试两次 `completion-first`，第二次把 optimization 降到 0；每次记录 `engine/optimization/drcPassed`，只有真实 DRC 通过才停止。连续 5 次重复运行已 5/5、57/57、导出 DRC 0，证据在 `evidence/repeat/04_autocorrect/`。
+
 ## 仍未修的架构问题
 
 ### 仍保留：EDA 调用层的校准与修复策略没有单测安全网
@@ -139,7 +145,7 @@ python scripts/polish_audit.py
 结果：
 
 - 151 个单测全部通过（本轮新增 1 个 Node 几何测试；无 Node 的环境会显式 skip）；
-- `offline_check.py` PASS：4 个案例复核、ECO、review、manifest、acceptance、repair cycle、advice cycle、repeat audit、BoardBench 1.00；01/02/04 重跑后的校核计数为 24/41/57，独立验收为 24/24、24/24、16/16（03 无 PCB）；
+- `offline_check.py` PASS：4 个案例复核、ECO、review、manifest、acceptance、repair cycle、advice cycle、repeat audit、BoardBench 1.00；01/02/04 重跑后的校核计数为 24/41/57，独立验收为 24/24、24/24、16/16（03 无 PCB）；04 autocorrect 连续 5 次 5/5，重复审计同时覆盖 02 和 04；
 - `polish_audit.py` 0 error / 0 warn。
 
 这些验证证明的是“离线代码与已提交证据仍然自洽”，也证明新 `placement.json` 能被 `accept` 独立复算。它仍不证明“真实 EDA 会话里不会出现新的几何假绿”；后者需要把内嵌 JS 的几何函数抽出来做固定输入测试，并在 API 变化后重跑 E2E。

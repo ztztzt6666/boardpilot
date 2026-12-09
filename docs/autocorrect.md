@@ -76,6 +76,12 @@ python -m boardpilot review evidence/autocorrect --out evidence/autocorrect/revi
 
 这条回归留在 `evidence/autocorrect-04/`：同一份 spec 修复前 56/57、修复后 57/57，最终回读 0 重叠。截图里 J1 仍在左上板边，BT1 被抬到其上方，器件没有为了指标好看而被扔到板中央。
 
+### 布线重试也要有第二口气
+
+04 的单次通过还不够稳定：同一份 spec 连跑 3 次曾出现 2/3，第三次首轮 `ultra-fast` 和第一次 `completion-first` 重试都留下 2 个 `No Connection`。这不是几何问题，而是布线器在难板上的一次性失败。
+
+现在 DRC 拒绝首轮后最多再试两次 `completion-first`，第二次把 optimization 降到 0，并记录每一次的 `engine/optimization/drcPassed`。只有真实 DRC 通过才收工；两次重试都失败仍如实返回失败。修复后同一份 04 连续跑 5 次，5/5 通过、每次 57/57、导出 DRC 0，记录在 `evidence/repeat/04_autocorrect/`。
+
 ## 代价核算
 
 只看 DRC 绿不绿不够，搬迁可能把器件扔到很远的地方。每次运行都记录三个量：

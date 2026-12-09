@@ -1221,17 +1221,37 @@ if (!routed) {
 }
 
 // The fast engine can cross keep-outs the router does not model (for example
-// connector slots). Route once, check DRC, and retry with the completion-first
-// engine before handing a violating board to the caller.
+// connector slots). Route once, check DRC, then retry with the completion-first
+// engine. A single retry can still leave an open net on a hard board, so keep
+// trying with decreasing optimization and record every attempt; the caller
+// only accepts the board when DRC actually passes.
 out.drcAfterRoute = await drcPassed();
+out.routeAttempts = [{
+  engine: 'ultra-fast',
+  optimization: 2,
+  drcPassed: out.drcAfterRoute
+}];
 if (out.drcAfterRoute === false) {
-  try {
-    await eda.pcb_Document.clearRouting();
-    const retry = await routeWith(1, 'completion-first');
-    out.routeRetry = retry.result;
-    out.drcAfterRetry = await drcPassed();
-  } catch (e) {
-    out.routeRetryError = String(e);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      await eda.pcb_Document.clearRouting();
+      const retry = await routeWith(attempt === 0 ? 1 : 0, 'completion-first');
+      out.routeRetry = retry.result;
+      out.drcAfterRetry = await drcPassed();
+      out.routeAttempts.push({
+        engine: 'completion-first',
+        optimization: attempt === 0 ? 1 : 0,
+        drcPassed: out.drcAfterRetry
+      });
+      if (out.drcAfterRetry === true) break;
+    } catch (e) {
+      out.routeRetryError = String(e);
+      out.routeAttempts.push({
+        engine: 'completion-first',
+        optimization: attempt === 0 ? 1 : 0,
+        error: String(e)
+      });
+    }
   }
 }
 
