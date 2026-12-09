@@ -1,0 +1,43 @@
+{
+  "spec": "02_autocorrect.json",
+  "spec_sha256": "824cca2f852f76b81c23c6f5da01fcd94b571666200c1b96d1545077d924661f",
+  "first": {
+    "passed": 38,
+    "total": 40,
+    "failed": [
+      "pcb_drc_no_error",
+      "pcb_route_drc_gate"
+    ],
+    "drc_total": 16,
+    "drc_after_route": false,
+    "drc_after_retry": false,
+    "spacing_after": 6
+  },
+  "advice": {
+    "reason": "density",
+    "min_width": 1100,
+    "min_height": 800,
+    "connector_reserve": null,
+    "oversize": [],
+    "current_width": 800,
+    "current_height": 600,
+    "note": "焊盘包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认"
+  },
+  "verified": true,
+  "status": "verified",
+  "candidate": {
+    "board_width": 1100,
+    "board_height": 800,
+    "spec_sha256": "abd18c71cd5a84bbd6fe9a6f3c484b3982045dad7bb2a687bcd70017e1a4c199"
+  },
+  "second": {
+    "passed": 40,
+    "total": 40,
+    "failed": [],
+    "drc_total": 0,
+    "drc_after_route": true,
+    "drc_after_retry": null,
+    "spacing_after": 0
+  },
+  "reasons": []
+}

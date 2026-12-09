@@ -301,6 +301,21 @@
       "rules": [],
       "offline_check": "pass",
       "bench_mean": 1.0
+    },
+    {
+      "round": 21,
+      "version": "0.29.0",
+      "label": "v0.29 non-connector density growth",
+      "at": "2026-12-09T13:44:00+08:00",
+      "duration_s": 5400,
+      "findings": {
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [],
+      "offline_check": "pass",
+      "bench_mean": 1.0
     }
   ]
 }

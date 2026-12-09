@@ -410,17 +410,28 @@ async function autocorrectPlacement() {
     }
     const usable = Math.max(1, (boardW - 2 * edge) * (boardH - 2 * edge));
     const needArea = totalArea * 1.25;
+    const hasConnector = items.some((item) => item.connector);
     if (oversize.length || needArea > usable) {
       const ratio = boardW / boardH;
-      const areaW = Math.sqrt(needArea * ratio);
-      const areaH = areaW / ratio;
+      let areaW;
+      let areaH;
+      if (needArea > usable && !hasConnector) {
+        // Without a connector there is no slot to constrain the aspect ratio
+        // (02 at 800x600 landed on 1000x700 and still had one spacing violation).
+        // Grow both sides by the area shortfall plus 10% for rounding/routing.
+        const scale = Math.sqrt(needArea / usable) * 1.1;
+        areaW = boardW * scale;
+        areaH = boardH * scale;
+      } else {
+        areaW = Math.sqrt(needArea * ratio);
+        areaH = areaW / ratio;
+      }
       const minWidth = Math.ceil(Math.max(maxW + 2 * edge, areaW, boardW) / 100) * 100;
       const minHeight = Math.ceil(Math.max(maxH + 2 * edge, areaH, boardH) / 100) * 100;
       // Connectors and battery holders carry slots and shields that pad-centre
       // boxes cannot see. Height reserve is back-fitted from the Type-C case
       // (3400x550 needs 1300, 3400x2200 passes). Width reserve only applies to
       // oversize, because widening a density-only board to 3600 failed again.
-      const hasConnector = items.some((item) => item.connector);
       // Width reserve only applies when a connector itself is oversize. For a
       // density-only failure the width already cleared maxW + 2*edge, and
       // widening past 3400 made the 04 case fail again (3600x1300).
