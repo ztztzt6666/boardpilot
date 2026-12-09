@@ -181,6 +181,22 @@ if (out.pcbUuid) {
     const outline = await eda.pcb_PrimitivePolyline.create('', 11, poly, 10, false);
     out.outline = outline ? outline.getState_PrimitiveId() : null;
   } catch (e) { out.outlineError = String(e); }
+  try {
+    // Mechanical mounting holes are free, non-plated pads.  They are not in
+    // the schematic netlist, so they are added after importChanges.  Coordinates
+    // are in mil and measured from the board origin, matching the outline above.
+    out.mountingHoles = [];
+    for (let i = 0; i < (a.mountingHoles || []).length; i++) {
+      const h = a.mountingHoles[i];
+      const pad = await eda.pcb_PrimitivePad.create(
+        12, 'H' + (i + 1), h.x, h.y, 0,
+        ['ELLIPSE', h.diameter, h.diameter], '',
+        ['ROUND', h.diameter], 0, 0, 0, false, 0
+      );
+      if (pad) out.mountingHoles.push(pad.getState_PrimitiveId());
+    }
+    out.mountingHoleCount = out.mountingHoles.length;
+  } catch (e) { out.mountingHoleError = String(e); }
   try { await eda.pcb_Document.zoomToBoardOutline(); } catch (e) { out.zoomError = String(e); }
   try { out.saved = await eda.pcb_Document.save(); } catch (e) { out.saveError = String(e); }
 }

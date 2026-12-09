@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from boardpilot.mechanical import check_mechanical, evaluate_board_advice, mechanical_report
+from boardpilot.mechanical import check_mechanical, evaluate_board_advice, mechanical_report, mounting_holes_mil
 from boardpilot.speccheck import check_spec_data
 
 
@@ -124,6 +124,20 @@ class MechanicalTests(unittest.TestCase):
 
     def test_board_advice_without_mechanical_is_ignored(self):
         self.assertIsNone(evaluate_board_advice({"min_width": 3400, "min_height": 1300}, 3400, 1300, None))
+
+    def test_mounting_holes_convert_mm_to_board_mil(self):
+        holes = mounting_holes_mil(
+            {"mounting_holes": [{"x_mm": 4, "y_mm": 4, "diameter_mm": 3.2}]}
+        )
+        self.assertEqual(len(holes), 1)
+        self.assertAlmostEqual(holes[0]["x"], 157.48, places=2)
+        self.assertAlmostEqual(holes[0]["y"], 157.48, places=2)
+        self.assertAlmostEqual(holes[0]["diameter"], 125.984, places=3)
+
+    def test_mounting_holes_ignore_invalid_entries(self):
+        self.assertEqual(mounting_holes_mil(None), [])
+        self.assertEqual(mounting_holes_mil({"mounting_holes": "bad"}), [])
+        self.assertEqual(mounting_holes_mil({"mounting_holes": [{"x_mm": 1}]}), [])
 
     def test_no_advice_checks_current_board_against_enclosure(self):
         verdict = evaluate_board_advice(

@@ -11,7 +11,29 @@ from __future__ import annotations
 from typing import Any
 
 MIL_TO_MM = 0.0254
+MM_TO_MIL = 1 / MIL_TO_MM
 VALID_KEEPOUT_SIDES = {"left", "right", "top", "bottom"}
+
+
+def mounting_holes_mil(mechanical: dict[str, Any] | None) -> list[dict[str, float]]:
+    """Convert validated mechanical holes from millimetres to board mil."""
+    if not isinstance(mechanical, dict):
+        return []
+    holes = mechanical.get("mounting_holes") or []
+    if not isinstance(holes, list):
+        return []
+    converted: list[dict[str, float]] = []
+    for hole in holes:
+        if not isinstance(hole, dict):
+            continue
+        try:
+            x = float(hole["x_mm"]) * MM_TO_MIL
+            y = float(hole["y_mm"]) * MM_TO_MIL
+            diameter = float(hole["diameter_mm"]) * MM_TO_MIL
+        except (KeyError, TypeError, ValueError):
+            continue
+        converted.append({"x": round(x, 3), "y": round(y, 3), "diameter": round(diameter, 3)})
+    return converted
 
 
 def _issue(severity: str, code: str, message: str) -> dict[str, Any]:

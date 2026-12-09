@@ -63,6 +63,16 @@ python -m boardpilot run cases/04_type_c_555/spec.json --evidence evidence/04_ty
 
 > 开启 `pcb_auto` 的案例会执行自动布局与自动布线，耗时明显更长；案例 02 约 4 秒完成 7 个网络布线，案例 04 约 26 秒完成 11 个网络布线（含 15 个器件布局）。
 
+机械安装孔演示（4 个 M3 孔，非金属化自由焊盘）：
+
+```powershell
+python -m boardpilot run demo/mechanical/02_mounting_holes.json --evidence evidence/mechanical/02_mounting_holes
+python -m boardpilot manifest evidence/mechanical/02_mounting_holes
+python -m boardpilot accept evidence/mechanical/02_mounting_holes
+```
+
+预期 `42/42` 校核通过、`pcb_mounting_holes` 与 `pcb_mounting_holes_no_error` 为 true、导出 DRC 0，`acceptance.json` 23 项通过。
+
 ### 重复运行审计
 
 同一个 spec 单次跑绿，不等于每次都能跑绿。用 `repeat` 连续跑 N 次，每次写独立证据目录：

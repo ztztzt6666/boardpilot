@@ -10,7 +10,7 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 
 **项目定位**：BoardPilot 聚焦约束锁定、增量 ECO 和闭环复验，重点演示改版后如何保留设计意图、分析影响面并留下可复验证据；当前案例覆盖低频小型电路、嘉立创 EDA 工程生成和制造文件导出。
 
-当前仓库已完成 **v0.37**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（含经过实跑校准、可用脚本二次验证的板框建议，以及不依赖经验系数的器件包围盒物理下界）、同一 spec 连续多次运行并记录通过率/DRC 波动的重复运行审计、独立验收与 SHA-256 产物清单，以及打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
+当前仓库已完成 **v0.38**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（含经过实跑校准、可用脚本二次验证的板框建议，以及不依赖经验系数的器件包围盒物理下界）、同一 spec 连续多次运行并记录通过率/DRC 波动的重复运行审计、机械安装孔实际落板与数量校核、独立验收与 SHA-256 产物清单，以及打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -130,6 +130,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 验收记分卡 | 离线汇总运行记录、程序化校核、导出证据和模型矩阵记录，并固化为 `review.json` | ✅ | `boardpilot review --out evidence/<case>/review.json` |
 | 独立验收 | 不读取主流程的 `checks`/`ok`，独立重读 spec、网表、BOM、PnP、Gerber 和 `.eprj3` 归档重新取证，并核对 `manifest.json` 的产物字节哈希；报告写入 `acceptance.json` | ✅ | `boardpilot accept evidence/<case>`、`evidence/<case>/acceptance.json` |
 | 机械适配预检 | 离线核对板框是否放得进外壳内腔、安装孔是否越界/重叠、连接器禁布区是否合法；错误并入 `speccheck` | ✅ | `boardpilot fit <spec>`、[docs/mechanical.md](docs/mechanical.md) |
+| 安装孔落板 | 预检通过后把 `mechanical.mounting_holes` 写成非金属化自由焊盘，校核实际数量与 API 异常；02 演示 4 个 M3 孔、42/42、DRC 0 | ✅ | `demo/mechanical/02_mounting_holes.json`、`evidence/mechanical/02_mounting_holes/` |
 | 离线复验 | 不打开 EDA 客户端即可复跑 spec 校验、案例 review、合规检查、单元测试、BoardBench 和报告 | ✅ | `python scripts/offline_check.py` |
 | 布线作业与 DRC 闸门 | 极速引擎布线失败时自动清线重试，两次状态和日志都留痕 | ✅ | `steps.pcb_auto` |
 | 问题回灌 | DRC/DFM 问题结构化、影响器件/网络、锁定项保留要求和规划器修复提示 | ✅ | `boardpilot feedback`、`evidence/<case>/feedback.json` |
@@ -316,6 +317,7 @@ boardpilot/
 - [x] v0.35 建议板框联动外壳：建议尺寸附带 required_inner_* 与 shortfall，放不下时明确告诉外壳还差多少
 - [x] v0.36 板框物理下界：从真实焊盘包围盒算 `packing_floor`，建议值不得低于下界，并记录面积/最大件/边距来源
 - [x] v0.37 重复运行审计：同一 spec 连续跑 N 次，记录通过率与 DRC 波动，避免把单次通过说成稳定通过
+- [x] v0.38 安装孔落板：`mechanical.mounting_holes` 写成非金属化自由焊盘，校核数量/异常；02 演示 4 孔、42/42、DRC 0
 - [ ] v1.0 打样验证与上电视频
 
 ## 参赛材料

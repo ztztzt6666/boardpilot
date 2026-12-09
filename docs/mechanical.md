@@ -34,6 +34,25 @@
 - 连接器禁布区方向是否合法，深度是否超过对应板边；
 - 以上错误同时并入 `speccheck`，管线预检会直接拦住。
 
+## 安装孔落板
+
+预检通过后，`mechanical.mounting_holes` 不只是一张检查表：`pcb_create` 会把每个孔写成 **非金属化自由焊盘**（多层、无网络、孔径等于焊盘外径），坐标按板框原点从毫米换算成 mil，并在 `result.json` 里记录：
+
+- `steps.pcb_create.mountingHoleCount`：实际创建数量；
+- `steps.pcb_create.mountingHoleError`：API 调用异常；
+- 校核项 `pcb_mounting_holes`：数量必须等于 spec 声明；
+- 校核项 `pcb_mounting_holes_no_error`：创建过程不能有异常。
+
+仓库有一份真实跑通的 02 演示：`demo/mechanical/02_mounting_holes.json` → `evidence/mechanical/02_mounting_holes/`，4 个 M3 孔，**42/42 校核通过、布线后 DRC 0、导出 DRC 0**，`acceptance.json` 23 项通过。复现：
+
+```powershell
+python -m boardpilot run demo/mechanical/02_mounting_holes.json --evidence evidence/mechanical/02_mounting_holes
+python -m boardpilot manifest evidence/mechanical/02_mounting_holes
+python -m boardpilot accept evidence/mechanical/02_mounting_holes
+```
+
+边界：当前只生成圆形的非金属化安装孔，不生成金属化孔、螺柱铜环、槽孔或沉头孔；孔位不会自动避让器件，仍由预检和 DRC 负责。`mechanical` 不写时完全保持原行为，四个 canonical 案例的校核数不变。
+
 ## 和板框建议联动
 
 `autocorrect` 给出建议板框时，如果 spec 同时声明了 `mechanical`，结果里的 `board_advice` 会多一个 `enclosure` 判定：

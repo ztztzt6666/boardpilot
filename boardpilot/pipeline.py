@@ -16,7 +16,7 @@ from . import js
 from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
 from .netlist import parse_protel, pin_alias
-from .mechanical import evaluate_board_advice
+from .mechanical import evaluate_board_advice, mounting_holes_mil
 from .packing import apply_packing_floor
 from .speccheck import check_spec_data, has_error
 from .spechash import normalized_spec_hash
@@ -455,6 +455,7 @@ class Pipeline:
                             "schematicUuid": bootstrap["schematicUuid"],
                             "width": spec.board_width,
                             "height": spec.board_height,
+                            "mountingHoles": mounting_holes_mil(spec.mechanical),
                         },
                         timeout_ms=180_000,
                     )
@@ -708,6 +709,12 @@ class Pipeline:
             checks["pcb_created"] = bool(pcb_create.get("pcbUuid"))
             checks["pcb_imported"] = bool(pcb_create.get("imported"))
             checks["pcb_outline"] = bool(pcb_create.get("outline"))
+            expected_holes = len(mounting_holes_mil(spec.mechanical))
+            if expected_holes:
+                checks["pcb_mounting_holes"] = (
+                    int(pcb_create.get("mountingHoleCount") or 0) == expected_holes
+                )
+                checks["pcb_mounting_holes_no_error"] = not pcb_create.get("mountingHoleError")
             pcb_auto = steps.get("pcb_auto") or {}
             if spec.pcb_auto:
                 route = pcb_auto.get("route") or {}
