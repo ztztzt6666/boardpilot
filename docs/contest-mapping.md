@@ -17,7 +17,7 @@
 | 统一参赛话题 | README 顶部与本文 | `README.md` |
 | 演示视频 | 成片已保存为 `docs/boardpilot-demo.mp4`，并随 v0.6.0 GitHub Release 公开提供下载链接 | `docs/demo-script.md`、Release 附件 |
 | 多模型兼容 | `boardpilot matrix` 支持云端 API、Agent 宿主记录和本地模型回放；GLM-4-Flash 已通过云端 API 实测 3 个案例；记录模型配置、命令、请求模型、时间戳与用量字段；其余厂商待配 Key 或人工保存宿主记录 | `docs/model-matrix.md`、`evidence/matrix/glm/`、`evidence/matrix/matrix.json`、`evidence/matrix-host/README.md` |
-| 实际功能与可验证价值 | spec 离线预检、原理图 DRC、PCB DRC、Gerber/PnP/PDF、增量 ECO、约束冲突拦截、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、证据完整性复核 | `evidence/`、`evidence/eco/`、`evidence/repair/` |
+| 实际功能与可验证价值 | spec 离线预检、原理图 DRC、PCB DRC、Gerber/PnP/PDF、增量 ECO、约束冲突拦截、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、证据完整性复核、独立验收（重读产物而非信任主流程结论） | `evidence/`、`evidence/eco/`、`evidence/repair/`、`evidence/*/acceptance.json` |
 | 原创性 | 代码 MIT；仅调用嘉立创EDA公开 API 与官方 CLI | `LICENSE` |
 
 ## 评委 3 分钟验证路径
@@ -27,7 +27,7 @@ python -m pip install -e .
 python scripts/offline_check.py
 ```
 
-`offline_check.py` 不依赖 EDA 客户端，会依次运行 spec 校验、ECO 证据、四个案例 review、合规检查、单元测试、BoardBench 和 HTML 报告构建。
+`offline_check.py` 不依赖 EDA 客户端，会依次运行 spec 校验、ECO 证据、四个案例 review、独立验收、合规检查、单元测试、BoardBench 和 HTML 报告构建。
 
 打开 `report/index.html` 可看到四个案例的原理图、PCB、制造文件链接与 BoardBench 评分。
 

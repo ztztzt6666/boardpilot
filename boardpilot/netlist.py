@@ -35,6 +35,27 @@ def parse_protel(text: str) -> dict[str, set[str]]:
     return nets
 
 
+def parse_designators(text: str) -> set[str]:
+    """Return component designators from a Protel 2.0 netlist.
+
+    Only the component blocks carry a ``DESIGNATOR`` field; net blocks start
+    with the net name and then list ``REF-PIN`` lines, so this is unambiguous.
+    """
+    lines = text.splitlines()
+    designators: set[str] = set()
+    for index, line in enumerate(lines):
+        if line.strip() != "DESIGNATOR":
+            continue
+        cursor = index + 1
+        while cursor < len(lines) and not lines[cursor].strip():
+            cursor += 1
+        if cursor < len(lines):
+            value = lines[cursor].strip()
+            if value and value != "*":
+                designators.add(value)
+    return designators
+
+
 def pin_alias(pins: dict[str, list[dict]]) -> dict[str, str]:
     """Map both pin names and pin numbers to canonical ``ref.pinNumber``."""
     alias: dict[str, str] = {}

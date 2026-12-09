@@ -79,6 +79,7 @@ def check_cli_commands() -> None:
         "lock",
         "eco",
         "verify",
+        "accept",
         "matrix",
         "review",
         "revise",

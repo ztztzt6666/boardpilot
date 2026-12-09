@@ -1,0 +1,136 @@
+{
+  "status": "pass",
+  "summary": {
+    "pass": 21,
+    "fail": 0,
+    "not_checked": 0
+  },
+  "checks": [
+    {
+      "id": "spec",
+      "title": "spec 文件",
+      "status": "pass",
+      "detail": "cases/01_led_series/spec.json"
+    },
+    {
+      "id": "spec_hash",
+      "title": "spec 哈希",
+      "status": "pass",
+      "detail": "当前 spec 与生成证据时记录的哈希一致"
+    },
+    {
+      "id": "spec_semantics",
+      "title": "spec 自洽性",
+      "status": "pass",
+      "detail": "无预检错误"
+    },
+    {
+      "id": "artifact:netlist",
+      "title": "产物 netlist",
+      "status": "pass",
+      "detail": "01_led_series.net"
+    },
+    {
+      "id": "artifact:bom",
+      "title": "产物 bom",
+      "status": "pass",
+      "detail": "01_led_series_bom.csv"
+    },
+    {
+      "id": "artifact:png",
+      "title": "产物 png",
+      "status": "pass",
+      "detail": "01_led_series_schematic.png"
+    },
+    {
+      "id": "artifact:eprj3",
+      "title": "产物 eprj3",
+      "status": "pass",
+      "detail": "01_led_series_eprj3.zip"
+    },
+    {
+      "id": "artifact:gerber",
+      "title": "产物 gerber",
+      "status": "pass",
+      "detail": "01_led_series_gerber.zip"
+    },
+    {
+      "id": "artifact:pnp",
+      "title": "产物 pnp",
+      "status": "pass",
+      "detail": "01_led_series_pnp.csv"
+    },
+    {
+      "id": "artifact:pcb_pdf",
+      "title": "产物 pcb_pdf",
+      "status": "pass",
+      "detail": "01_led_series_pcb.pdf"
+    },
+    {
+      "id": "netlist_designators",
+      "title": "网表位号",
+      "status": "pass",
+      "detail": "2 个位号与 spec 一致"
+    },
+    {
+      "id": "netlist_membership",
+      "title": "网表连接",
+      "status": "pass",
+      "detail": "3 条网络与 spec 逐引脚一致"
+    },
+    {
+      "id": "bom_designators",
+      "title": "BOM 位号",
+      "status": "pass",
+      "detail": "2 个位号与 spec 一致"
+    },
+    {
+      "id": "bom_lcsc",
+      "title": "BOM 料号",
+      "status": "pass",
+      "detail": "立创料号与 spec 一致"
+    },
+    {
+      "id": "pnp_designators",
+      "title": "PnP 位号",
+      "status": "pass",
+      "detail": "2 个贴装位号与 spec 一致"
+    },
+    {
+      "id": "pnp_inside_board",
+      "title": "PnP 板框",
+      "status": "pass",
+      "detail": "全部位于 25.40×20.32 mm 板框内"
+    },
+    {
+      "id": "gerber",
+      "title": "Gerber",
+      "status": "pass",
+      "detail": "13 个层文件齐全"
+    },
+    {
+      "id": "archive",
+      "title": ".eprj3 归档",
+      "status": "pass",
+      "detail": "9 个文件，工程描述可解析"
+    },
+    {
+      "id": "run",
+      "title": "运行状态",
+      "status": "pass",
+      "detail": "无运行错误"
+    },
+    {
+      "id": "sch_drc",
+      "title": "原理图 DRC",
+      "status": "pass",
+      "detail": "原理图 DRC 0 error"
+    },
+    {
+      "id": "pcb_drc",
+      "title": "PCB DRC",
+      "status": "pass",
+      "detail": "PCB DRC 0 violation"
+    }
+  ]
+}

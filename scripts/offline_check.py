@@ -74,6 +74,21 @@ def main() -> int:
         )
 
     ensure_clean_git_path("committed review scorecards", "evidence", env, suffix="review.json")
+    for case in cases:
+        run(
+            f"independent acceptance: {case}",
+            [
+                PYTHON,
+                "-m",
+                "boardpilot",
+                "accept",
+                f"evidence/{case}",
+                "--out",
+                f"evidence/{case}/acceptance.json",
+            ],
+            env,
+        )
+    ensure_clean_git_path("committed acceptance reports", "evidence", env, suffix="acceptance.json")
     run("repair cycle audit", [PYTHON, "scripts/check_repair_cycle.py"], env)
     run("board advice audit", [PYTHON, "scripts/check_advice_cycle.py"], env)
     run("adversarial audit", [PYTHON, "scripts/polish_audit.py"], env)

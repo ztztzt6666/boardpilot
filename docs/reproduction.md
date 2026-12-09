@@ -28,7 +28,15 @@ python -m pip install -e .
 python scripts/offline_check.py
 ```
 
-`offline_check.py` 不打开嘉立创EDA客户端，只复验仓库中已提交的 spec、ECO 证据、四个案例 review、合规规则、单元测试、BoardBench 和 HTML 报告；在 Git 检出中还会比对重新生成的 ECO 报告、BoardBench 基线与已提交证据是否一致。CI 成功后会把 `report/` 作为 `boardpilot-offline-report` 制品上传。评委或新机器可以先用这一条命令确认作品可复现；重新生成工程证据才需要桌面客户端。
+`offline_check.py` 不打开嘉立创EDA客户端，只复验仓库中已提交的 spec、ECO 证据、四个案例 review、独立验收、合规规则、单元测试、BoardBench 和 HTML 报告；在 Git 检出中还会比对重新生成的 ECO 报告、BoardBench 基线与已提交证据是否一致。CI 成功后会把 `report/` 作为 `boardpilot-offline-report` 制品上传。评委或新机器可以先用这一条命令确认作品可复现；重新生成工程证据才需要桌面客户端。
+
+独立验收不读取主流程写入的 `checks`/`ok`，而是重新读取 spec 与网表、BOM、PnP、Gerber、`.eprj3` 归档：
+
+```powershell
+python -m boardpilot accept evidence/04_type_c_555
+```
+
+报告落在 `evidence/<case>/acceptance.json`；网表位号/连接、BOM 位号/料号、PnP 板框、Gerber 层、工程归档或 spec 哈希任一被改动，验收都会失败。
 
 如果 `lceda-pro` 不在 `PATH`，把环境变量指向本机实际安装路径：
 

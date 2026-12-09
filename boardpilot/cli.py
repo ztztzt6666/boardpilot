@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+from .acceptance import accept_evidence
 from .constraints import Lock, create_lock, eco_report
 from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
@@ -267,6 +268,27 @@ def _feedback(args: argparse.Namespace) -> int:
     return 1 if feedback["status"] == "blocked" else 0
 
 
+def _accept(args: argparse.Namespace) -> int:
+    evidence = Path(args.evidence).resolve()
+    out = Path(args.out).resolve() if args.out else evidence / "acceptance.json"
+    report = accept_evidence(
+        evidence,
+        Path(args.spec).resolve() if args.spec else None,
+        out,
+    )
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        summary = report["summary"]
+        print(f"[BoardPilot] 独立验收: {report['status']}")
+        print(f"  pass={summary['pass']} fail={summary['fail']} not_checked={summary['not_checked']}")
+        for item in report["checks"]:
+            if item["status"] != "pass":
+                print(f"  [{item['status']}] {item['title']}: {item['detail']}")
+        print(f"  报告: {out}")
+    return 0 if report["status"] == "pass" else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="boardpilot")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -291,6 +313,12 @@ def main(argv: list[str] | None = None) -> int:
 
     verify_parser = sub.add_parser("verify", help="离线复核证据目录")
     verify_parser.add_argument("evidence", help="evidence/<case> 目录")
+
+    accept_parser = sub.add_parser("accept", help="独立复验证据：重读 spec 与产物，不信任 result.json 的 checks")
+    accept_parser.add_argument("evidence", help="evidence/<case> 目录")
+    accept_parser.add_argument("--spec", help="spec.json 路径，默认读取 result.json 的记录")
+    accept_parser.add_argument("--out", help="验收报告路径，默认写入证据目录的 acceptance.json")
+    accept_parser.add_argument("--json", action="store_true", help="输出 JSON 验收报告")
 
     matrix_parser = sub.add_parser("matrix", help="运行多模型兼容矩阵")
     matrix_parser.add_argument("--models", default="configs/models.example.json", help="模型配置 JSON")
@@ -348,6 +376,8 @@ def main(argv: list[str] | None = None) -> int:
         return _eco(args)
     if args.command == "verify":
         return _verify(args)
+    if args.command == "accept":
+        return _accept(args)
     if args.command == "matrix":
         return _matrix(args)
     if args.command == "review":

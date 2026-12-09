@@ -1,0 +1,112 @@
+{
+  "status": "pass",
+  "summary": {
+    "pass": 14,
+    "fail": 0,
+    "not_checked": 3
+  },
+  "checks": [
+    {
+      "id": "spec",
+      "title": "spec 文件",
+      "status": "pass",
+      "detail": "cases/03_voltage_divider/spec.json"
+    },
+    {
+      "id": "spec_hash",
+      "title": "spec 哈希",
+      "status": "pass",
+      "detail": "当前 spec 与生成证据时记录的哈希一致"
+    },
+    {
+      "id": "spec_semantics",
+      "title": "spec 自洽性",
+      "status": "pass",
+      "detail": "无预检错误"
+    },
+    {
+      "id": "artifact:netlist",
+      "title": "产物 netlist",
+      "status": "pass",
+      "detail": "03_voltage_divider.net"
+    },
+    {
+      "id": "artifact:bom",
+      "title": "产物 bom",
+      "status": "pass",
+      "detail": "03_voltage_divider_bom.csv"
+    },
+    {
+      "id": "artifact:png",
+      "title": "产物 png",
+      "status": "pass",
+      "detail": "03_voltage_divider_schematic.png"
+    },
+    {
+      "id": "artifact:eprj3",
+      "title": "产物 eprj3",
+      "status": "pass",
+      "detail": "03_voltage_divider_eprj3.zip"
+    },
+    {
+      "id": "netlist_designators",
+      "title": "网表位号",
+      "status": "pass",
+      "detail": "2 个位号与 spec 一致"
+    },
+    {
+      "id": "netlist_membership",
+      "title": "网表连接",
+      "status": "pass",
+      "detail": "3 条网络与 spec 逐引脚一致"
+    },
+    {
+      "id": "bom_designators",
+      "title": "BOM 位号",
+      "status": "pass",
+      "detail": "2 个位号与 spec 一致"
+    },
+    {
+      "id": "bom_lcsc",
+      "title": "BOM 料号",
+      "status": "pass",
+      "detail": "立创料号与 spec 一致"
+    },
+    {
+      "id": "pnp",
+      "title": "PnP",
+      "status": "not_checked",
+      "detail": "该案例不生成 PCB"
+    },
+    {
+      "id": "gerber",
+      "title": "Gerber",
+      "status": "not_checked",
+      "detail": "该案例不生成 PCB"
+    },
+    {
+      "id": "archive",
+      "title": ".eprj3 归档",
+      "status": "pass",
+      "detail": "8 个文件，工程描述可解析"
+    },
+    {
+      "id": "run",
+      "title": "运行状态",
+      "status": "pass",
+      "detail": "无运行错误"
+    },
+    {
+      "id": "sch_drc",
+      "title": "原理图 DRC",
+      "status": "pass",
+      "detail": "原理图 DRC 0 error"
+    },
+    {
+      "id": "pcb_drc",
+      "title": "PCB DRC",
+      "status": "not_checked",
+      "detail": "该案例不生成 PCB"
+    }
+  ]
+}
