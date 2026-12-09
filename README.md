@@ -130,7 +130,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 验收记分卡 | 离线汇总运行记录、程序化校核、导出证据和模型矩阵记录，并固化为 `review.json` | ✅ | `boardpilot review --out evidence/<case>/review.json` |
 | 独立验收 | 不读取主流程的 `checks`/`ok`，独立重读 spec、网表、BOM、PnP、Gerber 和 `.eprj3` 归档重新取证，并核对 `manifest.json` 的产物字节哈希；报告写入 `acceptance.json` | ✅ | `boardpilot accept evidence/<case>`、`evidence/<case>/acceptance.json` |
 | 机械适配预检 | 离线核对板框是否放得进外壳内腔、安装孔是否越界/重叠、连接器禁布区是否合法；错误并入 `speccheck` | ✅ | `boardpilot fit <spec>`、[docs/mechanical.md](docs/mechanical.md) |
-| 安装孔落板 | 预检通过后把 `mechanical.mounting_holes` 写成非金属化自由焊盘，校核实际数量与 API 异常；02 演示 4 个 M3 孔、42/42、DRC 0 | ✅ | `demo/mechanical/02_mounting_holes.json`、`evidence/mechanical/02_mounting_holes/` |
+| 安装孔落板 | 预检通过后把 `mechanical.mounting_holes` 写成非金属化自由焊盘，校核实际数量与 API 异常；02 演示 4 个 M3 孔、43/43、DRC 0 | ✅ | `demo/mechanical/02_mounting_holes.json`、`evidence/mechanical/02_mounting_holes/` |
 | 离线复验 | 不打开 EDA 客户端即可复跑 spec 校验、案例 review、合规检查、单元测试、BoardBench 和报告 | ✅ | `python scripts/offline_check.py` |
 | 布线作业与 DRC 闸门 | 极速引擎布线失败时自动清线重试，两次状态和日志都留痕 | ✅ | `steps.pcb_auto` |
 | 问题回灌 | DRC/DFM 问题结构化、影响器件/网络、锁定项保留要求和规划器修复提示 | ✅ | `boardpilot feedback`、`evidence/<case>/feedback.json` |
@@ -317,7 +317,7 @@ boardpilot/
 - [x] v0.35 建议板框联动外壳：建议尺寸附带 required_inner_* 与 shortfall，放不下时明确告诉外壳还差多少
 - [x] v0.36 板框物理下界：从真实焊盘包围盒算 `packing_floor`，建议值不得低于下界，并记录面积/最大件/边距来源
 - [x] v0.37 重复运行审计：同一 spec 连续跑 N 次，记录通过率与 DRC 波动，避免把单次通过说成稳定通过
-- [x] v0.38 安装孔落板：`mechanical.mounting_holes` 写成非金属化自由焊盘，校核数量/异常；02 演示 4 孔、42/42、DRC 0
+- [x] v0.38 安装孔落板：`mechanical.mounting_holes` 写成非金属化自由焊盘，校核数量/异常；02 演示 4 孔、43/43、DRC 0
 - [ ] v1.0 打样验证与上电视频
 
 ## 参赛材料

@@ -71,7 +71,7 @@ python -m boardpilot manifest evidence/mechanical/02_mounting_holes
 python -m boardpilot accept evidence/mechanical/02_mounting_holes
 ```
 
-预期 `42/42` 校核通过、`pcb_mounting_holes` 与 `pcb_mounting_holes_no_error` 为 true、导出 DRC 0，`acceptance.json` 23 项通过。
+预期 `43/43` 校核通过、`pcb_mounting_holes` 与 `pcb_mounting_holes_no_error` 为 true、导出 DRC 0，`acceptance.json` 23 项通过。
 
 ### 重复运行审计
 

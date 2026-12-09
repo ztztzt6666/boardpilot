@@ -43,7 +43,7 @@
 - 校核项 `pcb_mounting_holes`：数量必须等于 spec 声明；
 - 校核项 `pcb_mounting_holes_no_error`：创建过程不能有异常。
 
-仓库有一份真实跑通的 02 演示：`demo/mechanical/02_mounting_holes.json` → `evidence/mechanical/02_mounting_holes/`，4 个 M3 孔，**42/42 校核通过、布线后 DRC 0、导出 DRC 0**，`acceptance.json` 23 项通过。复现：
+仓库有一份真实跑通的 02 演示：`demo/mechanical/02_mounting_holes.json` → `evidence/mechanical/02_mounting_holes/`，4 个 M3 孔，**43/43 校核通过、布线后 DRC 0、导出 DRC 0**，`acceptance.json` 23 项通过。复现：
 
 ```powershell
 python -m boardpilot run demo/mechanical/02_mounting_holes.json --evidence evidence/mechanical/02_mounting_holes

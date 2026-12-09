@@ -740,6 +740,15 @@ class Pipeline:
                     checks["pcb_placement_complete"] = int(placement.get("remaining_overlaps") or 0) == 0
                     checks["pcb_placement_inside_board"] = int(placement.get("outside_board") or 0) == 0
                     checks["pcb_placement_no_oversize"] = not placement.get("oversize")
+                    # A pad-only box can be zero-height and still report no overlap.
+                    # Require every reported part to have a real two-dimensional
+                    # extent (body + pads), so this bug cannot silently return.
+                    parts = placement.get("parts") or []
+                    checks["pcb_placement_body_box"] = bool(parts) and all(
+                        float(p.get("maxX", 0)) > float(p.get("minX", 0)) + 0.01
+                        and float(p.get("maxY", 0)) > float(p.get("minY", 0)) + 0.01
+                        for p in parts
+                    )
             pcb_export = steps.get("pcb_export", {})
             pcb_drc = pcb_export.get("drc") or {}
             checks["pcb_drc_no_error"] = (

@@ -256,9 +256,31 @@ function summarizeLog(log) {
   return { total, truncated: total > tail.length, tail };
 }
 
-// Deterministic shelf placement: pack components by pad extent inside the board
-// outline instead of trusting the built-in auto layout. Pad coordinates are the
-// only footprint extent the CLI exposes without parsing footprints ourselves.
+// Deterministic shelf placement: pack components by their full body + pad
+// extent inside the board outline instead of trusting the built-in auto layout.
+async function fullBBox(comp) {
+  // Pad-only boxes miss the body/silk/courtyard, which lets two parts look
+  // "non-overlapping" while their packages visibly collide. The primitive bbox
+  // covers the component's own drawing as well.
+  try {
+    const id = comp.getState_PrimitiveId();
+    const box = await eda.pcb_Primitive.getPrimitivesBBox([id]);
+    if (box) return { minX: box.minX, maxX: box.maxX, minY: box.minY, maxY: box.maxY };
+  } catch (e) { /* fall back to pads below */ }
+  return null;
+}
+
+function unionBox(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  return {
+    minX: Math.min(a.minX, b.minX),
+    maxX: Math.max(a.maxX, b.maxX),
+    minY: Math.min(a.minY, b.minY),
+    maxY: Math.max(a.maxY, b.maxY)
+  };
+}
+
 async function measure(comps) {
   const items = [];
   for (const comp of comps) {
@@ -292,6 +314,7 @@ async function measure(comps) {
         };
       }
     } catch (e) { bbox = null; }
+    bbox = unionBox(bbox, await fullBBox(comp));
     const w = bbox ? Math.max(60, bbox.maxX - bbox.minX) : 200;
     const h = bbox ? Math.max(60, bbox.maxY - bbox.minY) : 200;
     // Connectors and battery holders carry mounting slots or a shield that the
@@ -326,24 +349,34 @@ async function liveBoxes(comps) {
   const map = new Map();
   for (const comp of comps) {
     const id = comp.getState_PrimitiveId();
-    let bbox = null;
-    try {
-      const pads = await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id);
-      if (pads && pads.length) {
-        const xs = [];
-        const ys = [];
-        for (const pad of pads) {
-          xs.push(pad.getState_X());
-          ys.push(pad.getState_Y());
+    let bbox = await fullBBox(comp);
+    if (!bbox) {
+      try {
+        const pads = await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id);
+        if (pads && pads.length) {
+          const xs = [];
+          const ys = [];
+          for (const pad of pads) {
+            const x = pad.getState_X();
+            const y = pad.getState_Y();
+            let half = 0;
+            try {
+              const pw = Number(pad.getState_Width ? pad.getState_Width() : 0) || 0;
+              const ph = Number(pad.getState_Height ? pad.getState_Height() : 0) || 0;
+              half = Math.max(pw, ph) / 2;
+            } catch (e) { half = 0; }
+            xs.push(x - half, x + half);
+            ys.push(y - half, y + half);
+          }
+          bbox = {
+            minX: Math.min.apply(null, xs),
+            maxX: Math.max.apply(null, xs),
+            minY: Math.min.apply(null, ys),
+            maxY: Math.max.apply(null, ys)
+          };
         }
-        bbox = {
-          minX: Math.min.apply(null, xs),
-          maxX: Math.max.apply(null, xs),
-          minY: Math.min.apply(null, ys),
-          maxY: Math.max.apply(null, ys)
-        };
-      }
-    } catch (e) { bbox = null; }
+      } catch (e) { bbox = null; }
+    }
     map.set(id, bbox);
   }
   return map;
