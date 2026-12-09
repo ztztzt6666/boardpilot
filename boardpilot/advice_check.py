@@ -42,14 +42,25 @@ def summarize(result: dict[str, Any]) -> dict[str, Any]:
 
 
 def candidate_spec(spec: dict[str, Any], advice: dict[str, Any]) -> dict[str, Any]:
-    width = int(advice["min_width"])
-    height = int(advice["min_height"])
+    return candidate_spec_at(spec, int(advice["min_width"]), int(advice["min_height"]))
+
+
+def candidate_spec_at(spec: dict[str, Any], width: int, height: int) -> dict[str, Any]:
     out = copy.deepcopy(spec)
     name = str(out.get("name") or "case")
     out["name"] = f"{name}_advice_{width}x{height}"
     out["board_width"] = width
     out["board_height"] = height
     return out
+
+
+def _next_size(width: int, height: int, step: float = 0.1) -> tuple[int, int]:
+    """Grow both sides by `step` and round up to the nearest 100 units."""
+    scale = 1 + step
+    return (
+        int(-(-width * scale // 100) * 100),
+        int(-(-height * scale // 100) * 100),
+    )
 
 
 def _blocking_reasons(summary: dict[str, Any]) -> list[str]:
@@ -69,6 +80,7 @@ def verify(
     runner: Runner,
     reuse_first: Path | None = None,
     board: tuple[int, int] | None = None,
+    max_attempts: int = 1,
 ) -> dict[str, Any]:
     spec_path = Path(spec_path).resolve()
     out_dir = Path(out_dir).resolve()
@@ -125,28 +137,72 @@ def verify(
         )
         return report
 
-    candidate = candidate_spec(spec, advice)
-    second_dir.mkdir(parents=True, exist_ok=True)
-    candidate_path = second_dir / "spec.json"
-    candidate_path.write_text(
-        json.dumps(candidate, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    second_result = runner(candidate_path, second_dir)
-    second = summarize(second_result)
-    reasons = _blocking_reasons(second)
-    report.update(
-        {
-            "status": "verified" if not reasons else "failed",
-            "verified": not reasons,
-            "candidate": {
-                "board_width": candidate["board_width"],
-                "board_height": candidate["board_height"],
-                "spec_sha256": _sha256(candidate_path),
-            },
-            "second": second,
-            "reasons": reasons,
-        }
-    )
+    attempts: list[dict[str, Any]] = []
+    width, height = target
+    chosen: dict[str, Any] | None = None
+    chosen_summary: dict[str, Any] | None = None
+    chosen_path: Path | None = None
+    last_summary: dict[str, Any] | None = None
+    last_reasons: list[str] = []
+    for index in range(max(1, max_attempts)):
+        attempt_dir = second_dir if index == 0 else out_dir / f"second-{index + 1}"
+        attempt_dir.mkdir(parents=True, exist_ok=True)
+        candidate = candidate_spec_at(spec, width, height)
+        candidate_path = attempt_dir / "spec.json"
+        candidate_path.write_text(
+            json.dumps(candidate, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        result = runner(candidate_path, attempt_dir)
+        summary = summarize(result)
+        reasons = _blocking_reasons(summary)
+        attempts.append(
+            {
+                "attempt": index + 1,
+                "board_width": width,
+                "board_height": height,
+                "summary": summary,
+                "blocking": reasons,
+            }
+        )
+        last_summary = summary
+        last_reasons = reasons
+        if not reasons:
+            chosen = candidate
+            chosen_summary = summary
+            chosen_path = candidate_path
+            break
+        if index + 1 < max_attempts:
+            width, height = _next_size(width, height)
+
+    report["attempts"] = attempts
+    if chosen is None:
+        report.update(
+            {
+                "status": "failed",
+                "verified": False,
+                "candidate": {
+                    "board_width": attempts[-1]["board_width"],
+                    "board_height": attempts[-1]["board_height"],
+                    "spec_sha256": _sha256(attempt_dir / "spec.json"),
+                },
+                "second": last_summary,
+                "reasons": last_reasons,
+            }
+        )
+    else:
+        report.update(
+            {
+                "status": "verified",
+                "verified": True,
+                "candidate": {
+                    "board_width": chosen["board_width"],
+                    "board_height": chosen["board_height"],
+                    "spec_sha256": _sha256(chosen_path),
+                },
+                "second": chosen_summary,
+                "reasons": [],
+            }
+        )
     (out_dir / "advice-check.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )

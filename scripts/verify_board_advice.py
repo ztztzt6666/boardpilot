@@ -30,6 +30,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", help="校验输出目录，默认 evidence/advice-check/<spec 名>")
     parser.add_argument("--reuse-first", help="复用已有的第一轮证据目录，跳过第一次运行")
     parser.add_argument(
+        "--max-attempts",
+        type=int,
+        default=1,
+        help="建议尺寸失败后按 10%% 逐级放大重试的次数（默认 1，设为 3 可自动寻找可行尺寸）",
+    )
+    parser.add_argument(
         "--set-board",
         nargs=2,
         type=int,
@@ -46,6 +52,7 @@ def main(argv: list[str] | None = None) -> int:
         lambda path, evidence: Pipeline().run(path, evidence),
         reuse_first=Path(args.reuse_first).resolve() if args.reuse_first else None,
         board=tuple(args.set_board) if args.set_board else None,
+        max_attempts=args.max_attempts,
     )
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if report["status"] in {"failed", "no_growth"}:

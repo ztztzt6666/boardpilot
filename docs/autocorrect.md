@@ -104,6 +104,8 @@ python scripts/verify_board_advice.py --spec demo/autocorrect/04_type_c_autocorr
 
 如果换了别的板型仍然算不出放大（建议值不大于当前板框），脚本会报 `no_growth`（`verified=false`、`reasons=["advice-not-larger"]`），而不是谎称已验证；这类失败更可能是间距/布线问题，应该回去做 DRC 引导修复或布线重试。这是当前建议器的已知边界。
 
+验证器还支持逐级放大：加 `--max-attempts 3` 时，若建议尺寸仍失败，会把宽高各放大 10%（向上取整到 100）再跑，最多三次；每次都记录独立的 `second-2/`、`second-3/` 证据和摘要，任一通过即停。`advice-check.json` 里的 `attempts` 会保留每一级的尺寸、校核数和阻塞原因，审计会检查尺寸严格递增、第一次等于建议值、末次等于最终 candidate。这样即使公式估小了，也能在不手工改 spec 的情况下找到可行尺寸。
+
 ## 边界
 
 - 它保证“在框内、互不重叠、尽量收拢、能布通”，但**不做线长或信号完整性优化**。压实只是局部回拉，不是全局最优排版；需要短线的板子仍应优先用 `shelf`（按连通性排序）或官方自动布局。

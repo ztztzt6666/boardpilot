@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from boardpilot.advice_check import candidate_spec, summarize, verify
+from boardpilot.advice_check import _next_size, candidate_spec, summarize, verify
 
 
 def _result(checks, advice=None, drc=0, retry=False):
@@ -101,6 +101,41 @@ class VerifyFlowTest(unittest.TestCase):
             report = verify(spec, root / "out", runner, board=(2000, 1500))
             self.assertEqual(seen["board"], (2000, 1500))
             self.assertEqual(report["spec"], "spec.json")
+
+    def test_escalates_until_a_candidate_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            spec = root / "spec.json"
+            spec.write_text(json.dumps({"name": "case", "board_width": 800, "board_height": 600}), encoding="utf-8")
+            advice = {
+                "min_width": 1000,
+                "min_height": 800,
+                "current_width": 800,
+                "current_height": 600,
+            }
+            seen: list[int] = []
+
+            def runner(path, evidence):
+                evidence.mkdir(parents=True, exist_ok=True)
+                payload = json.loads(Path(path).read_text(encoding="utf-8"))
+                if payload["name"] == "case":
+                    result = _result({"pcb_ok": False}, advice=advice, drc=5)
+                else:
+                    seen.append(payload["board_width"])
+                    ok = payload["board_width"] >= 1200
+                    result = _result({"pcb_ok": ok}, drc=0 if ok else 2)
+                (evidence / "result.json").write_text(json.dumps(result), encoding="utf-8")
+                return result
+
+            report = verify(spec, root / "out", runner, max_attempts=3)
+            self.assertEqual(report["status"], "verified")
+            self.assertEqual(seen, [1000, 1100, 1300])
+            self.assertEqual(len(report["attempts"]), 3)
+            self.assertEqual(report["candidate"]["board_width"], 1300)
+
+    def test_growth_rounds_up_to_hundred(self):
+        self.assertEqual(_next_size(1000, 800), (1100, 900))
+        self.assertEqual(_next_size(1001, 801), (1200, 900))
 
     def test_no_growth_when_advice_is_not_larger(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -67,11 +67,31 @@ def audit(directory: Path) -> list[str]:
             and (width > current_width or height > current_height),
             "建议尺寸没有相对当前板框放大",
         )
+        candidate_width = int(candidate.get("board_width") or 0)
+        candidate_height = int(candidate.get("board_height") or 0)
         check(
-            (int(candidate.get("board_width") or 0), int(candidate.get("board_height") or 0))
-            == (width, height),
-            "候选板框与建议尺寸不一致",
+            candidate_width >= width and candidate_height >= height,
+            "候选板框小于建议尺寸",
         )
+
+        attempts = report.get("attempts")
+        if attempts is not None:
+            check(bool(attempts), "attempts 为空")
+            if attempts:
+                check(
+                    (int(attempts[0].get("board_width") or 0), int(attempts[0].get("board_height") or 0))
+                    == (width, height),
+                    "第一次尝试的板框不等于建议尺寸",
+                )
+                dims = [
+                    (int(item.get("board_width") or 0), int(item.get("board_height") or 0))
+                    for item in attempts
+                ]
+                check(
+                    all(a < b for a, b in zip(dims, dims[1:])),
+                    "attempts 尺寸没有严格递增",
+                )
+                check(dims[-1] == (candidate_width, candidate_height), "attempts 末次板框与 candidate 不一致")
 
         oversize = advice.get("oversize") or []
         if reason == "oversize":
