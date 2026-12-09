@@ -286,6 +286,21 @@
       "rules": [],
       "offline_check": "pass",
       "bench_mean": 1.0
+    },
+    {
+      "round": 20,
+      "version": "0.28.0",
+      "label": "v0.28 no-growth advice honesty",
+      "at": "2026-12-09T13:30:00+08:00",
+      "duration_s": 2400,
+      "findings": {
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [],
+      "offline_check": "pass",
+      "bench_mean": 1.0
     }
   ]
 }

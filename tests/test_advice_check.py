@@ -102,6 +102,29 @@ class VerifyFlowTest(unittest.TestCase):
             self.assertEqual(seen["board"], (2000, 1500))
             self.assertEqual(report["spec"], "spec.json")
 
+    def test_no_growth_when_advice_is_not_larger(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            spec = root / "spec.json"
+            spec.write_text(json.dumps({"name": "case", "board_width": 800, "board_height": 600}), encoding="utf-8")
+            advice = {
+                "min_width": 800,
+                "min_height": 600,
+                "current_width": 800,
+                "current_height": 600,
+            }
+
+            def runner(path, evidence):
+                evidence.mkdir(parents=True, exist_ok=True)
+                result = _result({"pcb_ok": False}, advice=advice, drc=3)
+                (evidence / "result.json").write_text(json.dumps(result), encoding="utf-8")
+                return result
+
+            report = verify(spec, root / "out", runner)
+            self.assertEqual(report["status"], "no_growth")
+            self.assertFalse(report["verified"])
+            self.assertEqual(report["reasons"], ["advice-not-larger"])
+
     def test_no_advice_is_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

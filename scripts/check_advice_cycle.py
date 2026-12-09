@@ -76,10 +76,8 @@ def audit(directory: Path) -> list[str]:
         oversize = advice.get("oversize") or []
         if reason == "oversize":
             check(bool(oversize), "oversize 建议没有列出超框器件")
-            check(
-                int(reserve.get("width") or 0) > 0,
-                "oversize 建议缺少连接器宽度余量",
-            )
+            # A non-connector wide part can be oversize without needing a width
+            # reserve; only density is forbidden from widening.
         elif reason == "density":
             check(not oversize, "density 建议不应列出超框器件")
             check(

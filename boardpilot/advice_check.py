@@ -113,9 +113,13 @@ def verify(
 
     current = (advice.get("current_width"), advice.get("current_height"))
     target = (int(advice["min_width"]), int(advice["min_height"]))
-    if current == target:
-        report["status"] = "already_at_advice"
-        report["verified"] = True
+    if target[0] <= current[0] and target[1] <= current[1]:
+        # The geometric estimate can be a no-op: for a non-connector board the
+        # area term is clamped by the current dimensions, so it cannot propose a
+        # larger board. Do not claim this as a verified fix.
+        report["status"] = "no_growth"
+        report["verified"] = False
+        report["reasons"] = ["advice-not-larger"]
         (out_dir / "advice-check.json").write_text(
             json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
         )

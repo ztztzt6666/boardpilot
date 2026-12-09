@@ -48,8 +48,8 @@ def main(argv: list[str] | None = None) -> int:
         board=tuple(args.set_board) if args.set_board else None,
     )
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    if report["status"] == "failed":
-        print(f"[advice-check] 建议尺寸未通过，详见 {out / 'advice-check.json'}", file=sys.stderr)
+    if report["status"] in {"failed", "no_growth"}:
+        print(f"[advice-check] 未得到可验证的放大建议 ({report['status']})，详见 {out / 'advice-check.json'}", file=sys.stderr)
         return 1
     if report["status"] == "verified":
         print(f"[advice-check] 建议尺寸通过，详见 {out / 'advice-check.json'}")

@@ -71,6 +71,11 @@ class AdviceAuditTest(unittest.TestCase):
         payload["candidate"]["board_width"] = 3200
         self.assertTrue(any("候选板框" in item for item in self._audit(payload)))
 
+    def test_oversize_without_width_reserve_is_allowed(self):
+        payload = report()
+        payload["advice"]["connector_reserve"] = {"width": 0, "height": 700}
+        self.assertEqual(self._audit(payload), [])
+
     def test_density_with_width_reserve_fails(self):
         payload = report()
         payload["advice"].update(
