@@ -376,6 +376,21 @@
       "rules": [],
       "offline_check": "pass",
       "bench_mean": 1.0
+    },
+    {
+      "round": 26,
+      "version": "0.34.0",
+      "label": "v0.34 mechanical preflight for enclosure and mounting holes",
+      "at": "2026-12-09T18:09:14+08:00",
+      "duration_s": 4.3,
+      "findings": {
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [],
+      "offline_check": "pass",
+      "bench_mean": 1.0
     }
   ]
 }

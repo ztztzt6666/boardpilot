@@ -10,6 +10,7 @@ from pathlib import Path
 from .acceptance import accept_evidence
 from .constraints import Lock, create_lock, eco_report
 from .manifest import write_manifest
+from .mechanical import mechanical_report
 from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
 from .matrix import run_matrix
@@ -211,6 +212,29 @@ def _speccheck(args: argparse.Namespace) -> int:
     return 1 if has_error(issues) else 0
 
 
+def _fit(args: argparse.Namespace) -> int:
+    spec_path = Path(args.spec).resolve()
+    data = json.loads(spec_path.read_text(encoding="utf-8"))
+    report = mechanical_report(data)
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        if not report["configured"]:
+            print("[BoardPilot] mechanical 未配置：跳过外壳/安装孔预检")
+            return 0
+        board = report["board_mm"]
+        enclosure = report["enclosure_mm"] or {}
+        print(f"[BoardPilot] 机械适配: {'pass' if report['fit'] else 'fail'}")
+        print(
+            f"  板框: {board['width_mm']}×{board['height_mm']} mm；"
+            f"外壳: {enclosure.get('width_mm', '?')}×{enclosure.get('height_mm', '?')} mm；"
+            f"边距: {report['edge_clearance_mm']} mm"
+        )
+        for item in report["issues"]:
+            print(f"  [{item['severity']}] {item['code']}: {item['message']}")
+    return 0 if report["fit"] else 1
+
+
 def _repair(args: argparse.Namespace) -> int:
     manifest = build_repair_plan(
         Path(args.evidence).resolve(),
@@ -378,6 +402,10 @@ def main(argv: list[str] | None = None) -> int:
     speccheck_parser = sub.add_parser("speccheck", help="离线检查 spec 一致性，不打开 EDA 客户端")
     speccheck_parser.add_argument("spec", help="BoardPilot spec.json 路径")
 
+    fit_parser = sub.add_parser("fit", help="离线检查外壳内腔、边距、安装孔和连接器禁布区")
+    fit_parser.add_argument("spec", help="BoardPilot spec.json 路径")
+    fit_parser.add_argument("--json", action="store_true", help="输出 JSON 机械适配报告")
+
     args = parser.parse_args(argv)
     if args.command == "doctor":
         return _doctor()
@@ -405,6 +433,8 @@ def main(argv: list[str] | None = None) -> int:
         return _feedback(args)
     if args.command == "speccheck":
         return _speccheck(args)
+    if args.command == "fit":
+        return _fit(args)
     parser.print_help()
     return 2
 

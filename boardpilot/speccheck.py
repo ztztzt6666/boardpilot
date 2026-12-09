@@ -11,6 +11,8 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from .mechanical import check_mechanical
+
 SEVERITY_ERROR = "error"
 SEVERITY_WARNING = "warning"
 
@@ -249,6 +251,8 @@ def check_spec_data(data: dict[str, Any]) -> list[dict[str, Any]]:
                 )
             if not isinstance(clearance, (int, float)) or float(clearance) < 0:
                 issues.append(_issue(SEVERITY_ERROR, "INVALID_OVERLAP_CLEARANCE", "overlap_clearance 不能为负数"))
+
+        issues.extend(check_mechanical(data))
 
     return issues
 
