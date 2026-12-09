@@ -75,7 +75,14 @@ def build_repair_plan(
             "layout": report["diff"].get("layout", {}),
             "recheck": report["diff"]["recheck"],
             "violations": report["violations"],
-            "blocked_reasons": report["violations"] + [
+            "blocked_reasons": [
+                {
+                    "severity": "error",
+                    "code": "LOCK_VIOLATION",
+                    "message": violation,
+                }
+                for violation in report["violations"]
+            ] + [
                 {"severity": issue["severity"], "code": issue["code"], "message": issue["message"]}
                 for issue in candidate_issues
                 if issue["severity"] == "error"

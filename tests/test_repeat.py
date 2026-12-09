@@ -43,6 +43,25 @@ class RepeatTests(unittest.TestCase):
             saved = json.loads((root / "out" / "repeat.json").read_text(encoding="utf-8"))
             self.assertEqual(saved["runs"][1]["drc_export_total"], 3)
 
+    def test_repeat_records_runner_exception_as_failed_run(self):
+        calls = []
+
+        def runner(spec: Path, evidence: Path) -> dict:
+            calls.append(evidence.name)
+            raise RuntimeError("simulated crash")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            spec = root / "case.json"
+            spec.write_text('{"name":"case"}\n', encoding="utf-8")
+            report = repeat_case(spec, root / "out", runner, times=2)
+            self.assertEqual(report["passed_runs"], 0)
+            self.assertEqual(report["pass_rate"], 0.0)
+            self.assertFalse(report["stable"])
+            self.assertEqual(report["runs"][0]["failed"], ["run-error"])
+            self.assertIn("simulated crash", report["runs"][0]["error"])
+            self.assertTrue((root / "out" / "repeat.json").exists())
+
     def test_repeat_rejects_single_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             spec = Path(tmp) / "case.json"

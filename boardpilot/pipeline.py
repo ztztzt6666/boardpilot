@@ -15,7 +15,7 @@ from typing import Any
 from . import js
 from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
-from .netlist import parse_protel, pin_alias
+from .netlist import parse_designator_list, parse_protel, pin_alias
 from .mechanical import evaluate_board_advice, mounting_holes_mil
 from .packing import apply_packing_floor
 from .speccheck import check_spec_data, has_error
@@ -119,7 +119,7 @@ class DesignSpec:
             board_gap=float(data.get("board_gap", 150)),
             mechanical=dict(data.get("mechanical") or {}),
             route_budget_s=int(data.get("route_budget_s", 600)),
-            contain_margin=float(data.get("contain_margin", 20)),
+            contain_margin=float(data.get("contain_margin", 150)),
             overlap_clearance=float(data.get("overlap_clearance", 30)),
             autocorrect_iterations=int(data.get("autocorrect_iterations", 24)),
             autocorrect_compact=bool(data.get("autocorrect_compact", True)),
@@ -320,7 +320,12 @@ class Pipeline:
                 meta = resolved["parts"].get(part.lcsc)
                 if not meta:
                     raise EdaError(f"未找到器件 {part.ref} ({part.lcsc})")
-                part.name = meta["name"]
+                if meta.get("error"):
+                    raise EdaError(f"器件 {part.ref} ({part.lcsc}) 查询失败: {meta['error']}")
+                name = meta.get("name")
+                if not name:
+                    raise EdaError(f"器件 {part.ref} ({part.lcsc}) 缺少库名称")
+                part.name = name
                 part.library_uuid = library_uuid
 
             added = self.cli.invoke(
@@ -649,7 +654,8 @@ class Pipeline:
         files = [
             src
             for src in project_dir.rglob("*")
-            if src.is_file() and src.relative_to(project_dir).name not in exclude_names
+            if src.is_file()
+            and src.relative_to(project_dir).as_posix() not in exclude_names
         ]
         if not files:
             return None
@@ -772,8 +778,11 @@ class Pipeline:
             dfm_info = pcb_export.get("dfmAvailability") or {}
             if isinstance(dfm_info, dict) and dfm_info.get("available"):
                 checks["dfm_no_issue"] = not (pcb_export.get("dfm") or {}).get("issues")
+        designator_list = set(parse_designator_list(netlist))
         for part in spec.parts:
-            checks[f"designator:{part.ref}"] = part.ref in netlist
+            # Do not use a substring test here: netlist text contains ``U10``
+            # while a component named ``U1`` must still be reported missing.
+            checks[f"designator:{part.ref}"] = part.ref in designator_list
         parsed = parse_protel(netlist)
         alias = pin_alias(pins)
         for net in spec.nets:

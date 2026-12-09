@@ -34,6 +34,9 @@ def _run(args: argparse.Namespace) -> int:
     except EdaError as exc:
         print(f"[BoardPilot] 失败: {exc}", file=sys.stderr)
         return 1
+    except Exception as exc:
+        print(f"[BoardPilot] 失败: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
 
     checks = result.get("checks", {})
     passed = sum(1 for value in checks.values() if value)
@@ -255,6 +258,9 @@ def _fit(args: argparse.Namespace) -> int:
             return 0
         board = report["board_mm"]
         enclosure = report["enclosure_mm"] or {}
+        if not board:
+            print("[BoardPilot] 机械预检失败: 缺少有效板框尺寸", file=sys.stderr)
+            return 1
         print(f"[BoardPilot] 机械适配: {'pass' if report['fit'] else 'fail'}")
         print(
             f"  板框: {board['width_mm']}×{board['height_mm']} mm；"
@@ -291,7 +297,10 @@ def _repair(args: argparse.Namespace) -> int:
             for item in revision["violations"]:
                 print(f"  - {item}", file=sys.stderr)
         for item in revision.get("blocked_reasons", []):
-            print(f"  - [{item['code']}] {item['message']}", file=sys.stderr)
+            if isinstance(item, str):
+                print(f"  - {item}", file=sys.stderr)
+            else:
+                print(f"  - [{item.get('code', 'ERROR')}] {item.get('message', '')}", file=sys.stderr)
         if manifest.get("plan"):
             print(f"  计划证据: {manifest['plan']}")
     return 1 if revision["status"] == "blocked" else 0

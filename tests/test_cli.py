@@ -79,5 +79,43 @@ class CliTests(unittest.TestCase):
             self.assertIn("DRC", plan["revision"]["recheck"])
 
 
+    def test_repair_blocks_locked_violation_without_crashing(self) -> None:
+        demo = ROOT / "cases" / "04_type_c_555"
+        evidence = ROOT / "evidence" / "04_type_c_555"
+        with tempfile.TemporaryDirectory() as tmp:
+            code = main(
+                [
+                    "repair",
+                    "--evidence",
+                    str(evidence),
+                    "--base",
+                    str(demo / "spec.json"),
+                    "--new",
+                    str(demo / "spec.violation.json"),
+                    "--lock",
+                    str(demo / "constraints.lock.json"),
+                    "--out",
+                    str(Path(tmp)),
+                ]
+            )
+            self.assertEqual(code, 1)
+            plan = json.loads((Path(tmp) / "repair-plan.json").read_text(encoding="utf-8"))
+            self.assertTrue(plan["revision"]["blocked_reasons"])
+            self.assertTrue(all(isinstance(item, dict) for item in plan["revision"]["blocked_reasons"]))
+
+    def test_fit_reports_missing_board_size_without_crashing(self) -> None:
+        spec = json.loads(VALID_SPEC.read_text(encoding="utf-8"))
+        spec["board_width"] = 0
+        spec["board_height"] = 0
+        spec["mechanical"] = {
+            "enclosure_inner_width_mm": 200,
+            "enclosure_inner_height_mm": 150,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "spec.json"
+            path.write_text(json.dumps(spec), encoding="utf-8")
+            self.assertEqual(main(["fit", str(path)]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

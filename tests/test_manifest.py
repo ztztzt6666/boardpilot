@@ -68,6 +68,17 @@ class ManifestTests(unittest.TestCase):
                 hashes.append(manifest["files"][0]["sha256"])
             self.assertEqual(hashes[0], hashes[1])
 
+    def test_tampered_result_json_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            evidence, result = self._fixture(Path(tmp))
+            write_manifest(evidence)
+            changed = dict(result)
+            changed["ok"] = True
+            (evidence / "result.json").write_text(json.dumps(changed), encoding="utf-8")
+            ok, detail = verify_manifest(evidence, changed)
+            self.assertFalse(ok)
+            self.assertIn("result.json", detail)
+
     def test_non_sha256_manifest_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             evidence, result = self._fixture(Path(tmp))

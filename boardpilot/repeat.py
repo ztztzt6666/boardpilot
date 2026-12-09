@@ -62,8 +62,26 @@ def repeat_case(
     runs: list[dict[str, Any]] = []
     for index in range(1, times + 1):
         evidence = out_dir / f"run-{index}"
-        result = runner(spec_path, evidence)
-        summary = summarize_result(result)
+        try:
+            result = runner(spec_path, evidence)
+            summary = summarize_result(result)
+        except Exception as exc:
+            # A single failed run must not destroy the whole repeatability
+            # report.  Record the exception as a failed run so the caller can
+            # still see which round broke and why.
+            summary = {
+                "ok": False,
+                "passed": 0,
+                "total": 0,
+                "failed": ["run-error"],
+                "error": f"{type(exc).__name__}: {exc}",
+                "drc_after_route": None,
+                "drc_after_retry": None,
+                "drc_export_total": None,
+                "board_advice": None,
+                "packing_floor": None,
+                "duration_s": None,
+            }
         summary["run"] = index
         summary["evidence"] = str(evidence.relative_to(out_dir))
         runs.append(summary)

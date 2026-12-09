@@ -305,7 +305,14 @@ def _check_archive(evidence_dir: Path, result: dict[str, Any]) -> list[dict[str,
 
     if not names:
         return [_item("archive", ".eprj3 归档", STATUS_FAIL, "归档为空")]
-    unsafe = [name for name in names if name.startswith("/") or ".." in Path(name).parts]
+    unsafe = [
+        name
+        for name in names
+        if name.startswith("/")
+        or name.startswith("\\")
+        or re.match(r"^[A-Za-z]:", name)
+        or ".." in Path(name).parts
+    ]
     if unsafe:
         return [_item("archive", ".eprj3 归档", STATUS_FAIL, f"归档包含不安全路径: {unsafe[0]}")]
     if not isinstance(project, dict) or not project.get("name") or not project.get("owner_uuid"):

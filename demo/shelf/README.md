@@ -1,6 +1,6 @@
 # 货架布局（shelf）演示
 
-`04_type_c_555_shelf.json` 是案例 04 的 shelf 变体：15 个器件（含 Type-C 连接器和电池座）按焊盘包围盒确定性排布，连接器额外预留 400mil 环空，板边留 200mil。
+`04_type_c_555_shelf.json` 是案例 04 的 shelf 变体：15 个器件（含 Type-C 连接器和电池座）按完整本体 + 焊盘包围盒确定性排布，连接器额外预留 400mil 环空，板边留 200mil。
 
 ```powershell
 python -m boardpilot run demo/shelf/04_type_c_555_shelf.json --evidence evidence/_local/shelf04

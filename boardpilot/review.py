@@ -348,7 +348,10 @@ def _model_items(matrix_dir: Path | None, require_model: bool) -> list[dict[str,
         status = STATUS_FAIL if require_model else STATUS_WARN
         return [_item(status, "模型矩阵记录", f"缺少 {_repo_display_path(matrix_path)}")]
 
-    report = json.loads(matrix_path.read_text(encoding="utf-8"))
+    try:
+        report = json.loads(matrix_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [_item(STATUS_FAIL, "模型矩阵记录", f"matrix.json 无法解析: {exc}")]
     providers: list[str] = []
     details: list[str] = []
     items: list[dict[str, Any]] = []

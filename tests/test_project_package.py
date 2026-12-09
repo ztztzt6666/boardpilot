@@ -23,6 +23,7 @@ class ProjectPackageTests(unittest.TestCase):
             (project / "demo.net").write_text("net", encoding="utf-8")
             (project / "demo_bom.csv").write_text("bom", encoding="utf-8")
             (project / "demo.step").write_text("step", encoding="utf-8")
+            (project / "sch" / "S1" / "demo.net").write_text("nested-net", encoding="utf-8")
 
             archive = root / "demo_eprj3.zip"
             name = Pipeline._package_project(
@@ -40,6 +41,7 @@ class ProjectPackageTests(unittest.TestCase):
             self.assertNotIn("Demo Project/demo.net", names)
             self.assertNotIn("Demo Project/demo_bom.csv", names)
             self.assertNotIn("Demo Project/demo.step", names)
+            self.assertIn("Demo Project/sch/S1/demo.net", names)
             self.assertFalse(any(n.startswith("Demo Project/sch/../") for n in names))
 
     def test_missing_project_returns_none(self) -> None:

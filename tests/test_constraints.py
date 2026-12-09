@@ -63,6 +63,16 @@ class ConstraintTests(unittest.TestCase):
         self.assertIn("R2", diff["impacted_parts"])
         self.assertEqual(diff["recheck"], ["ERC", "DRC", "DFM"])
 
+    def test_removed_part_is_in_impact_scope(self) -> None:
+        base = make_spec()
+        changed = make_spec()
+        changed.parts = [part for part in changed.parts if part.ref != "R2"]
+        changed.nets = [net for net in changed.nets if net.name != "OUT"]
+        diff = diff_specs(base, changed)
+        self.assertEqual(diff["parts"]["removed"], ["R2"])
+        self.assertIn("R2", diff["impacted_parts"])
+        self.assertIn("DRC", diff["recheck"])
+
     def test_board_size_change_is_rejected(self) -> None:
         lock = create_lock(make_spec())
         changed = make_spec()

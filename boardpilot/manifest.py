@@ -66,6 +66,14 @@ def build_manifest(evidence_dir: Path, result: dict[str, Any] | None = None) -> 
         payload = _payload(feedback)
         files.append({"name": feedback.name, "sha256": _sha256(feedback), "bytes": len(payload)})
 
+    # Seal the run record itself as well.  Without this entry a reviewer can
+    # rewrite result.json's checks/error fields while every artifact hash still
+    # matches, which defeats the purpose of a manifest.
+    result_file = evidence_dir / "result.json"
+    if result_file.exists():
+        payload = _payload(result_file)
+        files.append({"name": result_file.name, "sha256": _sha256(result_file), "bytes": len(payload)})
+
     files.sort(key=lambda item: item["name"])
     return {
         "algorithm": "sha256",

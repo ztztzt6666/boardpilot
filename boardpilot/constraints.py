@@ -146,7 +146,7 @@ def diff_specs(base: DesignSpec, new: DesignSpec) -> dict[str, Any]:
         if _pinset(base_nets[name].pins) != _pinset(new_nets[name].pins)
     )
 
-    impacted_parts = set(changed_parts) | set(added_parts)
+    impacted_parts = set(changed_parts) | set(added_parts) | set(removed_parts)
     for name in changed_nets:
         for pin_ref in _pinset(base_nets[name].pins) | _pinset(new_nets[name].pins):
             impacted_parts.add(pin_ref.split(".", 1)[0])
@@ -182,7 +182,7 @@ def diff_specs(base: DesignSpec, new: DesignSpec) -> dict[str, Any]:
         impacted_parts.update(base_parts)
         _need("DRC")
 
-    if changed_nets or removed_nets or added_nets or changed_parts:
+    if changed_nets or removed_nets or added_nets or changed_parts or added_parts or removed_parts:
         _need("DRC")
     if changed_parts or added_parts or removed_parts or (
         (base.board_width, base.board_height) != (new.board_width, new.board_height)

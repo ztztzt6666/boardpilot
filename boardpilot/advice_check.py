@@ -1,7 +1,8 @@
 """Second-round verification for `placement.board_advice`.
 
-The advice is a geometric estimate: pad-centre boxes do not reveal connector
-slots or shields. This module turns the estimate into a reproducible check —
+The advice is a geometric estimate: component body + pad boxes still do not
+reveal connector slots or shields. This module turns the estimate into a
+reproducible check —
 run the case once, read the advice, rerun the same spec at the advised board
 size in a separate evidence directory, and record whether that candidate
 actually passes every check and the archived DRC.
@@ -123,9 +124,28 @@ def verify(
         )
         return report
 
-    current = (advice.get("current_width"), advice.get("current_height"))
+    current = (
+        advice.get("current_width", spec.get("board_width")),
+        advice.get("current_height", spec.get("board_height")),
+    )
+    if current[0] is None or current[1] is None:
+        report["status"] = "invalid_advice"
+        report["verified"] = False
+        report["reasons"] = ["advice-missing-current-size"]
+        (out_dir / "advice-check.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        return report
+    if "min_width" not in advice or "min_height" not in advice:
+        report["status"] = "invalid_advice"
+        report["verified"] = False
+        report["reasons"] = ["advice-missing-target-size"]
+        (out_dir / "advice-check.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        return report
     target = (int(advice["min_width"]), int(advice["min_height"]))
-    if target[0] <= current[0] and target[1] <= current[1]:
+    if target[0] <= int(current[0]) and target[1] <= int(current[1]):
         # The geometric estimate can be a no-op: for a non-connector board the
         # area term is clamped by the current dimensions, so it cannot propose a
         # larger board. Do not claim this as a verified fix.

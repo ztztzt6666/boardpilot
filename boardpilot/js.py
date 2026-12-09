@@ -455,7 +455,7 @@ async function autocorrectPlacement() {
 
   const boardW = a.boardWidth || 0;
   const boardH = a.boardHeight || 0;
-  const edge = a.containMargin || 20;
+  const edge = a.containMargin || 150;
   const clearance = a.overlapClearance || 30;
   const maxIterations = Math.min(40, a.autocorrectIterations || 24);
   const moves = [];
@@ -475,8 +475,9 @@ async function autocorrectPlacement() {
   let boardAdvice = null;
   {
     // When the board cannot hold the parts, say how big it needs to be instead
-    // of only naming the offender. The estimate is the larger of "fit the
-    // widest part" and "give the total pad area 25% breathing room".
+    // of only naming the offender. The estimate uses the full body + pad bbox
+    // measured above: the larger of "fit the widest part" and "give the total
+    // part area 25% breathing room".
     let maxW = 0;
     let maxH = 0;
     let totalArea = 0;
@@ -529,7 +530,7 @@ async function autocorrectPlacement() {
         oversize: oversize.slice(),
         current_width: boardW,
         current_height: boardH,
-        note: '焊盘包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认'
+        note: '器件本体 + 焊盘完整包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认'
       };
     }
   }
@@ -819,7 +820,7 @@ async function autocorrectPlacement() {
   }
   const hpwlCompact = estimateHpwl(items);
 
-  // 4. DRC-guided spacing: pad-centroid boxes cannot see copper size or slot
+  // 4. DRC-guided spacing: even the body + pad box cannot see copper size or slot
   // regions, so let the checker name the actual offenders and nudge them apart.
   const padOwners = new Map();
   for (const item of items) {
