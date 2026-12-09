@@ -1,7 +1,7 @@
 {
   "status": "pass",
   "summary": {
-    "pass": 14,
+    "pass": 15,
     "fail": 0,
     "not_checked": 3
   },
@@ -65,6 +65,12 @@
       "title": "BOM 位号",
       "status": "pass",
       "detail": "2 个位号与 spec 一致"
+    },
+    {
+      "id": "bom_quantity",
+      "title": "BOM 数量",
+      "status": "pass",
+      "detail": "每行数量与位号列表一致"
     },
     {
       "id": "bom_lcsc",

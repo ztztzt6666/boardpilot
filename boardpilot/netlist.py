@@ -35,25 +35,40 @@ def parse_protel(text: str) -> dict[str, set[str]]:
     return nets
 
 
+def parse_designator_list(text: str) -> list[str]:
+    """Return component designators in file order, including duplicates.
+
+    Each component block starts with ``[`` and its first field is
+    ``DESIGNATOR``.  A component also repeats ``Designator`` later as a
+    property, so only the block-level field is counted.
+    """
+    lines = text.splitlines()
+    designators: list[str] = []
+    for index, line in enumerate(lines):
+        if line.strip() != "[":
+            continue
+        cursor = index + 1
+        while cursor < len(lines) and not lines[cursor].strip():
+            cursor += 1
+        if cursor >= len(lines) or lines[cursor].strip().upper() != "DESIGNATOR":
+            continue
+        cursor += 1
+        while cursor < len(lines) and not lines[cursor].strip():
+            cursor += 1
+        if cursor < len(lines):
+            value = lines[cursor].strip()
+            if value and value != "*":
+                designators.append(value)
+    return designators
+
+
 def parse_designators(text: str) -> set[str]:
     """Return component designators from a Protel 2.0 netlist.
 
     Only the component blocks carry a ``DESIGNATOR`` field; net blocks start
     with the net name and then list ``REF-PIN`` lines, so this is unambiguous.
     """
-    lines = text.splitlines()
-    designators: set[str] = set()
-    for index, line in enumerate(lines):
-        if line.strip() != "DESIGNATOR":
-            continue
-        cursor = index + 1
-        while cursor < len(lines) and not lines[cursor].strip():
-            cursor += 1
-        if cursor < len(lines):
-            value = lines[cursor].strip()
-            if value and value != "*":
-                designators.add(value)
-    return designators
+    return set(parse_designator_list(text))
 
 
 def pin_alias(pins: dict[str, list[dict]]) -> dict[str, str]:

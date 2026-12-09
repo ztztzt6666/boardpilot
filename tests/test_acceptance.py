@@ -97,6 +97,30 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(report["status"], "fail")
             self.assertIn("bom_designators", {item["id"] for item in report["checks"]})
 
+    def test_bom_quantity_tamper_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            evidence, spec = _fixture(Path(tmp))
+            bom = evidence / "01_led_series_bom.csv"
+            lines = bom.read_bytes().decode("utf-16").splitlines()
+            cols = lines[1].split("\t")
+            cols[1] = "2"
+            lines[1] = "\t".join(cols)
+            bom.write_bytes(("\n".join(lines) + "\n").encode("utf-16"))
+            report = accept_evidence(evidence, spec)
+            self.assertEqual(report["status"], "fail")
+            self.assertIn("bom_quantity", {item["id"] for item in report["checks"]})
+
+    def test_pnp_duplicate_designator_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            evidence, spec = _fixture(Path(tmp))
+            pnp = evidence / "01_led_series_pnp.csv"
+            lines = pnp.read_bytes().decode("utf-16").splitlines()
+            lines.append(lines[1])
+            pnp.write_bytes(("\n".join(lines) + "\n").encode("utf-16"))
+            report = accept_evidence(evidence, spec)
+            self.assertEqual(report["status"], "fail")
+            self.assertIn("pnp_designators", {item["id"] for item in report["checks"]})
+
     def test_pnp_outside_board_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             evidence, spec = _fixture(Path(tmp))

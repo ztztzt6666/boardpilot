@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from .fab import inspect_gerber, inspect_pnp
-from .netlist import parse_designators, parse_protel, pin_alias
+from .netlist import parse_designator_list, parse_protel, pin_alias
 from .speccheck import check_spec_data
 from .spechash import normalized_spec_hash
 
@@ -118,12 +118,14 @@ def _check_netlist(
     if not resolved:
         return [_item("netlist", "网表", STATUS_FAIL, "缺少网表文件")]
     text = resolved.read_text(encoding="utf-8", errors="replace")
-    designators = parse_designators(text)
+    designator_list = parse_designator_list(text)
+    designators = set(designator_list)
     expected_refs = {str(part.get("ref")) for part in spec.get("parts") or [] if part.get("ref")}
+    duplicates = sorted({ref for ref in designator_list if designator_list.count(ref) > 1})
     missing = sorted(expected_refs - designators)
     extra = sorted(designators - expected_refs)
-    if missing or extra:
-        detail = f"缺少位号: {missing or '无'}；多出位号: {extra or '无'}"
+    if duplicates or missing or extra:
+        detail = f"重复: {duplicates or '无'}；缺少位号: {missing or '无'}；多出位号: {extra or '无'}"
         return [_item("netlist_designators", "网表位号", STATUS_FAIL, detail)]
     items = [_item("netlist_designators", "网表位号", STATUS_PASS, f"{len(designators)} 个位号与 spec 一致")]
 
@@ -171,15 +173,28 @@ def _check_bom(evidence_dir: Path, result: dict[str, Any], spec: dict[str, Any])
 
     refs: list[str] = []
     lcsc_by_ref: dict[str, str] = {}
+    quantity_errors: list[str] = []
     for row in rows:
         designators = [part.strip() for part in (row.get("Designator") or "").split(",") if part.strip()]
         if not designators:
             continue
+        quantity_text = (row.get("Quantity") or "").strip()
+        if quantity_text:
+            try:
+                quantity = int(float(quantity_text))
+            except ValueError:
+                quantity_errors.append(f"数量无法解析: {quantity_text}")
+            else:
+                if quantity != len(designators):
+                    quantity_errors.append(f"{','.join(designators)}: 数量 {quantity} != 位号数 {len(designators)}")
         refs.extend(designators)
         lcsc = (row.get("Supplier Part") or "").strip()
         for ref in designators:
             if lcsc:
                 lcsc_by_ref.setdefault(ref, lcsc)
+
+    if quantity_errors:
+        return [_item("bom_quantity", "BOM 数量", STATUS_FAIL, "；".join(quantity_errors[:4]))]
 
     expected_refs = {str(part.get("ref")) for part in spec.get("parts") or [] if part.get("ref")}
     duplicates = sorted({ref for ref in refs if refs.count(ref) > 1})
@@ -195,6 +210,8 @@ def _check_bom(evidence_dir: Path, result: dict[str, Any], spec: dict[str, Any])
             )
         ]
     items = [_item("bom_designators", "BOM 位号", STATUS_PASS, f"{len(refs)} 个位号与 spec 一致")]
+
+    items.append(_item("bom_quantity", "BOM 数量", STATUS_PASS, "每行数量与位号列表一致"))
 
     wrong_lcsc = []
     for part in spec.get("parts") or []:
@@ -215,6 +232,8 @@ def _check_pnp(evidence_dir: Path, result: dict[str, Any], spec: dict[str, Any])
         return [_item("pnp", "PnP", STATUS_FAIL, "缺少 PnP 文件")]
     info = inspect_pnp(resolved)
     expected_refs = {str(part.get("ref")) for part in spec.get("parts") or [] if part.get("ref")}
+    all_designators = [ref for ref in info.get("designators") or [] if ref]
+    duplicates = sorted({ref for ref in all_designators if all_designators.count(ref) > 1})
     positions = {
         item["designator"]: item
         for item in info.get("positions") or []
@@ -222,13 +241,13 @@ def _check_pnp(evidence_dir: Path, result: dict[str, Any], spec: dict[str, Any])
     }
     missing = sorted(expected_refs - set(positions))
     extra = sorted(set(positions) - expected_refs)
-    if missing or extra:
+    if duplicates or missing or extra:
         return [
             _item(
                 "pnp_designators",
                 "PnP 位号",
                 STATUS_FAIL,
-                f"缺少: {missing or '无'}；多出: {extra or '无'}",
+                f"重复: {duplicates or '无'}；缺少: {missing or '无'}；多出: {extra or '无'}",
             )
         ]
     items = [_item("pnp_designators", "PnP 位号", STATUS_PASS, f"{len(positions)} 个贴装位号与 spec 一致")]
