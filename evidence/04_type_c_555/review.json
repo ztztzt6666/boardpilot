@@ -33,7 +33,7 @@
         {
           "status": "pass",
           "title": "运行时长",
-          "detail": "74.99 秒",
+          "detail": "49.16 秒",
           "evidence": null
         }
       ]
@@ -135,7 +135,7 @@
         {
           "status": "pass",
           "title": "布线后 DRC 闸门",
-          "detail": "首轮布线未通过 DRC，已清除走线并用保布通率引擎重试，复检通过",
+          "detail": "首轮布线后 DRC 通过",
           "evidence": null
         }
       ]

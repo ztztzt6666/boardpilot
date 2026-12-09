@@ -84,7 +84,7 @@ python scripts/polish_audit.py
 python scripts/polish_round.py --label "这一轮修了什么"
 ```
 
-轮次历史见 [report/polish-log.json](report/polish-log.json)，规则与局限见 [docs/polish-loop.md](docs/polish-loop.md)。2026-12-09 另做了一次从 spec 到验收的逐模块代码审查，已修缺陷与仍未修的几何/独立验收风险见 [docs/code-review.md](docs/code-review.md)。
+轮次历史见 [report/polish-log.json](report/polish-log.json)，规则与局限见 [docs/polish-loop.md](docs/polish-loop.md)。2026-12-09 另做了一次从 spec 到验收的逐模块代码审查，修复记录、独立几何复算和剩余校准风险见 [docs/code-review.md](docs/code-review.md)。
 
 产物：
 

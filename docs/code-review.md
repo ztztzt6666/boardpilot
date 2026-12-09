@@ -8,7 +8,7 @@
 
 这个项目的强项不是“功能多”，而是**证据链完整**：每个案例都留下 spec 哈希、网表、BOM、Gerber、PnP、PDF、`.eprj3`、manifest 和独立验收报告；DRC/DFM 回灌、约束锁、第二轮复验也不是口头描述，而是有命令和产物。
 
-但这套体系有一个结构性弱点：**几何正确性仍然由 EDA 会话内的同一段 JS 自己度量、自己修复、自己报告。** 本轮已经把最终布局的本体盒导出为独立 `placement.json`，让 `accept` 脱离 EDA 重新计算重叠/出界/缺件；但“JS 侧怎么修”仍然只有 E2E 证据，没有纯函数单测。
+但这套体系有一个结构性弱点：**几何正确性仍然由 EDA 会话内的同一段 JS 自己度量、自己修复、自己报告。** 本轮已经把最终布局的本体盒导出为独立 `placement.json`，让 `accept` 脱离 EDA 重新计算重叠/出界/缺件；也把最容易算错的纯几何函数抽到 `js_geometry.py` 并用 Node 固定输入断言。EDA 调用层和轴方向校准仍只有 E2E 证据。
 
 ## 本轮已修
 
@@ -96,13 +96,17 @@ manifest 原来只哈希证据产物和 `feedback.json`。`result.json` 里的 `
 
 现已让管线把最终本体盒导出为 `*_placement.json`（schema `boardpilot-placement-v1`，含 designator 和 min/max），并让 `accept` 用 `geometry.py` 独立复算：位号是否齐全、盒是否零尺寸、是否出界、两两是否重叠。新证据 acceptance 从 23 项变成 24 项；旧证据没有该文件时明确记为 `not_checked`，不伪装成通过。
 
+### 15. 纯 JS 几何函数从 EDA snippet 抽到可执行测试
+
+`unionBox`、`bpBoxOverlap`、`bpPlanPack`、`bpEstimateLength`、`bpAuditParts` 已集中到 `js_geometry.py`，由 `PCB_AUTO` 在运行时前置注入，同一份源码再用 Node 固定输入断言：包围盒并集、重叠判定、shelf 打包坐标、跳件、HPWL 估算、缺件/出界计数。EDA 调用层仍走真实 E2E，但这几个最容易算错的纯函数不再只靠“看起来对”。
+
 ## 仍未修的架构问题
 
-### 仍保留：`js.py` 的 52 KB 内嵌 JS 没有单元测试安全网
+### 仍保留：EDA 调用层的校准与修复策略没有单测安全网
 
-轴方向校准、`modify()` 的正负号、单位换算、DRC 引导修复、escort/relocate 的终止条件，全部只能在真实 EDA 里跑。Python 单测覆盖不到这些逻辑；一旦 API 行为变化，最先坏的就是这里，而离线 CI 仍然全绿。
+纯几何函数已抽到 `js_geometry.py` 并用 Node 覆盖，但轴方向校准、`modify()` 正负号、DRC 引导修复、escort/relocate 终止条件仍然只能在真实 EDA 里跑。它们依赖 API 返回的 bbox 和旋转状态，一旦 API 行为变化，最先坏的就是这里。
 
-短期可做的是把纯几何函数（`unionBox`、`overlap`、`planPack`、`estimateHpwl`、`span`）抽成可在 Node 下执行的小模块，用固定输入做快照测试；EDA 调用层继续留给 E2E 证据。这比继续增加案例更能提高下限。
+下一步更值得做的是把“校准 + 单步修复”抽成接收注入式 `measure`/`move` 回调的纯函数，用固定 bbox 序列模拟正负轴，再留给 E2E 验证真实 API；这比继续增加案例更能提高下限。
 
 ## 其他值得记录的小风险
 
@@ -120,7 +124,7 @@ python scripts/polish_audit.py
 
 结果：
 
-- 150 个单测全部通过（本轮新增 7 个回归测试）；
+- 151 个单测全部通过（本轮新增 1 个 Node 几何测试；无 Node 的环境会显式 skip）；
 - `offline_check.py` PASS：4 个案例复核、ECO、review、manifest、acceptance、repair cycle、advice cycle、repeat audit、BoardBench 1.00；01/02/04 重跑后的校核计数为 24/41/57，独立验收为 24/24、24/24、16/16（03 无 PCB）；
 - `polish_audit.py` 0 error / 0 warn。
 

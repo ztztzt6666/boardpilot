@@ -8,8 +8,8 @@
     },
     {
       "name": "04_type_c_555_3d.step",
-      "sha256": "9ff0ef9e6194e491e84b9ab7472b9631f04a7f511fcf534cc5c01fa8d8322b42",
-      "bytes": 11134227
+      "sha256": "0ad98ccd32aeb694b02f0162adb3d0810e8529de50b0eb14ab0276bba622d841",
+      "bytes": 11126912
     },
     {
       "name": "04_type_c_555_bom.csv",
@@ -18,38 +18,38 @@
     },
     {
       "name": "04_type_c_555_eprj3.zip",
-      "sha256": "8f206855536d03e2eecc1b45ec49fed05ee84a043d2ae6bc0feb97086416c8f5",
-      "bytes": 113516
+      "sha256": "8951c28a9872ddde4f276f1d3915b1cf4eec0045dcb5d202676a0dbdd0b5dbfd",
+      "bytes": 111576
     },
     {
       "name": "04_type_c_555_gerber.zip",
-      "sha256": "ef9d10b9efb9fe06d83b9decb09b80220c9c41a8494e0c5ce4f01da3532720e1",
-      "bytes": 47755
+      "sha256": "bf77c6141b9ee02afcfacd1a94df98a47164e9c4a27226f0540facbafc977e24",
+      "bytes": 48356
     },
     {
       "name": "04_type_c_555_pcb.pdf",
-      "sha256": "598dbedf635447b78f2196af776376448510489f2205f25ef2378493403b6fa8",
-      "bytes": 76956
+      "sha256": "e456eb3a9b2d5049ec39d66326f690839cc0187028fe02bb0f2516c348416db6",
+      "bytes": 80279
     },
     {
       "name": "04_type_c_555_pcb.png",
-      "sha256": "d24c9f0fef42595f19ca01e72eddf8fbeeb0c8cd31c902b8d67ffe7330d3a708",
-      "bytes": 14219
+      "sha256": "893107a3c906b7c940a4d27d557d7a6f90e470ce73af5e40024062d86731e1fb",
+      "bytes": 14018
     },
     {
       "name": "04_type_c_555_placement.json",
-      "sha256": "6d87d1d2579ade3980ae5dfa5ef18b62a88c07f79cb0ded9fbbc982eb3781e61",
-      "bytes": 2070
+      "sha256": "1d6cbd7de306f65d50e3bcd548c2d25c520b09037a688d3157a68a8ed8446033",
+      "bytes": 2096
     },
     {
       "name": "04_type_c_555_pnp.csv",
-      "sha256": "9823d207bddc1158de8aeded17a74f5243631d0f8df2bb5d0c2e92eba618f4a4",
-      "bytes": 3232
+      "sha256": "a25f668a46c293dd8bdd17e202fcd523cd12f870966726841ac1feac5c414ab8",
+      "bytes": 3270
     },
     {
       "name": "04_type_c_555_schematic.png",
-      "sha256": "cef2bdb47f4bbca353cee75134a6e9097c56b6465a2a682e556fd6fe67259a2c",
-      "bytes": 329651
+      "sha256": "5522871f523e824c2ad8ca2de591acdb8dbe45d3a96b5e8dd3a5cfa0220de88f",
+      "bytes": 330223
     },
     {
       "name": "feedback.json",
@@ -58,8 +58,8 @@
     },
     {
       "name": "result.json",
-      "sha256": "7685f00b045b98515a46f7d3a63822953a3a0ee275d68ccc4159e8e795dcbd63",
-      "bytes": 62385
+      "sha256": "3811a6da7afd561dd6ca38f0a5065fe5b6e90ad995735b5ab9eb494af08fa10f",
+      "bytes": 53207
     }
   ],
   "artifacts": {

@@ -9,52 +9,52 @@
   "parts": [
     {
       "designator": "C1",
-      "minX": 616.66,
-      "maxX": 693.81,
-      "minY": 530.56,
-      "maxY": 691.18
+      "minX": 781.08,
+      "maxX": 858.23,
+      "minY": 374.49,
+      "maxY": 535.11
     },
     {
       "designator": "C2",
-      "minX": 519.82,
-      "maxX": 596.97,
-      "minY": 530.56,
-      "maxY": 691.18
+      "minX": 446.18,
+      "maxX": 523.33,
+      "minY": 426.49,
+      "maxY": 587.1
     },
     {
       "designator": "D1",
-      "minX": 475.57,
-      "maxX": 693.59,
-      "minY": 105.33,
-      "maxY": 272.81
+      "minX": 543.02,
+      "maxX": 761.04,
+      "minY": 621.73,
+      "maxY": 789.21
     },
     {
       "designator": "R1",
-      "minX": 373.87,
-      "maxX": 431.89,
-      "minY": 285.38,
-      "maxY": 400.44
+      "minX": 408.27,
+      "maxX": 523.33,
+      "minY": 606.78,
+      "maxY": 664.8
     },
     {
       "designator": "R2",
-      "minX": 287.21,
-      "maxX": 431.89,
-      "minY": 453.36,
-      "maxY": 531.57
+      "minX": 445.12,
+      "maxX": 523.33,
+      "minY": 262.13,
+      "maxY": 406.8
     },
     {
       "designator": "R3",
-      "minX": 287.21,
-      "maxX": 431.89,
-      "minY": 551.25,
-      "maxY": 629.46
+      "minX": 347.22,
+      "maxX": 425.43,
+      "minY": 262.13,
+      "maxY": 406.8
     },
     {
       "designator": "U1",
-      "minX": 451.57,
-      "maxX": 749.65,
-      "minY": 292.49,
-      "maxY": 510.88
+      "minX": 543.02,
+      "maxX": 761.4,
+      "minY": 303.97,
+      "maxY": 602.05
     }
   ]
 }

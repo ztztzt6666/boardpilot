@@ -3,6 +3,8 @@
 Every snippet is an async function body. Input is read from ``__CLI__.args``.
 """
 
+from .js_geometry import SOURCE as GEOMETRY_SOURCE
+
 BOOTSTRAP = r"""
 const a = __CLI__.args;
 function must(v, label) { if (!v) throw new Error(label); return v; }
@@ -203,7 +205,7 @@ if (out.pcbUuid) {
 return out;
 """
 
-PCB_AUTO = r"""
+PCB_AUTO = GEOMETRY_SOURCE + r"""
 const a = __CLI__.args || {};
 const out = { placement: null, layout: null, route: null };
 
@@ -268,17 +270,6 @@ async function fullBBox(comp) {
     if (box) return { minX: box.minX, maxX: box.maxX, minY: box.minY, maxY: box.maxY };
   } catch (e) { /* fall back to pads below */ }
   return null;
-}
-
-function unionBox(a, b) {
-  if (!a) return b;
-  if (!b) return a;
-  return {
-    minX: Math.min(a.minX, b.minX),
-    maxX: Math.max(a.maxX, b.maxX),
-    minY: Math.min(a.minY, b.minY),
-    maxY: Math.max(a.maxY, b.maxY)
-  };
 }
 
 async function measure(comps) {
@@ -387,16 +378,9 @@ async function auditBodies() {
   if (!comps || !comps.length) return { parts: [], overlaps: 0, outside: 0, missing: 0 };
   const boxes = await liveBoxes(comps);
   const parts = [];
-  const boardW = Number(a.boardWidth || 0);
-  const boardH = Number(a.boardHeight || 0);
-  let outside = 0;
   for (const comp of comps) {
     const box = boxes.get(comp.getState_PrimitiveId());
     if (!box) continue;
-    if (boardW > 0 && boardH > 0 &&
-        (box.minX < 0 || box.minY < 0 || box.maxX > boardW || box.maxY > boardH)) {
-      outside += 1;
-    }
     parts.push({
       designator: String(comp.getState_Designator() || ''),
       minX: Math.round(box.minX * 100) / 100,
@@ -405,21 +389,10 @@ async function auditBodies() {
       maxY: Math.round(box.maxY * 100) / 100
     });
   }
-  let overlaps = 0;
-  for (let i = 0; i < parts.length; i++) {
-    for (let j = i + 1; j < parts.length; j++) {
-      const a = parts[i];
-      const b = parts[j];
-      if (Math.min(a.maxX, b.maxX) > Math.max(a.minX, b.minX) &&
-          Math.min(a.maxY, b.maxY) > Math.max(a.minY, b.minY)) {
-        overlaps += 1;
-      }
-    }
-  }
   // missing counts components for which liveBoxes could not produce a real
   // two-dimensional box.  A dropped part must fail the completeness check;
   // otherwise all() over the remaining boxes is a false green.
-  return { parts, overlaps, outside, missing: comps.length - parts.length };
+  return bpAuditParts(parts, Number(a.boardWidth || 0), Number(a.boardHeight || 0), comps.length);
 }
 
 async function autocorrectPlacement() {
@@ -1086,37 +1059,7 @@ async function placeComponents() {
   }
 
   function planPack(order, cfgMargin, cfgGap) {
-    const left = cfgMargin;
-    const right = (a.boardWidth || 0) - cfgMargin;
-    const bottom = cfgMargin;
-    const top = (a.boardHeight || 0) - cfgMargin;
-    const placed = [];
-    const skipped = [];
-    let cursorX = left;
-    let cursorY = top;
-    let rowHeight = 0;
-
-    for (const item of order) {
-      const cellW = item.w + cfgGap;
-      const cellH = item.h + cfgGap;
-      if (cursorX > left && cursorX + cellW > right) {
-        cursorX = left;
-        cursorY -= rowHeight;
-        rowHeight = 0;
-      }
-      if (!item.measurable || cursorX + cellW > right || cursorY - cellH < bottom) {
-        skipped.push(item.designator);
-        continue;
-      }
-      placed.push({
-        designator: item.designator,
-        x: cursorX + item.w / 2 + cfgGap / 2,
-        y: cursorY - item.h / 2 - cfgGap / 2
-      });
-      cursorX += cellW;
-      rowHeight = Math.max(rowHeight, cellH);
-    }
-    return { placed, skipped, margin: cfgMargin, gap: cfgGap };
+    return bpPlanPack(order, a.boardWidth || 0, a.boardHeight || 0, cfgMargin, cfgGap);
   }
 
   // Half-perimeter estimate of the net length a placement implies. It is only
@@ -1126,17 +1069,7 @@ async function placeComponents() {
     .filter((refs) => refs.length >= 2);
 
   function estimateLength(plan) {
-    const positions = new Map(plan.placed.map((part) => [part.designator, part]));
-    let total = 0;
-    for (const refs of netRefs) {
-      const points = refs.filter((ref) => positions.has(ref)).map((ref) => positions.get(ref));
-      if (points.length < 2) continue;
-      const xs = points.map((point) => point.x);
-      const ys = points.map((point) => point.y);
-      total += (Math.max.apply(null, xs) - Math.min.apply(null, xs))
-        + (Math.max.apply(null, ys) - Math.min.apply(null, ys));
-    }
-    return Math.round(total);
+    return bpEstimateLength(plan.placed, netRefs);
   }
 
   const tallFirst = [...items].sort((p, q) =>
