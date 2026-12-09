@@ -271,6 +271,21 @@
       "rules": [],
       "offline_check": "pass",
       "bench_mean": 1.0
+    },
+    {
+      "round": 19,
+      "version": "0.27.0",
+      "label": "v0.27 reason-aware advice audit",
+      "at": "2026-12-09T13:18:00+08:00",
+      "duration_s": 900,
+      "findings": {
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [],
+      "offline_check": "pass",
+      "bench_mean": 1.0
     }
   ]
 }

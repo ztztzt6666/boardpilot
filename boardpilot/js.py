@@ -417,8 +417,9 @@ async function autocorrectPlacement() {
       const minWidth = Math.ceil(Math.max(maxW + 2 * edge, areaW, boardW) / 100) * 100;
       const minHeight = Math.ceil(Math.max(maxH + 2 * edge, areaH, boardH) / 100) * 100;
       // Connectors and battery holders carry slots and shields that pad-centre
-      // boxes cannot see. The reserves below are back-fitted from the Type-C
-      // case: 3200x1500 and 3600x1900 both failed, 3400x2200 passed.
+      // boxes cannot see. Height reserve is back-fitted from the Type-C case
+      // (3400x550 needs 1300, 3400x2200 passes). Width reserve only applies to
+      // oversize, because widening a density-only board to 3600 failed again.
       const hasConnector = items.some((item) => item.connector);
       // Width reserve only applies when a connector itself is oversize. For a
       // density-only failure the width already cleared maxW + 2*edge, and

@@ -25,7 +25,15 @@ def report():
             "drc_after_retry": False,
             "spacing_after": 6,
         },
-        "advice": {"min_width": 3400, "min_height": 2200, "current_width": 2000, "current_height": 1500},
+        "advice": {
+            "reason": "oversize",
+            "min_width": 3400,
+            "min_height": 2200,
+            "current_width": 2000,
+            "current_height": 1500,
+            "oversize": ["BT1"],
+            "connector_reserve": {"width": 200, "height": 700},
+        },
         "verified": True,
         "status": "verified",
         "candidate": {"board_width": 3400, "board_height": 2200, "spec_sha256": "b" * 64},
@@ -62,6 +70,43 @@ class AdviceAuditTest(unittest.TestCase):
         payload = report()
         payload["candidate"]["board_width"] = 3200
         self.assertTrue(any("候选板框" in item for item in self._audit(payload)))
+
+    def test_density_with_width_reserve_fails(self):
+        payload = report()
+        payload["advice"].update(
+            {
+                "reason": "density",
+                "current_width": 3400,
+                "current_height": 550,
+                "min_width": 3600,
+                "min_height": 1300,
+                "oversize": [],
+            }
+        )
+        payload["candidate"].update({"board_width": 3600, "board_height": 1300})
+        self.assertTrue(any("不应加宽" in item for item in self._audit(payload)))
+
+    def test_density_with_oversize_part_fails(self):
+        payload = report()
+        payload["advice"].update(
+            {
+                "reason": "density",
+                "current_width": 3400,
+                "current_height": 550,
+                "min_width": 3400,
+                "min_height": 1300,
+                "connector_reserve": {"width": 0, "height": 700},
+                "oversize": ["J1"],
+            }
+        )
+        payload["candidate"].update({"board_width": 3400, "board_height": 1300})
+        self.assertTrue(any("不应列出超框" in item for item in self._audit(payload)))
+
+    def test_advice_shrinks_board_fails(self):
+        payload = report()
+        payload["advice"]["current_width"] = 3600
+        payload["advice"]["current_height"] = 2600
+        self.assertTrue(any("没有相对当前板框放大" in item for item in self._audit(payload)))
 
     def test_same_spec_hash_fails(self):
         payload = report()

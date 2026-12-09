@@ -51,17 +51,41 @@ def audit(directory: Path) -> list[str]:
 
         width = int(advice.get("min_width") or 0)
         height = int(advice.get("min_height") or 0)
+        current_width = int(advice.get("current_width") or 0)
+        current_height = int(advice.get("current_height") or 0)
+        reason = advice.get("reason")
+        reserve = advice.get("connector_reserve") or {}
+
+        check(reason in {"oversize", "density"}, f"reason 不是 oversize/density: {reason}")
         check(width > 0 and height > 0, "建议尺寸缺失")
         check(
-            (int(advice.get("current_width") or 0), int(advice.get("current_height") or 0))
-            != (width, height),
+            (current_width, current_height) != (width, height),
             "当前板框已等于建议尺寸，二次验证没有意义",
+        )
+        check(
+            width >= current_width and height >= current_height
+            and (width > current_width or height > current_height),
+            "建议尺寸没有相对当前板框放大",
         )
         check(
             (int(candidate.get("board_width") or 0), int(candidate.get("board_height") or 0))
             == (width, height),
             "候选板框与建议尺寸不一致",
         )
+
+        oversize = advice.get("oversize") or []
+        if reason == "oversize":
+            check(bool(oversize), "oversize 建议没有列出超框器件")
+            check(
+                int(reserve.get("width") or 0) > 0,
+                "oversize 建议缺少连接器宽度余量",
+            )
+        elif reason == "density":
+            check(not oversize, "density 建议不应列出超框器件")
+            check(
+                int(reserve.get("width") or 0) == 0,
+                "density 建议不应加宽（3400 加宽到 3600 实测反而失败）",
+            )
 
         check(
             int(first.get("total") or 0) > 0 and int(first.get("passed") or 0) < int(first.get("total") or 0),
