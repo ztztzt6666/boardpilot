@@ -1,0 +1,98 @@
+"""Audit the committed board-advice second-round report offline.
+
+The EDA runs happen on a machine with the JLCEDA Pro CLI; CI only sees the
+summary in `evidence/advice-check/*.json`. This script re-checks that the summary
+is internally consistent, so a hand-edited or truncated report cannot claim
+`verified` without the corresponding first/second-round facts.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE = ROOT / "evidence" / "advice-check"
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def audit(directory: Path) -> list[str]:
+    failures: list[str] = []
+    reports = sorted(directory.glob("*.json"))
+    if not reports:
+        return ["缺少 advice-check/*.json"]
+    for path in reports:
+        report = json.loads(path.read_text(encoding="utf-8"))
+        name = path.name
+        advice = report.get("advice") or {}
+        first = report.get("first") or {}
+        second = report.get("second") or {}
+        candidate = report.get("candidate") or {}
+
+        def check(condition: bool, message: str) -> None:
+            if not condition:
+                failures.append(f"{name}: {message}")
+
+        check(report.get("status") == "verified", "status 不是 verified")
+        check(report.get("verified") is True, "verified 不是 true")
+        check(not report.get("reasons"), f"仍记录了阻塞原因 {report.get('reasons')}")
+
+        check(bool(HEX64.match(str(report.get("spec_sha256") or ""))), "spec_sha256 不是 64 位十六进制")
+        check(
+            bool(HEX64.match(str(candidate.get("spec_sha256") or ""))),
+            "candidate.spec_sha256 不是 64 位十六进制",
+        )
+        check(
+            report.get("spec_sha256") != candidate.get("spec_sha256"),
+            "第一轮与候选 spec 哈希相同，说明板框没有变化",
+        )
+
+        width = int(advice.get("min_width") or 0)
+        height = int(advice.get("min_height") or 0)
+        check(width > 0 and height > 0, "建议尺寸缺失")
+        check(
+            (int(advice.get("current_width") or 0), int(advice.get("current_height") or 0))
+            != (width, height),
+            "当前板框已等于建议尺寸，二次验证没有意义",
+        )
+        check(
+            (int(candidate.get("board_width") or 0), int(candidate.get("board_height") or 0))
+            == (width, height),
+            "候选板框与建议尺寸不一致",
+        )
+
+        check(
+            int(first.get("total") or 0) > 0 and int(first.get("passed") or 0) < int(first.get("total") or 0),
+            "第一轮没有记录失败，建议来源不成立",
+        )
+        check(
+            int(second.get("total") or 0) == int(first.get("total") or 0),
+            "两轮校核项数量不一致",
+        )
+        check(
+            int(second.get("passed") or 0) == int(second.get("total") or 0) and not second.get("failed"),
+            "第二轮并未全部通过",
+        )
+        check(int(second.get("drc_total") or 0) == 0, "第二轮归档 DRC 不为 0")
+        check(
+            second.get("drc_after_route") is True or second.get("drc_after_retry") is True,
+            "第二轮布线后 DRC 闸门未通过",
+        )
+    return failures
+
+
+def main() -> int:
+    failures = audit(EVIDENCE)
+    if failures:
+        print("[advice-cycle] FAIL")
+        for item in failures:
+            print(f"  - {item}")
+        return 1
+    print(f"[advice-cycle] PASS: {len(list(EVIDENCE.glob('*.json')))} 份建议复验报告内部一致")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
