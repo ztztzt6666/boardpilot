@@ -11,7 +11,7 @@
 | 不要直接改磁盘上的 `.eprj3`（编辑器双向同步会打架） | 所有写入都走编辑器 API，磁盘文件只读不写 | `boardpilot/pipeline.py` |
 | 原理图优先 Source API，写入后按需等待屏障 | 器件、导线、网络标签、网络符号均用 `SCH_Source*`；落盘前 `waitForPersistReady` | `boardpilot/js.py` |
 | PCB 布线用作业模型，不阻塞 | `startAutoRouting({optimization: 2})` + `getAutoJobStatus` 轮询 + `getAutoJobLog` 取日志 | `boardpilot/js.py` |
-| 器件摆放自己算，不迷信自动布局 | 默认 `startAutoLayout` 作业；`pcb_placement: "shelf"` 提供确定性货架摆放（按焊盘包围盒 + 连接器留白） | `boardpilot/js.py` |
+| 器件摆放自己算，不迷信自动布局 | 默认 `startAutoLayout` 作业；`pcb_placement: "shelf"` 提供确定性货架摆放（按**本体 + 焊盘**包围盒 + 连接器留白） | `boardpilot/js.py` |
 | 每条关键命令验证并保留证据 | 每步返回写入 `result.json`，离线 review 再复核产物与一致性 | `boardpilot/pipeline.py`、`boardpilot/review.py` |
 | 批量改动可回滚 | 大批量写入分批；PCB 布线失败先 `clearRouting` 再重试 | `boardpilot/js.py` |
 
@@ -25,7 +25,7 @@
 
 1. **布线作业化**：每次布线都能拿到 `jobId`、状态、进度和日志尾，写进 `result.json`，评审不需要靠猜。
 2. **DRC 闸门 + 一次重试**：布完立即跑 `pcb_Drc.check`。极速引擎在案例 04（Type-C 连接器带槽区）会压到禁区，此时清线换保布通率引擎重跑，复检通过才继续导出；两次结果都留痕。
-3. **确定性摆放（可选）**：连接器、电池座这类带槽/带屏蔽的器件预留额外安全区，其余器件按焊盘包围盒做货架排布；默认仍用自动布局，避免未验证的摆放策略污染 canonical 证据。
+3. **确定性摆放（可选）**：连接器、电池座这类带槽/带屏蔽的器件预留额外安全区，其余器件按**本体 + 焊盘**包围盒做货架排布；默认仍用自动布局，避免未验证的摆放策略污染 canonical 证据。
 
 ## 版本前提
 
