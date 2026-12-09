@@ -18,6 +18,8 @@ BoardPilot 是约束锁定、增量 ECO 和闭环复验的硬件设计 Agent 原
 
 PCB 侧另有 `pcb_placement:"autocorrect"` 几何自愈：无坐标导入后把器件收进板框、分离重叠、按 DRC 反查推开或就近搬迁；板框不足时给出建议尺寸，并用独立第二轮 EDA 跑验证。宽超框、高超框、density、无连接器 density 四类场景均有 `evidence/advice-check/` 记录，报告由离线审计和 CI 复核。
 
+验收侧新增独立入口 `boardpilot accept`：不读取主流程写入的 `checks`/`ok`，重新读取 spec 与网表、BOM、PnP、Gerber、`.eprj3` 归档做第二遍取证；网表位号/连接、BOM 位号/料号、PnP 板框、Gerber 层、工程归档或 spec 哈希任一被改动，验收都会失败。四个案例的 `acceptance.json` 已随证据提交，并纳入 `offline_check.py` 与 CI。
+
 当前边界：项目聚焦低频小型原型与改版复验闭环，更复杂的硬件场景验证留待后续扩展。模型矩阵目前仅 GLM-4-Flash 有可复现实测记录；实物打样与上电验证尚未完成。复现命令、测试样例、预期结果和证据路径均见 README 与 `evidence/`。
 
 ## 参赛话题
