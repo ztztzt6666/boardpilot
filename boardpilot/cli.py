@@ -45,7 +45,7 @@ def _run(args: argparse.Namespace) -> int:
     if advice:
         print(
             f"[BoardPilot] 板框建议: {advice['current_width']}×{advice['current_height']}"
-            f" 不足，至少 {advice['min_width']}×{advice['min_height']}"
+            f" 不足，建议 {advice['min_width']}×{advice['min_height']}"
             f"（原因: {advice['reason']}）"
         )
     if failed:
