@@ -16,6 +16,7 @@ from .eda import EdaError, LcedaCLI
 from .matrix import run_matrix
 from .pipeline import DesignSpec, Pipeline
 from .repair import build_repair_plan
+from .repeat import repeat_case
 from .review import resolve_artifact, score_evidence
 from .revision import build_revision_plan
 from .speccheck import check_spec_data, has_error
@@ -68,6 +69,30 @@ def _run(args: argparse.Namespace) -> int:
         return 1
     print(json.dumps(result.get("evidence", {}), ensure_ascii=False, indent=2))
     return 0
+
+
+def _repeat(args: argparse.Namespace) -> int:
+    spec_path = Path(args.spec).resolve()
+    out = Path(args.out).resolve() if args.out else (
+        Path.cwd() / "evidence" / "repeat" / spec_path.stem
+    )
+    report = repeat_case(
+        spec_path,
+        out,
+        lambda path, evidence: Pipeline().run(path, evidence),
+        times=args.times,
+    )
+    print(
+        f"[BoardPilot] 重复运行: {report['passed_runs']}/{report['times']} 通过"
+        f"（通过率 {report['pass_rate']:.0%}，稳定={report['stable']}）"
+    )
+    print(f"[BoardPilot] 报告: {out / 'repeat.json'}")
+    for run in report["runs"]:
+        print(
+            f"  run-{run['run']}: ok={run['ok']} checks={run['passed']}/{run['total']}"
+            f" drc={run['drc_export_total']}"
+        )
+    return 0 if report["stable"] else 1
 
 
 def _doctor() -> int:
@@ -336,6 +361,11 @@ def main(argv: list[str] | None = None) -> int:
     run_parser.add_argument("spec", help="案例 spec.json 路径")
     run_parser.add_argument("--evidence", help="证据输出目录")
 
+    repeat_parser = sub.add_parser("repeat", help="同一 spec 连续跑多次，记录通过率与 DRC 波动")
+    repeat_parser.add_argument("spec", help="案例 spec.json 路径")
+    repeat_parser.add_argument("--times", type=int, default=2, help="运行次数，至少 2，默认 2")
+    repeat_parser.add_argument("--out", help="重复运行报告目录")
+
     sub.add_parser("doctor", help="检查嘉立创EDA CLI 与桥接状态")
 
     lock_parser = sub.add_parser("lock", help="从 spec 生成约束锁")
@@ -417,6 +447,8 @@ def main(argv: list[str] | None = None) -> int:
         return _doctor()
     if args.command == "run":
         return _run(args)
+    if args.command == "repeat":
+        return _repeat(args)
     if args.command == "lock":
         return _lock(args)
     if args.command == "eco":

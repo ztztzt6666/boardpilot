@@ -18,7 +18,7 @@ BoardPilot 是约束锁定、增量 ECO 和闭环复验的硬件设计 Agent 原
 
 PCB 侧另有 `pcb_placement:"autocorrect"` 几何自愈：无坐标导入后把器件收进板框、分离重叠、按 DRC 反查推开或就近搬迁；板框不足时给出建议尺寸，并用独立第二轮 EDA 跑验证。宽超框、高超框、density、无连接器 density 四类场景均有 `evidence/advice-check/` 记录，报告由离线审计和 CI 复核。建议尺寸还会附一个只依赖器件包围盒的 `packing_floor` 物理下界；经验公式给出更小值时会被抬到下界并标记，避免把“下界”冒充成“可行尺寸”。
 
-验收侧新增独立入口 `boardpilot accept`：不读取主流程写入的 `checks`/`ok`，重新读取 spec 与网表、BOM、PnP、Gerber、`.eprj3` 归档做第二遍取证，并核对 `manifest.json` 的 SHA-256 产物哈希；网表位号/连接、BOM 位号/料号、PnP 板框、Gerber 层、工程归档、spec 哈希或任一产物字节被改动，验收都会失败。四个案例的 `acceptance.json` 与 `manifest.json` 已随证据提交，并纳入 `offline_check.py` 与 CI。
+验收侧新增独立入口 `boardpilot accept`：不读取主流程写入的 `checks`/`ok`，重新读取 spec 与网表、BOM、PnP、Gerber、`.eprj3` 归档做第二遍取证，并核对 `manifest.json` 的 SHA-256 产物哈希；网表位号/连接、BOM 位号/料号、PnP 板框、Gerber 层、工程归档、spec 哈希或任一产物字节被改动，验收都会失败。四个案例的 `acceptance.json` 与 `manifest.json` 已随证据提交，并纳入 `offline_check.py` 与 CI。另有 `boardpilot repeat`：同一 spec 连续跑 N 次，记录每次校核、布线后 DRC 与导出 DRC，输出 `pass_rate/stable`，用于区分“单次通过”与“稳定通过”。
 
 机械侧新增 `boardpilot fit`：打开 EDA 前核对板框加边距是否小于外壳内腔、安装孔是否越界或重叠、连接器禁布区方向与深度是否合法；错误同时并入 `speccheck`，避免板子画完才发现塞不进外壳。当 `autocorrect` 给出建议板框时，结果会附带 `required_inner_width_mm/height_mm` 和 `shortfall`，明确说明外壳还差多少，而不是把建议尺寸偷偷缩小。
 

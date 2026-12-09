@@ -88,6 +88,7 @@ def check_cli_commands() -> None:
         "feedback",
         "speccheck",
         "fit",
+        "repeat",
     }
     for path in markdown_files():
         text = path.read_text(encoding="utf-8", errors="replace")

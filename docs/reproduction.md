@@ -7,7 +7,7 @@
 | 项 | 要求 |
 |---|---|
 | 操作系统 | Windows 10/11（CLI 桥接目前只在桌面客户端可用） |
-| 嘉立创EDA专业版 | v4.1.70+；本仓库在 **v4.1.123** 验证 |
+| 嘉立创EDA专业版 | v4.1.70+；本仓库在 **v4.1.126** 验证 |
 | Python | 3.11+（本仓库在 3.13 验证） |
 | 网络 | 首次选型需要访问立创器件库 |
 
@@ -63,14 +63,30 @@ python -m boardpilot run cases/04_type_c_555/spec.json --evidence evidence/04_ty
 
 > 开启 `pcb_auto` 的案例会执行自动布局与自动布线，耗时明显更长；案例 02 约 4 秒完成 7 个网络布线，案例 04 约 26 秒完成 11 个网络布线（含 15 个器件布局）。
 
+### 重复运行审计
+
+同一个 spec 单次跑绿，不等于每次都能跑绿。用 `repeat` 连续跑 N 次，每次写独立证据目录：
+
+```powershell
+python -m boardpilot repeat cases/02_555_astable/spec.json --times 2 --out evidence/repeat/02_555_astable
+```
+
+报告 `repeat.json` 记录：
+
+- `pass_rate` / `stable`：通过几次、是否全部通过；
+- 每次运行的 `checks`、`drc_after_route`、`drc_after_retry`、`drc_export_total`；
+- `checks.min/max` 与 `drc_export_total.min/max`，直接看出运行间波动。
+
+任何一次未通过时命令返回 1，但报告仍会落盘。2026-12-09 本地实测案例 02 连续两次 40/40、导出 DRC 0；04 的 3400×1300 建议值重跑则出现过一次第二轮 54/56、3 个 DRC，详见 [docs/autocorrect.md](autocorrect.md#运行间差异)。因此 `repeat` 的用途是量化稳定性，不是给单次结果背书。
+
 ## 4. 预期结果
 
 | 案例 | 校核 | 关键产物 |
 |---|---|---|
-| `01_led_series` | 18/18 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP/PDF + `.eprj3` 归档 |
-| `02_555_astable` | 35/35 | 7 个器件；7 个网络全部布通；PCB DRC 0 error；Gerber/PnP/PDF + `.eprj3` 归档 |
+| `01_led_series` | 20/20 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP/PDF + `.eprj3` 归档 |
+| `02_555_astable` | 37/37 | 7 个器件；7 个网络全部布通；PCB DRC 0 error；Gerber/PnP/PDF + `.eprj3` 归档 |
 | `03_voltage_divider` | 9/9 | 2 个器件；`MID` 网络；原理图 DRC 0 error；`.eprj3` 归档 |
-| `04_type_c_555` | 51/51 | 15 个器件；11 个网络；PCB 11/11 布通；DRC 0 error；Gerber/PnP/PDF + `.eprj3` 归档 |
+| `04_type_c_555` | 53/53 | 15 个器件；11 个网络；PCB 11/11 布通；DRC 0 error；Gerber/PnP/PDF + `.eprj3` 归档 |
 
 每个案例的证据目录还会生成 `<case>_eprj3.zip`，归档文件夹化 `.eprj3` 工程；离线复核会检查归档可打开、包含工程描述文件、不含 `..` 或绝对路径，并核对 Gerber/PnP 离线检查与 `feedback.json` 诊断一致性。
 
