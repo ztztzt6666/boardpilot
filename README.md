@@ -137,7 +137,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 修复闭环实跑 | 第 1 轮真实失败（PNP 超板框 + 20 处 No Connection）→ 计划拒绝冒充修复 → 第 2 轮真实 EDA 复验 38/38、记分卡 100 | ✅ | `evidence/repair/cycle.json`、`scripts/run_repair_cycle.py` |
 | 自审与打磨 | 外部视角规则审计（死链、绝对路径、过期证据、假命令、版本不一致、闭环摘要漂移），每轮全量离线复验并记账 | ✅ | `report/polish-log.json`、`docs/polish-loop.md` |
 | 几何自愈布局 | `pcb_placement:"autocorrect"`：不做布局直接导入后，把器件拉回板框内、按间距分离重叠、朝板中心压实，再用布线前 DRC 反查违规器件，经单步推开、邻居让位、就近搬迁三级处理，并回读真实焊盘坐标复核；比板框还宽的器件直接点名 `oversize`，并按“器件包围盒 + 面积余量 + 连接器槽区余量”给出经过实跑验证的建议板框（含 density 路径独立证据），同时用 `packing_floor` 记录不依赖经验系数的器件包围盒物理下界并防止建议值低于该下界。02 与 04 双案例实测：02 跨度收窄 15%、HPWL −16.5%、DRC 0 违规；04 带 Type-C/电池座，1 次搬迁后重试 DRC 0 违规、56/56 通过、HPWL −0.4% | ✅ | `demo/autocorrect/`、`evidence/autocorrect/`、`evidence/autocorrect-04/`、`evidence/advice-check/`、`docs/autocorrect.md` |
-| 重复运行审计 | 同一 spec 连续跑 N 次，每次独立证据目录，汇总通过率、校核波动和导出 DRC 波动，区分“单次通过”与“稳定通过” | ✅ | `boardpilot repeat <spec> --times 2`、`repeat.json` |
+| 重复运行审计 | 同一 spec 连续跑 N 次，每次独立证据目录，汇总通过率、校核波动和导出 DRC 波动，区分“单次通过”与“稳定通过” | ✅ | `boardpilot repeat <spec> --times 2`、`evidence/repeat/02_autocorrect/repeat.json` |
 | 多模型矩阵 | 至少 1 家真实厂商可复现运行记录 | ✅ GLM-4-Flash（3/3） | `evidence/matrix/glm/` |
 
 ### 适用边界

@@ -65,7 +65,7 @@ def repeat_case(
         result = runner(spec_path, evidence)
         summary = summarize_result(result)
         summary["run"] = index
-        summary["evidence"] = str(evidence)
+        summary["evidence"] = str(evidence.relative_to(out_dir))
         runs.append(summary)
 
     passed_runs = sum(1 for run in runs if run["ok"])

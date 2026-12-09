@@ -1,0 +1,46 @@
+{
+  "spec": "02_autocorrect.json",
+  "spec_sha256": "6f08c780945b8b9ff8062158ccecc22b851880174fd707ef7d9a2ae7d63ef0fd",
+  "times": 2,
+  "passed_runs": 2,
+  "pass_rate": 1.0,
+  "stable": true,
+  "checks": {
+    "min": 40,
+    "max": 40
+  },
+  "drc_export_total": {
+    "min": 0,
+    "max": 0
+  },
+  "runs": [
+    {
+      "ok": true,
+      "passed": 40,
+      "total": 40,
+      "failed": [],
+      "drc_after_route": true,
+      "drc_after_retry": null,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 38.24,
+      "run": 1,
+      "evidence": "run-1"
+    },
+    {
+      "ok": true,
+      "passed": 40,
+      "total": 40,
+      "failed": [],
+      "drc_after_route": true,
+      "drc_after_retry": null,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 37.99,
+      "run": 2,
+      "evidence": "run-2"
+    }
+  ]
+}
