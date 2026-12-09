@@ -20,6 +20,7 @@ try {
       --out evidence/eco
     foreach ($case in @("01_led_series", "02_555_astable", "03_voltage_divider", "04_type_c_555")) {
         python -m boardpilot review "evidence/$case" --matrix evidence/matrix
+        python -m boardpilot accept "evidence/$case"
     }
     python -m unittest discover -s tests -v
     python scripts/benchmark.py
