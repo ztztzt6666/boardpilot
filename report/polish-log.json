@@ -211,6 +211,21 @@
       "rules": [],
       "offline_check": "pass",
       "bench_mean": 1.0
+    },
+    {
+      "round": 15,
+      "version": "0.23.0",
+      "label": "v0.23 advice second-round check",
+      "at": "2026-12-09T12:31:00+08:00",
+      "duration_s": 3000,
+      "findings": {
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [],
+      "offline_check": "pass",
+      "bench_mean": 1.0
     }
   ]
 }

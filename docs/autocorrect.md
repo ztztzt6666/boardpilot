@@ -78,6 +78,18 @@ python -m boardpilot review evidence/autocorrect --out evidence/autocorrect/revi
 
 因此建议值现在的定位是“**经过一次真实跑通验证的起点**”，而不是对所有板型都成立的定律：换封装、换连接器位置后仍应重新试跑。建议字段里保留这句提示。
 
+### 二次验证
+
+建议值本身也能被复核，不用再手工改 spec、记两个目录：
+
+```powershell
+python scripts/verify_board_advice.py --spec demo/autocorrect/04_type_c_autocorrect.json --set-board 2000 1500
+```
+
+脚本做三件事：按给定板框跑第一轮 → 读 `board_advice` → 把同一个 spec 的板框改成建议值，在独立目录跑第二轮 → 写 `advice-check.json`，记录两轮的校核数、失败项、归档 DRC、布线重试状态和两份 spec 的 SHA-256；第二轮全部通过且 DRC 为 0 才算 `verified`。
+
+本仓库已留下这次真实复验的记录 `evidence/advice-check/04_type_c.json`：第一轮 52/56、22 个 DRC 问题；建议 3400 × 2200；第二轮 56/56、DRC 0（首轮布线未过，重试后通过）。这样“建议 → 放大 → 再跑”不再是文档里的计划，而是一条可重复执行的命令和一份可审计的结果。
+
 ## 边界
 
 - 它保证“在框内、互不重叠、尽量收拢、能布通”，但**不做线长或信号完整性优化**。压实只是局部回拉，不是全局最优排版；需要短线的板子仍应优先用 `shelf`（按连通性排序）或官方自动布局。
