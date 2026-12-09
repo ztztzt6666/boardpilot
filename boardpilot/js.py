@@ -416,14 +416,23 @@ async function autocorrectPlacement() {
       const areaH = areaW / ratio;
       const minWidth = Math.ceil(Math.max(maxW + 2 * edge, areaW, boardW) / 100) * 100;
       const minHeight = Math.ceil(Math.max(maxH + 2 * edge, areaH, boardH) / 100) * 100;
+      // Connectors and battery holders carry slots and shields that pad-centre
+      // boxes cannot see. The reserves below are back-fitted from the Type-C
+      // case: 3200x1500 and 3600x1900 both failed, 3400x2200 passed.
+      const hasConnector = items.some((item) => item.connector);
+      const reserveW = hasConnector ? (a.connectorReserveWidth || 200) : 0;
+      const reserveH = hasConnector ? (a.connectorReserveHeight || 700) : 0;
+      const advisedWidth = minWidth + reserveW;
+      const advisedHeight = minHeight + reserveH;
       boardAdvice = {
         reason: oversize.length ? 'oversize' : 'density',
-        min_width: minWidth,
-        min_height: minHeight,
+        min_width: advisedWidth,
+        min_height: advisedHeight,
+        connector_reserve: hasConnector ? { width: reserveW, height: reserveH } : null,
         oversize: oversize.slice(),
         current_width: boardW,
         current_height: boardH,
-        note: '按焊盘包围盒与 1.25 倍面积余量估算的下界，槽区/屏蔽壳仍需人工确认'
+        note: '焊盘包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认'
       };
     }
   }

@@ -196,6 +196,21 @@
       "rules": [],
       "offline_check": "pass",
       "bench_mean": 1.0
+    },
+    {
+      "round": 14,
+      "version": "0.22.0",
+      "label": "v0.22 calibrated board advice",
+      "at": "2026-12-09T12:21:39+08:00",
+      "duration_s": 2400,
+      "findings": {
+        "error": 0,
+        "warn": 0,
+        "info": 0
+      },
+      "rules": [],
+      "offline_check": "pass",
+      "bench_mean": 1.0
     }
   ]
 }
