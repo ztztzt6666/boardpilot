@@ -94,7 +94,7 @@ python scripts/verify_board_advice.py --spec demo/autocorrect/04_type_c_autocorr
 
 本仓库已留下这次真实复验的记录 `evidence/advice-check/04_type_c.json`：第一轮 52/56、22 个 DRC 问题；建议 3400 × 2200；第二轮 56/56、DRC 0（首轮布线未过，重试后通过）。这样“建议 → 放大 → 再跑”不再是文档里的计划，而是一条可重复执行的命令和一份可审计的结果。
 
-这份报告也进了离线审计：`scripts/check_advice_cycle.py` 不依赖 EDA，只核对报告内部是否自洽——`verified=true` 时第二轮必须全通过且 DRC 为 0，候选板框必须等于建议值，建议值必须相对当前板框放大，两轮 spec 哈希必须不同，第一轮必须真的失败过，`reason` 还要和余量匹配（density 不许列超框器件、不许加宽；oversize 必须列出超框器件并带宽度余量）。它已接入 `offline_check` 和 CI，手改 JSON 把失败写成通过会被拦下。
+这份报告也进了离线审计：`scripts/check_advice_cycle.py` 不依赖 EDA，只核对报告内部是否自洽——`verified=true` 时最后一轮必须全通过且 DRC 为 0，候选板框不得小于建议值，建议值必须相对当前板框放大，两轮 spec 哈希必须不同，第一轮必须真的失败过，`reason` 还要和余量匹配（density 不许列超框器件、不许加宽；oversize 必须列出超框器件），有 `attempts` 时尺寸必须严格递增。它已接入 `offline_check` 和 CI，手改 JSON 把失败写成通过会被拦下。
 
 ### density 型建议
 

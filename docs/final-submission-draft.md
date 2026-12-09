@@ -16,6 +16,8 @@
 
 BoardPilot 是约束锁定、增量 ECO 和闭环复验的硬件设计 Agent 原型：模型规划器在矩阵中把案例说明转成受 schema 约束的 spec，确定性管线生成可编辑嘉立创 EDA 工程，覆盖器件选型、原理图、PCB、BOM、网表、Gerber、Pick&Place 和 PCB PDF。需求改版时，ECO 流程比较新旧 spec、分析影响器件和网络、提示复验 ERC/DRC/DFM，并拦截锁定器件、网络或板框变更。当前交付 4 个可运行案例：LED 串联最小链路、NE555 无稳态振荡器、电阻分压、Type-C + TP4056 + 555 呼吸灯；案例均保留结果 JSON、`.eprj3` 工程归档、原理图/PCB 截图、DRC 结果、网表、BOM 和制造文件等证据。允许改版与违规改版的 ECO 记录保存在 `evidence/eco/`。GLM-4-Flash 实测通过 3 个案例，确定性 reference 基线通过 4 个案例；BoardBench 平均分 1.00，CI 通过。
 
+PCB 侧另有 `pcb_placement:"autocorrect"` 几何自愈：无坐标导入后把器件收进板框、分离重叠、按 DRC 反查推开或就近搬迁；板框不足时给出建议尺寸，并用独立第二轮 EDA 跑验证。宽超框、高超框、density、无连接器 density 四类场景均有 `evidence/advice-check/` 记录，报告由离线审计和 CI 复核。
+
 当前边界：项目聚焦低频小型原型与改版复验闭环，更复杂的硬件场景验证留待后续扩展。模型矩阵目前仅 GLM-4-Flash 有可复现实测记录；实物打样与上电验证尚未完成。复现命令、测试样例、预期结果和证据路径均见 README 与 `evidence/`。
 
 ## 参赛话题
