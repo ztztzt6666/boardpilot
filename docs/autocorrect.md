@@ -90,7 +90,7 @@ python -m boardpilot review evidence/autocorrect --out evidence/autocorrect/revi
 python scripts/verify_board_advice.py --spec demo/autocorrect/04_type_c_autocorrect.json --set-board 2000 1500
 ```
 
-脚本做三件事：按给定板框跑第一轮 → 读 `board_advice` → 把同一个 spec 的板框改成建议值，在独立目录跑第二轮 → 写 `advice-check.json`，记录两轮的校核数、失败项、归档 DRC、布线重试状态和两份 spec 的 SHA-256；第二轮全部通过且 DRC 为 0 才算 `verified`。
+脚本做三件事：按给定板框跑第一轮 → 读 `board_advice` → 把同一个 spec 的板框改成建议值，在独立目录跑第二轮 → 写 `advice-check.json`，记录第一轮和每一轮候选的校核数、失败项、归档 DRC、布线重试状态和 spec 的 SHA-256；最后一轮全部通过且 DRC 为 0 才算 `verified`。
 
 本仓库已留下这次真实复验的记录 `evidence/advice-check/04_type_c.json`：第一轮 52/56、22 个 DRC 问题；建议 3400 × 2200；第二轮 56/56、DRC 0（首轮布线未过，重试后通过）。这样“建议 → 放大 → 再跑”不再是文档里的计划，而是一条可重复执行的命令和一份可审计的结果。
 
