@@ -55,6 +55,19 @@ class ManifestTests(unittest.TestCase):
             self.assertFalse(ok)
             self.assertIn("未纳入清单", detail)
 
+    def test_crlf_and_lf_produce_same_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            hashes = []
+            for name, newline in (("lf", "\n"), ("crlf", "\r\n")):
+                evidence = root / name
+                evidence.mkdir()
+                (evidence / "demo.net").write_bytes(("A" + newline + "B" + newline).encode("utf-8"))
+                result = {"evidence": {"netlist": "demo.net"}}
+                manifest = build_manifest(evidence, result)
+                hashes.append(manifest["files"][0]["sha256"])
+            self.assertEqual(hashes[0], hashes[1])
+
     def test_non_sha256_manifest_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             evidence, result = self._fixture(Path(tmp))

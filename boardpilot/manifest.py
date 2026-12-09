@@ -13,13 +13,29 @@ from pathlib import Path
 from typing import Any
 
 MANIFEST_NAME = "manifest.json"
+_TEXT_SUFFIXES = {".net", ".csv", ".json", ".txt", ".md", ".svg"}
+
+
+def _payload(path: Path) -> bytes:
+    """Return a cross-platform hash payload.
+
+    Git may check out text files with LF on Linux and CRLF on Windows.  Hash
+    the logical text (line endings normalized) so a manifest generated on one
+    platform still verifies on the other.  Binary artifacts are hashed raw.
+    """
+    if path.suffix.lower() not in _TEXT_SUFFIXES:
+        return path.read_bytes()
+    raw = path.read_bytes()
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        text = raw.decode("utf-16", errors="replace")
+    else:
+        text = raw.decode("utf-8-sig", errors="replace")
+    return text.replace("\r\n", "\n").replace("\r", "\n").encode("utf-8")
 
 
 def _sha256(path: Path) -> str:
     hasher = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            hasher.update(chunk)
+    hasher.update(_payload(path))
     return hasher.hexdigest()
 
 
@@ -41,12 +57,14 @@ def build_manifest(evidence_dir: Path, result: dict[str, Any] | None = None) -> 
         path = _artifact_path(evidence_dir, str(stored))
         if not path.exists():
             raise FileNotFoundError(f"产物不存在: {stored}")
-        files.append({"name": path.name, "sha256": _sha256(path), "bytes": path.stat().st_size})
+        payload = _payload(path)
+        files.append({"name": path.name, "sha256": _sha256(path), "bytes": len(payload)})
         stored_paths[key] = path.name
 
     feedback = evidence_dir / "feedback.json"
     if feedback.exists():
-        files.append({"name": feedback.name, "sha256": _sha256(feedback), "bytes": feedback.stat().st_size})
+        payload = _payload(feedback)
+        files.append({"name": feedback.name, "sha256": _sha256(feedback), "bytes": len(payload)})
 
     files.sort(key=lambda item: item["name"])
     return {
@@ -86,7 +104,7 @@ def verify_manifest(evidence_dir: Path, result: dict[str, Any]) -> tuple[bool, s
         target = evidence_dir / name
         if not target.exists():
             return False, f"清单中的产物不存在: {name}"
-        if target.stat().st_size != int(entry.get("bytes", -1)):
+        if len(_payload(target)) != int(entry.get("bytes", -1)):
             return False, f"产物大小与清单不一致: {name}"
         if _sha256(target) != entry.get("sha256"):
             return False, f"产物哈希与清单不一致: {name}"

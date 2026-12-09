@@ -3,8 +3,8 @@
   "files": [
     {
       "name": "01_led_series.net",
-      "sha256": "2f5c46ae6fde48a65778d4e64dcef02f8d3ff2f321ce32903a95fa4b948916b8",
-      "bytes": 1806
+      "sha256": "b8544c7a94837a29ae80a8ce5ceaaaeb77b2d0d6df8221b302f0cf35c1916437",
+      "bytes": 1666
     },
     {
       "name": "01_led_series_3d.step",
@@ -13,8 +13,8 @@
     },
     {
       "name": "01_led_series_bom.csv",
-      "sha256": "a633e9db9afa96711b2b0fca3441eed1f45a455095d5fd3af251277963da3c81",
-      "bytes": 454
+      "sha256": "72f690e0bc976017bfbbe23f8400f1767a9f6f94187e0b89cd49abebd789d9a8",
+      "bytes": 232
     },
     {
       "name": "01_led_series_eprj3.zip",
@@ -38,8 +38,8 @@
     },
     {
       "name": "01_led_series_pnp.csv",
-      "sha256": "c12e924c9da9ef27c0923630d5eed993c1a820f2fc2c147ca30b7887786b875e",
-      "bytes": 1038
+      "sha256": "66c32598bfe7de2d1ef180481c527a4f709d5ea6b443a5336b6e25bd030784fd",
+      "bytes": 525
     },
     {
       "name": "01_led_series_schematic.png",
@@ -48,8 +48,8 @@
     },
     {
       "name": "feedback.json",
-      "sha256": "98286e36131b0d48ecc7f82de06fc6eda4b1a68d9e75fced93f33ba7b4982dd2",
-      "bytes": 2534
+      "sha256": "247ba03c6a36efcf0d934b146cc4d514ab6cbd2b73308a3436ce20bd937e2c8b",
+      "bytes": 2484
     }
   ],
   "artifacts": {

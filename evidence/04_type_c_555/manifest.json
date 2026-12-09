@@ -3,8 +3,8 @@
   "files": [
     {
       "name": "04_type_c_555.net",
-      "sha256": "0e690ac3901ff40678d673fc0073d6088899d4bb568b52abdabdab3bcee2b369",
-      "bytes": 14704
+      "sha256": "c2de738437927f288c82edfb0a49466530f807cacda07bbe4ff9bdf922173497",
+      "bytes": 13669
     },
     {
       "name": "04_type_c_555_3d.step",
@@ -13,8 +13,8 @@
     },
     {
       "name": "04_type_c_555_bom.csv",
-      "sha256": "b8d9ec7d7dc3872b1309065883cf81028736592b9a44a4cdb067fed87e4170f8",
-      "bytes": 1958
+      "sha256": "3ebf434daa629bb07f491f7b3e9d04f718c32c516f37f289ac6e0bb6ab21aaa0",
+      "bytes": 1048
     },
     {
       "name": "04_type_c_555_eprj3.zip",
@@ -38,8 +38,8 @@
     },
     {
       "name": "04_type_c_555_pnp.csv",
-      "sha256": "8df079463684a765f585f04b08ce77caa5bbbb21143c186a37f59b3aaa76ac89",
-      "bytes": 6368
+      "sha256": "b5f0d9c42f7d2fb6fccea84a0af23c6acc513dfce91e8e6d623aff499e519862",
+      "bytes": 3252
     },
     {
       "name": "04_type_c_555_schematic.png",
@@ -48,8 +48,8 @@
     },
     {
       "name": "feedback.json",
-      "sha256": "99b21e47bad32330e58e405cb9142a6cd6da75e974efdef8145a50f3a28f4b40",
-      "bytes": 3103
+      "sha256": "148187eeb767ea260a58cab1bfa8a55884a5aafcc5ad71d4b355875582d63034",
+      "bytes": 3015
     }
   ],
   "artifacts": {
