@@ -70,7 +70,7 @@ python -m boardpilot review evidence/autocorrect --out evidence/autocorrect/revi
 板框装不下时，只报 `oversize` 等于把问题丢回给人。现在会同时给出建议尺寸（刻意偏保守）：
 
 - 取“最宽器件 + 两侧留白”和“总面积 × 1.25 的等比外扩”中较大的一个，按 100 单位取整；
-- 器件带 `connector` 标记时，再叠加连接器槽区/外壳余量（默认宽 +200、高 +700，可用 `connectorReserveWidth/Height` 调整）；
+- 器件带 `connector` 标记时叠加槽区/外壳余量：高度默认 +700；宽度默认 +200，但只在确有器件 `oversize` 时加（density 加宽会把 3400 推到 3600，实测反而失败）；
 - `board_advice.reason` 区分 `oversize`（单件塞不进）与 `density`（面积不够）；
 - CLI 直接打印一行，例如 2000 × 1500 的板会提示“建议 3400 × 2200”。
 
@@ -93,6 +93,12 @@ python scripts/verify_board_advice.py --spec demo/autocorrect/04_type_c_autocorr
 本仓库已留下这次真实复验的记录 `evidence/advice-check/04_type_c.json`：第一轮 52/56、22 个 DRC 问题；建议 3400 × 2200；第二轮 56/56、DRC 0（首轮布线未过，重试后通过）。这样“建议 → 放大 → 再跑”不再是文档里的计划，而是一条可重复执行的命令和一份可审计的结果。
 
 这份报告也进了离线审计：`scripts/check_advice_cycle.py` 不依赖 EDA，只核对报告内部是否自洽——`verified=true` 时第二轮必须全通过且 DRC 为 0，候选板框必须等于建议值，两轮 spec 哈希必须不同，第一轮必须真的失败过。它已接入 `offline_check` 和 CI，手改 JSON 把失败写成通过会被拦下。
+
+### density 型建议
+
+`reason=density` 这条路也真实跑过一遍：同一份 spec 压到 3400 × 550，器件都塞得下（无 `oversize`），但可用面积不够，第一轮 54/56、25 个 DRC 问题、布线前间距 11；建议 3400 × 1300，第二轮 56/56、归档 DRC 0。记录在 `evidence/advice-check/04_type_c_density.json`。
+
+这里修掉了一个刚暴露的问题：之前只要器件带 `connector` 就无条件加宽 200，density 场景被推到 3600 × 1300，实测 54/56、21 个 DRC 问题——3400 宽本来能跑通，加宽反而变差。现在宽度余量只在**确实有器件 oversize** 时生效，density 只加高度余量；两条路径分别有自己的实测证据，不再用一个公式硬套两种失败。
 
 ## 边界
 

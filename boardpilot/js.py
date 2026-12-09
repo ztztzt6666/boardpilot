@@ -420,7 +420,10 @@ async function autocorrectPlacement() {
       // boxes cannot see. The reserves below are back-fitted from the Type-C
       // case: 3200x1500 and 3600x1900 both failed, 3400x2200 passed.
       const hasConnector = items.some((item) => item.connector);
-      const reserveW = hasConnector ? (a.connectorReserveWidth || 200) : 0;
+      // Width reserve only applies when a connector itself is oversize. For a
+      // density-only failure the width already cleared maxW + 2*edge, and
+      // widening past 3400 made the 04 case fail again (3600x1300).
+      const reserveW = hasConnector && oversize.length ? (a.connectorReserveWidth || 200) : 0;
       const reserveH = hasConnector ? (a.connectorReserveHeight || 700) : 0;
       const advisedWidth = minWidth + reserveW;
       const advisedHeight = minHeight + reserveH;
