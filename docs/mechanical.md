@@ -62,6 +62,8 @@
 
 这样 Agent 可以明确回答“板子需要 88.36×35.02 mm、外壳至少还要宽 8.36 mm”，而不是含糊地说“再大一点”。
 
+外壳判定读的是已经经过 `packing_floor` 抬升后的建议值：如果经验公式估小、被器件包围盒下界抬高，`required_inner_*` 也会随之变大。下界本身见 [docs/autocorrect.md](autocorrect.md#包围盒物理下界)。
+
 ## 命令
 
 ```powershell

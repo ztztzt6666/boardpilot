@@ -57,6 +57,12 @@ def _run(args: argparse.Namespace) -> int:
                 f" 不足，建议 {advice['min_width']}×{advice['min_height']}"
                 f"（原因: {advice['reason']}）"
             )
+        floor = advice.get("packing_floor")
+        if isinstance(floor, dict) and "min_width" in floor:
+            print(
+                f"[BoardPilot] 板框物理下界: {floor['min_width']}×{floor['min_height']}"
+                f"（{floor.get('parts', '?')} 个器件包围盒面积 {floor.get('bbox_area', '?')}）"
+            )
     if failed:
         print(f"[BoardPilot] 未通过: {', '.join(failed)}", file=sys.stderr)
         return 1
