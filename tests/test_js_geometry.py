@@ -49,6 +49,40 @@ const placed = [
 ];
 const nets = [['U1', 'R1'], ['R1', 'C1'], ['U1']];
 assert.strictEqual(bpEstimateLength(placed, nets), 70);
+
+assert.strictEqual(bpAxisSign(100, 100), 1);
+assert.strictEqual(bpAxisSign(100, -100), -1);
+assert.strictEqual(bpAxisSign(100, 0), 1);
+assert.strictEqual(bpModifyCoordinate(50, 100, 1), 150);
+assert.strictEqual(bpModifyCoordinate(50, 100, -1), -50);
+assert.strictEqual(bpRectDistance({minX: 10, minY: 10, maxX: 20, maxY: 20}, 25, 15), 5);
+assert.strictEqual(bpRectDistance({minX: 10, minY: 10, maxX: 20, maxY: 20}, 15, 15), 0);
+
+const edgeNudge = bpOutlineNudge({x: 5, y: 75}, 100, 80, 10);
+assert.deepStrictEqual(edgeNudge, {dx: 80, dy: -80});
+
+const push = bpPushVector(
+  {minX: 0, minY: 0, maxX: 10, maxY: 10},
+  {minX: 20, minY: 0, maxX: 30, maxY: 10},
+  50
+);
+assert.deepStrictEqual(push, {aDx: -50, aDy: 0, bDx: 50, bDy: 0});
+
+const small = {designator: 'R1', bbox: {minX: 0, minY: 0, maxX: 4, maxY: 4}};
+const large = {designator: 'U1', bbox: {minX: 0, minY: 0, maxX: 10, maxY: 10}};
+assert.strictEqual(bpPickSmaller(large, small).designator, 'R1');
+assert.strictEqual(bpPickRelocateTarget(
+  {designator: 'J1', connector: true, bbox: {minX: 0, minY: 0, maxX: 4, maxY: 4}},
+  {designator: 'R1', connector: false, bbox: {minX: 0, minY: 0, maxX: 10, maxY: 10}}
+).designator, 'R1');
+assert.strictEqual(bpPickRelocateTarget(
+  {designator: 'J1', connector: true, bbox: {minX: 0, minY: 0, maxX: 4, maxY: 4}},
+  {designator: 'BT1', connector: true, bbox: {minX: 0, minY: 0, maxX: 10, maxY: 10}}
+).designator, 'BT1');
+
+const candidates = bpRelocateCandidates({minX: 10, minY: 10, maxX: 20, maxY: 20}, 100, 80, 10, 20, 5);
+assert.deepStrictEqual(candidates[0], [0, 0, 0]);
+assert.strictEqual(candidates.length, 5);
 console.log('geometry-ok');
 """
 

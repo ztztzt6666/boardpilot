@@ -71,6 +71,82 @@ function bpPlanPack(order, boardW, boardH, cfgMargin, cfgGap) {
   return { placed, skipped, margin: cfgMargin, gap: cfgGap };
 }
 
+function bpAxisSign(delta, measuredShift) {
+  if (Math.abs(measuredShift) <= 1) return 1;
+  return measuredShift >= 0 ? 1 : -1;
+}
+
+function bpModifyCoordinate(origin, delta, sign) {
+  // The EDA handle keeps its pre-move state.  If the axis is inverted, one
+  // visual +delta needs a -2*delta command so the accumulated origin lands on
+  // the intended coordinate.
+  return origin + delta + (sign < 0 ? -2 * delta : 0);
+}
+
+function bpRectDistance(box, x, y) {
+  const dx = Math.max(box.minX - x, 0, x - box.maxX);
+  const dy = Math.max(box.minY - y, 0, y - box.maxY);
+  return Math.hypot(dx, dy);
+}
+
+function bpOutlineNudge(pos, boardW, boardH, edge) {
+  let dx = 0;
+  let dy = 0;
+  if (pos.y <= edge + 2) dy = 80;
+  else if (pos.y >= boardH - edge - 2) dy = -80;
+  if (pos.x <= edge + 2) dx = 80;
+  else if (pos.x >= boardW - edge - 2) dx = -80;
+  return { dx, dy };
+}
+
+function bpPushVector(aBox, bBox, amount) {
+  const ax = (aBox.minX + aBox.maxX) / 2;
+  const ay = (aBox.minY + aBox.maxY) / 2;
+  const bx = (bBox.minX + bBox.maxX) / 2;
+  const by = (bBox.minY + bBox.maxY) / 2;
+  const horizontal = Math.abs(ax - bx) >= Math.abs(ay - by);
+  const aDx = horizontal ? (ax >= bx ? amount : -amount) : 0;
+  const aDy = horizontal ? 0 : (ay >= by ? amount : -amount);
+  return {
+    aDx,
+    aDy,
+    bDx: aDx === 0 ? 0 : -aDx,
+    bDy: aDy === 0 ? 0 : -aDy
+  };
+}
+
+function bpPickSmaller(a, b) {
+  const areaA = (a.bbox.maxX - a.bbox.minX) * (a.bbox.maxY - a.bbox.minY);
+  const areaB = (b.bbox.maxX - b.bbox.minX) * (b.bbox.maxY - b.bbox.minY);
+  return areaA <= areaB ? a : b;
+}
+
+function bpPickRelocateTarget(a, b) {
+  // Edge connectors (USB, battery holder) should stay on their edge.  Move the
+  // non-connector first; if both are connectors, move the larger one (usually
+  // the holder) and keep the small edge connector pinned.
+  if (!!a.connector !== !!b.connector) return a.connector ? b : a;
+  if (a.connector && b.connector) {
+    const areaA = (a.bbox.maxX - a.bbox.minX) * (a.bbox.maxY - a.bbox.minY);
+    const areaB = (b.bbox.maxX - b.bbox.minX) * (b.bbox.maxY - b.bbox.minY);
+    return areaA >= areaB ? a : b;
+  }
+  return bpPickSmaller(a, b);
+}
+
+function bpRelocateCandidates(box, boardW, boardH, edge, step, limit) {
+  const candidates = [];
+  for (let x = edge; x <= boardW - edge; x += step) {
+    for (let y = edge; y <= boardH - edge; y += step) {
+      const dx = x - box.minX;
+      const dy = y - box.minY;
+      candidates.push([dx, dy, Math.abs(dx) + Math.abs(dy)]);
+    }
+  }
+  candidates.sort((p, q) => p[2] - q[2]);
+  return candidates.slice(0, limit);
+}
+
 function bpAuditParts(parts, boardW, boardH, componentCount) {
   const outside = parts.filter((part) =>
     boardW > 0 && boardH > 0 &&

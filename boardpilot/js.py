@@ -426,8 +426,8 @@ async function autocorrectPlacement() {
       const after = await liveBoxes(await eda.pcb_PrimitiveComponent.getAll());
       const b1 = after.get(probe.id);
       if (b0 && b1) {
-        if (Math.abs(b1.minX - b0.minX) > 1) signX = (b1.minX - b0.minX) >= 0 ? 1 : -1;
-        if (Math.abs(b1.minY - b0.minY) > 1) signY = (b1.minY - b0.minY) >= 0 ? 1 : -1;
+        signX = bpAxisSign(100, b1.minX - b0.minX);
+        signY = bpAxisSign(100, b1.minY - b0.minY);
       }
     } catch (e) { /* keep default sign */ }
     await eda.pcb_PrimitiveComponent.modify(probe.id, { x: originX, y: originY, rotation: probe.comp.getState_Rotation() });
@@ -525,8 +525,8 @@ async function autocorrectPlacement() {
     item.originX += dx;
     item.originY += dy;
     await eda.pcb_PrimitiveComponent.modify(item.id, {
-      x: item.originX + (signX < 0 ? -2 * dx : 0),
-      y: item.originY + (signY < 0 ? -2 * dy : 0),
+      x: bpModifyCoordinate(item.originX, dx, signX),
+      y: bpModifyCoordinate(item.originY, dy, signY),
       rotation: item.comp.getState_Rotation()
     });
     item.bbox.minX += dx;
@@ -719,17 +719,8 @@ async function autocorrectPlacement() {
   // for legality, which is the right call when DRC is otherwise stuck.
   async function relocate(item) {
     if (item.oversize) return false;
-    const step = 200;
-    const candidates = [];
-    for (let x = edge; x <= boardW - edge; x += step) {
-      for (let y = edge; y <= boardH - edge; y += step) {
-        const dx = x - item.bbox.minX;
-        const dy = y - item.bbox.minY;
-        candidates.push([dx, dy, Math.abs(dx) + Math.abs(dy)]);
-      }
-    }
-    candidates.sort((p, q) => p[2] - q[2]);
-    for (const [dx, dy] of candidates.slice(0, 200)) {
+    const candidates = bpRelocateCandidates(item.bbox, boardW, boardH, edge, 200, 200);
+    for (const [dx, dy] of candidates) {
       if (dx === 0 && dy === 0) continue;
       if (boxFits(item, dx, dy)) {
         await shift(item, dx, dy);
@@ -802,6 +793,7 @@ async function autocorrectPlacement() {
     }
   }
   const hpwlCompact = estimateHpwl(items);
+  await clearResidualOverlaps(3);
 
   // 4. DRC-guided spacing: even the body + pad box cannot see copper size or slot
   // regions, so let the checker name the actual offenders and nudge them apart.
@@ -825,34 +817,42 @@ async function autocorrectPlacement() {
   const maxDrcPasses = Math.min(5, a.drcRepairPasses || 3);
 
   async function pushAway(a, b, amount) {
-    const ax = (a.bbox.minX + a.bbox.maxX) / 2;
-    const ay = (a.bbox.minY + a.bbox.maxY) / 2;
-    const bx = (b.bbox.minX + b.bbox.maxX) / 2;
-    const by = (b.bbox.minY + b.bbox.maxY) / 2;
-    const horizontal = Math.abs(ax - bx) >= Math.abs(ay - by);
-    const dxa = horizontal ? (ax >= bx ? amount : -amount) : 0;
-    const dya = horizontal ? 0 : (ay >= by ? amount : -amount);
-    const dxb = -dxa;
-    const dyb = -dya;
+    const vector = bpPushVector(a.bbox, b.bbox, amount);
     let acted = false;
-    if (await tryMoveWithEscort(a, dxa, dya)) acted = true;
-    if (await tryMoveWithEscort(b, dxb, dyb)) acted = true;
+    if (await tryMoveWithEscort(a, vector.aDx, vector.aDy)) acted = true;
+    if (await tryMoveWithEscort(b, vector.bDx, vector.bDy)) acted = true;
     return acted;
   }
 
-  function rectDistance(box, x, y) {
-    const dx = Math.max(box.minX - x, 0, x - box.maxX);
-    const dy = Math.max(box.minY - y, 0, y - box.maxY);
-    return Math.hypot(dx, dy);
+  // The separation pass is intentionally cheap and can leave a residual
+  // overlap when one side is pinned to the board edge (e.g. a Type-C slot and
+  // a battery holder).  Try legal pushes first, then relocate the smaller part;
+  // never leave an overlap and call it complete.
+  async function clearResidualOverlaps(maxPasses) {
+    for (let pass = 0; pass < maxPasses; pass++) {
+      let acted = 0;
+      for (let i = 0; i < items.length; i++) {
+        for (let j = i + 1; j < items.length; j++) {
+          const p = items[i];
+          const q = items[j];
+          if (p.oversize || q.oversize) continue;
+          if (bpBoxOverlap(p.bbox, q.bbox)) {
+            if (await pushAway(p, q, 50)) acted += 1;
+            else {
+              const target = bpPickRelocateTarget(p, q);
+              if (await relocate(target)) acted += 1;
+            }
+          }
+        }
+      }
+      if (!acted) break;
+    }
   }
 
-  // If the pad-id map is unavailable (alpha API), fall back to the geometry:
-  // the violation point sits on the copper that is too close, so the nearest
-  // footprints are the ones that must move.
   function nearestOwners(pos, count) {
     return items
       .slice()
-      .sort((p, q) => rectDistance(p.bbox, pos.x, pos.y) - rectDistance(q.bbox, pos.x, pos.y))
+      .sort((p, q) => bpRectDistance(p.bbox, pos.x, pos.y) - bpRectDistance(q.bbox, pos.x, pos.y))
       .slice(0, count);
   }
 
@@ -883,20 +883,14 @@ async function autocorrectPlacement() {
         const target = v.obj1Type === 'Board Outline' ? (bItem || aItem) : (aItem || bItem);
         if (!target || target.oversize) continue;
         // Position sits on the edge that is too close; move along the normal.
-        let dx = 0;
-        let dy = 0;
-        if (pos.y <= edge + 2) dy = 80;
-        else if (pos.y >= boardH - edge - 2) dy = -80;
-        if (pos.x <= edge + 2) dx = 80;
-        else if (pos.x >= boardW - edge - 2) dx = -80;
-        if ((dx || dy) && (await tryMoveWithEscort(target, dx, dy))) acted += 1;
+        const nudge = bpOutlineNudge(pos, boardW, boardH, edge);
+        if ((nudge.dx || nudge.dy) && (await tryMoveWithEscort(target, nudge.dx, nudge.dy))) acted += 1;
         continue;
       }
       if (aItem && bItem && aItem !== bItem) {
         if (await pushAway(aItem, bItem, 50)) { acted += 1; continue; }
         // Neither side can move in place: relocate the smaller part.
-        const smaller = (aItem.bbox.maxX - aItem.bbox.minX) * (aItem.bbox.maxY - aItem.bbox.minY) <=
-          (bItem.bbox.maxX - bItem.bbox.minX) * (bItem.bbox.maxY - bItem.bbox.minY) ? aItem : bItem;
+        const smaller = bpPickSmaller(aItem, bItem);
         if (await relocate(smaller)) acted += 1;
         continue;
       }
@@ -938,30 +932,50 @@ async function autocorrectPlacement() {
     } catch (e) { /* keep the previous count */ }
   }
 
-  const hpwlEnd = estimateHpwl(items);
-
   // Trust the silicon, not the bookkeeping: re-read pad positions after the
   // final nudge so the reported geometry is what DRC will actually see.
-  const verified = await liveBoxes(await eda.pcb_PrimitiveComponent.getAll());
-  let unresolvedVerified = 0;
-  let outsideVerified = 0;
-  const boxes = [];
-  for (const item of items) {
-    const real = verified.get(item.id);
-    const box = real || item.bbox;
-    if (!real) continue;
-    boxes.push({ designator: item.designator, bbox: box });
-    if (box.minX < 0 || box.minY < 0 || box.maxX > boardW || box.maxY > boardH) outsideVerified += 1;
-  }
-  for (let i = 0; i < boxes.length; i++) {
-    for (let j = i + 1; j < boxes.length; j++) {
-      const p = boxes[i].bbox;
-      const q = boxes[j].bbox;
-      const overlapX = Math.min(p.maxX, q.maxX) - Math.max(p.minX, q.minX);
-      const overlapY = Math.min(p.maxY, q.maxY) - Math.max(p.minY, q.minY);
-      if (overlapX > 0 && overlapY > 0) unresolvedVerified += 1;
+  function auditVerified(map) {
+    let unresolved = 0;
+    let outside = 0;
+    const list = [];
+    for (const item of items) {
+      const real = map.get(item.id);
+      if (!real) continue;
+      const box = { minX: real.minX, maxX: real.maxX, minY: real.minY, maxY: real.maxY };
+      list.push({ designator: item.designator, bbox: box });
+      if (box.minX < 0 || box.minY < 0 || box.maxX > boardW || box.maxY > boardH) outside += 1;
     }
+    for (let i = 0; i < list.length; i++) {
+      for (let j = i + 1; j < list.length; j++) {
+        if (bpBoxOverlap(list[i].bbox, list[j].bbox)) unresolved += 1;
+      }
+    }
+    return { boxes: list, unresolved, outside };
   }
+
+  let verified = await liveBoxes(await eda.pcb_PrimitiveComponent.getAll());
+  let verifiedAudit = auditVerified(verified);
+  // Internal boxes are updated incrementally; the live primitive box can differ
+  // after a rotation or a footprint with a shield. If the authoritative read
+  // still sees a collision, sync that truth back and run the same legal-move
+  // repair again instead of reporting a false pass.
+  for (let extra = 0; extra < 2 && verifiedAudit.unresolved > 0; extra++) {
+    for (const item of items) {
+      const real = verified.get(item.id);
+      if (!real) continue;
+      item.bbox.minX = real.minX;
+      item.bbox.maxX = real.maxX;
+      item.bbox.minY = real.minY;
+      item.bbox.maxY = real.maxY;
+    }
+    await clearResidualOverlaps(3);
+    verified = await liveBoxes(await eda.pcb_PrimitiveComponent.getAll());
+    verifiedAudit = auditVerified(verified);
+  }
+  const boxes = verifiedAudit.boxes;
+  const unresolvedVerified = verifiedAudit.unresolved;
+  const outsideVerified = verifiedAudit.outside;
+  const hpwlEnd = estimateHpwl(items);
 
   return {
     strategy: 'autocorrect',

@@ -2,7 +2,7 @@
 
 审查日期：2026-12-09  
 审查基线：`437f5b5`（v0.40.0）  
-审查方式：不先看结论，按“规格 -> 管线 -> EDA JS -> 装配检查 -> 证据封存 -> 独立验收 -> CLI”的顺序逐个模块读代码，再用 143 个离线单测和 `scripts/offline_check.py` 复核。
+审查方式：不先看结论，按“规格 -> 管线 -> EDA JS -> 装配检查 -> 证据封存 -> 独立验收 -> CLI”的顺序逐个模块读代码，再用 151 个离线单测和 `scripts/offline_check.py` 复核。
 
 ## 结论
 
@@ -99,6 +99,20 @@ manifest 原来只哈希证据产物和 `feedback.json`。`result.json` 里的 `
 ### 15. 纯 JS 几何函数从 EDA snippet 抽到可执行测试
 
 `unionBox`、`bpBoxOverlap`、`bpPlanPack`、`bpEstimateLength`、`bpAuditParts` 已集中到 `js_geometry.py`，由 `PCB_AUTO` 在运行时前置注入，同一份源码再用 Node 固定输入断言：包围盒并集、重叠判定、shelf 打包坐标、跳件、HPWL 估算、缺件/出界计数。EDA 调用层仍走真实 E2E，但这几个最容易算错的纯函数不再只靠“看起来对”。
+
+### 16. 回读残差必须回灌修复，连接器不能为了过指标被搬走
+
+这是第 15 条之后真实 EDA 回归暴露的问题：内部 `item.bbox` 是逐步累加的记账值，`liveBoxes()` 回读的完整图元盒在旋转、屏蔽壳或槽区存在时可能不同。04 autocorrect 曾出现记账里已分开、回读仍报 `BT1`/`J1` 压 37 单位，`pcb_placement_complete` 从 57/57 掉到 56/57。
+
+原先的收尾只是“回读一次、报告重叠”，不会拿回读值继续修；而最初的残差修复又用 `bpPickSmaller()` 选目标，把小的 Type-C 座 J1 从板边搬到了板中央——指标绿了，但连接器插不进外壳。
+
+现在：
+
+- 回读后仍有重叠，就把回读盒同步回内部，再跑 `clearResidualOverlaps()`；最多补两轮，仍重叠就如实报 `remaining_overlaps>0`；
+- 新增 `bpPickRelocateTarget()`：一边是连接器就移非连接器；两边都是连接器就移较大的那个（通常是电池座），让小板边连接器留在原位；
+- 该目标选择是纯函数，Node 测试覆盖“连接器 vs 电阻”和“J1 vs BT1”两种分支。
+
+04 修复后 57/57、回读 0 重叠，`relocation_moves=1` 移的是 BT1，J1 仍在板边。
 
 ## 仍未修的架构问题
 
