@@ -749,6 +749,18 @@ class Pipeline:
                         and float(p.get("maxY", 0)) > float(p.get("minY", 0)) + 0.01
                         for p in parts
                     )
+                body = placement.get("body") or {}
+                body_parts = body.get("parts") or []
+                if body_parts:
+                    # Auto/shelf placement also gets a body-box audit. The EDA
+                    # auto layout can look fine in pad space while packages
+                    # collide, so audit both dimensions and pairwise overlap.
+                    checks["pcb_placement_body_box"] = all(
+                        float(p.get("maxX", 0)) > float(p.get("minX", 0)) + 0.01
+                        and float(p.get("maxY", 0)) > float(p.get("minY", 0)) + 0.01
+                        for p in body_parts
+                    )
+                    checks["pcb_placement_no_body_overlap"] = int(body.get("overlaps") or 0) == 0
             pcb_export = steps.get("pcb_export", {})
             pcb_drc = pcb_export.get("drc") or {}
             checks["pcb_drc_no_error"] = (

@@ -93,10 +93,10 @@ python -m boardpilot repeat cases/02_555_astable/spec.json --times 2 --out evide
 
 | 案例 | 校核 | 关键产物 |
 |---|---|---|
-| `01_led_series` | 20/20 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP/PDF + `.eprj3` 归档 |
-| `02_555_astable` | 37/37 | 7 个器件；7 个网络全部布通；PCB DRC 0 error；Gerber/PnP/PDF + `.eprj3` 归档 |
+| `01_led_series` | 22/22 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP/PDF + `.eprj3` 归档 |
+| `02_555_astable` | 39/39 | 7 个器件；7 个网络全部布通；PCB DRC 0 error；Gerber/PnP/PDF + `.eprj3` 归档 |
 | `03_voltage_divider` | 9/9 | 2 个器件；`MID` 网络；原理图 DRC 0 error；`.eprj3` 归档 |
-| `04_type_c_555` | 53/53 | 15 个器件；11 个网络；PCB 11/11 布通；DRC 0 error；Gerber/PnP/PDF + `.eprj3` 归档 |
+| `04_type_c_555` | 55/55 | 15 个器件；11 个网络；PCB 11/11 布通；DRC 0 error；Gerber/PnP/PDF + `.eprj3` 归档 |
 
 每个案例的证据目录还会生成 `<case>_eprj3.zip`，归档文件夹化 `.eprj3` 工程；离线复核会检查归档可打开、包含工程描述文件、不含 `..` 或绝对路径，并核对 Gerber/PnP 离线检查与 `feedback.json` 诊断一致性。
 

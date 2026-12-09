@@ -24,7 +24,7 @@
 
 早期实现只读焊盘中心/焊盘盒，结果 02 演示里 7 个器件有 6 个包围盒高度为 0，只有 U1 有 218 的高度。指标仍然报 `remaining_overlaps=0`，因为所有盒子都退化成零高度的线；但 PCB 截图里 U1 的引脚、R2/C2 的封装体和丝印明显压在一起。**“焊盘不重叠”不等于“器件不重叠”**。
 
-现在 `measure()` 和 `liveBoxes()` 都把 `eda.pcb_Primitive.getPrimitivesBBox([id])` 的完整图元盒与焊盘盒做并集，焊盘盒还按 `max(width,height)/2` 外扩。校核新增 `pcb_placement_body_box`，要求每个器件的包围盒在 x/y 两个方向都有真实尺寸，防止零高度盒子再次漏过。
+现在 `measure()` 和 `liveBoxes()` 都把 `eda.pcb_Primitive.getPrimitivesBBox([id])` 的完整图元盒与焊盘盒做并集，焊盘盒还按 `max(width,height)/2` 外扩。校核新增 `pcb_placement_body_box` 与 `pcb_placement_no_body_overlap`：`autocorrect`、`auto`、`shelf` 都要求每个器件在 x/y 两个方向有真实尺寸，且完整本体盒两两不重叠，防止零高度盒子或自动布局的隐性压叠漏过。
 
 修复后 02 安装孔演示（`demo/mechanical/02_mounting_holes.json`）：
 

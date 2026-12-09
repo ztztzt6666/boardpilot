@@ -2,17 +2,17 @@
   "case": "01_led_series",
   "cli": "lceda-pro.EXE",
   "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
-  "session": "d013dd6a-3589-4e24-a65c-e4130d5112fa",
+  "session": "f8404965-2e56-41f9-854f-93e18cbb3802",
   "spec": "cases/01_led_series/spec.json",
   "spec_sha256": "126bb4e7f403ecc55e1b01ec347e992bfa171bf17e97a68a0a5717ef94408c1f",
   "spec_check": [],
   "steps": {
     "bootstrap": {
-      "projectId": "e1a773e7f16210e9999d29c256587854c14065dac14c251189568778d5f09cc0",
-      "schematicUuid": "75655aba853535c5",
+      "projectId": "7e30db1428e7688e224d4280f24e9be360f7a57e2f3a45fb6b2caaa5acf2b723",
+      "schematicUuid": "573e33db4dec6087",
       "schematicName": "Schematic1",
       "pageName": "P1",
-      "tabId": "5ab73744a89bb3a5@e1a773e7f16210e9999d29c256587854c14065dac14c251189568778d5f09cc0",
+      "tabId": "a45281d762f43bff@7e30db1428e7688e224d4280f24e9be360f7a57e2f3a45fb6b2caaa5acf2b723",
       "docReady": true,
       "projectDir": "[local LCEDA-Pro project directory]"
     },
@@ -34,18 +34,18 @@
     },
     "added": {
       "R1": {
-        "primitiveId": "4eb2c08d5efbdf0f",
+        "primitiveId": "c898337d5e2d181d",
         "designator": "R1"
       },
       "D1": {
-        "primitiveId": "ebc5faed568c1312",
+        "primitiveId": "3a04f6eff781d4e5",
         "designator": "D1"
       }
     },
     "pins": {
       "R1": [
         {
-          "pinId": "4eb2c08d5efbdf0f-e3",
+          "pinId": "c898337d5e2d181d-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 320,
@@ -61,7 +61,7 @@
           }
         },
         {
-          "pinId": "4eb2c08d5efbdf0f-e7",
+          "pinId": "c898337d5e2d181d-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 280,
@@ -79,7 +79,7 @@
       ],
       "D1": [
         {
-          "pinId": "ebc5faed568c1312-e5",
+          "pinId": "3a04f6eff781d4e5-e5",
           "pinNumber": "2",
           "pinName": "-",
           "x": 620,
@@ -95,7 +95,7 @@
           }
         },
         {
-          "pinId": "ebc5faed568c1312-e11",
+          "pinId": "3a04f6eff781d4e5-e11",
           "pinNumber": "1",
           "pinName": "+",
           "x": 580,
@@ -116,19 +116,19 @@
     "flags": [],
     "labels": [
       {
-        "primitiveId": "679b10b0f972aad5",
+        "primitiveId": "3a1519bde788b8f1",
         "net": "VCC"
       },
       {
-        "primitiveId": "1db8376a08c46bb8",
+        "primitiveId": "d4df73b48b1ced83",
         "net": "GND"
       },
       {
-        "primitiveId": "351d30cf0a4533df",
+        "primitiveId": "782036bc3d8c212e",
         "net": "LED_A"
       },
       {
-        "primitiveId": "0ddbca6ba657f69f",
+        "primitiveId": "f87f5c9292e84fc9",
         "net": "LED_A"
       }
     ],
@@ -153,8 +153,8 @@
       "consistent": {
         "ok": true,
         "timeout": false,
-        "startTime": 1796730413826,
-        "endTime": 1796730413840
+        "startTime": 1796820551241,
+        "endTime": 1796820551261
       }
     },
     "drc": {
@@ -167,8 +167,8 @@
           "rule": "SHOWDANDLING",
           "primitives": [
             {
-              "primitiveId": "feb8c527f3b309c8",
-              "sheet": "5ab73744a89bb3a5",
+              "primitiveId": "e032d1d4c4d67ab4",
+              "sheet": "a45281d762f43bff",
               "name": "$1N2"
             }
           ]
@@ -178,8 +178,8 @@
           "rule": "SHOWDANDLING",
           "primitives": [
             {
-              "primitiveId": "afec5cc4315d2211",
-              "sheet": "5ab73744a89bb3a5",
+              "primitiveId": "5085842cf5555821",
+              "sheet": "a45281d762f43bff",
               "name": "$1N1"
             }
           ]
@@ -187,12 +187,14 @@
       ]
     },
     "pcb_create": {
-      "pcbUuid": "11f1524a3e33c63d",
+      "pcbUuid": "da28cfbfb77e3ff9",
       "boardName": "Board1_1",
-      "tabId": "11f1524a3e33c63d@e1a773e7f16210e9999d29c256587854c14065dac14c251189568778d5f09cc0",
+      "tabId": "da28cfbfb77e3ff9@7e30db1428e7688e224d4280f24e9be360f7a57e2f3a45fb6b2caaa5acf2b723",
       "docReady": true,
       "imported": true,
-      "outline": "b1b03115714466a4",
+      "outline": "7b46085bddb079cc",
+      "mountingHoles": [],
+      "mountingHoleCount": 0,
       "saved": true
     },
     "pcb_auto": {
@@ -208,15 +210,34 @@
           "total": 0,
           "truncated": false,
           "tail": []
+        },
+        "body": {
+          "parts": [
+            {
+              "designator": "D1",
+              "minX": 409.09,
+              "maxX": 576.57,
+              "minY": 288.69,
+              "maxY": 506.72
+            },
+            {
+              "designator": "R1",
+              "minX": 596.25,
+              "maxX": 674.47,
+              "minY": 265.06,
+              "maxY": 409.73
+            }
+          ],
+          "overlaps": 0
         }
       },
       "layout": null,
       "route": {
         "engine": "ultra-fast",
         "optimization": 2,
-        "jobId": "fe-auto-mxemwlek-4vb9pc",
+        "jobId": "fe-auto-mxg4kjc2-vjkg9u",
         "status": {
-          "jobId": "fe-auto-mxemwlek-4vb9pc",
+          "jobId": "fe-auto-mxg4kjc2-vjkg9u",
           "state": "completed",
           "progress": 100,
           "partial": false
@@ -231,14 +252,14 @@
             "布线计算 20%",
             "   0.0 grid 514 x 413 pitch 1.9685 routing layers 1,2 nets 3 pairs 0 width tiers 10",
             "   0.0 auto-cal: mm->mil clr 5.9843/5.9843 neck 10 via 24.0158/12.0078  ",
-            "   0.0 sealed precheck: none (2ms)",
+            "   0.0 sealed precheck: none (1ms)",
             "   0.0 thermal pad vias 0 reserved pin escapes 0",
             "   0.0 decoupling: bound 0 failed ",
             "   0.0 local nets 1 failed ",
             "   0.0 pairs done, edges 0 failed 0 pair states 0",
             "   0.0 net round 0 open -",
-            "   0.0 segs 5 vias 0 len 166 violations 0 open - planeOpen - expanded 5982 -> routes.json",
-            "布线算法已在 Worker 内完成，耗时 61ms",
+            "   0.0 segs 5 vias 0 len 175 violations 0 open - planeOpen - expanded 6291 -> routes.json",
+            "布线算法已在 Worker 内完成，耗时 53ms",
             "布线完成，共 9 条过程日志",
             "几何清洗 88%",
             "几何清洗：折叠极短段 0，合并共线段 2",
@@ -252,11 +273,12 @@
             "已写回：过孔 0、导线 3、新建铺铜 0、重建铺铜 0",
             "极速引擎布线完成"
           ]
-        }
+        },
+        "length": 175
       },
       "docReady": true,
-      "tabId": "11f1524a3e33c63d@e1a773e7f16210e9999d29c256587854c14065dac14c251189568778d5f09cc0",
-      "jobId": "fe-auto-mxemwlek-4vb9pc",
+      "tabId": "da28cfbfb77e3ff9@7e30db1428e7688e224d4280f24e9be360f7a57e2f3a45fb6b2caaa5acf2b723",
+      "jobId": "fe-auto-mxg4kjc2-vjkg9u",
       "drcAfterRoute": true,
       "saved": true
     },
@@ -272,7 +294,7 @@
         "totalCount": 0,
         "failedItems": 0,
         "violations": [],
-        "checkedAt": 1796730430514
+        "checkedAt": 1796820567068
       },
       "dfmAvailability": {
         "available": false,
@@ -338,6 +360,8 @@
     "pcb_outline": true,
     "pcb_route_job_completed": true,
     "pcb_route_drc_gate": true,
+    "pcb_placement_body_box": true,
+    "pcb_placement_no_body_overlap": true,
     "pcb_drc_no_error": true,
     "gerber_saved": true,
     "pnp_saved": true,
@@ -406,13 +430,13 @@
       "positions": [
         {
           "designator": "D1",
-          "x_mm": 12.906,
-          "y_mm": 9.535
+          "x_mm": 12.518,
+          "y_mm": 10.775
         },
         {
           "designator": "R1",
-          "x_mm": 9.286,
-          "y_mm": 11.248
+          "x_mm": 16.138,
+          "y_mm": 8.57
         }
       ],
       "ok": true
@@ -434,7 +458,8 @@
         "rule": "DFM_UNAVAILABLE",
         "message": "DFM 检查当前不可用: NOT_PRIVATE",
         "designators": [],
-        "nets": []
+        "nets": [],
+        "count": 1
       },
       {
         "source": "schematic-drc",
@@ -442,7 +467,8 @@
         "rule": "SHOWDANDLING",
         "message": "SHOWDANDLING",
         "designators": [],
-        "nets": []
+        "nets": [],
+        "count": 2
       }
     ],
     "constraints_to_preserve": {
@@ -468,7 +494,7 @@
       "python -m boardpilot review evidence/<case> --matrix evidence/matrix"
     ],
     "boundary": "BoardPilot 只结构化诊断、影响对象、约束保留要求和复验流程；自由文本到修复 spec 的转换由规划器/Agent 完成，修复结果必须再次通过管线校核。",
-    "planner_prompt": "你是 BoardPilot 硬件设计规划器。上一版 spec 存在未解决诊断，请在不破坏约束的前提下提出修复后的完整 spec JSON。\n\n必须保留的约束：\n- 锁定器件: 未在锁文件中列出\n- 锁定网络: 未在锁文件中列出\n- 外部接口: 保持原 spec 接口\n\n未解决诊断：\n- [warning] dfm/DFM_UNAVAILABLE: DFM 检查当前不可用: NOT_PRIVATE\n- [warning] schematic-drc/SHOWDANDLING: SHOWDANDLING\n\n修复要求：\n1. 只修改诊断指向的器件、网络或布局约束，不重排无关部分；\n2. 不得替换锁定器件、删除锁定网络或改变板框/外部接口；\n3. 若诊断无法在现有约束内修复，在 spec.description 中说明冲突，不要伪造通过；\n4. 输出 BoardPilot spec 字段的完整 JSON，不要输出 Markdown 或解释。"
+    "planner_prompt": "你是 BoardPilot 硬件设计规划器。上一版 spec 存在未解决诊断，请在不破坏约束的前提下提出修复后的完整 spec JSON。\n\n必须保留的约束：\n- 锁定器件: 未在锁文件中列出\n- 锁定网络: 未在锁文件中列出\n- 外部接口: 保持原 spec 接口\n\n未解决诊断：\n- [warning] dfm/DFM_UNAVAILABLE: DFM 检查当前不可用: NOT_PRIVATE\n- [warning] schematic-drc/SHOWDANDLING: SHOWDANDLING（2 处）\n\n修复要求：\n1. 只修改诊断指向的器件、网络或布局约束，不重排无关部分；\n2. 不得替换锁定器件、删除锁定网络或改变板框/外部接口；\n3. 若诊断无法在现有约束内修复，在 spec.description 中说明冲突，不要伪造通过；\n4. 输出 BoardPilot spec 字段的完整 JSON，不要输出 Markdown 或解释。"
   },
   "diagnostics": [
     {
@@ -477,7 +503,8 @@
       "rule": "DFM_UNAVAILABLE",
       "message": "DFM 检查当前不可用: NOT_PRIVATE",
       "designators": [],
-      "nets": []
+      "nets": [],
+      "count": 1
     },
     {
       "source": "schematic-drc",
@@ -485,9 +512,10 @@
       "rule": "SHOWDANDLING",
       "message": "SHOWDANDLING",
       "designators": [],
-      "nets": []
+      "nets": [],
+      "count": 2
     }
   ],
   "ok": true,
-  "duration_s": 40.57
+  "duration_s": 37.18
 }

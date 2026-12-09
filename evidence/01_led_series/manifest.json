@@ -8,8 +8,8 @@
     },
     {
       "name": "01_led_series_3d.step",
-      "sha256": "06f24b7bb8ba93e84a37e37b6ceb8a89e51a81ae01e345bb817b8dd6c5c4dcc1",
-      "bytes": 1561985
+      "sha256": "cab3c84faa7bd669b4ed3822275c85f35e494beb8a6584184c94be7394755fb3",
+      "bytes": 1561986
     },
     {
       "name": "01_led_series_bom.csv",
@@ -18,33 +18,33 @@
     },
     {
       "name": "01_led_series_eprj3.zip",
-      "sha256": "5de340b7b65c1a8e0de974901ef8e61c21a768c80d29bcf0d42e1fc26e33efb2",
-      "bytes": 49397
+      "sha256": "ef656a56911ebc841c6c40c4e8e7d118880f4ea95b6b4d81386136ec97a3eba5",
+      "bytes": 49180
     },
     {
       "name": "01_led_series_gerber.zip",
-      "sha256": "823f99374696f6573bd0d95357a5659b3cf35e533e6c07583095090d65dfc840",
-      "bytes": 14749
+      "sha256": "5d5f4fd91eeb1d166fc13926cbdd24ede45fb326462b5ed5afe6cf954f095f4c",
+      "bytes": 14746
     },
     {
       "name": "01_led_series_pcb.pdf",
-      "sha256": "2d4d5acb3dec4a3e6656578ae709adfca0fcf300e6dcb710f1f359dcceda2b2b",
-      "bytes": 50673
+      "sha256": "87e4889d0463eba096f7a8996182e191bd59619c2d45fd6ebb2099cc1b13ef63",
+      "bytes": 50655
     },
     {
       "name": "01_led_series_pcb.png",
-      "sha256": "e82909eef8d6511a44a4e7579fc0c1f3fe3bb02ee16db5e5dc7341ae085116aa",
-      "bytes": 1909
+      "sha256": "b28dbc9ccddbd69c450011076dae7df4c2ac2f25186e7972446fe00d947f98b5",
+      "bytes": 1921
     },
     {
       "name": "01_led_series_pnp.csv",
-      "sha256": "66c32598bfe7de2d1ef180481c527a4f709d5ea6b443a5336b6e25bd030784fd",
-      "bytes": 525
+      "sha256": "5843de2ccea1098bc1d6b4ecf852f6e629e520c079da4fa0f617602e4dac392f",
+      "bytes": 523
     },
     {
       "name": "01_led_series_schematic.png",
-      "sha256": "4264be35ffa8b1d00b8f371f3cbf23ede077e8e6c1d93737cf452eb7162a9d7b",
-      "bytes": 263840
+      "sha256": "faec621495fefdf4405318a717f530f6d259449c2b741ce5e43f2790d73a8a14",
+      "bytes": 264098
     },
     {
       "name": "feedback.json",

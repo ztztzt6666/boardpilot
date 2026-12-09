@@ -382,6 +382,36 @@ async function liveBoxes(comps) {
   return map;
 }
 
+async function auditBodies() {
+  const comps = await eda.pcb_PrimitiveComponent.getAll();
+  if (!comps || !comps.length) return { parts: [], overlaps: 0 };
+  const boxes = await liveBoxes(comps);
+  const parts = [];
+  for (const comp of comps) {
+    const box = boxes.get(comp.getState_PrimitiveId());
+    if (!box) continue;
+    parts.push({
+      designator: String(comp.getState_Designator() || ''),
+      minX: Math.round(box.minX * 100) / 100,
+      maxX: Math.round(box.maxX * 100) / 100,
+      minY: Math.round(box.minY * 100) / 100,
+      maxY: Math.round(box.maxY * 100) / 100
+    });
+  }
+  let overlaps = 0;
+  for (let i = 0; i < parts.length; i++) {
+    for (let j = i + 1; j < parts.length; j++) {
+      const a = parts[i];
+      const b = parts[j];
+      if (Math.min(a.maxX, b.maxX) > Math.max(a.minX, b.minX) &&
+          Math.min(a.maxY, b.maxY) > Math.max(a.minY, b.minY)) {
+        overlaps += 1;
+      }
+    }
+  }
+  return { parts, overlaps };
+}
+
 async function autocorrectPlacement() {
   const comps = await eda.pcb_PrimitiveComponent.getAll();
   if (!comps || !comps.length) return { strategy: 'autocorrect', moved: [], iterations: 0 };
@@ -990,7 +1020,9 @@ async function placeComponents() {
   if (!a.placement || a.placement === 'none') return null;
   if (a.placement === 'auto') {
     const job = await eda.pcb_Document.startAutoLayout();
-    return { strategy: 'auto', ...(await waitJob(job.jobId, a.layoutBudgetMs || 180000)) };
+    const result = await waitJob(job.jobId, a.layoutBudgetMs || 180000);
+    const body = await auditBodies();
+    return { strategy: 'auto', ...result, body };
   }
   if (a.placement === 'autocorrect') {
     return await autocorrectPlacement();
@@ -1155,17 +1187,21 @@ async function placeComponents() {
       order_refs: best.items.map((item) => item.designator),
       estimated_length: best.estimate,
       alternatives,
-      parts: best.placed
+      parts: best.placed,
+      body: await auditBodies()
     };
   }
   try {
     const job = await eda.pcb_Document.startAutoLayout();
+    const result = await waitJob(job.jobId, a.layoutBudgetMs || 180000);
+    const body = await auditBodies();
     return {
       strategy: 'shelf->auto',
       fallback: true,
       skipped: best.skipped,
       alternatives,
-      ...(await waitJob(job.jobId, a.layoutBudgetMs || 180000))
+      ...result,
+      body
     };
   } catch (e) {
     return {
