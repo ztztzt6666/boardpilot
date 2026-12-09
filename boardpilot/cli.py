@@ -43,11 +43,17 @@ def _run(args: argparse.Namespace) -> int:
         .get("board_advice")
     )
     if advice:
-        print(
-            f"[BoardPilot] 板框建议: {advice['current_width']}×{advice['current_height']}"
-            f" 不足，建议 {advice['min_width']}×{advice['min_height']}"
-            f"（原因: {advice['reason']}）"
-        )
+        if (
+            int(advice["min_width"]) <= int(advice["current_width"])
+            and int(advice["min_height"]) <= int(advice["current_height"])
+        ):
+            print("[BoardPilot] 板框建议: 当前几何无法给出放大方向（no_growth）")
+        else:
+            print(
+                f"[BoardPilot] 板框建议: {advice['current_width']}×{advice['current_height']}"
+                f" 不足，建议 {advice['min_width']}×{advice['min_height']}"
+                f"（原因: {advice['reason']}）"
+            )
     if failed:
         print(f"[BoardPilot] 未通过: {', '.join(failed)}", file=sys.stderr)
         return 1
