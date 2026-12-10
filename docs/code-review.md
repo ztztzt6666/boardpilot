@@ -2,7 +2,7 @@
 
 审查日期：2026-12-09  
 审查基线：`437f5b5`（v0.40.0）  
-审查方式：不先看结论，按“规格 -> 管线 -> EDA JS -> 装配检查 -> 证据封存 -> 独立验收 -> CLI”的顺序逐个模块读代码，再用 172 个离线单测和 `scripts/offline_check.py` 复核。
+审查方式：不先看结论，按“规格 -> 管线 -> EDA JS -> 装配检查 -> 证据封存 -> 独立验收 -> CLI”的顺序逐个模块读代码，再用 175 个离线单测和 `scripts/offline_check.py` 复核。
 
 ## 结论
 
@@ -147,8 +147,11 @@ manifest 原来只哈希证据产物和 `feedback.json`。`result.json` 里的 `
 ## 其他值得记录的小风险
 
 - `boardAdvice` 把所有 `J/BT/USB/SW/DC/CON` 都当成需要槽区余量的连接器，统一加 700 高度余量。对排针、轻触开关这类没有长槽的器件会给出偏大的板框建议；它只是建议，不直接判失败，但会误导下一次选型。
-- `fab.inspect_pnp()` 假定 PnP 是制表符分隔且列名固定为 `Designator/Mid X/Mid Y`。厂商格式变化时它会安全失败（`ok=false`），不会假绿，但错误信息不够具体。
-- `pipeline` 里仍有较宽的 `except Exception`，会把编程错误包装成 `result.json` 的 `error` 字段。对“失败也要留证据”是对的；对调试不够友好，建议至少把 `error_type` 和 traceback 摘要一起写入。
+
+已收口的两条：
+
+- `fab.inspect_pnp()` 原来假定列名固定。现在按别名匹配（`Designator/RefDes/Ref/位号`、`Mid X/PosX/Center X` 等），坐标接受 `1.5 mm`、`1,5` 这类写法；缺坐标列直接 `ok=false`，并记录命中的列名和 `unparsed_rows`。6 份已有 PnP 的位号与坐标解析结果不变。
+- 宽 `except Exception` 原来只留 `error`。现在同时写 `error_type` 和 `error_frame`（`文件:行 in 函数`），指向真正抛错的栈顶帧；`fab` 错误也带 `error_type`。对“失败也要留证据”的语义不变。
 
 ## 验证记录
 
@@ -160,7 +163,7 @@ python scripts/polish_audit.py
 
 结果：
 
-- 172 个单测全部通过（含 20 个判定闸门用例、1 个 Node 几何测试；无 Node 的环境会显式 skip）；
+- 175 个单测全部通过（含 20 个判定闸门用例、PnP 厂商表头别名、失败帧定位，以及 1 个 Node 几何测试；无 Node 的环境会显式 skip）；
 - `offline_check.py` PASS：4 个案例复核、ECO、review、manifest、acceptance、repair cycle、advice cycle、repeat audit、BoardBench 1.00；01/02/04 重跑后的校核计数为 24/41/57，独立验收为 24/24、24/24、16/16（03 无 PCB）；04 autocorrect 连续 5 次 5/5，重复审计同时覆盖 02 和 04；
 - `polish_audit.py` 0 error / 0 warn。
 

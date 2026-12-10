@@ -75,6 +75,9 @@ class PipelineFailureTests(unittest.TestCase):
             self.assertFalse(result["ok"])
             self.assertEqual(result["error_type"], "EdaError")
             self.assertIn("simulated EDA failure", result["error"])
+            # str(exc) alone does not say where it broke; the last frame is the
+            # raising site (here the fake CLI's invoke, not the caller).
+            self.assertRegex(result["error_frame"], r"^test_pipeline_failure\.py:\d+ in invoke$")
             self.assertEqual(result["session"], "session-1")
             self.assertIsNotNone(result["duration_s"])
             self.assertEqual(fake.closed, "session-1")

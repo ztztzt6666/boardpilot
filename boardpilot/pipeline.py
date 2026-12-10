@@ -7,6 +7,7 @@ import json
 import re
 import shutil
 import time
+import traceback
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -653,7 +654,7 @@ class Pipeline:
                         part.ref for part in spec.parts
                     }.issubset(set(pnp_info["designators"]))
                 except Exception as exc:
-                    result["fab"] = {"error": str(exc)}
+                    result["fab"] = {"error": str(exc), "error_type": type(exc).__name__}
                     result["checks"]["gerber_layers_ok"] = False
                     result["checks"]["pnp_designators_ok"] = False
 
@@ -666,6 +667,12 @@ class Pipeline:
             result["ok"] = False
             result["error"] = str(exc)
             result["error_type"] = type(exc).__name__
+            # ``str(exc)`` alone rarely says where it broke.  Keep the last
+            # frame as "file:line in func" so a failed run is diagnosable
+            # without re-running it under a debugger.
+            frame = traceback.extract_tb(exc.__traceback__)[-1] if exc.__traceback__ else None
+            if frame is not None:
+                result["error_frame"] = f"{Path(frame.filename).name}:{frame.lineno} in {frame.name}"
             result["duration_s"] = round(time.time() - started, 2)
             evidence_dir.mkdir(parents=True, exist_ok=True)
             (evidence_dir / "result.json").write_text(

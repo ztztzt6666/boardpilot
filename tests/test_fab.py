@@ -59,6 +59,44 @@ class FabTests(unittest.TestCase):
         outside = {"positions": [{"designator": "R1", "x_mm": 40.0, "y_mm": 5.0}]}
         self.assertFalse(pnp_within_board(outside, 1000, 800))
 
+    def test_pnp_accepts_fab_header_aliases(self) -> None:
+        # Altium/KiCad and some fabs do not use the JLC header names.
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "pnp.csv"
+            text = (
+                "RefDes\tVal\tPosX\tPosY\n"
+                '"R1"\t"10k"\t"1.5 mm"\t"2,5"\n'
+                '"U1"\t"555"\t"3.0mm"\t"4.0mm"\n'
+            )
+            path.write_text(text, encoding="utf-8")
+            info = inspect_pnp(path)
+            self.assertTrue(info["ok"])
+            self.assertEqual(info["designators"], ["R1", "U1"])
+            self.assertEqual(info["columns"], {"designator": "RefDes", "x": "PosX", "y": "PosY"})
+            self.assertEqual(info["positions"][0]["x_mm"], 1.5)
+            self.assertEqual(info["positions"][0]["y_mm"], 2.5)
+
+    def test_pnp_without_coordinates_is_not_ok(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "pnp.csv"
+            path.write_text("Designator\tDevice\n\"R1\"\t\"R0603\"\n", encoding="utf-8")
+            info = inspect_pnp(path)
+            self.assertFalse(info["ok"])
+            self.assertEqual(info["designators"], ["R1"])
+
+    def test_pnp_counts_unparsable_rows(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "pnp.csv"
+            text = (
+                "Designator\tMid X\tMid Y\n"
+                '"R1"\t"1.0mm"\t"2.0mm"\n'
+                '"U1"\t"N/A"\t"4.0mm"\n'
+            )
+            path.write_text(text, encoding="utf-8")
+            info = inspect_pnp(path)
+            self.assertEqual(info["unparsed_rows"], 1)
+            self.assertEqual(len(info["positions"]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
