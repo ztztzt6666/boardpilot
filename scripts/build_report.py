@@ -100,6 +100,11 @@ def main() -> int:
                 "evidence": evidence,
                 "images": images,
                 "files": sorted(p.name for p in evidence.glob("*") if p.is_file()),
+                # Real numbers for the KPI strip: the schematic DRC count is
+                # recorded, the PCB gate is a boolean (the pipeline only passes
+                # it when the post-route DRC is empty).
+                "sch_errors": int(((result.get("steps") or {}).get("drc") or {}).get("errorCount") or 0),
+                "pcb_gate": ((result.get("steps") or {}).get("pcb_auto") or {}).get("drcAfterRoute"),
             }
         )
 
@@ -201,6 +206,43 @@ def main() -> int:
             f"<td>{html.escape(violations)}</td><td>{html.escape(status)}</td></tr>"
         )
 
+    # Board advice is the only output that tells someone what to order, so it
+    # gets its own table instead of hiding inside the case cards.
+    advice_rows = []
+    advice_paths = sorted((ROOT / "evidence" / "advice-check").glob("*.json"))
+    advice_paths += sorted((ROOT / "evidence" / "advice-stability").glob("run-*/advice-check.json"))
+    for path in advice_paths:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        advice = data.get("advice") or {}
+        if not advice:
+            continue
+        reserve = advice.get("connector_reserve") or {}
+        second = data.get("second") or {}
+        current = f"{advice.get('current_width', '—')}×{advice.get('current_height', '—')}"
+        advised = f"{advice.get('min_width', '—')}×{advice.get('min_height', '—')}"
+        verified = data.get("verified") is True or data.get("status") == "verified"
+        label = path.relative_to(ROOT / "evidence").as_posix()
+        advice_rows.append(
+            f"<tr><td>{html.escape(label)}</td><td>{html.escape(advice.get('spec') or path.stem)}</td>"
+            f"<td>{html.escape(current)}</td><td>{html.escape(advised)}</td>"
+            f"<td>{html.escape(str(advice.get('reason') or '—'))}</td>"
+            f"<td>{html.escape(str(reserve.get('driver') or '—'))}</td>"
+            f"<td>{'已按建议复跑 ' + str(second.get('passed')) + '/' + str(second.get('total')) if second else '—'}</td>"
+            f"<td class={'ok' if verified else 'warn'}>{'已验证' if verified else '未验证'}</td></tr>"
+        )
+
+    # The footer used to hard-code "v0.4" and a fixed build date, which reads as
+    # a stale artifact now that the package is on 0.40.x. Take the version from
+    # the package, and leave the date out so a rebuild doesn't churn the file.
+    try:
+        from boardpilot import __version__ as report_version
+    except Exception:
+        report_version = "unknown"
+
+    gated = [c for c in cases if c["pcb_gate"] is not None]
+    gate_pass = sum(1 for c in gated if c["pcb_gate"])
+    gate_total = len(gated)
+
     document = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -249,8 +291,8 @@ def main() -> int:
   <div class="kpis">
     <div class="kpi"><strong>{len(cases)}</strong><span>可运行案例</span></div>
     <div class="kpi"><strong>{sum(1 for c in cases if c['ok'])}</strong><span>全链路通过</span></div>
-    <div class="kpi"><strong>{sum(1 for c in cases if c['images']['pcb'])}</strong><span>已生成 PCB</span></div>
-    <div class="kpi"><strong>0</strong><span>DRC error</span></div>
+    <div class="kpi"><strong>{sum(c['sch_errors'] for c in cases)}</strong><span>原理图 DRC error（实计）</span></div>
+    <div class="kpi"><strong>{gate_pass}/{gate_total}</strong><span>布线后 DRC 闸门通过</span></div>
   </div>
 
   <h2>案例总览</h2>
@@ -284,12 +326,19 @@ def main() -> int:
 python -m boardpilot eco --base cases/04_type_c_555/spec.json --new cases/04_type_c_555/spec.eco.json --lock cases/04_type_c_555/constraints.lock.json
 python scripts/run_eco_evidence.py</pre>
 
+  <h2>板框建议（会花钱的数值）</h2>
+  <table>
+    <thead><tr><th>证据</th><th>spec</th><th>当前板框</th><th>建议板框</th><th>触发原因</th><th>余量来源</th><th>按建议复跑</th><th>状态</th></tr></thead>
+    <tbody>{''.join(advice_rows) or '<tr><td colspan="8">尚未生成板框建议证据</td></tr>'}</tbody>
+  </table>
+  <p class="meta">建议值基于导入时刻的器件本体包围盒，并按封装给连接器留余量；它只说明“这个尺寸跑通了”，换器件/换外壳要重新跑 <code>scripts/verify_board_advice.py</code>。</p>
+
   <h2>复现</h2>
   <pre>python -m pip install -e .
 python -m boardpilot run cases/02_555_astable/spec.json --evidence evidence/02_555_astable
 python -m boardpilot verify evidence/02_555_astable</pre>
 </main>
-<footer>BoardPilot v0.4 · 证据由流水线自动生成 · {html.escape('2026-12-03')}</footer>
+<footer>BoardPilot v{report_version} · 证据由流水线自动生成</footer>
 </body>
 </html>
 """
