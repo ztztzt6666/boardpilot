@@ -1,0 +1,79 @@
+{
+  "spec": "02_autocorrect.json",
+  "spec_sha256": "824cca2f852f76b81c23c6f5da01fcd94b571666200c1b96d1545077d924661f",
+  "first": {
+    "passed": 38,
+    "total": 41,
+    "failed": [
+      "pcb_drc_no_error",
+      "pcb_placement_complete",
+      "pcb_route_drc_gate"
+    ],
+    "drc_total": 24,
+    "drc_after_route": false,
+    "drc_after_retry": false,
+    "spacing_after": 6
+  },
+  "advice": {
+    "reason": "density",
+    "min_width": 1400,
+    "min_height": 1100,
+    "base_width": 1400,
+    "base_height": 1100,
+    "connector_reserve": null,
+    "connector_kinds": {},
+    "connector_labels": {},
+    "oversize": [],
+    "needed_area": 376283,
+    "usable_area": 150000,
+    "current_width": 800,
+    "current_height": 600,
+    "basis": "as_imported_body_box",
+    "note": "按导入时的器件本体 + 焊盘完整包围盒 + 1.25 倍面积计算（不随优化后的摆放变化）；连接器按封装分类留余量：槽区件（Type-C/USB/DC 座/电池座/卡座）700、排针/按键 100、认不出封装的连接器维持 700 并在 connector_labels 里给出原始封装，可在 mechanical.connector_kinds 覆盖；仍建议先小批量试跑确认；包围盒物理下界 800×700",
+    "packing_floor": {
+      "method": "bbox_area_envelope",
+      "min_width": 800,
+      "min_height": 700,
+      "bbox_width": 218.39,
+      "bbox_height": 298.08,
+      "bbox_area": 155701.61,
+      "edge": 150.0,
+      "parts": 7
+    },
+    "floor_applied": false
+  },
+  "verified": true,
+  "status": "verified",
+  "attempts": [
+    {
+      "attempt": 1,
+      "board_width": 1400,
+      "board_height": 1100,
+      "summary": {
+        "passed": 41,
+        "total": 41,
+        "failed": [],
+        "drc_total": 0,
+        "drc_after_route": true,
+        "drc_after_retry": null,
+        "spacing_after": 0
+      },
+      "blocking": []
+    }
+  ],
+  "candidate": {
+    "board_width": 1400,
+    "board_height": 1100,
+    "spec_sha256": "7d02c623581ecea1295acfe0301e7cd68673d97abd083c97d2d77f247a17fe3b"
+  },
+  "second": {
+    "passed": 41,
+    "total": 41,
+    "failed": [],
+    "drc_total": 0,
+    "drc_after_route": true,
+    "drc_after_retry": null,
+    "spacing_after": 0
+  },
+  "reasons": []
+}
