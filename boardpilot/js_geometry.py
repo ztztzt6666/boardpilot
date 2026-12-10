@@ -216,4 +216,77 @@ function bpConnectorPad(kind, opts) {
   if (kind === 'lead') return Number(cfg.leadPad != null ? cfg.leadPad : 100);
   return 0;
 }
+
+// Board-size recommendation.  This decides where someone spends money, so it is
+// a pure function with fixed inputs in Node: boxes in, a rounded size out.
+// Returns null when the current board already fits.
+function bpPlanAdvice(boxes, boardW, boardH, cfg) {
+  const c = cfg || {};
+  const edge = Number(c.edge != null ? c.edge : 150);
+  const growth = Number(c.areaGrowth != null ? c.areaGrowth : 1.25);
+  const pad = Number(c.areaPad != null ? c.areaPad : 60);
+  if (!boxes || !boxes.length || boardW <= 0 || boardH <= 0) return null;
+
+  let maxW = 0;
+  let maxH = 0;
+  let totalArea = 0;
+  const oversize = [];
+  let wideOversize = false;
+  for (const box of boxes) {
+    const w = Math.max(60, box.maxX - box.minX);
+    const h = Math.max(60, box.maxY - box.minY);
+    maxW = Math.max(maxW, w);
+    maxH = Math.max(maxH, h);
+    totalArea += (w + pad) * (h + pad);
+    const tooWide = w + 2 * edge > boardW;
+    const tooTall = h + 2 * edge > boardH;
+    if (tooWide || tooTall) {
+      oversize.push(box.designator);
+      if (tooWide) wideOversize = true;
+    }
+  }
+  const innerW = boardW - 2 * edge;
+  const innerH = boardH - 2 * edge;
+  const usable = Math.max(1, innerW * innerH);
+  const needArea = totalArea * growth;
+  if (!oversize.length && needArea <= usable) return null;
+
+  const ratio = boardW / boardH;
+  let areaW;
+  let areaH;
+  if (innerW <= 0 || innerH <= 0) {
+    // Degenerate board: the margin alone eats the whole board, so "area
+    // shortfall" is meaningless (usable clamps to 1 and the sqrt explodes to
+    // hundreds of thousands of mils). Fall back to the area the parts need.
+    areaW = Math.sqrt(needArea * ratio);
+    areaH = areaW / ratio;
+  } else if (needArea > usable && !c.hasCavity) {
+    // No cavity part, so nothing constrains the aspect ratio: grow both sides
+    // by the area shortfall plus 10% for rounding and routing.
+    const scale = Math.sqrt(needArea / usable) * 1.1;
+    areaW = boardW * scale;
+    areaH = boardH * scale;
+  } else {
+    areaW = Math.sqrt(needArea * ratio);
+    areaH = areaW / ratio;
+  }
+  const baseW = Math.ceil(Math.max(maxW + 2 * edge, areaW, boardW) / 100) * 100;
+  const baseH = Math.ceil(Math.max(maxH + 2 * edge, areaH, boardH) / 100) * 100;
+  const reserveW = c.hasCavity && wideOversize
+    ? Number(c.reserveWidth != null ? c.reserveWidth : 200)
+    : 0;
+  const reserveH = Number(c.reserveHeight != null ? c.reserveHeight : 0);
+  return {
+    reason: oversize.length ? 'oversize' : 'density',
+    min_width: baseW + reserveW,
+    min_height: baseH + reserveH,
+    base_width: baseW,
+    base_height: baseH,
+    reserve_width: reserveW,
+    reserve_height: reserveH,
+    oversize: oversize.slice(),
+    needed_area: Math.round(needArea),
+    usable_area: Math.round(usable)
+  };
+}
 """

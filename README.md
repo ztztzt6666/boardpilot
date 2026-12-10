@@ -10,7 +10,7 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 
 **项目定位**：BoardPilot 聚焦约束锁定、增量 ECO 和闭环复验，重点演示改版后如何保留设计意图、分析影响面并留下可复验证据；当前案例覆盖低频小型电路、嘉立创 EDA 工程生成和制造文件导出。
 
-当前仓库已完成 **v0.40.3**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（本体包围盒、整簇居中，含经过实跑校准、可用脚本二次验证的板框建议，以及不依赖经验系数的器件包围盒物理下界）、同一 spec 连续多次运行并记录通过率/DRC 波动的重复运行审计、机械安装孔实际落板与数量校核、独立验收与 SHA-256 产物清单，以及打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
+当前仓库已完成 **v0.40.4**：4 个可运行案例，覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（本体包围盒、整簇居中，含经过实跑校准、可用脚本二次验证的板框建议，以及不依赖经验系数的器件包围盒物理下界）、同一 spec 连续多次运行并记录通过率/DRC 波动的重复运行审计、机械安装孔实际落板与数量校核、独立验收与 SHA-256 产物清单，以及打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -144,7 +144,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 ### 适用边界
 
 - 当前验证对象是低频、小型原型电路；更复杂的硬件场景留待后续扩展。
-- 板框建议是**启发式**：连接器槽区高度余量、宽度余量、非连接器面积放大系数都来自本仓库真实复验记录（04 宽超框、04 高超框、04 小板 oversize、02 density），只保证在对应证据上跑通，不保证换封装/换连接器位置后仍成立；`no_growth` 时明确不给建议。`packing_floor` 只说明“物理上不可能小于这个尺寸”，不代表该尺寸能布通；二者不要混为一谈。板框建议的高度按**实测本体盒**（含位号标注）计算，所以同一份 spec 换个摆放位置可能差几百 mil；04 的 2600 是在“Type-C + 电池座按槽区算 700”且初始 2000×1500 时测得，不是普适常数。
+- 板框建议是**启发式**：连接器槽区高度余量、宽度余量、非连接器面积放大系数都来自本仓库真实复验记录（04 宽超框、04 高超框、04 小板 oversize、02 density），只保证在对应证据上跑通，不保证换封装/换连接器位置后仍成立；`no_growth` 时明确不给建议。`packing_floor` 只说明“物理上不可能小于这个尺寸”，不代表该尺寸能布通；二者不要混为一谈。板框建议的高度按**导入时刻的本体盒**（含位号标注）计算，所以同一份 spec 的数值只取决于“这份 spec 进了 EDA 时长什么样”，不再随优化器的摆放/旋转漂移（v0.40.4 起；此前同一 spec 曾出现 base 1900 与 2500 两种高度）；04 的 2600 是在“Type-C + 电池座按槽区算 700”且初始 2000×1500 时测得，不是普适常数。标注仍算在盒子里，要再准一档需要从 primitive 里剔掉位号文本。
 - PCB 布局布线走官方 CLI 的作业模型（`startAutoRouting` + `getAutoJobStatus`），案例 04 首轮极速布线会压到 Type-C 槽区，程序会自动清线换保布通率引擎重试，两次结果都留在 `result.json`；官方 CLI 指引的对齐细节见 [docs/eda-cli-alignment.md](docs/eda-cli-alignment.md)。
 - 模型矩阵目前仅 GLM-4-Flash 有可复现实测记录。
 - 实物打样与上电验证尚未完成。
@@ -321,8 +321,9 @@ boardpilot/
 - [x] v0.39 本体包围盒修正：布局/重叠/物理下界改用“本体 + 焊盘”完整盒，零高度假绿不再通过；02 簇居中、04 回归 57/57；旧 3400×1300 建议低于新下界 1400，四份板框建议证据已重跑
 - [x] v0.40 `auto`/`shelf` 摆放后回读完整本体盒，校核 `pcb_placement_body_box`、`pcb_placement_no_body_overlap`、缺件和出界；01/02/04 官方自动布局均 0 本体重叠，证据计数 24/41/57
 - [x] v0.40.1 回读残差回灌：04 autocorrect 从 56/57 恢复到 57/57；连接器优先不搬、电池座让位，J1 留在板边；回读仍有重叠就补修两轮，修不动如实报失败；布线 DRC 失败后再多试两次，04 连续 5 次 5/5、57/57、DRC 0
-- [x] v0.40.3 连接器按封装分类：Type-C/USB/DC 座/电池座/卡座 700、排针/轻触按键 100、认不出封装的连接器维持 700；`connector_labels` 记录判定依据，`mechanical.connector_kinds` 可显式覆盖并做 spec 校验；04 建议仍 3600×2600，02/04 实跑 41/41、57/57 不变
 - [x] v0.40.2 稳定性矩阵：4 个案例 + 2 个 autocorrect 各连续跑 3 次全部通过；`repeat --slim` 只留可复核证据，6 份记录从 63 MB 降到 7.8 MB；审计同时核对 slim 目录确实删了所列文件
+- [x] v0.40.3 连接器按封装分类：Type-C/USB/DC 座/电池座/卡座 700、排针/轻触按键 100、认不出封装的连接器维持 700；`connector_labels` 记录判定依据，`mechanical.connector_kinds` 可显式覆盖并做 spec 校验；04 建议仍 3600×2600，02/04 实跑 41/41、57/57 不变
+- [x] v0.40.4 建议值可复验：板框建议抽成纯函数 `bpPlanAdvice`，改用**导入时刻**的器件包围盒计算，不再随优化后的摆放漂移（此前同一 spec 出现过 base 1900 / 2500 两种高度）；同一 2000×1500 输入连续两次实跑都给出 3600×2600，按建议尺寸再跑一次 57/57、DRC 0；建议数学补 Node 断言（含变异验证：改 1.1 系数、100 取整、宽度余量条件、默认值都会被用例抓到）；修掉“边距吃掉整块板”时 `usable` 被夹到 1、建议爆到 53 万 mil 的退化分支
 - [ ] v1.0 打样验证与上电视频
 
 ## 参赛材料

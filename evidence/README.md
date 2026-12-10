@@ -52,6 +52,10 @@ python scripts/offline_check.py
 
 `repeat.json` 的 `artifact_policy` 说明该目录是否精简：`full` 保留全部产物，`slim` 只留 `result.json`、`*_placement.json` 和 PCB/原理图，Gerber/STEP/PDF/`.eprj3` 在正式案例证据里各有一份。slim 的每轮用 `dropped_artifacts` 列出删掉的文件，`scripts/check_repeat.py` 会核对它们确实不存在——避免“说精简了、其实还留着一份大文件”或反过来。
 
+## 板框建议稳定性：`evidence/advice-stability/`
+
+同一份 `04_type_c_autocorrect.json`、同一块 2000×1500 输入板，连续两次跑 `verify_board_advice.py`：两轮首跑都是 53/57、都建议 **3600×2600**、按建议建板复跑都是 57/57 且 DRC 0。建议值取了导入时刻的本体盒（`advice.basis = as_imported_body_box`），所以不会随优化后的摆放漂移。细节与“这不证明什么”见该目录的 `README.md`。
+
 ## 边界
 
 这些证据支持离线审计、规格一致性、产物完整性、ECO 影响面和闭环复验流程演示；它们不替代实物打样、上电测试或高速板卡信号完整性验证。

@@ -115,6 +115,80 @@ assert.strictEqual(bpConnectorPad('unknown'), 400);
 assert.strictEqual(bpConnectorPad('part'), 0);
 assert.strictEqual(bpConnectorPad('slot', {slotPad: 500}), 500);
 
+// Board advice: the number people spend money on. Pinned here so a refactor
+// cannot quietly move it.
+const bt1Box = {designator: 'BT1', minX: 0, maxX: 1000, minY: 0, maxY: 400};
+const tinyBox = {designator: 'R1', minX: 0, maxX: 100, minY: 0, maxY: 50};
+const fitCfg = {edge: 100, areaGrowth: 1.25, areaPad: 60};
+
+// A board that already fits needs no advice at all.
+assert.strictEqual(bpPlanAdvice([tinyBox], 4000, 3000, fitCfg), null);
+assert.strictEqual(bpPlanAdvice([], 4000, 3000, fitCfg), null);
+
+// One oversize part: grow past "widest part + 2*edge", then round up to 100.
+const advA = bpPlanAdvice([bt1Box, tinyBox], 600, 300, fitCfg);
+assert.strictEqual(advA.reason, 'oversize');
+assert.deepStrictEqual(advA.oversize, ['BT1']);
+assert.strictEqual(advA.base_width, 2700);
+assert.strictEqual(advA.base_height, 1400);
+assert.strictEqual(advA.reserve_width, 0);
+assert.strictEqual(advA.min_width, 2700);
+assert.strictEqual(advA.min_height, 1400);
+
+// A cavity part keeps the aspect ratio and pays the height reserve.
+const advB = bpPlanAdvice([bt1Box, tinyBox], 600, 300, Object.assign({}, fitCfg, {
+  hasCavity: true, reserveWidth: 200, reserveHeight: 700
+}));
+assert.strictEqual(advB.base_width, 1200);
+assert.strictEqual(advB.base_height, 600);
+assert.strictEqual(advB.reserve_width, 200);
+assert.strictEqual(advB.min_width, 1400);
+assert.strictEqual(advB.min_height, 1300);
+
+// Density only: no oversize part, still too crowded -> both sides grow.
+const dense = [0, 1, 2, 3].map((i) => ({designator: 'R' + i, minX: i * 100, maxX: i * 100 + 100, minY: 0, maxY: 100}));
+const advD = bpPlanAdvice(dense, 400, 400, {edge: 50, areaGrowth: 1.25, areaPad: 60});
+assert.strictEqual(advD.reason, 'density');
+assert.deepStrictEqual(advD.oversize, []);
+assert.strictEqual(advD.base_width, 600);
+assert.strictEqual(advD.base_height, 600);
+assert.strictEqual(advD.usable_area, 90000);
+assert.strictEqual(advD.needed_area, 128000);
+
+// A header reserve applies on height even with no cavity, and the width reserve
+// stays out unless a part is wider than the board.
+const advLead = bpPlanAdvice([tinyBox], 200, 120, Object.assign({}, fitCfg, {edge: 40, reserveHeight: 100}));
+assert.strictEqual(advLead.reason, 'oversize');
+assert.strictEqual(advLead.reserve_width, 0);
+assert.strictEqual(advLead.min_height, advLead.base_height + 100);
+
+// Width reserve needs positive evidence that a part is wider than the board:
+// "too tall only" must not widen the board by 200 mils.
+const tallOnly = {designator: 'D1', minX: 0, maxX: 400, minY: 0, maxY: 500};
+const advTall = bpPlanAdvice([tallOnly], 2000, 600, {
+  edge: 150, areaGrowth: 1.25, areaPad: 60, hasCavity: true, reserveWidth: 200, reserveHeight: 700
+});
+assert.strictEqual(advTall.reason, 'oversize');
+assert.strictEqual(advTall.reserve_width, 0);
+assert.strictEqual(advTall.min_width, 2000);
+assert.strictEqual(advTall.min_height, 1500);
+
+// A board whose margin eats the whole height must not explode: usable area
+// clamps to 1, so a naive sqrt would advise a 5-metre board.
+const advDegenerate = bpPlanAdvice([bt1Box, tinyBox], 600, 300, {});
+assert.strictEqual(advDegenerate.reason, 'oversize');
+assert.ok(advDegenerate.min_width >= 1300 && advDegenerate.min_width <= 2000,
+  'degenerate advice stayed sane: ' + advDegenerate.min_width);
+assert.ok(advDegenerate.min_height >= 700 && advDegenerate.min_height <= 1000,
+  'degenerate advice height sane: ' + advDegenerate.min_height);
+
+// Defaults are part of the contract: omitting cfg must equal the values js.py
+// passes explicitly, otherwise a "harmless" default edit moves every number.
+const advDefault = bpPlanAdvice([bt1Box, tinyBox], 1200, 900, {});
+const advExplicit = bpPlanAdvice([bt1Box, tinyBox], 1200, 900, {edge: 150, areaGrowth: 1.25, areaPad: 60});
+assert.strictEqual(advDefault.min_width, advExplicit.min_width);
+assert.strictEqual(advDefault.min_height, advExplicit.min_height);
+
 const candidates = bpRelocateCandidates({minX: 10, minY: 10, maxX: 20, maxY: 20}, 100, 80, 10, 20, 5);
 assert.deepStrictEqual(candidates[0], [0, 0, 0]);
 assert.strictEqual(candidates.length, 5);

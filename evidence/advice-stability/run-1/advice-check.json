@@ -1,0 +1,92 @@
+{
+  "spec": "04_type_c_autocorrect.json",
+  "spec_sha256": "e1c0d7822c48d88b4b07f6dbb438f7fac3007113c10e83e2168afca3301abd0a",
+  "first": {
+    "passed": 53,
+    "total": 57,
+    "failed": [
+      "pcb_drc_no_error",
+      "pcb_placement_inside_board",
+      "pcb_placement_no_oversize",
+      "pcb_route_drc_gate"
+    ],
+    "drc_total": 4,
+    "drc_after_route": false,
+    "drc_after_retry": false,
+    "spacing_after": 0
+  },
+  "advice": {
+    "reason": "oversize",
+    "min_width": 3600,
+    "min_height": 2600,
+    "base_width": 3400,
+    "base_height": 1900,
+    "connector_reserve": {
+      "width": 200,
+      "height": 700,
+      "driver": "slot"
+    },
+    "connector_kinds": {
+      "BT1": "slot",
+      "J1": "slot"
+    },
+    "connector_labels": {
+      "BT1": "BAT-TH_18650-C9900004923 ={Manufacturer Part}",
+      "J1": "USB-SMD_TYPEC-16PIN ={Manufacturer Part}"
+    },
+    "oversize": [
+      "BT1"
+    ],
+    "needed_area": 4375921,
+    "usable_area": 2040000,
+    "current_width": 2000,
+    "current_height": 1500,
+    "basis": "as_imported_body_box",
+    "note": "按导入时的器件本体 + 焊盘完整包围盒 + 1.25 倍面积计算（不随优化后的摆放变化）；连接器按封装分类留余量：槽区件（Type-C/USB/DC 座/电池座/卡座）700、排针/按键 100、认不出封装的连接器维持 700 并在 connector_labels 里给出原始封装，可在 mechanical.connector_kinds 覆盖；仍建议先小批量试跑确认；包围盒物理下界 3400×1800",
+    "packing_floor": {
+      "method": "bbox_area_envelope",
+      "min_width": 3400,
+      "min_height": 1800,
+      "bbox_width": 3072.99,
+      "bbox_height": 832.84,
+      "bbox_area": 2952141.55,
+      "edge": 150.0,
+      "parts": 15
+    },
+    "floor_applied": false
+  },
+  "verified": true,
+  "status": "verified",
+  "attempts": [
+    {
+      "attempt": 1,
+      "board_width": 3600,
+      "board_height": 2600,
+      "summary": {
+        "passed": 57,
+        "total": 57,
+        "failed": [],
+        "drc_total": 0,
+        "drc_after_route": false,
+        "drc_after_retry": true,
+        "spacing_after": 0
+      },
+      "blocking": []
+    }
+  ],
+  "candidate": {
+    "board_width": 3600,
+    "board_height": 2600,
+    "spec_sha256": "cbcdcaa7468c3337e50d9bdc18a13ce8a67ac8f37ad79b5ec03b00b589059a05"
+  },
+  "second": {
+    "passed": 57,
+    "total": 57,
+    "failed": [],
+    "drc_total": 0,
+    "drc_after_route": false,
+    "drc_after_retry": true,
+    "spacing_after": 0
+  },
+  "reasons": []
+}

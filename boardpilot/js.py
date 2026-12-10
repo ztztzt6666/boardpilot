@@ -343,6 +343,11 @@ async function measure(comps) {
       w: w + pad,
       h: h + pad,
       bbox,
+      // The as-imported box. The recommendation must not depend on where the
+      // optimiser happened to drag a part: a rotation can change the union of
+      // pads/text by hundreds of mils, which made the same spec recommend 1900
+      // in one run and 2500 in another.
+      bbox0: bbox ? { minX: bbox.minX, maxX: bbox.maxX, minY: bbox.minY, maxY: bbox.maxY } : null,
       connector: isConnector,
       offsetX: originX - centerX,
       offsetY: originY - centerY,
@@ -475,56 +480,25 @@ async function autocorrectPlacement() {
 
   let boardAdvice = null;
   {
-    // When the board cannot hold the parts, say how big it needs to be instead
-    // of only naming the offender. The estimate uses the full body + pad bbox
-    // measured above: the larger of "fit the widest part" and "give the total
-    // part area 25% breathing room".
-    let maxW = 0;
-    let maxH = 0;
-    let totalArea = 0;
-    for (const item of items) {
-      const w = Math.max(60, item.bbox.maxX - item.bbox.minX);
-      const h = Math.max(60, item.bbox.maxY - item.bbox.minY);
-      maxW = Math.max(maxW, w);
-      maxH = Math.max(maxH, h);
-      totalArea += (w + 60) * (h + 60);
-    }
-    const usable = Math.max(1, (boardW - 2 * edge) * (boardH - 2 * edge));
-    const needArea = totalArea * 1.25;
-    // Only a real cavity keeps the board's aspect ratio honest; a header or a
-    // tactile switch does not constrain orientation.
+    // Recommendation input is the as-imported geometry, not the optimised one:
+    // otherwise the same spec can recommend a different board just because the
+    // repair pass rotated a part. Pure math lives in bpPlanAdvice so Node can
+    // pin it; this block only supplies the boxes and the connector reserve.
+    const adviceBoxes = items
+      .map((item) => (item.bbox0 ? Object.assign({ designator: item.designator }, item.bbox0) : null))
+      .filter((box) => !!box);
     const kinds = items.map((item) => item.connectorKind || 'part');
     const hasCavity = kinds.indexOf('slot') >= 0 || kinds.indexOf('unknown') >= 0;
-    if (oversize.length || needArea > usable) {
-      const ratio = boardW / boardH;
-      let areaW;
-      let areaH;
-      if (needArea > usable && !hasCavity) {
-        // Without a connector there is no slot to constrain the aspect ratio
-        // (02 at 800x600 landed on 1000x700 and still had one spacing violation).
-        // Grow both sides by the area shortfall plus 10% for rounding/routing.
-        const scale = Math.sqrt(needArea / usable) * 1.1;
-        areaW = boardW * scale;
-        areaH = boardH * scale;
-      } else {
-        areaW = Math.sqrt(needArea * ratio);
-        areaH = areaW / ratio;
-      }
-      const minWidth = Math.ceil(Math.max(maxW + 2 * edge, areaW, boardW) / 100) * 100;
-      const minHeight = Math.ceil(Math.max(maxH + 2 * edge, areaH, boardH) / 100) * 100;
-      // Only parts with a real cavity justify hundreds of mils of height; a
-      // header or tactile switch sits inside its pads. The height reserve was
-      // back-fitted from the Type-C case (3400x550 needs 1300, 3400x2200
-      // passes); widening a density-only board to 3600 failed, so width reserve
-      // still applies only when a part is wider than the board.
-      const wideOversize = items.some(
-        (item) => item.oversize && (item.bbox.maxX - item.bbox.minX) + 2 * edge > boardW
-      );
-      const reserve = bpConnectorReserve(kinds, a);
-      const reserveW = hasCavity && wideOversize ? reserve.width : 0;
-      const reserveH = reserve.height;
-      const advisedWidth = minWidth + reserveW;
-      const advisedHeight = minHeight + reserveH;
+    const reserve = bpConnectorReserve(kinds, a);
+    const plan = bpPlanAdvice(adviceBoxes, boardW, boardH, {
+      edge: edge,
+      areaGrowth: 1.25,
+      areaPad: 60,
+      hasCavity: hasCavity,
+      reserveWidth: reserve.width,
+      reserveHeight: reserve.height
+    });
+    if (plan) {
       const kindMap = {};
       const labelMap = {};
       items.forEach((item) => {
@@ -533,18 +507,23 @@ async function autocorrectPlacement() {
         labelMap[item.designator] = String(item.label || '').slice(0, 160);
       });
       boardAdvice = {
-        reason: oversize.length ? 'oversize' : 'density',
-        min_width: advisedWidth,
-        min_height: advisedHeight,
-        connector_reserve: hasCavity || reserveH > 0
-          ? { width: reserveW, height: reserveH, driver: reserve.driver }
+        reason: plan.reason,
+        min_width: plan.min_width,
+        min_height: plan.min_height,
+        base_width: plan.base_width,
+        base_height: plan.base_height,
+        connector_reserve: hasCavity || reserve.height > 0
+          ? { width: plan.reserve_width, height: plan.reserve_height, driver: reserve.driver }
           : null,
         connector_kinds: kindMap,
         connector_labels: labelMap,
-        oversize: oversize.slice(),
+        oversize: plan.oversize,
+        needed_area: plan.needed_area,
+        usable_area: plan.usable_area,
         current_width: boardW,
         current_height: boardH,
-        note: '器件本体 + 焊盘完整包围盒 + 1.25 倍面积；连接器按封装分类留余量：槽区件（Type-C/USB/DC 座/电池座/卡座）700、排针/按键 100、认不出封装的连接器维持 700 并在 connector_labels 里给出原始封装，可在 mechanical.connector_kinds 覆盖；仍建议先小批量试跑确认'
+        basis: 'as_imported_body_box',
+        note: '按导入时的器件本体 + 焊盘完整包围盒 + 1.25 倍面积计算（不随优化后的摆放变化）；连接器按封装分类留余量：槽区件（Type-C/USB/DC 座/电池座/卡座）700、排针/按键 100、认不出封装的连接器维持 700 并在 connector_labels 里给出原始封装，可在 mechanical.connector_kinds 覆盖；仍建议先小批量试跑确认'
       };
     }
   }
