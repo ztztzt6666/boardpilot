@@ -78,16 +78,30 @@ python -m boardpilot accept evidence/mechanical/02_mounting_holes
 同一个 spec 单次跑绿，不等于每次都能跑绿。用 `repeat` 连续跑 N 次，每次写独立证据目录：
 
 ```powershell
-python -m boardpilot repeat cases/02_555_astable/spec.json --times 2 --out evidence/repeat/02_555_astable
+python -m boardpilot repeat cases/02_555_astable/spec.json --times 3 --slim --out evidence/repeat/02_canonical
 ```
 
 报告 `repeat.json` 记录：
 
 - `pass_rate` / `stable`：通过几次、是否全部通过；
+- `artifact_policy`：`full` 保留全部产物，`slim` 只留 `result.json`、`*_placement.json` 和 PCB/原理图，删掉 Gerber/STEP/PDF/`.eprj3` 等重复大文件（这些在正式证据目录里各有一份），每个 run 的 `dropped_artifacts` 列出删了什么；
 - 每次运行的 `checks`、`drc_after_route`、`drc_after_retry`、`drc_export_total`；
 - `checks.min/max` 与 `drc_export_total.min/max`，直接看出运行间波动。
 
-任何一次未通过时命令返回 1，但报告仍会落盘。仓库保留了一份 02 的两次运行记录：`evidence/repeat/02_autocorrect/repeat.json`（`run-1/`、`run-2/` 各自独立，2/2 通过、导出 DRC 0）。`scripts/check_repeat.py` 会重新读取每个 `run-*/result.json`，核对 `passed/total/ok/drc_export_total`、`pass_rate` 和 `stable` 是否与摘要一致；已接入 `offline_check.py` 和 CI，手改摘要会被拦下。2026-12-09 本地实测 02 连续两次也是 40/40、DRC 0；旧的 04 3400×1300 记录来自焊盘盒度量，已被 [docs/autocorrect.md](autocorrect.md#板框建议) 的本体盒复验取代。因此 `repeat` 的用途是量化稳定性，不是给单次结果背书。
+任何一次未通过时命令返回 1，但报告仍会落盘。仓库现在保留 6 份重复运行记录，每份 3 次：
+
+| 目录 | spec | 结果 |
+|---|---|---|
+| `evidence/repeat/01_canonical` | `cases/01_led_series/spec.json` | 3/3，24/24，DRC 0 |
+| `evidence/repeat/02_canonical` | `cases/02_555_astable/spec.json` | 3/3，41/41，DRC 0 |
+| `evidence/repeat/03_canonical` | `cases/03_voltage_divider/spec.json` | 3/3，9/9（无 PCB） |
+| `evidence/repeat/04_canonical` | `cases/04_type_c_555/spec.json` | 3/3，57/57，DRC 0 |
+| `evidence/repeat/02_autocorrect` | `demo/autocorrect/02_autocorrect.json` | 3/3，41/41，DRC 0 |
+| `evidence/repeat/04_autocorrect` | `demo/autocorrect/04_type_c_autocorrect.json` | 5/5，57/57，DRC 0（保留完整产物） |
+
+`scripts/check_repeat.py` 会重新读取每个 `run-*/result.json`，核对 `passed/total/ok/drc_export_total`、`pass_rate`、`stable`，并检查 `slim` 目录里 `dropped_artifacts` 列出的文件确实不存在、`full` 目录没有谎报删除；已接入 `offline_check.py` 和 CI，手改摘要会被拦下。因此 `repeat` 的用途是量化稳定性，不是给单次结果背书。
+
+04 这份记录不是装饰：加上第二个布线重试之前，同一份 04 autocorrect 连跑 3 次只有 2/3，第三次留下 2 个 `No Connection`。修复后才有 5/5。见 [docs/autocorrect.md](autocorrect.md#布线重试也要有第二口气)。
 
 ## 4. 预期结果
 

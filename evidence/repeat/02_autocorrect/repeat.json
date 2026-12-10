@@ -1,13 +1,14 @@
 {
   "spec": "02_autocorrect.json",
   "spec_sha256": "6f08c780945b8b9ff8062158ccecc22b851880174fd707ef7d9a2ae7d63ef0fd",
-  "times": 2,
-  "passed_runs": 2,
+  "times": 3,
+  "artifact_policy": "slim",
+  "passed_runs": 3,
   "pass_rate": 1.0,
   "stable": true,
   "checks": {
-    "min": 40,
-    "max": 40
+    "min": 41,
+    "max": 41
   },
   "drc_export_total": {
     "min": 0,
@@ -16,31 +17,69 @@
   "runs": [
     {
       "ok": true,
-      "passed": 40,
-      "total": 40,
+      "passed": 41,
+      "total": 41,
       "failed": [],
       "drc_after_route": true,
       "drc_after_retry": null,
       "drc_export_total": 0,
       "board_advice": null,
       "packing_floor": null,
-      "duration_s": 38.24,
+      "duration_s": 62.35,
       "run": 1,
-      "evidence": "run-1"
+      "evidence": "run-1",
+      "dropped_artifacts": [
+        "02_555_astable.net",
+        "02_555_astable_bom.csv",
+        "02_555_autocorrect_eprj3.zip",
+        "02_555_autocorrect_gerber.zip",
+        "02_555_autocorrect_pcb.pdf",
+        "02_555_autocorrect_pnp.csv"
+      ]
     },
     {
       "ok": true,
-      "passed": 40,
-      "total": 40,
+      "passed": 41,
+      "total": 41,
       "failed": [],
       "drc_after_route": true,
       "drc_after_retry": null,
       "drc_export_total": 0,
       "board_advice": null,
       "packing_floor": null,
-      "duration_s": 37.99,
+      "duration_s": 42.26,
       "run": 2,
-      "evidence": "run-2"
+      "evidence": "run-2",
+      "dropped_artifacts": [
+        "02_555_astable.net",
+        "02_555_astable_bom.csv",
+        "02_555_autocorrect_eprj3.zip",
+        "02_555_autocorrect_gerber.zip",
+        "02_555_autocorrect_pcb.pdf",
+        "02_555_autocorrect_pnp.csv"
+      ]
+    },
+    {
+      "ok": true,
+      "passed": 41,
+      "total": 41,
+      "failed": [],
+      "drc_after_route": true,
+      "drc_after_retry": null,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 37.41,
+      "run": 3,
+      "evidence": "run-3",
+      "dropped_artifacts": [
+        "02_555_astable.net",
+        "02_555_astable_bom.csv",
+        "02_555_autocorrect_eprj3.zip",
+        "02_555_autocorrect_gerber.zip",
+        "02_555_autocorrect_pcb.pdf",
+        "02_555_autocorrect_pnp.csv"
+      ]
     }
   ]
 }

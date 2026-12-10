@@ -1,0 +1,88 @@
+{
+  "spec": "spec.json",
+  "spec_sha256": "126bb4e7f403ecc55e1b01ec347e992bfa171bf17e97a68a0a5717ef94408c1f",
+  "times": 3,
+  "artifact_policy": "slim",
+  "passed_runs": 3,
+  "pass_rate": 1.0,
+  "stable": true,
+  "checks": {
+    "min": 24,
+    "max": 24
+  },
+  "drc_export_total": {
+    "min": 0,
+    "max": 0
+  },
+  "runs": [
+    {
+      "ok": true,
+      "passed": 24,
+      "total": 24,
+      "failed": [],
+      "drc_after_route": true,
+      "drc_after_retry": null,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 35.48,
+      "run": 1,
+      "evidence": "run-1",
+      "dropped_artifacts": [
+        "01_led_series.net",
+        "01_led_series_3d.step",
+        "01_led_series_bom.csv",
+        "01_led_series_eprj3.zip",
+        "01_led_series_gerber.zip",
+        "01_led_series_pcb.pdf",
+        "01_led_series_pnp.csv"
+      ]
+    },
+    {
+      "ok": true,
+      "passed": 24,
+      "total": 24,
+      "failed": [],
+      "drc_after_route": true,
+      "drc_after_retry": null,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 35.33,
+      "run": 2,
+      "evidence": "run-2",
+      "dropped_artifacts": [
+        "01_led_series.net",
+        "01_led_series_3d.step",
+        "01_led_series_bom.csv",
+        "01_led_series_eprj3.zip",
+        "01_led_series_gerber.zip",
+        "01_led_series_pcb.pdf",
+        "01_led_series_pnp.csv"
+      ]
+    },
+    {
+      "ok": true,
+      "passed": 24,
+      "total": 24,
+      "failed": [],
+      "drc_after_route": true,
+      "drc_after_retry": null,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 35.76,
+      "run": 3,
+      "evidence": "run-3",
+      "dropped_artifacts": [
+        "01_led_series.net",
+        "01_led_series_3d.step",
+        "01_led_series_bom.csv",
+        "01_led_series_eprj3.zip",
+        "01_led_series_gerber.zip",
+        "01_led_series_pcb.pdf",
+        "01_led_series_pnp.csv"
+      ]
+    }
+  ]
+}

@@ -69,6 +69,32 @@ class RepeatTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 repeat_case(spec, Path(tmp) / "out", lambda s, e: {}, times=1)
 
+    def test_slim_repeat_drops_binaries_but_keeps_evidence(self):
+        def runner(spec: Path, evidence: Path) -> dict:
+            evidence.mkdir(parents=True, exist_ok=True)
+            (evidence / "result.json").write_text('{"ok": true}', encoding="utf-8")
+            (evidence / "case_placement.json").write_text("{}", encoding="utf-8")
+            (evidence / "case_pcb.png").write_bytes(b"png")
+            (evidence / "case_gerber.zip").write_bytes(b"x" * 1024)
+            (evidence / "case_3d.step").write_bytes(b"x" * 1024)
+            return {"ok": True, "checks": {"a": True}, "steps": {}}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            spec = root / "case.json"
+            spec.write_text('{"name":"case"}\n', encoding="utf-8")
+            report = repeat_case(spec, root / "out", runner, times=2, slim=True)
+            self.assertEqual(report["artifact_policy"], "slim")
+            run = report["runs"][0]
+            self.assertIn("case_gerber.zip", run["dropped_artifacts"])
+            self.assertIn("case_3d.step", run["dropped_artifacts"])
+            run_dir = root / "out" / "run-1"
+            self.assertFalse((run_dir / "case_gerber.zip").exists())
+            self.assertFalse((run_dir / "case_3d.step").exists())
+            self.assertTrue((run_dir / "result.json").exists())
+            self.assertTrue((run_dir / "case_placement.json").exists())
+            self.assertTrue((run_dir / "case_pcb.png").exists())
+
     def test_summarize_real_case_exposes_floor(self):
         result = json.loads((ROOT / "evidence" / "autocorrect-04" / "result.json").read_text(encoding="utf-8"))
         summary = summarize_result(result)

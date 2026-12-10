@@ -1,0 +1,88 @@
+{
+  "spec": "spec.json",
+  "spec_sha256": "3a8160eced0bb13918bd5b58f20aaa28038ca701a4a82c0f7d2df862bbae9dea",
+  "times": 3,
+  "artifact_policy": "slim",
+  "passed_runs": 3,
+  "pass_rate": 1.0,
+  "stable": true,
+  "checks": {
+    "min": 41,
+    "max": 41
+  },
+  "drc_export_total": {
+    "min": 0,
+    "max": 0
+  },
+  "runs": [
+    {
+      "ok": true,
+      "passed": 41,
+      "total": 41,
+      "failed": [],
+      "drc_after_route": true,
+      "drc_after_retry": null,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 37.26,
+      "run": 1,
+      "evidence": "run-1",
+      "dropped_artifacts": [
+        "02_555_astable.net",
+        "02_555_astable_3d.step",
+        "02_555_astable_bom.csv",
+        "02_555_astable_eprj3.zip",
+        "02_555_astable_gerber.zip",
+        "02_555_astable_pcb.pdf",
+        "02_555_astable_pnp.csv"
+      ]
+    },
+    {
+      "ok": true,
+      "passed": 41,
+      "total": 41,
+      "failed": [],
+      "drc_after_route": true,
+      "drc_after_retry": null,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 37.26,
+      "run": 2,
+      "evidence": "run-2",
+      "dropped_artifacts": [
+        "02_555_astable.net",
+        "02_555_astable_3d.step",
+        "02_555_astable_bom.csv",
+        "02_555_astable_eprj3.zip",
+        "02_555_astable_gerber.zip",
+        "02_555_astable_pcb.pdf",
+        "02_555_astable_pnp.csv"
+      ]
+    },
+    {
+      "ok": true,
+      "passed": 41,
+      "total": 41,
+      "failed": [],
+      "drc_after_route": true,
+      "drc_after_retry": null,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 37.0,
+      "run": 3,
+      "evidence": "run-3",
+      "dropped_artifacts": [
+        "02_555_astable.net",
+        "02_555_astable_3d.step",
+        "02_555_astable_bom.csv",
+        "02_555_astable_eprj3.zip",
+        "02_555_astable_gerber.zip",
+        "02_555_astable_pcb.pdf",
+        "02_555_astable_pnp.csv"
+      ]
+    }
+  ]
+}

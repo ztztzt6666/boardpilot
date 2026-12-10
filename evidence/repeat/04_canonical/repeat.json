@@ -1,0 +1,88 @@
+{
+  "spec": "spec.json",
+  "spec_sha256": "0f6e760500e34befec69d44c6c4680895e51b92368bb711fb059e14c16c94923",
+  "times": 3,
+  "artifact_policy": "slim",
+  "passed_runs": 3,
+  "pass_rate": 1.0,
+  "stable": true,
+  "checks": {
+    "min": 57,
+    "max": 57
+  },
+  "drc_export_total": {
+    "min": 0,
+    "max": 0
+  },
+  "runs": [
+    {
+      "ok": true,
+      "passed": 57,
+      "total": 57,
+      "failed": [],
+      "drc_after_route": false,
+      "drc_after_retry": true,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 72.4,
+      "run": 1,
+      "evidence": "run-1",
+      "dropped_artifacts": [
+        "04_type_c_555.net",
+        "04_type_c_555_3d.step",
+        "04_type_c_555_bom.csv",
+        "04_type_c_555_eprj3.zip",
+        "04_type_c_555_gerber.zip",
+        "04_type_c_555_pcb.pdf",
+        "04_type_c_555_pnp.csv"
+      ]
+    },
+    {
+      "ok": true,
+      "passed": 57,
+      "total": 57,
+      "failed": [],
+      "drc_after_route": false,
+      "drc_after_retry": true,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 67.32,
+      "run": 2,
+      "evidence": "run-2",
+      "dropped_artifacts": [
+        "04_type_c_555.net",
+        "04_type_c_555_3d.step",
+        "04_type_c_555_bom.csv",
+        "04_type_c_555_eprj3.zip",
+        "04_type_c_555_gerber.zip",
+        "04_type_c_555_pcb.pdf",
+        "04_type_c_555_pnp.csv"
+      ]
+    },
+    {
+      "ok": true,
+      "passed": 57,
+      "total": 57,
+      "failed": [],
+      "drc_after_route": false,
+      "drc_after_retry": true,
+      "drc_export_total": 0,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 65.37,
+      "run": 3,
+      "evidence": "run-3",
+      "dropped_artifacts": [
+        "04_type_c_555.net",
+        "04_type_c_555_3d.step",
+        "04_type_c_555_bom.csv",
+        "04_type_c_555_eprj3.zip",
+        "04_type_c_555_gerber.zip",
+        "04_type_c_555_pcb.pdf",
+        "04_type_c_555_pnp.csv"
+      ]
+    }
+  ]
+}

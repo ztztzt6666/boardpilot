@@ -1,0 +1,116 @@
+{
+  "schema": "boardpilot-placement-v1",
+  "strategy": "auto",
+  "board": {
+    "width": 4000.0,
+    "height": 3000.0,
+    "edge": 150.0
+  },
+  "parts": [
+    {
+      "designator": "BT1",
+      "minX": 444.73,
+      "maxX": 3517.72,
+      "minY": 24.47,
+      "maxY": 857.31
+    },
+    {
+      "designator": "C1",
+      "minX": 1676.23,
+      "maxX": 1753.38,
+      "minY": 1310.08,
+      "maxY": 1470.69
+    },
+    {
+      "designator": "C2",
+      "minX": 1773.06,
+      "maxX": 1850.21,
+      "minY": 1310.08,
+      "maxY": 1470.69
+    },
+    {
+      "designator": "C3",
+      "minX": 1576.01,
+      "maxX": 1653.16,
+      "minY": 2641.62,
+      "maxY": 2802.23
+    },
+    {
+      "designator": "C4",
+      "minX": 1579.39,
+      "maxX": 1656.54,
+      "minY": 1310.08,
+      "maxY": 1470.69
+    },
+    {
+      "designator": "D1",
+      "minX": 2139.98,
+      "maxX": 2358.01,
+      "minY": 1683.54,
+      "maxY": 1851.02
+    },
+    {
+      "designator": "J1",
+      "minX": 1673.3,
+      "maxX": 2053.03,
+      "minY": 2686.09,
+      "maxY": 2982.2
+    },
+    {
+      "designator": "R1",
+      "minX": 1749.16,
+      "maxX": 1864.22,
+      "minY": 1625.59,
+      "maxY": 1683.6
+    },
+    {
+      "designator": "R2",
+      "minX": 1608.71,
+      "maxX": 1753.38,
+      "minY": 1490.38,
+      "maxY": 1568.59
+    },
+    {
+      "designator": "R3",
+      "minX": 2239.73,
+      "maxX": 2384.4,
+      "minY": 1585.64,
+      "maxY": 1663.86
+    },
+    {
+      "designator": "R4",
+      "minX": 1508.94,
+      "maxX": 1653.62,
+      "minY": 2837.52,
+      "maxY": 2915.74
+    },
+    {
+      "designator": "R5",
+      "minX": 1780.37,
+      "maxX": 1925.05,
+      "minY": 2588.2,
+      "maxY": 2666.41
+    },
+    {
+      "designator": "R6",
+      "minX": 1780.37,
+      "maxX": 1925.05,
+      "minY": 2490.3,
+      "maxY": 2568.51
+    },
+    {
+      "designator": "U1",
+      "minX": 1869.9,
+      "maxX": 2167.98,
+      "minY": 1136.64,
+      "maxY": 1355.02
+    },
+    {
+      "designator": "U2",
+      "minX": 1883.91,
+      "maxX": 2120.3,
+      "minY": 1375.18,
+      "maxY": 1654.24
+    }
+  ]
+}

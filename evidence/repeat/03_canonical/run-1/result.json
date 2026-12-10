@@ -1,0 +1,295 @@
+{
+  "case": "03_voltage_divider",
+  "cli": "lceda-pro.EXE",
+  "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
+  "session": "e5fc96a5-ecf1-423d-9459-4468eb594243",
+  "spec": "cases/03_voltage_divider/spec.json",
+  "spec_sha256": "ea5b3f381716e1b4f8ecb4b8d8cea1e78239714b65a12e2659312a9aa322047e",
+  "spec_check": [],
+  "steps": {
+    "bootstrap": {
+      "projectId": "11cbf4a47dbf4159791673f3912b047c38c062f2e0a5bb0f51d3cd0fb3409d50",
+      "schematicUuid": "9ef3f8d5d5addd0e",
+      "schematicName": "Schematic1",
+      "pageName": "P1",
+      "tabId": "e90277b03727ba20@11cbf4a47dbf4159791673f3912b047c38c062f2e0a5bb0f51d3cd0fb3409d50",
+      "docReady": true,
+      "projectDir": "[local LCEDA-Pro project directory]"
+    },
+    "resolve": {
+      "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "parts": {
+        "C17407": {
+          "name": "0805W8F1003T5E (SMT业务专用)",
+          "uuid": "cc23429f5a564cbea3eb53750a9d4ee2",
+          "lcsc": "C17407",
+          "value": "100kΩ"
+        },
+        "C25804": {
+          "name": "0603WAF1002T5E",
+          "uuid": "b948db94476e4027ac8953235755ec96",
+          "lcsc": "C25804",
+          "value": "10kΩ"
+        }
+      }
+    },
+    "added": {
+      "R1": {
+        "primitiveId": "3505191a097f3316",
+        "designator": "R1"
+      },
+      "R2": {
+        "primitiveId": "9ac2c42287b41a11",
+        "designator": "R2"
+      }
+    },
+    "pins": {
+      "R1": [
+        {
+          "pinId": "3505191a097f3316-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 320,
+          "y": 300,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 290,
+            "minY": 296,
+            "maxX": 310,
+            "maxY": 304
+          }
+        },
+        {
+          "pinId": "3505191a097f3316-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 280,
+          "y": 300,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 290,
+            "minY": 296,
+            "maxX": 310,
+            "maxY": 304
+          }
+        }
+      ],
+      "R2": [
+        {
+          "pinId": "9ac2c42287b41a11-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 620,
+          "y": 300,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 590,
+            "minY": 296,
+            "maxX": 610,
+            "maxY": 304
+          }
+        },
+        {
+          "pinId": "9ac2c42287b41a11-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 580,
+          "y": 300,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 590,
+            "minY": 296,
+            "maxX": 610,
+            "maxY": 304
+          }
+        }
+      ]
+    },
+    "wires": [],
+    "flags": [],
+    "labels": [
+      {
+        "primitiveId": "c395e2532b06ddac",
+        "net": "VCC"
+      },
+      {
+        "primitiveId": "252d56d6e8ccb347",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "8694ee612398c416",
+        "net": "MID"
+      },
+      {
+        "primitiveId": "3b0bc032ec5f1d84",
+        "net": "MID"
+      }
+    ],
+    "export": {
+      "exports": {
+        "netlist": true,
+        "bom": true,
+        "png": true,
+        "names": {
+          "netlist": "03_voltage_divider.net",
+          "bom": "03_voltage_divider_BOM.csv",
+          "png": "03_voltage_divider_SCH.png"
+        }
+      },
+      "persist": {
+        "ok": true,
+        "value": {
+          "waitedMs": 0,
+          "pendingDocs": []
+        }
+      },
+      "consistent": {
+        "ok": true,
+        "timeout": false,
+        "startTime": 1796898994818,
+        "endTime": 1796898994827
+      }
+    },
+    "drc": {
+      "passed": false,
+      "count": 2,
+      "errorCount": 0,
+      "violations": [
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "a12900de95aecf0a",
+              "sheet": "e90277b03727ba20",
+              "name": "$1N2"
+            }
+          ]
+        },
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "e5d9b2cd283e1ee7",
+              "sheet": "e90277b03727ba20",
+              "name": "$1N1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "routes": {
+    "wires": [],
+    "flags": [],
+    "labels": [
+      {
+        "net": "VCC",
+        "x": 280,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 620,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "MID",
+        "x": 320,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "MID",
+        "x": 580,
+        "y": 300,
+        "rotation": 0
+      }
+    ]
+  },
+  "evidence": {
+    "netlist": "03_voltage_divider.net",
+    "bom": "03_voltage_divider_bom.csv",
+    "png": "03_voltage_divider_schematic.png",
+    "eprj3": "03_voltage_divider_eprj3.zip"
+  },
+  "checks": {
+    "netlist_saved": true,
+    "bom_saved": true,
+    "png_saved": true,
+    "eprj3_saved": true,
+    "sch_drc_no_error": true,
+    "designator:R1": true,
+    "designator:R2": true,
+    "net:MID": true,
+    "net_membership:MID": true
+  },
+  "planner_feedback": {
+    "status": "review",
+    "summary": {
+      "errors": 0,
+      "warnings": 1,
+      "affected_designators": [],
+      "affected_nets": []
+    },
+    "diagnostics": [
+      {
+        "source": "schematic-drc",
+        "severity": "warning",
+        "rule": "SHOWDANDLING",
+        "message": "SHOWDANDLING",
+        "designators": [],
+        "nets": [],
+        "count": 2
+      }
+    ],
+    "constraints_to_preserve": {
+      "locked_parts": [],
+      "locked_nets": [],
+      "interfaces": [],
+      "note": "锁定项来自 constraints.lock.json；没有锁文件时，规划器仍必须保持原 spec 的板框、接口和关键网络。"
+    },
+    "recheck": [
+      "ERC",
+      "DRC",
+      "DFM"
+    ],
+    "planner_instructions": [
+      "只修复诊断指向的问题，避免无关重排；",
+      "保留锁定器件、锁定网络、外部接口和板框尺寸；",
+      "输出修复后的完整 BoardPilot spec JSON；",
+      "修复后重新运行管线，并通过 verify 与 review 复验 ERC/DRC/DFM、网表/BOM、.eprj3 归档和制造文件。"
+    ],
+    "pipeline_next": [
+      "python -m boardpilot run <revised-spec> --evidence evidence/<case>",
+      "python -m boardpilot verify evidence/<case>",
+      "python -m boardpilot review evidence/<case> --matrix evidence/matrix"
+    ],
+    "boundary": "BoardPilot 只结构化诊断、影响对象、约束保留要求和复验流程；自由文本到修复 spec 的转换由规划器/Agent 完成，修复结果必须再次通过管线校核。",
+    "planner_prompt": "你是 BoardPilot 硬件设计规划器。上一版 spec 存在未解决诊断，请在不破坏约束的前提下提出修复后的完整 spec JSON。\n\n必须保留的约束：\n- 锁定器件: 未在锁文件中列出\n- 锁定网络: 未在锁文件中列出\n- 外部接口: 保持原 spec 接口\n\n未解决诊断：\n- [warning] schematic-drc/SHOWDANDLING: SHOWDANDLING（2 处）\n\n修复要求：\n1. 只修改诊断指向的器件、网络或布局约束，不重排无关部分；\n2. 不得替换锁定器件、删除锁定网络或改变板框/外部接口；\n3. 若诊断无法在现有约束内修复，在 spec.description 中说明冲突，不要伪造通过；\n4. 输出 BoardPilot spec 字段的完整 JSON，不要输出 Markdown 或解释。"
+  },
+  "diagnostics": [
+    {
+      "source": "schematic-drc",
+      "severity": "warning",
+      "rule": "SHOWDANDLING",
+      "message": "SHOWDANDLING",
+      "designators": [],
+      "nets": [],
+      "count": 2
+    }
+  ],
+  "ok": true,
+  "duration_s": 19.69
+}

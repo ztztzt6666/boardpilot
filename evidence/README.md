@@ -40,6 +40,18 @@ python scripts/offline_check.py
 
 模型矩阵记录同一 spec、同一测试集下的运行命令、模型名称/版本、时间戳、用量和结果。`reference` 是确定性基线，不计入商业模型厂商；未运行或未实测的模型不会被记录为通过。
 
+## 重复运行：`evidence/repeat/`
+
+每个子目录是一次 `boardpilot repeat`：`repeat.json` 汇总通过率、`stable`、校核与导出 DRC 的 min/max，`run-N/` 是每轮独立证据。
+
+| 目录 | 次数 | 结果 |
+|---|---|---|
+| `01_canonical` / `02_canonical` / `03_canonical` / `04_canonical` | 3 | 3/3，24/24、41/41、9/9、57/57 |
+| `02_autocorrect` | 3 | 3/3，41/41，DRC 0 |
+| `04_autocorrect` | 5 | 5/5，57/57，DRC 0（完整产物） |
+
+`repeat.json` 的 `artifact_policy` 说明该目录是否精简：`full` 保留全部产物，`slim` 只留 `result.json`、`*_placement.json` 和 PCB/原理图，Gerber/STEP/PDF/`.eprj3` 在正式案例证据里各有一份。slim 的每轮用 `dropped_artifacts` 列出删掉的文件，`scripts/check_repeat.py` 会核对它们确实不存在——避免“说精简了、其实还留着一份大文件”或反过来。
+
 ## 边界
 
 这些证据支持离线审计、规格一致性、产物完整性、ECO 影响面和闭环复验流程演示；它们不替代实物打样、上电测试或高速板卡信号完整性验证。

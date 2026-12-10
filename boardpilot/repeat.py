@@ -17,6 +17,30 @@ from .spechash import normalized_spec_hash
 
 Runner = Callable[[Path, Path], dict[str, Any]]
 
+# A repeat run exists to measure whether the checks and DRC stay the same, not
+# to keep a second copy of multi-megabyte manufacturing files.  Slim mode keeps
+# the machine-readable evidence plus the board picture and drops the binary
+# exports, which live once in the canonical evidence directory.
+SLIM_KEEP = {"result.json", "feedback.json"}
+
+
+def slim_evidence(evidence: Path) -> list[str]:
+    """Delete bulky artifacts from one repeat run and report what was removed."""
+    removed: list[str] = []
+    for path in sorted(Path(evidence).rglob("*")):
+        if not path.is_file():
+            continue
+        name = path.name
+        if name in SLIM_KEEP:
+            continue
+        if name.endswith("_pcb.png") or name.endswith("_schematic.png"):
+            continue
+        if name.endswith("_placement.json"):
+            continue
+        removed.append(str(path.relative_to(evidence).as_posix()))
+        path.unlink()
+    return removed
+
 
 def summarize_result(result: dict[str, Any]) -> dict[str, Any]:
     checks = result.get("checks") or {}
@@ -53,6 +77,7 @@ def repeat_case(
     out_dir: Path,
     runner: Runner,
     times: int = 2,
+    slim: bool = False,
 ) -> dict[str, Any]:
     if times < 2:
         raise ValueError("times must be at least 2")
@@ -62,9 +87,12 @@ def repeat_case(
     runs: list[dict[str, Any]] = []
     for index in range(1, times + 1):
         evidence = out_dir / f"run-{index}"
+        removed: list[str] = []
         try:
             result = runner(spec_path, evidence)
             summary = summarize_result(result)
+            if slim:
+                removed = slim_evidence(evidence)
         except Exception as exc:
             # A single failed run must not destroy the whole repeatability
             # report.  Record the exception as a failed run so the caller can
@@ -84,6 +112,8 @@ def repeat_case(
             }
         summary["run"] = index
         summary["evidence"] = str(evidence.relative_to(out_dir))
+        if slim:
+            summary["dropped_artifacts"] = removed
         runs.append(summary)
 
     passed_runs = sum(1 for run in runs if run["ok"])
@@ -93,6 +123,7 @@ def repeat_case(
         "spec": spec_path.name,
         "spec_sha256": normalized_spec_hash(spec_path),
         "times": times,
+        "artifact_policy": "slim" if slim else "full",
         "passed_runs": passed_runs,
         "pass_rate": round(passed_runs / times, 4),
         "stable": passed_runs == times,

@@ -40,6 +40,9 @@ def audit_repeat_dir(directory: Path) -> list[str]:
         return issues + [f"{report_path}: no runs"]
 
     recomputed_passed = 0
+    policy = report.get("artifact_policy", "full")
+    if policy not in {"full", "slim"}:
+        issues.append(f"{report_path}: unknown artifact_policy={policy!r}")
     for index, run in enumerate(runs, 1):
         rel = run.get("evidence")
         if not rel:
@@ -56,6 +59,18 @@ def audit_repeat_dir(directory: Path) -> list[str]:
                 issues.append(
                     f"{report_path}: run {index} {key}={run.get(key)!r}, result says {actual[key]!r}"
                 )
+        dropped = run.get("dropped_artifacts")
+        if policy == "slim":
+            if not isinstance(dropped, list):
+                issues.append(f"{report_path}: run {index} slims evidence without dropped_artifacts")
+            else:
+                for name in dropped:
+                    if (directory / rel / name).exists():
+                        issues.append(
+                            f"{report_path}: run {index} lists {name} as dropped but it still exists"
+                        )
+        elif dropped:
+            issues.append(f"{report_path}: run {index} is full but reports dropped artifacts")
         if actual["ok"]:
             recomputed_passed += 1
 

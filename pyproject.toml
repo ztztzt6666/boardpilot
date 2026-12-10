@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "boardpilot"
-version = "0.40.1"
+version = "0.40.2"
 description = "Constraint-locked hardware design agent for JLCEDA Pro"
 readme = "README.md"
 requires-python = ">=3.11"

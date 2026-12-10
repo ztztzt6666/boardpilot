@@ -84,6 +84,7 @@ def _repeat(args: argparse.Namespace) -> int:
         out,
         lambda path, evidence: Pipeline().run(path, evidence),
         times=args.times,
+        slim=getattr(args, "slim", False),
     )
     print(
         f"[BoardPilot] 重复运行: {report['passed_runs']}/{report['times']} 通过"
@@ -374,6 +375,11 @@ def main(argv: list[str] | None = None) -> int:
     repeat_parser.add_argument("spec", help="案例 spec.json 路径")
     repeat_parser.add_argument("--times", type=int, default=2, help="运行次数，至少 2，默认 2")
     repeat_parser.add_argument("--out", help="重复运行报告目录")
+    repeat_parser.add_argument(
+        "--slim",
+        action="store_true",
+        help="每轮只保留 result/placement/PCB 图，删掉 Gerber/STEP/PDF 等重复大文件",
+    )
 
     sub.add_parser("doctor", help="检查嘉立创EDA CLI 与桥接状态")
 

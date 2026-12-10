@@ -2,7 +2,7 @@
 
 审查日期：2026-12-09  
 审查基线：`437f5b5`（v0.40.0）  
-审查方式：不先看结论，按“规格 -> 管线 -> EDA JS -> 装配检查 -> 证据封存 -> 独立验收 -> CLI”的顺序逐个模块读代码，再用 151 个离线单测和 `scripts/offline_check.py` 复核。
+审查方式：不先看结论，按“规格 -> 管线 -> EDA JS -> 装配检查 -> 证据封存 -> 独立验收 -> CLI”的顺序逐个模块读代码，再用 152 个离线单测和 `scripts/offline_check.py` 复核。
 
 ## 结论
 
@@ -120,6 +120,12 @@ manifest 原来只哈希证据产物和 `feedback.json`。`result.json` 里的 `
 
 现在首轮 DRC 失败后最多再试两次 `completion-first`，第二次把 optimization 降到 0；每次记录 `engine/optimization/drcPassed`，只有真实 DRC 通过才停止。连续 5 次重复运行已 5/5、57/57、导出 DRC 0，证据在 `evidence/repeat/04_autocorrect/`。
 
+### 18. 稳定性证据本身会撑爆仓库
+
+把重复运行扩展到 4 个案例后发现：每轮都复制 Gerber、`.eprj3`、PDF 和 6 MB 的 STEP，6 份记录一共 63 MB，而重复运行真正要证明的只是“校核和 DRC 每次都一样”。
+
+新增 `repeat --slim`：每轮只留 `result.json`、`*_placement.json`、PCB/原理图，删掉二进制导出，并在 `repeat.json` 里用 `artifact_policy` 和每轮的 `dropped_artifacts` 说明删了什么。`check_repeat.py` 现在同时核对 slim 目录里被列为删除的文件确实不存在、full 目录没有谎报删除。6 份记录从 63 MB 降到 7.8 MB，仍是全部 3/3 通过（04 autocorrect 5/5）。
+
 ## 仍未修的架构问题
 
 ### 仍保留：EDA 调用层的校准与修复策略没有单测安全网
@@ -144,7 +150,7 @@ python scripts/polish_audit.py
 
 结果：
 
-- 151 个单测全部通过（本轮新增 1 个 Node 几何测试；无 Node 的环境会显式 skip）；
+- 152 个单测全部通过（本轮新增 1 个 Node 几何测试；无 Node 的环境会显式 skip）；
 - `offline_check.py` PASS：4 个案例复核、ECO、review、manifest、acceptance、repair cycle、advice cycle、repeat audit、BoardBench 1.00；01/02/04 重跑后的校核计数为 24/41/57，独立验收为 24/24、24/24、16/16（03 无 PCB）；04 autocorrect 连续 5 次 5/5，重复审计同时覆盖 02 和 04；
 - `polish_audit.py` 0 error / 0 warn。
 

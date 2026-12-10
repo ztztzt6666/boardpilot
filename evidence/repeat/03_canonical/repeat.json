@@ -1,0 +1,76 @@
+{
+  "spec": "spec.json",
+  "spec_sha256": "ea5b3f381716e1b4f8ecb4b8d8cea1e78239714b65a12e2659312a9aa322047e",
+  "times": 3,
+  "artifact_policy": "slim",
+  "passed_runs": 3,
+  "pass_rate": 1.0,
+  "stable": true,
+  "checks": {
+    "min": 9,
+    "max": 9
+  },
+  "drc_export_total": {
+    "min": null,
+    "max": null
+  },
+  "runs": [
+    {
+      "ok": true,
+      "passed": 9,
+      "total": 9,
+      "failed": [],
+      "drc_after_route": null,
+      "drc_after_retry": null,
+      "drc_export_total": null,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 19.69,
+      "run": 1,
+      "evidence": "run-1",
+      "dropped_artifacts": [
+        "03_voltage_divider.net",
+        "03_voltage_divider_bom.csv",
+        "03_voltage_divider_eprj3.zip"
+      ]
+    },
+    {
+      "ok": true,
+      "passed": 9,
+      "total": 9,
+      "failed": [],
+      "drc_after_route": null,
+      "drc_after_retry": null,
+      "drc_export_total": null,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 18.87,
+      "run": 2,
+      "evidence": "run-2",
+      "dropped_artifacts": [
+        "03_voltage_divider.net",
+        "03_voltage_divider_bom.csv",
+        "03_voltage_divider_eprj3.zip"
+      ]
+    },
+    {
+      "ok": true,
+      "passed": 9,
+      "total": 9,
+      "failed": [],
+      "drc_after_route": null,
+      "drc_after_retry": null,
+      "drc_export_total": null,
+      "board_advice": null,
+      "packing_floor": null,
+      "duration_s": 19.65,
+      "run": 3,
+      "evidence": "run-3",
+      "dropped_artifacts": [
+        "03_voltage_divider.net",
+        "03_voltage_divider_bom.csv",
+        "03_voltage_divider_eprj3.zip"
+      ]
+    }
+  ]
+}

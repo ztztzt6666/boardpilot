@@ -1,0 +1,533 @@
+{
+  "case": "01_led_series",
+  "cli": "lceda-pro.EXE",
+  "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
+  "session": "d6e877a3-8fa1-4908-ba62-24cd8394020f",
+  "spec": "cases/01_led_series/spec.json",
+  "spec_sha256": "126bb4e7f403ecc55e1b01ec347e992bfa171bf17e97a68a0a5717ef94408c1f",
+  "spec_check": [],
+  "steps": {
+    "bootstrap": {
+      "projectId": "bc75dcc66f0edd3042263dff596bbbe99d15d95ac1361a2e974457e7c83c0e59",
+      "schematicUuid": "7729c906e9d2275a",
+      "schematicName": "Schematic1",
+      "pageName": "P1",
+      "tabId": "31a2b87e794c1c5c@bc75dcc66f0edd3042263dff596bbbe99d15d95ac1361a2e974457e7c83c0e59",
+      "docReady": true,
+      "projectDir": "[local LCEDA-Pro project directory]"
+    },
+    "resolve": {
+      "systemLibraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "parts": {
+        "C17408": {
+          "name": "0805W8F1000T5E",
+          "uuid": "3140f4b435ed496db8557758bbe577c7",
+          "lcsc": "C17408",
+          "value": "100Ω"
+        },
+        "C9900015665": {
+          "name": "LED",
+          "uuid": "f3aa92d483f44cf084f787fd3d1d6d7c",
+          "lcsc": "C9900015665"
+        }
+      }
+    },
+    "added": {
+      "R1": {
+        "primitiveId": "a8970987729ee117",
+        "designator": "R1"
+      },
+      "D1": {
+        "primitiveId": "82c843e4a0757407",
+        "designator": "D1"
+      }
+    },
+    "pins": {
+      "R1": [
+        {
+          "pinId": "a8970987729ee117-e3",
+          "pinNumber": "2",
+          "pinName": "2",
+          "x": 320,
+          "y": 300,
+          "side": "right",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 290,
+            "minY": 296,
+            "maxX": 310,
+            "maxY": 304
+          }
+        },
+        {
+          "pinId": "a8970987729ee117-e7",
+          "pinNumber": "1",
+          "pinName": "1",
+          "x": 280,
+          "y": 300,
+          "side": "left",
+          "length": 10,
+          "direction": "IN",
+          "bodyBBox": {
+            "minX": 290,
+            "minY": 296,
+            "maxX": 310,
+            "maxY": 304
+          }
+        }
+      ],
+      "D1": [
+        {
+          "pinId": "82c843e4a0757407-e5",
+          "pinNumber": "2",
+          "pinName": "-",
+          "x": 620,
+          "y": 300,
+          "side": "right",
+          "length": 15,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 594.5,
+            "minY": 281.5,
+            "maxX": 608.5,
+            "maxY": 308.5
+          }
+        },
+        {
+          "pinId": "82c843e4a0757407-e11",
+          "pinNumber": "1",
+          "pinName": "+",
+          "x": 580,
+          "y": 300,
+          "side": "left",
+          "length": 15,
+          "direction": "Undefined",
+          "bodyBBox": {
+            "minX": 594.5,
+            "minY": 281.5,
+            "maxX": 608.5,
+            "maxY": 308.5
+          }
+        }
+      ]
+    },
+    "wires": [],
+    "flags": [],
+    "labels": [
+      {
+        "primitiveId": "d4448451958ec896",
+        "net": "VCC"
+      },
+      {
+        "primitiveId": "722b2892f4b41c54",
+        "net": "GND"
+      },
+      {
+        "primitiveId": "39b1cec39fb3ac9e",
+        "net": "LED_A"
+      },
+      {
+        "primitiveId": "246f81303dc85bbf",
+        "net": "LED_A"
+      }
+    ],
+    "export": {
+      "exports": {
+        "netlist": true,
+        "bom": true,
+        "png": true,
+        "names": {
+          "netlist": "01_led_series.net",
+          "bom": "01_led_series_BOM.csv",
+          "png": "01_led_series_SCH.png"
+        }
+      },
+      "persist": {
+        "ok": true,
+        "value": {
+          "waitedMs": 0,
+          "pendingDocs": []
+        }
+      },
+      "consistent": {
+        "ok": true,
+        "timeout": false,
+        "startTime": 1796898958453,
+        "endTime": 1796898958468
+      }
+    },
+    "drc": {
+      "passed": false,
+      "count": 2,
+      "errorCount": 0,
+      "violations": [
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "8fd6f9d540d3ddf9",
+              "sheet": "31a2b87e794c1c5c",
+              "name": "$1N2"
+            }
+          ]
+        },
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "b5681f2664fc6e13",
+              "sheet": "31a2b87e794c1c5c",
+              "name": "$1N1"
+            }
+          ]
+        }
+      ]
+    },
+    "pcb_create": {
+      "pcbUuid": "87c3d655cbccff3a",
+      "boardName": "Board1_1",
+      "tabId": "87c3d655cbccff3a@bc75dcc66f0edd3042263dff596bbbe99d15d95ac1361a2e974457e7c83c0e59",
+      "docReady": true,
+      "imported": true,
+      "outline": "f9deba33c82a1b4b",
+      "mountingHoles": [],
+      "mountingHoleCount": 0,
+      "saved": true
+    },
+    "pcb_auto": {
+      "placement": {
+        "strategy": "auto",
+        "jobId": "autoroute-1",
+        "status": {
+          "jobId": "autoroute-1",
+          "state": "completed",
+          "progress": 100
+        },
+        "log": {
+          "total": 0,
+          "truncated": false,
+          "tail": []
+        },
+        "body": {
+          "parts": [
+            {
+              "designator": "D1",
+              "minX": 394.59,
+              "maxX": 612.62,
+              "minY": 318.6,
+              "maxY": 486.08
+            },
+            {
+              "designator": "R1",
+              "minX": 448.81,
+              "maxX": 593.48,
+              "minY": 505.77,
+              "maxY": 583.98
+            }
+          ],
+          "overlaps": 0,
+          "outside": 0,
+          "missing": 0
+        }
+      },
+      "layout": null,
+      "route": {
+        "engine": "ultra-fast",
+        "optimization": 2,
+        "jobId": "fe-auto-mxhf92e3-ib24y7",
+        "status": {
+          "jobId": "fe-auto-mxhf92e3-ib24y7",
+          "state": "completed",
+          "progress": 100,
+          "partial": false
+        },
+        "log": {
+          "total": 26,
+          "truncated": false,
+          "tail": [
+            "读取板模型 2%",
+            "板模型就绪：2 层、4 焊盘、3 网络",
+            "布线计算 10%",
+            "布线计算 20%",
+            "   0.0 grid 514 x 413 pitch 1.9685 routing layers 1,2 nets 3 pairs 0 width tiers 10",
+            "   0.0 auto-cal: mm->mil clr 5.9843/5.9843 neck 10 via 24.0158/12.0078  ",
+            "   0.0 sealed precheck: none (1ms)",
+            "   0.0 thermal pad vias 0 reserved pin escapes 0",
+            "   0.0 decoupling: bound 0 failed ",
+            "   0.0 local nets 1 failed ",
+            "   0.0 pairs done, edges 0 failed 0 pair states 0",
+            "   0.0 net round 0 open -",
+            "   0.0 segs 5 vias 0 len 144 violations 0 open - planeOpen - expanded 3868 -> routes.json",
+            "布线算法已在 Worker 内完成，耗时 47ms",
+            "布线完成，共 9 条过程日志",
+            "几何清洗 88%",
+            "几何清洗：折叠极短段 0，合并共线段 1",
+            "写回画布 92%",
+            "写回-delete 92%",
+            "写回-createVias 93%",
+            "写回-createLines 96%",
+            "写回-createLines 96%",
+            "写回-pour 99%",
+            "写回-done 100%",
+            "已写回：过孔 0、导线 4、新建铺铜 0、重建铺铜 0",
+            "极速引擎布线完成"
+          ]
+        },
+        "length": 144
+      },
+      "docReady": true,
+      "tabId": "87c3d655cbccff3a@bc75dcc66f0edd3042263dff596bbbe99d15d95ac1361a2e974457e7c83c0e59",
+      "jobId": "fe-auto-mxhf92e3-ib24y7",
+      "drcAfterRoute": true,
+      "routeAttempts": [
+        {
+          "engine": "ultra-fast",
+          "optimization": 2,
+          "drcPassed": true
+        }
+      ],
+      "saved": true
+    },
+    "pcb_export": {
+      "exports": {
+        "gerber": true,
+        "pnp": true,
+        "pdf": true,
+        "step": true
+      },
+      "drc": {
+        "state": "passed",
+        "totalCount": 0,
+        "failedItems": 0,
+        "violations": [],
+        "checkedAt": 1796898973691
+      },
+      "dfmAvailability": {
+        "available": false,
+        "reason": "NOT_PRIVATE",
+        "buildType": "unknown"
+      }
+    }
+  },
+  "routes": {
+    "wires": [],
+    "flags": [],
+    "labels": [
+      {
+        "net": "VCC",
+        "x": 280,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "GND",
+        "x": 620,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "LED_A",
+        "x": 320,
+        "y": 300,
+        "rotation": 0
+      },
+      {
+        "net": "LED_A",
+        "x": 580,
+        "y": 300,
+        "rotation": 0
+      }
+    ]
+  },
+  "dfm": {
+    "available": false,
+    "reason": "NOT_PRIVATE",
+    "buildType": "unknown"
+  },
+  "evidence": {
+    "netlist": "01_led_series.net",
+    "bom": "01_led_series_bom.csv",
+    "png": "01_led_series_schematic.png",
+    "gerber": "01_led_series_gerber.zip",
+    "pnp": "01_led_series_pnp.csv",
+    "pcb_pdf": "01_led_series_pcb.pdf",
+    "step": "01_led_series_3d.step",
+    "eprj3": "01_led_series_eprj3.zip",
+    "pcb_png": "01_led_series_pcb.png",
+    "placement": "01_led_series_placement.json"
+  },
+  "checks": {
+    "netlist_saved": true,
+    "bom_saved": true,
+    "png_saved": true,
+    "eprj3_saved": true,
+    "sch_drc_no_error": true,
+    "pcb_created": true,
+    "pcb_imported": true,
+    "pcb_outline": true,
+    "pcb_route_job_completed": true,
+    "pcb_route_drc_gate": true,
+    "pcb_placement_body_box": true,
+    "pcb_placement_no_body_overlap": true,
+    "pcb_placement_body_count": true,
+    "pcb_placement_body_inside_board": true,
+    "pcb_drc_no_error": true,
+    "gerber_saved": true,
+    "pnp_saved": true,
+    "pcb_pdf_saved": true,
+    "designator:R1": true,
+    "designator:D1": true,
+    "net:LED_A": true,
+    "net_membership:LED_A": true,
+    "gerber_layers_ok": true,
+    "pnp_designators_ok": true
+  },
+  "fab": {
+    "gerber": {
+      "file_count": 13,
+      "files": [
+        "Gerber_TopLayer.GTL",
+        "Gerber_BottomLayer.GBL",
+        "Gerber_TopSilkscreenLayer.GTO",
+        "Gerber_BottomSilkscreenLayer.GBO",
+        "Gerber_TopSolderMaskLayer.GTS",
+        "Gerber_BottomSolderMaskLayer.GBS",
+        "Gerber_TopPasteMaskLayer.GTP",
+        "Gerber_BoardOutlineLayer.GKO",
+        "Gerber_DocumentLayer.GDL",
+        "Gerber_DrillDrawingLayer.GDD",
+        "Drill_PTH_Through.DRL",
+        "FlyingProbeTesting.json",
+        "PCB下单必读.txt"
+      ],
+      "layers": {
+        "top_copper": [
+          "Gerber_TopLayer.GTL"
+        ],
+        "bottom_copper": [
+          "Gerber_BottomLayer.GBL"
+        ],
+        "top_silkscreen": [
+          "Gerber_TopSilkscreenLayer.GTO"
+        ],
+        "bottom_silkscreen": [
+          "Gerber_BottomSilkscreenLayer.GBO"
+        ],
+        "top_solder_mask": [
+          "Gerber_TopSolderMaskLayer.GTS"
+        ],
+        "bottom_solder_mask": [
+          "Gerber_BottomSolderMaskLayer.GBS"
+        ],
+        "board_outline": [
+          "Gerber_BoardOutlineLayer.GKO"
+        ],
+        "drill": [
+          "Drill_PTH_Through.DRL"
+        ]
+      },
+      "missing": [],
+      "ok": true
+    },
+    "pnp": {
+      "encoding": "utf-16le",
+      "rows": 2,
+      "designators": [
+        "D1",
+        "R1"
+      ],
+      "positions": [
+        {
+          "designator": "D1",
+          "x_mm": 13.465,
+          "y_mm": 10.22
+        },
+        {
+          "designator": "R1",
+          "x_mm": 13.237,
+          "y_mm": 13.84
+        }
+      ],
+      "ok": true
+    },
+    "pnp_inside_board": true
+  },
+  "planner_feedback": {
+    "status": "review",
+    "summary": {
+      "errors": 0,
+      "warnings": 2,
+      "affected_designators": [],
+      "affected_nets": []
+    },
+    "diagnostics": [
+      {
+        "source": "dfm",
+        "severity": "warning",
+        "rule": "DFM_UNAVAILABLE",
+        "message": "DFM 检查当前不可用: NOT_PRIVATE",
+        "designators": [],
+        "nets": [],
+        "count": 1
+      },
+      {
+        "source": "schematic-drc",
+        "severity": "warning",
+        "rule": "SHOWDANDLING",
+        "message": "SHOWDANDLING",
+        "designators": [],
+        "nets": [],
+        "count": 2
+      }
+    ],
+    "constraints_to_preserve": {
+      "locked_parts": [],
+      "locked_nets": [],
+      "interfaces": [],
+      "note": "锁定项来自 constraints.lock.json；没有锁文件时，规划器仍必须保持原 spec 的板框、接口和关键网络。"
+    },
+    "recheck": [
+      "ERC",
+      "DRC",
+      "DFM"
+    ],
+    "planner_instructions": [
+      "只修复诊断指向的问题，避免无关重排；",
+      "保留锁定器件、锁定网络、外部接口和板框尺寸；",
+      "输出修复后的完整 BoardPilot spec JSON；",
+      "修复后重新运行管线，并通过 verify 与 review 复验 ERC/DRC/DFM、网表/BOM、.eprj3 归档和制造文件。"
+    ],
+    "pipeline_next": [
+      "python -m boardpilot run <revised-spec> --evidence evidence/<case>",
+      "python -m boardpilot verify evidence/<case>",
+      "python -m boardpilot review evidence/<case> --matrix evidence/matrix"
+    ],
+    "boundary": "BoardPilot 只结构化诊断、影响对象、约束保留要求和复验流程；自由文本到修复 spec 的转换由规划器/Agent 完成，修复结果必须再次通过管线校核。",
+    "planner_prompt": "你是 BoardPilot 硬件设计规划器。上一版 spec 存在未解决诊断，请在不破坏约束的前提下提出修复后的完整 spec JSON。\n\n必须保留的约束：\n- 锁定器件: 未在锁文件中列出\n- 锁定网络: 未在锁文件中列出\n- 外部接口: 保持原 spec 接口\n\n未解决诊断：\n- [warning] dfm/DFM_UNAVAILABLE: DFM 检查当前不可用: NOT_PRIVATE\n- [warning] schematic-drc/SHOWDANDLING: SHOWDANDLING（2 处）\n\n修复要求：\n1. 只修改诊断指向的器件、网络或布局约束，不重排无关部分；\n2. 不得替换锁定器件、删除锁定网络或改变板框/外部接口；\n3. 若诊断无法在现有约束内修复，在 spec.description 中说明冲突，不要伪造通过；\n4. 输出 BoardPilot spec 字段的完整 JSON，不要输出 Markdown 或解释。"
+  },
+  "diagnostics": [
+    {
+      "source": "dfm",
+      "severity": "warning",
+      "rule": "DFM_UNAVAILABLE",
+      "message": "DFM 检查当前不可用: NOT_PRIVATE",
+      "designators": [],
+      "nets": [],
+      "count": 1
+    },
+    {
+      "source": "schematic-drc",
+      "severity": "warning",
+      "rule": "SHOWDANDLING",
+      "message": "SHOWDANDLING",
+      "designators": [],
+      "nets": [],
+      "count": 2
+    }
+  ],
+  "ok": true,
+  "duration_s": 35.76
+}
