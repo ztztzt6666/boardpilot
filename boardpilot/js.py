@@ -308,10 +308,24 @@ async function measure(comps) {
     bbox = unionBox(bbox, await fullBBox(comp));
     const w = bbox ? Math.max(60, bbox.maxX - bbox.minX) : 200;
     const h = bbox ? Math.max(60, bbox.maxY - bbox.minY) : 200;
-    // Connectors and battery holders carry mounting slots or a shield that the
-    // pad extent does not cover, so reserve extra keep-out around them.
-    const isConnector = /^(J|BT|USB|SW|DC|CON)/i.test(String(comp.getState_Designator() || ''));
-    const pad = isConnector ? (a.connectorPad || 400) : 0;
+    // A Type-C receptacle or a battery holder has a cavity the pad envelope
+    // cannot see; a 2.54 header or a tactile switch does not.  Prefer the
+    // footprint/device name, allow a spec override, and fall back to designator.
+    const designator = String(comp.getState_Designator() || '');
+    // getState_Footprint() returns {name, uuid, libraryUuid}, not a string;
+    // String(obj) would be "[object Object]" and silently classify nothing.
+    let footprint = '';
+    let deviceName = '';
+    try {
+      const fp = comp.getState_Footprint();
+      footprint = fp && typeof fp === 'object' ? String(fp.name || '') : String(fp || '');
+    } catch (e) { footprint = ''; }
+    try { deviceName = String(comp.getState_Name() || ''); } catch (e) { deviceName = ''; }
+    const label = (footprint + ' ' + deviceName).trim();
+    const overrides = a.connectorKinds || {};
+    const kind = overrides[designator] || bpConnectorKind(designator, footprint, deviceName);
+    const isConnector = kind !== 'part';
+    const pad = bpConnectorPad(kind, a);
     // Keep origin->pad-center offset so a re-placement can be computed from the
     // live origin without re-measuring the footprint after every move.
     const originX = comp.getState_X();
@@ -321,7 +335,11 @@ async function measure(comps) {
     items.push({
       id,
       comp,
-      designator: String(comp.getState_Designator() || ''),
+      designator,
+      footprint,
+      device: deviceName,
+      label,
+      connectorKind: kind,
       w: w + pad,
       h: h + pad,
       bbox,
@@ -473,12 +491,15 @@ async function autocorrectPlacement() {
     }
     const usable = Math.max(1, (boardW - 2 * edge) * (boardH - 2 * edge));
     const needArea = totalArea * 1.25;
-    const hasConnector = items.some((item) => item.connector);
+    // Only a real cavity keeps the board's aspect ratio honest; a header or a
+    // tactile switch does not constrain orientation.
+    const kinds = items.map((item) => item.connectorKind || 'part');
+    const hasCavity = kinds.indexOf('slot') >= 0 || kinds.indexOf('unknown') >= 0;
     if (oversize.length || needArea > usable) {
       const ratio = boardW / boardH;
       let areaW;
       let areaH;
-      if (needArea > usable && !hasConnector) {
+      if (needArea > usable && !hasCavity) {
         // Without a connector there is no slot to constrain the aspect ratio
         // (02 at 800x600 landed on 1000x700 and still had one spacing violation).
         // Grow both sides by the area shortfall plus 10% for rounding/routing.
@@ -491,29 +512,39 @@ async function autocorrectPlacement() {
       }
       const minWidth = Math.ceil(Math.max(maxW + 2 * edge, areaW, boardW) / 100) * 100;
       const minHeight = Math.ceil(Math.max(maxH + 2 * edge, areaH, boardH) / 100) * 100;
-      // Connectors and battery holders carry slots and shields that pad-centre
-      // boxes cannot see. Height reserve is back-fitted from the Type-C case
-      // (3400x550 needs 1300, 3400x2200 passes). Width reserve only applies to
-      // oversize, because widening a density-only board to 3600 failed again.
-      // Width reserve only applies when a connector is wider than the board.
-      // 04 at 3400x450 has three tall parts oversize but none too wide; adding
-      // 200 pushed it to 3600 and failed, while 3400x1300 passes.
+      // Only parts with a real cavity justify hundreds of mils of height; a
+      // header or tactile switch sits inside its pads. The height reserve was
+      // back-fitted from the Type-C case (3400x550 needs 1300, 3400x2200
+      // passes); widening a density-only board to 3600 failed, so width reserve
+      // still applies only when a part is wider than the board.
       const wideOversize = items.some(
         (item) => item.oversize && (item.bbox.maxX - item.bbox.minX) + 2 * edge > boardW
       );
-      const reserveW = hasConnector && wideOversize ? (a.connectorReserveWidth || 200) : 0;
-      const reserveH = hasConnector ? (a.connectorReserveHeight || 700) : 0;
+      const reserve = bpConnectorReserve(kinds, a);
+      const reserveW = hasCavity && wideOversize ? reserve.width : 0;
+      const reserveH = reserve.height;
       const advisedWidth = minWidth + reserveW;
       const advisedHeight = minHeight + reserveH;
+      const kindMap = {};
+      const labelMap = {};
+      items.forEach((item) => {
+        if (!item.connector) return;
+        kindMap[item.designator] = item.connectorKind;
+        labelMap[item.designator] = String(item.label || '').slice(0, 160);
+      });
       boardAdvice = {
         reason: oversize.length ? 'oversize' : 'density',
         min_width: advisedWidth,
         min_height: advisedHeight,
-        connector_reserve: hasConnector ? { width: reserveW, height: reserveH } : null,
+        connector_reserve: hasCavity || reserveH > 0
+          ? { width: reserveW, height: reserveH, driver: reserve.driver }
+          : null,
+        connector_kinds: kindMap,
+        connector_labels: labelMap,
         oversize: oversize.slice(),
         current_width: boardW,
         current_height: boardH,
-        note: '器件本体 + 焊盘完整包围盒 + 1.25 倍面积 + 连接器槽区经验余量；仍建议先小批量试跑确认'
+        note: '器件本体 + 焊盘完整包围盒 + 1.25 倍面积；连接器按封装分类留余量：槽区件（Type-C/USB/DC 座/电池座/卡座）700、排针/按键 100、认不出封装的连接器维持 700 并在 connector_labels 里给出原始封装，可在 mechanical.connector_kinds 覆盖；仍建议先小批量试跑确认'
       };
     }
   }

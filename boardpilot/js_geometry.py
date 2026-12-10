@@ -161,4 +161,59 @@ function bpAuditParts(parts, boardW, boardH, componentCount) {
   const missing = Math.max(0, componentCount - parts.length);
   return { parts, overlaps, outside, missing };
 }
+
+// Not every designator that starts with J/SW/DC has a mechanical cavity.  A 2.54
+// pin header or a tactile switch sits entirely inside its pad envelope; a Type-C
+// receptacle or a battery holder does not, because the plug or cell enters a
+// slot outside the pads.  Classify from the footprint/device name when possible
+// and keep the designator only as a fallback signal.
+function bpConnectorKind(designator, footprint, device) {
+  const text = String(footprint || '') + ' ' + String(device || '');
+  const upper = text.toUpperCase();
+  const slot = /(TYPE[-_ ]?C|MICRO[-_ ]?USB|MINI[-_ ]?USB|USB|DC[-_ ]?(JACK|POWER|SOCKET)|DC0|BATTERY|BAT[-_ ]?HOLDER|18650|CR2032|CR1220|CR2477|SD[-_ ]?CARD|TF[-_ ]?CARD|MICRO[-_ ]?SD|SIM[-_ ]?CARD|HDMI|RJ[-_ ]?45|SMA|BNC|PJ[-_ ]?\d)/;
+  if (slot.test(upper)) return 'slot';
+  // A pitch like 2.54 or 1.27 appears in plenty of non-connector footprints
+  // (LED-TH-2.54, SOP-8 P1.27), so a lead token only counts when the designator
+  // itself says connector/switch. Otherwise an LED would be treated as an edge
+  // connector and the whole board would stop being centred.
+  const named = /^(J|BT|USB|SW|DC|CON|CN|PJ)\d/i.test(String(designator || ''));
+  const lead = /(HDR|HEADER|PIN[-_ ]?HEADER|PINHD|2\.54|1\.27|1\.0[-_ ]?MM|PZ[-_ ]?|TACT|PUSH[-_ ]?BUTTON|KEY[-_ ]?SW|SW[-_ ]?SMD|SW[-_ ]?\d)/;
+  if (named && lead.test(upper)) return 'lead';
+  return named ? 'unknown' : 'part';
+}
+
+// Reserve is the extra board area a part needs beyond its measured box.  A
+// cavity (or a connector we cannot classify) keeps the conservative 700 that
+// earlier runs were tuned with; only a part whose footprint/device text proves
+// it is a plain through-hole lead or a tactile switch gets the small allowance.
+function bpConnectorReserve(kinds, opts) {
+  const cfg = opts || {};
+  const has = (kind) => kinds.indexOf(kind) >= 0;
+  const height = {
+    slot: Number(cfg.slotHeight != null ? cfg.slotHeight : 700),
+    unknown: Number(cfg.unknownHeight != null ? cfg.unknownHeight : 700),
+    lead: Number(cfg.leadHeight != null ? cfg.leadHeight : 100)
+  };
+  let reserve = 0;
+  let driver = null;
+  for (const kind of ['slot', 'unknown', 'lead']) {
+    if (has(kind) && height[kind] > reserve) {
+      reserve = height[kind];
+      driver = kind;
+    }
+  }
+  return {
+    height: reserve,
+    driver: driver,
+    width: Number(cfg.width != null ? cfg.width : 200)
+  };
+}
+
+function bpConnectorPad(kind, opts) {
+  const cfg = opts || {};
+  if (kind === 'slot') return Number(cfg.slotPad != null ? cfg.slotPad : 400);
+  if (kind === 'unknown') return Number(cfg.unknownPad != null ? cfg.unknownPad : 400);
+  if (kind === 'lead') return Number(cfg.leadPad != null ? cfg.leadPad : 100);
+  return 0;
+}
 """

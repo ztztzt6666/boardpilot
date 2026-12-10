@@ -80,6 +80,41 @@ assert.strictEqual(bpPickRelocateTarget(
   {designator: 'BT1', connector: true, bbox: {minX: 0, minY: 0, maxX: 10, maxY: 10}}
 ).designator, 'BT1');
 
+// A cavity part needs a slot reserve; a pin header or tactile switch does not,
+// even though both are connectors by designator.
+assert.strictEqual(bpConnectorKind('J1', 'USB-TYPE-C-16P', 'USB'), 'slot');
+assert.strictEqual(bpConnectorKind('BT1', 'BAT-SMD_18650', 'BatteryHolder'), 'slot');
+assert.strictEqual(bpConnectorKind('J2', 'HDR-1X4-2.54', ''), 'lead');
+assert.strictEqual(bpConnectorKind('SW1', 'SW-SMD-4P', 'Tactile'), 'lead');
+assert.strictEqual(bpConnectorKind('J3', 'SOMETHING-ODD', ''), 'unknown');
+assert.strictEqual(bpConnectorKind('R1', 'R0805', 'Resistor'), 'part');
+assert.strictEqual(bpConnectorKind('SW2', '', ''), 'unknown');
+// Real 04 footprints: pitch 2.54 / 1.27 in an LED or SOP-8 must not turn an
+// ordinary part into an edge connector, or the board stops being centred.
+assert.strictEqual(bpConnectorKind('D1', 'LED-TH_BD4.0-P2.54-FD_RED', 'LED'), 'part');
+assert.strictEqual(bpConnectorKind('U1', 'SOP-8_L5.0-W4.0-P1.27-LS6.0-BL', 'NE555'), 'part');
+assert.strictEqual(bpConnectorKind('U2', 'ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP', 'TP4056'), 'part');
+assert.strictEqual(bpConnectorKind('BT1', 'BAT-TH_18650-C9900004923', ''), 'slot');
+assert.strictEqual(bpConnectorKind('J1', 'USB-SMD_TYPEC-16PIN', ''), 'slot');
+
+assert.deepStrictEqual(bpConnectorReserve(['part', 'lead']), {height: 100, driver: 'lead', width: 200});
+assert.deepStrictEqual(bpConnectorReserve(['slot', 'lead']), {height: 700, driver: 'slot', width: 200});
+// An unclassified connector keeps the old conservative reserve: only positive
+// evidence of a header/switch may shrink it.
+assert.deepStrictEqual(bpConnectorReserve(['unknown']), {height: 700, driver: 'unknown', width: 200});
+assert.deepStrictEqual(bpConnectorReserve(['unknown', 'lead']), {height: 700, driver: 'unknown', width: 200});
+assert.deepStrictEqual(bpConnectorReserve(['part']), {height: 0, driver: null, width: 200});
+assert.deepStrictEqual(
+  bpConnectorReserve(['slot'], {slotHeight: 900, width: 0}),
+  {height: 900, driver: 'slot', width: 0}
+);
+
+assert.strictEqual(bpConnectorPad('slot'), 400);
+assert.strictEqual(bpConnectorPad('lead'), 100);
+assert.strictEqual(bpConnectorPad('unknown'), 400);
+assert.strictEqual(bpConnectorPad('part'), 0);
+assert.strictEqual(bpConnectorPad('slot', {slotPad: 500}), 500);
+
 const candidates = bpRelocateCandidates({minX: 10, minY: 10, maxX: 20, maxY: 20}, 100, 80, 10, 20, 5);
 assert.deepStrictEqual(candidates[0], [0, 0, 0]);
 assert.strictEqual(candidates.length, 5);

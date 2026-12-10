@@ -2,7 +2,7 @@
 
 审查日期：2026-12-09  
 审查基线：`437f5b5`（v0.40.0）  
-审查方式：不先看结论，按“规格 -> 管线 -> EDA JS -> 装配检查 -> 证据封存 -> 独立验收 -> CLI”的顺序逐个模块读代码，再用 175 个离线单测和 `scripts/offline_check.py` 复核。
+审查方式：不先看结论，按“规格 -> 管线 -> EDA JS -> 装配检查 -> 证据封存 -> 独立验收 -> CLI”的顺序逐个模块读代码，再用 177 个离线单测和 `scripts/offline_check.py` 复核。
 
 ## 结论
 
@@ -134,7 +134,22 @@ manifest 原来只哈希证据产物和 `feedback.json`。`result.json` 里的 `
 
 写这组测试时先踩了自己的坑：第一版 fixture 用了随手编的网表格式。`parse_designator_list` 认的是 Protel 2.0 的 `[`/`DESIGNATOR` 块，我写的行格式解析结果是空列表，于是“U1 不该被 U10 匹配”这条断言其实是“解析器什么都没读出来”导致的假通过。改成真实格式后，又发现 spec 的引脚写法是 `R1.1` 而不是 `R1-1`。现在 fixture 会先被断言能解析出 `['R1','U10']` 和 `{'A': {'R1.1','U10.3'}}`，才拿去测闸门。这也说明：**测试通过的原因和测试想证明的事，必须分开验证**。
 
-为了确认这组测试不是摆设，我又做了一次反向验证：把 `remaining_overlaps == 0` 临时改成 `>= 0`（永远为真），`test_residual_overlap_fails` 立刻失败；改回原样后全套 172 个通过。这一步没有留在代码里，但它证明了“闸门坏了会有人报警”。
+为了确认这组测试不是摆设，我又做了一次反向验证：把 `remaining_overlaps == 0` 临时改成 `>= 0`（永远为真），`test_residual_overlap_fails` 立刻失败；改回原样后全套全绿。这一步没有留在代码里，但它证明了“闸门坏了会有人报警”。
+
+### 20. 连接器余量按位号前缀一刀切，把 LED 和 SOP-8 也当成了板边连接器
+
+`boardAdvice` 原来只看位号前缀：`/^(J|BT|USB|SW|DC|CON)/`。于是所有连接器都加 700 高度余量——2.54 排针、轻触按键这种本体完全在焊盘范围内的器件也被要求多留 700，建议板框偏大，按它下单就会买大壳。
+
+改成先读封装/器件名再分类：槽区件（Type-C/USB/DC 座/电池座/卡座/HDMI/RJ45）700，排针/轻触按键 100，**认不出封装的连接器维持 700**（只允许“有正面证据”时下调，避免把校准过的数字改坏），非连接器 0。每件的原始封装写进 `connector_labels`，可用 `mechanical.connector_kinds` 覆盖，`speccheck` 会校验覆盖里的位号和取值。
+
+这一条在写的时候被自己的回归测试抓了两次，都值得记下来：
+
+1. **`getState_Footprint()` 返回的是对象**（`{name, uuid, libraryUuid}`），我一开始直接 `String(...)`，得到 `"[object Object]"`，分类全部落到 `unknown`。真实跑 04 小板时建议从 3600×2600 变成 3600×2200——数字变了，却没有任何报错。修好后 `connector_labels` 里能看到 `USB-SMD_TYPEC-16PIN`、`BAT-TH_18650-C9900004923`。
+2. **`2.54` / `1.27` 这种间距不能单独作为“排针”证据**：`LED-TH_BD4.0-P2.54` 和 `SOP-8_...P1.27` 都命中，于是 D1/U1/U2 被标成了连接器。它不会让检查变红，但会让“整簇居中”被跳过、搬迁优先级被改变——属于静默行为变化。现在 lead 判定要求“位号本身像连接器”且“封装像排针/按键”，D1/U1/U2 回到 `part`，04 的 `connector_kinds` 只剩 `BT1`、`J1`。
+
+验证方式：Node 固定输入覆盖真实封装串；真实 EDA 跑 04 小板（2000×1500）确认建议仍是 3600×2600、`driver=slot`；再把 `J1/BT1` 用 `mechanical.connector_kinds` 覆盖成 `lead`，`connector_reserve` 变成 100——证明覆盖参数真的传到了 EDA 里，而不只是写在文档上。04 canonical 57/57、04 autocorrect 57/57、02 41/41 均不变。
+
+顺带记一个仍然存在的性质：建议高度按**实测本体盒**算，而本体盒包含位号标注，所以同一 spec 换个摆放位置可能差几百 mil（本轮 A/B 里就出现过 base 1900 与 2500 两种）。它在 README 里已写明“不是普适常数”，这里再确认一次不是笔误。
 
 ## 仍未修的架构问题
 
@@ -146,12 +161,14 @@ manifest 原来只哈希证据产物和 `feedback.json`。`result.json` 里的 `
 
 ## 其他值得记录的小风险
 
-- `boardAdvice` 把所有 `J/BT/USB/SW/DC/CON` 都当成需要槽区余量的连接器，统一加 700 高度余量。对排针、轻触开关这类没有长槽的器件会给出偏大的板框建议；它只是建议，不直接判失败，但会误导下一次选型。
-
 已收口的两条：
 
 - `fab.inspect_pnp()` 原来假定列名固定。现在按别名匹配（`Designator/RefDes/Ref/位号`、`Mid X/PosX/Center X` 等），坐标接受 `1.5 mm`、`1,5` 这类写法；缺坐标列直接 `ok=false`，并记录命中的列名和 `unparsed_rows`。6 份已有 PnP 的位号与坐标解析结果不变。
 - 宽 `except Exception` 原来只留 `error`。现在同时写 `error_type` 和 `error_frame`（`文件:行 in 函数`），指向真正抛错的栈顶帧；`fab` 错误也带 `error_type`。对“失败也要留证据”的语义不变。
+
+仍未收口的：
+
+- 器件是否“槽区件”主要靠封装名关键字判断。封装名写得含糊（例如 `CONN-16P`）时会落到 `unknown`，维持 700 的保守值——不会少留，但也可能多留。正确做法是读 EDA 里的槽区/开孔图元，目前 API 未提供稳定入口，`mechanical.connector_kinds` 是临时出口。
 
 ## 验证记录
 
@@ -163,7 +180,7 @@ python scripts/polish_audit.py
 
 结果：
 
-- 175 个单测全部通过（含 20 个判定闸门用例、PnP 厂商表头别名、失败帧定位，以及 1 个 Node 几何测试；无 Node 的环境会显式 skip）；
+- 177 个单测全部通过（含 20 个判定闸门用例、PnP 厂商表头别名、失败帧定位、连接器封装分类，以及 1 个 Node 几何测试；无 Node 的环境会显式 skip）；
 - `offline_check.py` PASS：4 个案例复核、ECO、review、manifest、acceptance、repair cycle、advice cycle、repeat audit、BoardBench 1.00；01/02/04 重跑后的校核计数为 24/41/57，独立验收为 24/24、24/24、16/16（03 无 PCB）；04 autocorrect 连续 5 次 5/5，重复审计同时覆盖 02 和 04；
 - `polish_audit.py` 0 error / 0 warn。
 

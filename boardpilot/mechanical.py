@@ -13,6 +13,9 @@ from typing import Any
 MIL_TO_MM = 0.0254
 MM_TO_MIL = 1 / MIL_TO_MM
 VALID_KEEPOUT_SIDES = {"left", "right", "top", "bottom"}
+# How much board area a part needs beyond its measured box: a mechanical cavity
+# (slot/shield), an unknown connector, a plain through-hole lead, or nothing.
+VALID_CONNECTOR_KINDS = {"slot", "lead", "unknown", "part"}
 
 
 def mounting_holes_mil(mechanical: dict[str, Any] | None) -> list[dict[str, float]]:
@@ -177,6 +180,31 @@ def check_mechanical(data: dict[str, Any]) -> list[dict[str, Any]]:
                             "error",
                             "KEEPOUT_EXCEEDS_BOARD",
                             f"连接器禁布深度 {depth:.2f} mm 超过对应板边长度 {limit:.2f} mm",
+                        )
+                    )
+
+    kinds = mechanical.get("connector_kinds")
+    if kinds is not None:
+        # This is the escape hatch for a footprint whose name does not reveal a
+        # cavity, so a typo must not silently fall back to "no reserve".
+        if not isinstance(kinds, dict):
+            issues.append(
+                _issue("error", "INVALID_CONNECTOR_KINDS", "connector_kinds 必须是对象：位号 -> slot/lead/unknown/part")
+            )
+        else:
+            refs = {str(part.get("ref")) for part in data.get("parts") or [] if isinstance(part, dict)}
+            for ref, kind in kinds.items():
+                name = str(ref)
+                if name not in refs:
+                    issues.append(
+                        _issue("error", "UNKNOWN_CONNECTOR_KIND_REF", f"connector_kinds 的位号 {name} 不在 parts 中")
+                    )
+                if str(kind) not in VALID_CONNECTOR_KINDS:
+                    issues.append(
+                        _issue(
+                            "error",
+                            "INVALID_CONNECTOR_KIND",
+                            f"{name} 的 connector_kinds 值无效: {kind}（可选: {', '.join(sorted(VALID_CONNECTOR_KINDS))}）",
                         )
                     )
 

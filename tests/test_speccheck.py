@@ -70,6 +70,36 @@ class SpecCheckTests(unittest.TestCase):
         self.assertIn("INVALID_BOARD_SIZE", codes)
         self.assertTrue(has_error(issues))
 
+    def test_connector_kinds_accepts_known_refs_and_kinds(self) -> None:
+        spec = _valid_spec()
+        spec["pcb"] = True
+        spec["board_width"] = 1000
+        spec["board_height"] = 800
+        spec["mechanical"] = {
+            "enclosure_inner_width_mm": 80,
+            "enclosure_inner_height_mm": 60,
+            "connector_kinds": {"R1": "lead"},
+        }
+        self.assertFalse(has_error(check_spec_data(spec)))
+
+    def test_connector_kinds_rejects_bad_kind_and_unknown_ref(self) -> None:
+        spec = _valid_spec()
+        spec["pcb"] = True
+        spec["board_width"] = 1000
+        spec["board_height"] = 800
+        spec["mechanical"] = {
+            "enclosure_inner_width_mm": 80,
+            "enclosure_inner_height_mm": 60,
+            "connector_kinds": {"R1": "slot", "R9": "lead", "R1x": "unknown"},
+        }
+        spec["mechanical"]["connector_kinds"]["R1"] = "cavity"
+
+        issues = check_spec_data(spec)
+        codes = {item["code"] for item in issues}
+        self.assertIn("INVALID_CONNECTOR_KIND", codes)
+        self.assertIn("UNKNOWN_CONNECTOR_KIND_REF", codes)
+        self.assertTrue(has_error(issues))
+
 
 if __name__ == "__main__":
     unittest.main()

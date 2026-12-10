@@ -17,7 +17,7 @@ from . import js
 from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
 from .netlist import parse_designator_list, parse_protel, pin_alias
-from .mechanical import evaluate_board_advice, mounting_holes_mil
+from .mechanical import VALID_CONNECTOR_KINDS, evaluate_board_advice, mounting_holes_mil
 from .packing import apply_packing_floor
 from .speccheck import check_spec_data, has_error
 from .spechash import normalized_spec_hash
@@ -46,6 +46,23 @@ def _repo_display_path(path: Path) -> str:
         return resolved.relative_to(ROOT).as_posix()
     except ValueError:
         return resolved.as_posix()
+
+
+def connector_kind_overrides(spec: "DesignSpec") -> dict[str, str]:
+    """Keep only usable designator->kind overrides for the EDA snippet.
+
+    ``check_mechanical`` already reports bad entries as spec errors; filtering
+    here keeps an unvalidated spec from turning a typo into "no reserve".
+    """
+    raw = spec.mechanical.get("connector_kinds")
+    if not isinstance(raw, dict):
+        return {}
+    refs = {part.ref for part in spec.parts}
+    return {
+        str(ref): str(kind).lower()
+        for ref, kind in raw.items()
+        if str(ref) in refs and str(kind).lower() in VALID_CONNECTOR_KINDS
+    }
 
 
 # --------------------------------------------------------------------------- model
@@ -492,6 +509,7 @@ class Pipeline:
                                 "compactRounds": spec.compact_rounds,
                                 "drcRepairPasses": spec.drc_repair_passes,
                                 "nets": [{"name": net.name, "pins": list(net.pins)} for net in spec.nets],
+                                "connectorKinds": connector_kind_overrides(spec),
                                 "layoutBudgetMs": min(180, per_attempt) * 1000,
                                 "routeBudgetMs": per_attempt * 1000,
                             },
