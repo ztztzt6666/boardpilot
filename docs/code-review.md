@@ -2,7 +2,7 @@
 
 审查日期：2026-12-09  
 审查基线：`437f5b5`（v0.40.0）  
-审查方式：不先看结论，按“规格 -> 管线 -> EDA JS -> 装配检查 -> 证据封存 -> 独立验收 -> CLI”的顺序逐个模块读代码，再用 152 个离线单测和 `scripts/offline_check.py` 复核。
+审查方式：不先看结论，按“规格 -> 管线 -> EDA JS -> 装配检查 -> 证据封存 -> 独立验收 -> CLI”的顺序逐个模块读代码，再用 172 个离线单测和 `scripts/offline_check.py` 复核。
 
 ## 结论
 
@@ -126,6 +126,16 @@ manifest 原来只哈希证据产物和 `feedback.json`。`result.json` 里的 `
 
 新增 `repeat --slim`：每轮只留 `result.json`、`*_placement.json`、PCB/原理图，删掉二进制导出，并在 `repeat.json` 里用 `artifact_policy` 和每轮的 `dropped_artifacts` 说明删了什么。`check_repeat.py` 现在同时核对 slim 目录里被列为删除的文件确实不存在、full 目录没有谎报删除。6 份记录从 63 MB 降到 7.8 MB，仍是全部 3/3 通过（04 autocorrect 5/5）。
 
+### 19. 判定“红/绿”的那段代码本身没有单测
+
+证据链里每一个绿勾都来自 `Pipeline._checks`。它此前只有 E2E：真实跑绿了就说明它是对的，可一旦有人改坏某个判定，跑绿只会更容易，谁也不会发现。
+
+新增 `tests/test_pipeline_gate.py`：直接喂合成 step 载荷，断言每条闸门真的会翻红——残差重叠、器件出框、`oversize`、零高度本体盒、空 parts、auto/shelf 的本体重叠/缺件/出界、`shelf->auto` 回退、`skipped` 半摆放、布线两次都不过 DRC、导出 DRC 失败、缺 DRC 块、`U10` 不能顶替 `U1`、网络成员多一个引脚。
+
+写这组测试时先踩了自己的坑：第一版 fixture 用了随手编的网表格式。`parse_designator_list` 认的是 Protel 2.0 的 `[`/`DESIGNATOR` 块，我写的行格式解析结果是空列表，于是“U1 不该被 U10 匹配”这条断言其实是“解析器什么都没读出来”导致的假通过。改成真实格式后，又发现 spec 的引脚写法是 `R1.1` 而不是 `R1-1`。现在 fixture 会先被断言能解析出 `['R1','U10']` 和 `{'A': {'R1.1','U10.3'}}`，才拿去测闸门。这也说明：**测试通过的原因和测试想证明的事，必须分开验证**。
+
+为了确认这组测试不是摆设，我又做了一次反向验证：把 `remaining_overlaps == 0` 临时改成 `>= 0`（永远为真），`test_residual_overlap_fails` 立刻失败；改回原样后全套 172 个通过。这一步没有留在代码里，但它证明了“闸门坏了会有人报警”。
+
 ## 仍未修的架构问题
 
 ### 仍保留：EDA 调用层的校准与修复策略没有单测安全网
@@ -150,7 +160,7 @@ python scripts/polish_audit.py
 
 结果：
 
-- 152 个单测全部通过（本轮新增 1 个 Node 几何测试；无 Node 的环境会显式 skip）；
+- 172 个单测全部通过（含 20 个判定闸门用例、1 个 Node 几何测试；无 Node 的环境会显式 skip）；
 - `offline_check.py` PASS：4 个案例复核、ECO、review、manifest、acceptance、repair cycle、advice cycle、repeat audit、BoardBench 1.00；01/02/04 重跑后的校核计数为 24/41/57，独立验收为 24/24、24/24、16/16（03 无 PCB）；04 autocorrect 连续 5 次 5/5，重复审计同时覆盖 02 和 04；
 - `polish_audit.py` 0 error / 0 warn。
 
