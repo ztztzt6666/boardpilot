@@ -14,6 +14,16 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
+**60 秒速览（不装嘉立创EDA也能验证这三件事）**
+
+| 想确认什么 | 一条命令 | 期望看到 |
+|---|---|---|
+| 证据、产物清单、报告能对上 | `python scripts/offline_check.py` | `PASS`，并生成 `report/index.html` |
+| 板框建议不是拍脑袋（会让人下单的数值） | `python -m unittest tests.test_js_geometry -v` | 建议数学的固定断言全绿 |
+| 同一份 spec 重复跑是否稳定 | `python scripts/check_repeat.py` | 6 份记录与各自 `result.json` 一致 |
+
+需要真实出板的部分（布局、布线、DRC、Gerber）要本机装嘉立创EDA专业版，见下方「快速开始」。
+
 ## 为什么是 BoardPilot
 
 大多数「AI 画板」作品停在一次性生成。真实硬件设计的难点在改版：
