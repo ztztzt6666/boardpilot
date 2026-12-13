@@ -342,8 +342,8 @@ boardpilot/
 ## 参赛材料
 
 - GitHub 仓库：https://github.com/ztztzt6666/boardpilot
-- 演示视频：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)（公开仓库附件；片尾含参赛话题、复现命令与限制说明）
-- 提交步骤与待办见 [docs/submission-checklist.md](docs/submission-checklist.md)，赛事要求逐项对照见 [docs/contest-mapping.md](docs/contest-mapping.md)。
+- 演示视频：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)（公开仓库附件；片尾含复现命令与限制说明）
+- 验收范围与证据边界直接写在 README 的「验收表」和 `evidence/README.md` 里，复现步骤见 `docs/reproduction.md`。
 
 ## 许可
 

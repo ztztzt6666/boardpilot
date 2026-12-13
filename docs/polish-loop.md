@@ -31,7 +31,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 
 ## 已跑过的轮次
 
-见 `report/polish-log.json`。第一轮就挑出了两个真问题：`docs/submission-checklist.md` 的演示视频链接写成了 `docs/docs/...`，以及修复闭环 `cycle.json` 把本机 Python 路径和绝对工程路径写进了 `commands`。两者都会让“换台机器复现”失效，已修。
+见 `report/polish-log.json`。第一轮就挑出了两个真问题：提交材料里的演示视频链接写成了 `docs/docs/...`，以及修复闭环 `cycle.json` 把本机 Python 路径和绝对工程路径写进了 `commands`。两者都会让“换台机器复现”失效，已修。
 
 ## 和“15 小时 91 个版本”的差别
 

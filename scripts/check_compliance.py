@@ -49,8 +49,6 @@ def main() -> int:
     required_docs = [
         "docs/reproduction.md",
         "docs/architecture.md",
-        "docs/demo-script.md",
-        "docs/submission-checklist.md",
         "evidence/README.md",
         "LICENSE",
     ]
