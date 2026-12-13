@@ -47,6 +47,18 @@
       "net_membership": "11/11",
       "artifacts": "6/6",
       "score": 1.0
+    },
+    {
+      "case": "05_mcu_min_system",
+      "parts": 22,
+      "nets": 17,
+      "pcb": true,
+      "checks": "77/77",
+      "schematic_drc_errors": 0,
+      "pcb_drc_errors": 0,
+      "net_membership": "17/17",
+      "artifacts": "6/6",
+      "score": 1.0
     }
   ],
   "mean_score": 1.0
