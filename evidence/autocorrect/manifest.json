@@ -1,0 +1,77 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "name": "02_555_astable.net",
+      "sha256": "0e1d3065ede53a1d216b6930fdb5432436b71bd2eef7d95d506daef06c984eee",
+      "bytes": 6098
+    },
+    {
+      "name": "02_555_astable_3d.step",
+      "sha256": "845779409b5baea9ede120e8c1e8f5a031d2319e5376ed119035963999f3704d",
+      "bytes": 5964832
+    },
+    {
+      "name": "02_555_astable_bom.csv",
+      "sha256": "275b9d47202a86b0b10ba51ebe03bedeb092a37d75dc8f45fbdff203a34ae4be",
+      "bytes": 592
+    },
+    {
+      "name": "02_555_astable_eprj3.zip",
+      "sha256": "131eb04d978973af65bff406c540a6790f0a43c73257ba31fc0e5d67a777fbd8",
+      "bytes": 71834
+    },
+    {
+      "name": "02_555_astable_gerber.zip",
+      "sha256": "4f09b4468a8d0fd13eb0be0e224a45092d5588a66efaab3538fb1184a379760b",
+      "bytes": 21840
+    },
+    {
+      "name": "02_555_astable_pcb.pdf",
+      "sha256": "868688dc3f9044ad9116d2ecae407691bd400dfb676047c7bac7d061d5913cad",
+      "bytes": 326084
+    },
+    {
+      "name": "02_555_astable_pcb.png",
+      "sha256": "98f12396e31490d774bd614c086287d07805174013d7e1936ed8fef27fa36e05",
+      "bytes": 1824
+    },
+    {
+      "name": "02_555_astable_placement.json",
+      "sha256": "b9db26d8bcf5c0346d68fded90d48389464cabb29efde2f9d6a29f0414348c0b",
+      "bytes": 1033
+    },
+    {
+      "name": "02_555_astable_pnp.csv",
+      "sha256": "c85758f2ba6dcf95b2cb48cfe32495cc65786888607ba49daf870fd146c4e22e",
+      "bytes": 1570
+    },
+    {
+      "name": "02_555_astable_schematic.png",
+      "sha256": "eb6d367a725e117567132d149d08d7b8ef4497281fc1825aa426aa0e3a3e9792",
+      "bytes": 284108
+    },
+    {
+      "name": "feedback.json",
+      "sha256": "882e7035edb41ef73686665e69af4ed609f5614936013db6cc01f52c7adb6e8f",
+      "bytes": 2268
+    },
+    {
+      "name": "result.json",
+      "sha256": "fc5cd892d5fa873fecb997a5759dd0013b1e70b2b94469449f5cb4bab6a87139",
+      "bytes": 27026
+    }
+  ],
+  "artifacts": {
+    "bom": "02_555_astable_bom.csv",
+    "eprj3": "02_555_astable_eprj3.zip",
+    "gerber": "02_555_astable_gerber.zip",
+    "netlist": "02_555_astable.net",
+    "pcb_pdf": "02_555_astable_pcb.pdf",
+    "pcb_png": "02_555_astable_pcb.png",
+    "placement": "02_555_astable_placement.json",
+    "png": "02_555_astable_schematic.png",
+    "pnp": "02_555_astable_pnp.csv",
+    "step": "02_555_astable_3d.step"
+  }
+}

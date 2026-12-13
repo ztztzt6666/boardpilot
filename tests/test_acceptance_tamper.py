@@ -70,8 +70,19 @@ class AcceptanceTamperTests(unittest.TestCase):
             placement = next(evidence.glob("*_placement.json"))
             text = placement.read_text(encoding="utf-8")
             before = placement.stat().st_size
-            self.assertIn("781.08", text)
-            placement.write_text(text.replace("781.08", "881.08", 1), encoding="utf-8")
+            # Pick a coordinate that is present in the current file instead of
+            # hard-coding one: the layout legitimately changes between runs,
+            # and a hard-coded token turns this test into a skip-or-fail.
+            data = json.loads(text)
+            token = next(
+                f"{item[key]:.2f}"
+                for item in data["parts"]
+                for key in ("minX", "maxX", "minY", "maxY")
+                if f"{item[key]:.2f}" in text
+            )
+            replacement = token[:-2] + ("81" if token[-2:] != "81" else "82")
+            self.assertNotEqual(replacement, token)
+            placement.write_text(text.replace(token, replacement, 1), encoding="utf-8")
             self.assertEqual(placement.stat().st_size, before, "tamper must keep the size equal")
 
             report = accept_evidence(evidence)

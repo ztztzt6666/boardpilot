@@ -1,0 +1,165 @@
+{
+  "schema": "boardpilot-placement-v1",
+  "strategy": "shelf",
+  "board": {
+    "width": 3200.0,
+    "height": 2200.0,
+    "edge": 150.0
+  },
+  "parts": [
+    {
+      "designator": "C1",
+      "minX": 444.45,
+      "maxX": 563.89,
+      "minY": 261.64,
+      "maxY": 327.56
+    },
+    {
+      "designator": "C2",
+      "minX": 175,
+      "maxX": 294.45,
+      "minY": 261.64,
+      "maxY": 327.55
+    },
+    {
+      "designator": "C3",
+      "minX": 1496.77,
+      "maxX": 1657.38,
+      "minY": 556.07,
+      "maxY": 633.22
+    },
+    {
+      "designator": "C4",
+      "minX": 1807.38,
+      "maxX": 1968,
+      "minY": 556.07,
+      "maxY": 633.22
+    },
+    {
+      "designator": "C5",
+      "minX": 1186.15,
+      "maxX": 1346.77,
+      "minY": 556.07,
+      "maxY": 633.22
+    },
+    {
+      "designator": "C6",
+      "minX": 2118,
+      "maxX": 2278.61,
+      "minY": 556.07,
+      "maxY": 633.22
+    },
+    {
+      "designator": "C7",
+      "minX": 2428.61,
+      "maxX": 2589.22,
+      "minY": 556.07,
+      "maxY": 633.22
+    },
+    {
+      "designator": "C8",
+      "minX": 2739.23,
+      "maxX": 2899.84,
+      "minY": 556.08,
+      "maxY": 633.22
+    },
+    {
+      "designator": "D1",
+      "minX": 2550.57,
+      "maxX": 2768.6,
+      "minY": 1011.42,
+      "maxY": 1178.9
+    },
+    {
+      "designator": "J1",
+      "minX": 375,
+      "maxX": 754.73,
+      "minY": 1528.9,
+      "maxY": 1825
+    },
+    {
+      "designator": "J2",
+      "minX": 225,
+      "maxX": 635,
+      "minY": 1018.9,
+      "maxY": 1128.9
+    },
+    {
+      "designator": "J3",
+      "minX": 885,
+      "maxX": 1295,
+      "minY": 1018.9,
+      "maxY": 1128.9
+    },
+    {
+      "designator": "R1",
+      "minX": 713.89,
+      "maxX": 828.95,
+      "minY": 268.55,
+      "maxY": 326.56
+    },
+    {
+      "designator": "R2",
+      "minX": 978.95,
+      "maxX": 1094.02,
+      "minY": 268.55,
+      "maxY": 326.56
+    },
+    {
+      "designator": "R3",
+      "minX": 1244.02,
+      "maxX": 1359.08,
+      "minY": 268.55,
+      "maxY": 326.56
+    },
+    {
+      "designator": "R4",
+      "minX": 596.81,
+      "maxX": 741.48,
+      "minY": 555.01,
+      "maxY": 633.22
+    },
+    {
+      "designator": "R5",
+      "minX": 891.48,
+      "maxX": 1036.15,
+      "minY": 555.01,
+      "maxY": 633.22
+    },
+    {
+      "designator": "SW1",
+      "minX": 1304.73,
+      "maxX": 1631.6,
+      "minY": 1575,
+      "maxY": 1825
+    },
+    {
+      "designator": "SW2",
+      "minX": 2181.6,
+      "maxX": 2508.46,
+      "minY": 1575,
+      "maxY": 1825
+    },
+    {
+      "designator": "U1",
+      "minX": 1495,
+      "maxX": 1888.7,
+      "minY": 783.22,
+      "maxY": 1178.9
+    },
+    {
+      "designator": "U2",
+      "minX": 2038.7,
+      "maxX": 2400.57,
+      "minY": 910.99,
+      "maxY": 1178.9
+    },
+    {
+      "designator": "Y1",
+      "minX": 175,
+      "maxX": 446.81,
+      "minY": 477.55,
+      "maxY": 633.22
+    }
+  ]
+}

@@ -2,17 +2,17 @@
   "case": "03_voltage_divider",
   "cli": "lceda-pro.EXE",
   "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
-  "session": "bb1fdbb3-47d2-4c94-a5a6-1db0e647a0f0",
+  "session": "53d62ab6-6360-451f-a0fe-9c09636181ae",
   "spec": "cases/03_voltage_divider/spec.json",
   "spec_sha256": "ea5b3f381716e1b4f8ecb4b8d8cea1e78239714b65a12e2659312a9aa322047e",
   "spec_check": [],
   "steps": {
     "bootstrap": {
-      "projectId": "f0cff1e27fbe418acc72f148568e05372ca2c223a60070cbd0f1da2619955755",
-      "schematicUuid": "f36968b4b7afd8b5",
+      "projectId": "27119265cb48bf0b0a8c0e5ee1a66cfaaa383e75042230ce9696158c201eb70d",
+      "schematicUuid": "edec153334045cb7",
       "schematicName": "Schematic1",
       "pageName": "P1",
-      "tabId": "104ceed188929a6c@f0cff1e27fbe418acc72f148568e05372ca2c223a60070cbd0f1da2619955755",
+      "tabId": "876acc8ec8c33e2a@27119265cb48bf0b0a8c0e5ee1a66cfaaa383e75042230ce9696158c201eb70d",
       "docReady": true,
       "projectDir": "[local LCEDA-Pro project directory]"
     },
@@ -35,18 +35,18 @@
     },
     "added": {
       "R1": {
-        "primitiveId": "fcd07bb3ff565cda",
+        "primitiveId": "a3e069b80808ff75",
         "designator": "R1"
       },
       "R2": {
-        "primitiveId": "baea3c20ca2eff8c",
+        "primitiveId": "cbd88c63ba5f1038",
         "designator": "R2"
       }
     },
     "pins": {
       "R1": [
         {
-          "pinId": "fcd07bb3ff565cda-e3",
+          "pinId": "a3e069b80808ff75-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 320,
@@ -62,7 +62,7 @@
           }
         },
         {
-          "pinId": "fcd07bb3ff565cda-e7",
+          "pinId": "a3e069b80808ff75-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 280,
@@ -80,7 +80,7 @@
       ],
       "R2": [
         {
-          "pinId": "baea3c20ca2eff8c-e3",
+          "pinId": "cbd88c63ba5f1038-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 620,
@@ -96,7 +96,7 @@
           }
         },
         {
-          "pinId": "baea3c20ca2eff8c-e7",
+          "pinId": "cbd88c63ba5f1038-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 580,
@@ -113,23 +113,31 @@
         }
       ]
     },
+    "sch_label_check": {
+      "ok": true,
+      "clearance": {
+        "label": 45.0,
+        "no_connect": 25.0
+      },
+      "collisions": []
+    },
     "wires": [],
     "flags": [],
     "labels": [
       {
-        "primitiveId": "b7aa55c65b8db3ac",
+        "primitiveId": "4d72273daab56664",
         "net": "VCC"
       },
       {
-        "primitiveId": "47d733a84ad3d5b7",
+        "primitiveId": "b52fa850899f0839",
         "net": "GND"
       },
       {
-        "primitiveId": "8f9459dfd3c56a20",
+        "primitiveId": "b9ed09e496c39add",
         "net": "MID"
       },
       {
-        "primitiveId": "b23036ea822b49fd",
+        "primitiveId": "ebd0bb9049489eb0",
         "net": "MID"
       }
     ],
@@ -147,15 +155,15 @@
       "persist": {
         "ok": true,
         "value": {
-          "waitedMs": 1,
+          "waitedMs": 0,
           "pendingDocs": []
         }
       },
       "consistent": {
         "ok": true,
         "timeout": false,
-        "startTime": 1796730507477,
-        "endTime": 1796730507489
+        "startTime": 1797165544900,
+        "endTime": 1797165544908
       }
     },
     "drc": {
@@ -168,8 +176,8 @@
           "rule": "SHOWDANDLING",
           "primitives": [
             {
-              "primitiveId": "fb426cd180816139",
-              "sheet": "104ceed188929a6c",
+              "primitiveId": "684e9c31dcccd4b0",
+              "sheet": "876acc8ec8c33e2a",
               "name": "$1N2"
             }
           ]
@@ -179,8 +187,8 @@
           "rule": "SHOWDANDLING",
           "primitives": [
             {
-              "primitiveId": "7709c6e97e3bc05f",
-              "sheet": "104ceed188929a6c",
+              "primitiveId": "2fd366e9e909948d",
+              "sheet": "876acc8ec8c33e2a",
               "name": "$1N1"
             }
           ]
@@ -250,7 +258,8 @@
         "rule": "SHOWDANDLING",
         "message": "SHOWDANDLING",
         "designators": [],
-        "nets": []
+        "nets": [],
+        "count": 2
       }
     ],
     "constraints_to_preserve": {
@@ -276,7 +285,7 @@
       "python -m boardpilot review evidence/<case> --matrix evidence/matrix"
     ],
     "boundary": "BoardPilot 只结构化诊断、影响对象、约束保留要求和复验流程；自由文本到修复 spec 的转换由规划器/Agent 完成，修复结果必须再次通过管线校核。",
-    "planner_prompt": "你是 BoardPilot 硬件设计规划器。上一版 spec 存在未解决诊断，请在不破坏约束的前提下提出修复后的完整 spec JSON。\n\n必须保留的约束：\n- 锁定器件: 未在锁文件中列出\n- 锁定网络: 未在锁文件中列出\n- 外部接口: 保持原 spec 接口\n\n未解决诊断：\n- [warning] schematic-drc/SHOWDANDLING: SHOWDANDLING\n\n修复要求：\n1. 只修改诊断指向的器件、网络或布局约束，不重排无关部分；\n2. 不得替换锁定器件、删除锁定网络或改变板框/外部接口；\n3. 若诊断无法在现有约束内修复，在 spec.description 中说明冲突，不要伪造通过；\n4. 输出 BoardPilot spec 字段的完整 JSON，不要输出 Markdown 或解释。"
+    "planner_prompt": "你是 BoardPilot 硬件设计规划器。上一版 spec 存在未解决诊断，请在不破坏约束的前提下提出修复后的完整 spec JSON。\n\n必须保留的约束：\n- 锁定器件: 未在锁文件中列出\n- 锁定网络: 未在锁文件中列出\n- 外部接口: 保持原 spec 接口\n\n未解决诊断：\n- [warning] schematic-drc/SHOWDANDLING: SHOWDANDLING（2 处）\n\n修复要求：\n1. 只修改诊断指向的器件、网络或布局约束，不重排无关部分；\n2. 不得替换锁定器件、删除锁定网络或改变板框/外部接口；\n3. 若诊断无法在现有约束内修复，在 spec.description 中说明冲突，不要伪造通过；\n4. 输出 BoardPilot spec 字段的完整 JSON，不要输出 Markdown 或解释。"
   },
   "diagnostics": [
     {
@@ -285,9 +294,10 @@
       "rule": "SHOWDANDLING",
       "message": "SHOWDANDLING",
       "designators": [],
-      "nets": []
+      "nets": [],
+      "count": 2
     }
   ],
   "ok": true,
-  "duration_s": 22.23
+  "duration_s": 18.0
 }

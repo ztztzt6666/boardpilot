@@ -16,9 +16,11 @@ from typing import Any
 from . import js
 from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
+from .manifest import write_manifest
 from .netlist import parse_designator_list, parse_protel, pin_alias
 from .mechanical import VALID_CONNECTOR_KINDS, evaluate_board_advice, mounting_holes_mil
 from .packing import apply_packing_floor
+from .schcheck import CLEARANCE, describe, label_collisions, label_stub_end
 from .speccheck import check_spec_data, has_error
 from .spechash import normalized_spec_hash
 
@@ -37,6 +39,23 @@ def _attach_route_length(step: dict[str, Any]) -> None:
         match = _ROUTE_LENGTH.search(tail)
         if match:
             entry["length"] = int(match.group(1))
+
+
+def placement_part_boxes(placement: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Return the per-part body boxes from a placement report.
+
+    The EDA placement job nests the boxes under ``body.parts`` while older
+    runs wrote them straight on ``placement.parts``.  Both shapes appear in
+    ``evidence/``, so every reader goes through this one accessor: a reader
+    that only knew the flat shape fed an empty list into the packing floor
+    and silently skipped it.
+    """
+    if not isinstance(placement, dict):
+        return []
+    body = placement.get("body")
+    nested = body.get("parts") if isinstance(body, dict) else None
+    parts = nested or placement.get("parts") or []
+    return [item for item in parts if isinstance(item, dict)]
 
 
 def _repo_display_path(path: Path) -> str:
@@ -113,6 +132,7 @@ class DesignSpec:
     drc_repair_passes: int = 3
     export_3d: bool = True
     no_connect: list[str] = field(default_factory=list)
+    label_stub: float = 0.0  # labels mode: draw a stub wire and label its end
 
     @classmethod
     def load(cls, path: Path) -> "DesignSpec":
@@ -146,6 +166,7 @@ class DesignSpec:
             drc_repair_passes=int(data.get("drc_repair_passes", 3)),
             export_3d=bool(data.get("export_3d", True)),
             no_connect=list(data.get("no_connect", [])),
+            label_stub=float(data.get("label_stub", 0)),
         )
 
 
@@ -158,10 +179,12 @@ class Router:
         nets: list[Net],
         pins: dict[str, list[dict[str, Any]]],
         connectivity: str = "wires",
+        label_stub: float = 0.0,
     ) -> None:
         self.nets = nets
         self.pins = pins
         self.connectivity = connectivity
+        self.label_stub = max(0.0, float(label_stub))
         self.lane: dict[str, int] = {"left": 0, "right": 0, "top": 0, "bottom": 0}
         self.above_index = 0
         self.below_index = 0
@@ -196,6 +219,20 @@ class Router:
             for net in self.nets:
                 resolved = [self._pin(*pin_ref.split(".", 1)) for pin_ref in net.pins]
                 for pin in resolved:
+                    if self.label_stub:
+                        # A dense symbol (LQFP-48 puts pins 10 units apart) makes
+                        # the backend merge two labels that sit on neighbouring
+                        # pins. Giving every label its own named stub wire
+                        # removes the ambiguity: the wire, not the neighbour,
+                        # decides which net the anchor belongs to.
+                        end = label_stub_end(pin, self.label_stub)
+                        wires.append(
+                            {"net": net.name, "line": [[pin["x"], pin["y"]], [end[0], end[1]]]}
+                        )
+                        labels.append(
+                            {"net": net.name, "x": end[0], "y": end[1], "rotation": 0}
+                        )
+                        continue
                     labels.append({
                         "net": net.name,
                         "x": pin["x"],
@@ -382,7 +419,27 @@ class Pipeline:
             )
             result["steps"]["pins"] = pins
 
-            wires, flags, labels = Router(spec.nets, pins, spec.connectivity).route()
+            # Labels mode drops one label on every pin, so two parts whose pins
+            # sit almost on top of each other silently become one net — the
+            # backend then rejects the label halfway through the run. Catch it
+            # here, while nothing has been written to the project yet.
+            if spec.connectivity == "labels":
+                collisions = label_collisions(spec.nets, pins, spec.no_connect, stub=spec.label_stub)
+                result["steps"]["sch_label_check"] = {
+                    "ok": not collisions,
+                    "clearance": dict(CLEARANCE),
+                    "collisions": collisions,
+                }
+                if collisions:
+                    raise EdaError(
+                        "原理图坐标冲突（labels 模式下标签会并成同一个网络）: "
+                        + describe(collisions)
+                        + "。把冲突器件拉开，或改用 connectivity=wires"
+                    )
+
+            wires, flags, labels = Router(
+                spec.nets, pins, spec.connectivity, spec.label_stub
+            ).route()
             result["routes"] = {"wires": wires, "flags": flags, "labels": labels}
             result["steps"]["wires"] = self.cli.invoke(
                 session,
@@ -525,7 +582,7 @@ class Pipeline:
                             if isinstance(advice, dict):
                                 apply_packing_floor(
                                     advice,
-                                    placement.get("parts") or [],
+                                    placement_part_boxes(placement),
                                     spec.contain_margin,
                                     spec.board_width,
                                     spec.board_height,
@@ -609,8 +666,7 @@ class Pipeline:
             # from this file without reopening the EDA session.
             placement = ((result["steps"].get("pcb_auto") or {}).get("placement") or {})
             if spec.pcb and isinstance(placement, dict):
-                body = placement.get("body") or {}
-                geometry_parts = body.get("parts") or placement.get("parts") or []
+                geometry_parts = placement_part_boxes(placement)
                 boxes = [
                     {
                         "designator": str(item.get("designator") or ""),
@@ -702,9 +758,34 @@ class Pipeline:
                 self.cli.close(str(result["session"]))
 
         result["duration_s"] = round(time.time() - started, 2)
+        # The planner feedback is derived from result.json, so it belongs to
+        # the run and must exist *before* the seal.  Leaving it to a separate
+        # `boardpilot feedback` call is what made freshly produced evidence
+        # fail `accept` with "feedback.json drifted" until someone remembered
+        # the extra commands.
+        (evidence_dir / "feedback.json").write_text(
+            json.dumps(result["planner_feedback"], ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
         (evidence_dir / "result.json").write_text(
             json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
         )
+        # A run that stops at result.json is not self-verifying: `accept` needs
+        # a byte-level manifest, and until now that came from a separate
+        # `boardpilot manifest` call people had to remember. Forgetting it
+        # left every artifact "unexplained" or, worse, a stale manifest that
+        # silently failed months later. Seal the evidence here, after the
+        # self-report is final.
+        try:
+            write_manifest(evidence_dir)
+        except Exception as exc:  # a broken seal is a run failure, not a warning
+            result["ok"] = False
+            result["manifest_error"] = str(exc)
+            result["manifest_error_type"] = type(exc).__name__
+            (evidence_dir / "result.json").write_text(
+                json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            raise
         return result
 
     @staticmethod

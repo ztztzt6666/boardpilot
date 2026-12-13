@@ -1,18 +1,18 @@
 {
-  "case": "02_555_autocorrect",
+  "case": "02_555_astable",
   "cli": "lceda-pro.EXE",
   "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
-  "session": "6255d5ce-d185-4d89-81df-0051c027e607",
-  "spec": "demo/autocorrect/02_autocorrect.json",
-  "spec_sha256": "6f08c780945b8b9ff8062158ccecc22b851880174fd707ef7d9a2ae7d63ef0fd",
+  "session": "43f5fec3-270b-4cc7-a292-884d64308483",
+  "spec": "cases/02_555_astable/spec.json",
+  "spec_sha256": "3a8160eced0bb13918bd5b58f20aaa28038ca701a4a82c0f7d2df862bbae9dea",
   "spec_check": [],
   "steps": {
     "bootstrap": {
-      "projectId": "1f7a12f31bdb3c58852acceefd8211006f29df98cf63cdc4ea60e8875af851eb",
-      "schematicUuid": "486e63d519a00331",
+      "projectId": "1b6ce89085ef9240490f3621890e47a2c70bf7275a99978735227888b484243f",
+      "schematicUuid": "d1dce3fe174013fa",
       "schematicName": "Schematic1",
       "pageName": "P1",
-      "tabId": "482bb2491bd8c264@1f7a12f31bdb3c58852acceefd8211006f29df98cf63cdc4ea60e8875af851eb",
+      "tabId": "afb1a8d8e7874a57@1b6ce89085ef9240490f3621890e47a2c70bf7275a99978735227888b484243f",
       "docReady": true,
       "projectDir": "[local LCEDA-Pro project directory]"
     },
@@ -63,38 +63,38 @@
     },
     "added": {
       "U1": {
-        "primitiveId": "2b8d886f5279394c",
+        "primitiveId": "6e643b20c63a1566",
         "designator": "U1"
       },
       "R1": {
-        "primitiveId": "6040069bd2ed1399",
+        "primitiveId": "4e2eb5a8c131f5b4",
         "designator": "R1"
       },
       "R2": {
-        "primitiveId": "fca487c3e6d25a2d",
+        "primitiveId": "cf90ce0e1dafe861",
         "designator": "R2"
       },
       "C1": {
-        "primitiveId": "dc6330144bb42ffe",
+        "primitiveId": "d9620824ed3adc37",
         "designator": "C1"
       },
       "C2": {
-        "primitiveId": "c3ad145c702b847c",
+        "primitiveId": "6a6b156dc7fa185a",
         "designator": "C2"
       },
       "R3": {
-        "primitiveId": "91273df92f9e5bb1",
+        "primitiveId": "6ba48f90045e472e",
         "designator": "R3"
       },
       "D1": {
-        "primitiveId": "87f7964674308c3a",
+        "primitiveId": "5c05265e323a8db5",
         "designator": "D1"
       }
     },
     "pins": {
       "U1": [
         {
-          "pinId": "2b8d886f5279394c-e3",
+          "pinId": "6e643b20c63a1566-e3",
           "pinNumber": "8",
           "pinName": "VCC",
           "x": 650,
@@ -110,7 +110,7 @@
           }
         },
         {
-          "pinId": "2b8d886f5279394c-e7",
+          "pinId": "6e643b20c63a1566-e7",
           "pinNumber": "7",
           "pinName": "DISCH",
           "x": 650,
@@ -126,7 +126,7 @@
           }
         },
         {
-          "pinId": "2b8d886f5279394c-e11",
+          "pinId": "6e643b20c63a1566-e11",
           "pinNumber": "6",
           "pinName": "THRES",
           "x": 650,
@@ -142,7 +142,7 @@
           }
         },
         {
-          "pinId": "2b8d886f5279394c-e15",
+          "pinId": "6e643b20c63a1566-e15",
           "pinNumber": "5",
           "pinName": "CONT",
           "x": 650,
@@ -158,7 +158,7 @@
           }
         },
         {
-          "pinId": "2b8d886f5279394c-e19",
+          "pinId": "6e643b20c63a1566-e19",
           "pinNumber": "4",
           "pinName": "RESET",
           "x": 540,
@@ -174,7 +174,7 @@
           }
         },
         {
-          "pinId": "2b8d886f5279394c-e23",
+          "pinId": "6e643b20c63a1566-e23",
           "pinNumber": "3",
           "pinName": "OUT",
           "x": 540,
@@ -190,7 +190,7 @@
           }
         },
         {
-          "pinId": "2b8d886f5279394c-e27",
+          "pinId": "6e643b20c63a1566-e27",
           "pinNumber": "2",
           "pinName": "TRIG",
           "x": 540,
@@ -206,7 +206,7 @@
           }
         },
         {
-          "pinId": "2b8d886f5279394c-e31",
+          "pinId": "6e643b20c63a1566-e31",
           "pinNumber": "1",
           "pinName": "GND",
           "x": 540,
@@ -224,7 +224,7 @@
       ],
       "R1": [
         {
-          "pinId": "6040069bd2ed1399-e3",
+          "pinId": "4e2eb5a8c131f5b4-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 370,
@@ -240,7 +240,7 @@
           }
         },
         {
-          "pinId": "6040069bd2ed1399-e7",
+          "pinId": "4e2eb5a8c131f5b4-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 330,
@@ -258,7 +258,7 @@
       ],
       "R2": [
         {
-          "pinId": "fca487c3e6d25a2d-e3",
+          "pinId": "cf90ce0e1dafe861-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 370,
@@ -274,7 +274,7 @@
           }
         },
         {
-          "pinId": "fca487c3e6d25a2d-e7",
+          "pinId": "cf90ce0e1dafe861-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 330,
@@ -292,7 +292,7 @@
       ],
       "C1": [
         {
-          "pinId": "dc6330144bb42ffe-e4",
+          "pinId": "d9620824ed3adc37-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 370,
@@ -308,7 +308,7 @@
           }
         },
         {
-          "pinId": "dc6330144bb42ffe-e10",
+          "pinId": "d9620824ed3adc37-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 330,
@@ -326,7 +326,7 @@
       ],
       "C2": [
         {
-          "pinId": "c3ad145c702b847c-e4",
+          "pinId": "6a6b156dc7fa185a-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 740,
@@ -342,7 +342,7 @@
           }
         },
         {
-          "pinId": "c3ad145c702b847c-e10",
+          "pinId": "6a6b156dc7fa185a-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 700,
@@ -360,7 +360,7 @@
       ],
       "R3": [
         {
-          "pinId": "91273df92f9e5bb1-e3",
+          "pinId": "6ba48f90045e472e-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 840,
@@ -376,7 +376,7 @@
           }
         },
         {
-          "pinId": "91273df92f9e5bb1-e7",
+          "pinId": "6ba48f90045e472e-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 800,
@@ -394,7 +394,7 @@
       ],
       "D1": [
         {
-          "pinId": "87f7964674308c3a-e5",
+          "pinId": "5c05265e323a8db5-e5",
           "pinNumber": "2",
           "pinName": "-",
           "x": 970,
@@ -410,7 +410,7 @@
           }
         },
         {
-          "pinId": "87f7964674308c3a-e11",
+          "pinId": "5c05265e323a8db5-e11",
           "pinNumber": "1",
           "pinName": "+",
           "x": 930,
@@ -427,94 +427,102 @@
         }
       ]
     },
+    "sch_label_check": {
+      "ok": true,
+      "clearance": {
+        "label": 45.0,
+        "no_connect": 25.0
+      },
+      "collisions": []
+    },
     "wires": [],
     "flags": [
       {
-        "primitiveId": "6463b95aa4f6b959"
+        "primitiveId": "86dc99286fca2e8d"
       },
       {
-        "primitiveId": "5849f2f48faab42e"
+        "primitiveId": "1fdbe6bdae9c8b1a"
       }
     ],
     "labels": [
       {
-        "primitiveId": "4100ec05d1343a96",
+        "primitiveId": "a887399a0ed3ab3e",
         "net": "VCC"
       },
       {
-        "primitiveId": "f73c476a430a3c37",
+        "primitiveId": "84c68b2a2e1bc5e6",
         "net": "VCC"
       },
       {
-        "primitiveId": "661d010ee0218be3",
+        "primitiveId": "01986880e5b6c0a6",
         "net": "VCC"
       },
       {
-        "primitiveId": "70596a007c4e0375",
+        "primitiveId": "a55d5821ecea7cb4",
         "net": "GND"
       },
       {
-        "primitiveId": "801305b376653f9a",
+        "primitiveId": "5a29d93c2af00356",
         "net": "GND"
       },
       {
-        "primitiveId": "7f75bf4a6568dc40",
+        "primitiveId": "deffae6764a55d92",
         "net": "GND"
       },
       {
-        "primitiveId": "ceff81046e07f8d3",
+        "primitiveId": "25746e9552ba2773",
         "net": "GND"
       },
       {
-        "primitiveId": "ca1c536e7d402e7f",
+        "primitiveId": "603c1af62c290599",
         "net": "DISCH"
       },
       {
-        "primitiveId": "213dc3765f8c3382",
+        "primitiveId": "4b001beb73957e30",
         "net": "DISCH"
       },
       {
-        "primitiveId": "76160faa69a1655d",
+        "primitiveId": "5ed1adb695ad4ca8",
         "net": "DISCH"
       },
       {
-        "primitiveId": "3a94185f1f3c6977",
+        "primitiveId": "62574fd933ca6be8",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "558c592431bebb43",
+        "primitiveId": "942b872c9c91435a",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "0fb3217a8d5cd703",
+        "primitiveId": "925a6635d1266cff",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "9f74ec9c532c6a58",
+        "primitiveId": "b600d809fdebf9a4",
         "net": "THR_TRIG"
       },
       {
-        "primitiveId": "43af3754a993d3ff",
+        "primitiveId": "b00b90ac429c07bc",
         "net": "CONT"
       },
       {
-        "primitiveId": "bfb1d3914c656d8f",
+        "primitiveId": "75c60c02fe950cca",
         "net": "CONT"
       },
       {
-        "primitiveId": "0d1f33fa2ba35f88",
+        "primitiveId": "a47ac7d78d567844",
         "net": "OUT"
       },
       {
-        "primitiveId": "058424db60e99d20",
+        "primitiveId": "fe17bb8bf29e4c41",
         "net": "OUT"
       },
       {
-        "primitiveId": "7493c4eac79c9aca",
+        "primitiveId": "2a9dd3aaa593b51a",
         "net": "LED_A"
       },
       {
-        "primitiveId": "74ee2a4c9660f878",
+        "primitiveId": "3d91c3c30d032c79",
         "net": "LED_A"
       }
     ],
@@ -524,9 +532,9 @@
         "bom": true,
         "png": true,
         "names": {
-          "netlist": "02_555_autocorrect.net",
-          "bom": "02_555_autocorrect_BOM.csv",
-          "png": "02_555_autocorrect_SCH.png"
+          "netlist": "02_555_astable.net",
+          "bom": "02_555_astable_BOM.csv",
+          "png": "02_555_astable_SCH.png"
         }
       },
       "persist": {
@@ -539,8 +547,8 @@
       "consistent": {
         "ok": true,
         "timeout": false,
-        "startTime": 1796824758706,
-        "endTime": 1796824758721
+        "startTime": 1797164811161,
+        "endTime": 1797164811177
       }
     },
     "drc": {
@@ -550,414 +558,94 @@
       "violations": []
     },
     "pcb_create": {
-      "pcbUuid": "b710907ccfd367e3",
+      "pcbUuid": "3c7ff7ed36361e3b",
       "boardName": "Board1_1",
-      "tabId": "b710907ccfd367e3@1f7a12f31bdb3c58852acceefd8211006f29df98cf63cdc4ea60e8875af851eb",
+      "tabId": "3c7ff7ed36361e3b@1b6ce89085ef9240490f3621890e47a2c70bf7275a99978735227888b484243f",
       "docReady": true,
       "imported": true,
-      "outline": "78364cbe61e40c34",
+      "outline": "544161581c6c3000",
       "mountingHoles": [],
       "mountingHoleCount": 0,
       "saved": true
     },
     "pcb_auto": {
       "placement": {
-        "strategy": "autocorrect",
-        "moved": 236,
-        "parts": [
-          {
-            "designator": "C1",
-            "minX": 547.84,
-            "maxX": 708.45,
-            "minY": 972.85,
-            "maxY": 1050
-          },
-          {
-            "designator": "C2",
-            "minX": 676.14,
-            "maxX": 836.75,
-            "minY": 414.05,
-            "maxY": 491.2
-          },
-          {
-            "designator": "D1",
-            "minX": 1151.97,
-            "maxX": 1370,
-            "minY": 414.05,
-            "maxY": 581.53
-          },
-          {
-            "designator": "R1",
-            "minX": 547.84,
-            "maxX": 662.9,
-            "minY": 294.05,
-            "maxY": 352.07
-          },
-          {
-            "designator": "R2",
-            "minX": 507.84,
-            "maxX": 652.51,
-            "minY": 473.5,
-            "maxY": 551.71
-          },
-          {
-            "designator": "R3",
-            "minX": 924.75,
-            "maxX": 1069.42,
-            "minY": 414.05,
-            "maxY": 492.26
-          },
-          {
-            "designator": "U1",
-            "minX": 547.84,
-            "maxX": 766.22,
-            "minY": 593.15,
-            "maxY": 891.22
-          }
-        ],
-        "iterations": 21,
-        "compact_moves": 21,
-        "hpwl_before": 4755,
-        "hpwl_after_compact": 4061,
-        "hpwl_after": 4061,
-        "hpwl_delta_pct": -14.6,
-        "escort_moves": 0,
-        "relocation_moves": 0,
-        "span_before": {
-          "width": 942,
-          "height": 756
+        "strategy": "auto",
+        "jobId": "autoroute-1",
+        "status": {
+          "jobId": "autoroute-1",
+          "state": "completed",
+          "progress": 100
         },
-        "span_after": {
-          "width": 862,
-          "height": 756
+        "log": {
+          "total": 0,
+          "truncated": false,
+          "tail": []
         },
-        "center_shift": {
-          "dx": 138.92,
-          "dy": 72.03
-        },
-        "drc_passes": 0,
-        "drc_spacing_before": 0,
-        "drc_spacing_after": 0,
-        "drc_unresolved": [],
-        "oversize": [],
-        "board_advice": null,
-        "remaining_overlaps": 0,
-        "outside_board": 0,
-        "axis_sign": {
-          "x": 1,
-          "y": 1
-        },
-        "edge_clearance": 150,
-        "moves": [
-          {
-            "designator": "C1",
-            "dx": 150,
-            "dy": 520.84
-          },
-          {
-            "designator": "C2",
-            "dx": 0,
-            "dy": 424
-          },
-          {
-            "designator": "D1",
-            "dx": 0,
-            "dy": 1123.66
-          },
-          {
-            "designator": "R1",
-            "dx": 127.22,
-            "dy": 1156.73
-          },
-          {
-            "designator": "R2",
-            "dx": 142.03,
-            "dy": 936.5
-          },
-          {
-            "designator": "R3",
-            "dx": 0,
-            "dy": 1079.03
-          },
-          {
-            "designator": "U1",
-            "dx": 0,
-            "dy": 838.6
-          },
-          {
-            "designator": "C1",
-            "dx": 0,
-            "dy": 73.01
-          },
-          {
-            "designator": "R1",
-            "dx": 0,
-            "dy": -73.01
-          },
-          {
-            "designator": "C1",
-            "dx": 0,
-            "dy": 46.6
-          },
-          {
-            "designator": "R2",
-            "dx": 0,
-            "dy": -46.6
-          },
-          {
-            "designator": "C1",
-            "dx": 0,
-            "dy": 82.58
-          },
-          {
-            "designator": "U1",
-            "dx": 0,
-            "dy": -82.58
-          },
-          {
-            "designator": "C2",
-            "dx": -34.16,
-            "dy": 0
-          },
-          {
-            "designator": "R3",
-            "dx": 34.16,
-            "dy": 0
-          },
-          {
-            "designator": "C2",
-            "dx": 51.24,
-            "dy": 0
-          },
-          {
-            "designator": "U1",
-            "dx": -51.24,
-            "dy": 0
-          },
-          {
-            "designator": "D1",
-            "dx": 51.24,
-            "dy": 0
-          },
-          {
-            "designator": "R3",
-            "dx": -51.24,
-            "dy": 0
-          },
-          {
-            "designator": "R1",
-            "dx": 0,
-            "dy": -59.8
-          },
-          {
-            "designator": "R2",
-            "dx": 0,
-            "dy": 59.8
-          },
-          {
-            "designator": "R1",
-            "dx": 0,
-            "dy": -47.89
-          },
-          {
-            "designator": "U1",
-            "dx": 0,
-            "dy": 47.89
-          },
-          {
-            "designator": "R2",
-            "dx": 0,
-            "dy": -83.11
-          },
-          {
-            "designator": "U1",
-            "dx": 0,
-            "dy": 83.11
-          },
-          {
-            "designator": "R1",
-            "dx": 0,
-            "dy": 180.7
-          },
-          {
-            "designator": "R2",
-            "dx": 0,
-            "dy": 69.9
-          },
-          {
-            "designator": "U1",
-            "dx": 43.71,
-            "dy": 0
-          },
-          {
-            "designator": "C1",
-            "dx": 0,
-            "dy": 82.58
-          },
-          {
-            "designator": "U1",
-            "dx": 0,
-            "dy": -82.58
-          },
-          {
-            "designator": "C2",
-            "dx": -51.24,
-            "dy": 0
-          },
-          {
-            "designator": "R3",
-            "dx": 51.24,
-            "dy": 0
-          },
-          {
-            "designator": "C2",
-            "dx": 47.47,
-            "dy": 0
-          },
-          {
-            "designator": "U1",
-            "dx": -47.47,
-            "dy": 0
-          },
-          {
-            "designator": "D1",
-            "dx": 25.62,
-            "dy": 0
-          },
-          {
-            "designator": "R3",
-            "dx": -25.62,
-            "dy": 0
-          },
-          {
-            "designator": "R1",
-            "dx": 0,
-            "dy": -73.01
-          },
-          {
-            "designator": "R2",
-            "dx": 0,
-            "dy": 73.01
-          },
-          {
-            "designator": "R1",
-            "dx": 0,
-            "dy": -53.58
-          },
-          {
-            "designator": "U1",
-            "dx": 0,
-            "dy": 53.58
-          },
-          {
-            "designator": "R2",
-            "dx": 0,
-            "dy": -83.11
-          },
-          {
-            "designator": "U1",
-            "dx": 0,
-            "dy": 83.11
-          },
-          {
-            "designator": "R1",
-            "dx": 0,
-            "dy": 126.59
-          },
-          {
-            "designator": "R2",
-            "dx": 0,
-            "dy": 10.1
-          },
-          {
-            "designator": "U1",
-            "dx": 47.47,
-            "dy": 0
-          },
-          {
-            "designator": "C1",
-            "dx": 0,
-            "dy": 82.58
-          },
-          {
-            "designator": "U1",
-            "dx": 0,
-            "dy": -82.58
-          },
-          {
-            "designator": "C2",
-            "dx": -36.55,
-            "dy": 0
-          },
-          {
-            "designator": "R3",
-            "dx": 36.55,
-            "dy": 0
-          },
-          {
-            "designator": "C2",
-            "dx": 42.01,
-            "dy": 0
-          },
-          {
-            "designator": "U1",
-            "dx": -42.01,
-            "dy": 0
-          },
-          {
-            "designator": "D1",
-            "dx": 18.27,
-            "dy": 0
-          },
-          {
-            "designator": "R3",
-            "dx": -18.27,
-            "dy": 0
-          },
-          {
-            "designator": "R1",
-            "dx": 0,
-            "dy": -73.01
-          },
-          {
-            "designator": "R2",
-            "dx": 0,
-            "dy": 73.01
-          },
-          {
-            "designator": "R1",
-            "dx": 0,
-            "dy": -26.53
-          },
-          {
-            "designator": "U1",
-            "dx": 0,
-            "dy": 26.53
-          },
-          {
-            "designator": "R2",
-            "dx": 0,
-            "dy": -83.11
-          },
-          {
-            "designator": "U1",
-            "dx": 0,
-            "dy": 83.11
-          },
-          {
-            "designator": "R1",
-            "dx": 0,
-            "dy": 99.53
-          }
-        ]
+        "body": {
+          "parts": [
+            {
+              "designator": "C1",
+              "minX": 775.86,
+              "maxX": 853.01,
+              "minY": 355.19,
+              "maxY": 515.8
+            },
+            {
+              "designator": "C2",
+              "minX": 679.03,
+              "maxX": 756.18,
+              "minY": 355.19,
+              "maxY": 515.8
+            },
+            {
+              "designator": "D1",
+              "minX": 480.2,
+              "maxX": 698.23,
+              "minY": 113.4,
+              "maxY": 280.88
+            },
+            {
+              "designator": "R1",
+              "minX": 363.26,
+              "maxX": 421.28,
+              "minY": 395.28,
+              "maxY": 510.34
+            },
+            {
+              "designator": "R2",
+              "minX": 679.03,
+              "maxX": 823.7,
+              "minY": 633.38,
+              "maxY": 711.59
+            },
+            {
+              "designator": "R3",
+              "minX": 679.03,
+              "maxX": 823.7,
+              "minY": 535.48,
+              "maxY": 613.7
+            },
+            {
+              "designator": "U1",
+              "minX": 440.96,
+              "maxX": 659.34,
+              "minY": 300.57,
+              "maxY": 598.64
+            }
+          ],
+          "overlaps": 0,
+          "outside": 0,
+          "missing": 0
+        }
       },
       "layout": null,
       "route": {
         "engine": "ultra-fast",
         "optimization": 2,
-        "jobId": "fe-auto-mxg72rt0-2imm2r",
+        "jobId": "fe-auto-mxltj7nz-adfat7",
         "status": {
-          "jobId": "fe-auto-mxg72rt0-2imm2r",
+          "jobId": "fe-auto-mxltj7nz-adfat7",
           "state": "completed",
           "progress": 100,
           "partial": false
@@ -970,19 +658,19 @@
             "板模型就绪：2 层、20 焊盘、7 网络",
             "布线计算 10%",
             "布线计算 20%",
-            "   0.0 grid 819 x 615 pitch 1.9685 routing layers 1,2 nets 7 pairs 0 width tiers 10",
+            "   0.0 grid 615 x 464 pitch 1.9685 routing layers 1,2 nets 7 pairs 0 width tiers 10",
             "   0.0 auto-cal: mm->mil clr 5.9843/5.9843 neck 10 via 24.0158/12.0078 minPadGap 27.4 ",
-            "   0.0 sealed precheck: none (3ms)",
+            "   0.0 sealed precheck: none (5ms)",
             "   0.1 thermal pad vias 0 reserved pin escapes 8",
             "   0.1 decoupling: bound 0 failed ",
             "   0.1 local nets 1 failed ",
             "   0.1 pairs done, edges 0 failed 0 pair states 0",
             "   0.2 net round 0 open -",
-            "   0.2 segs 97 vias 5 len 4812 violations 0 open - planeOpen - expanded 321800 -> routes.json",
-            "布线算法已在 Worker 内完成，耗时 238ms",
+            "   0.2 segs 79 vias 7 len 3306 violations 0 open - planeOpen - expanded 282962 -> routes.json",
+            "布线算法已在 Worker 内完成，耗时 254ms",
             "布线完成，共 9 条过程日志",
             "几何清洗 88%",
-            "几何清洗：折叠极短段 2，合并共线段 15",
+            "几何清洗：折叠极短段 0，合并共线段 15",
             "写回画布 92%",
             "写回-delete 92%",
             "写回-createVias 93%",
@@ -992,16 +680,23 @@
             "写回-createLines 98%",
             "写回-pour 99%",
             "写回-done 100%",
-            "已写回：过孔 5、导线 78、新建铺铜 0、重建铺铜 0",
+            "已写回：过孔 7、导线 64、新建铺铜 0、重建铺铜 0",
             "极速引擎布线完成"
           ]
         },
-        "length": 4812
+        "length": 3306
       },
       "docReady": true,
-      "tabId": "b710907ccfd367e3@1f7a12f31bdb3c58852acceefd8211006f29df98cf63cdc4ea60e8875af851eb",
-      "jobId": "fe-auto-mxg72rt0-2imm2r",
+      "tabId": "3c7ff7ed36361e3b@1b6ce89085ef9240490f3621890e47a2c70bf7275a99978735227888b484243f",
+      "jobId": "fe-auto-mxltj7nz-adfat7",
       "drcAfterRoute": true,
+      "routeAttempts": [
+        {
+          "engine": "ultra-fast",
+          "optimization": 2,
+          "drcPassed": true
+        }
+      ],
       "saved": true
     },
     "pcb_export": {
@@ -1009,21 +704,20 @@
         "gerber": true,
         "pnp": true,
         "pdf": true,
-        "step": false
+        "step": true
       },
       "drc": {
         "state": "passed",
         "totalCount": 0,
         "failedItems": 0,
         "violations": [],
-        "checkedAt": 1796824777358
+        "checkedAt": 1797164826804
       },
       "dfmAvailability": {
         "available": false,
         "reason": "NOT_PRIVATE",
         "buildType": "unknown"
-      },
-      "stepSkipped": true
+      }
     }
   },
   "routes": {
@@ -1176,13 +870,13 @@
     "netlist": "02_555_astable.net",
     "bom": "02_555_astable_bom.csv",
     "png": "02_555_astable_schematic.png",
-    "gerber": "02_555_autocorrect_gerber.zip",
-    "pnp": "02_555_autocorrect_pnp.csv",
-    "pcb_pdf": "02_555_autocorrect_pcb.pdf",
-    "step": null,
-    "eprj3": "02_555_autocorrect_eprj3.zip",
-    "pcb_png": "02_555_autocorrect_pcb.png",
-    "placement": "02_555_autocorrect_placement.json"
+    "gerber": "02_555_astable_gerber.zip",
+    "pnp": "02_555_astable_pnp.csv",
+    "pcb_pdf": "02_555_astable_pcb.pdf",
+    "step": "02_555_astable_3d.step",
+    "eprj3": "02_555_astable_eprj3.zip",
+    "pcb_png": "02_555_astable_pcb.png",
+    "placement": "02_555_astable_placement.json"
   },
   "checks": {
     "netlist_saved": true,
@@ -1195,10 +889,10 @@
     "pcb_outline": true,
     "pcb_route_job_completed": true,
     "pcb_route_drc_gate": true,
-    "pcb_placement_complete": true,
-    "pcb_placement_inside_board": true,
-    "pcb_placement_no_oversize": true,
     "pcb_placement_body_box": true,
+    "pcb_placement_no_body_overlap": true,
+    "pcb_placement_body_count": true,
+    "pcb_placement_body_inside_board": true,
     "pcb_drc_no_error": true,
     "gerber_saved": true,
     "pnp_saved": true,
@@ -1291,40 +985,46 @@
       "positions": [
         {
           "designator": "C1",
-          "x_mm": 15.955,
-          "y_mm": 25.69
+          "x_mm": 20.687,
+          "y_mm": 11.062
         },
         {
           "designator": "C2",
-          "x_mm": 19.214,
-          "y_mm": 11.497
+          "x_mm": 18.227,
+          "y_mm": 11.062
         },
         {
           "designator": "D1",
-          "x_mm": 32.703,
-          "y_mm": 12.644
+          "x_mm": 14.293,
+          "y_mm": 5.007
         },
         {
           "designator": "R1",
-          "x_mm": 15.376,
-          "y_mm": 8.206
+          "x_mm": 9.964,
+          "y_mm": 11.501
         },
         {
           "designator": "R2",
-          "x_mm": 14.736,
-          "y_mm": 13.02
+          "x_mm": 19.085,
+          "y_mm": 17.081
         },
         {
           "designator": "R3",
-          "x_mm": 25.326,
-          "y_mm": 11.51
+          "x_mm": 19.085,
+          "y_mm": 14.595
         },
         {
           "designator": "U1",
-          "x_mm": 16.86,
-          "y_mm": 18.851
+          "x_mm": 14.145,
+          "y_mm": 11.42
         }
       ],
+      "columns": {
+        "designator": "Designator",
+        "x": "Mid X",
+        "y": "Mid Y"
+      },
+      "unparsed_rows": 0,
       "ok": true
     },
     "pnp_inside_board": true
@@ -1385,5 +1085,5 @@
     }
   ],
   "ok": true,
-  "duration_s": 38.65
+  "duration_s": 37.79
 }

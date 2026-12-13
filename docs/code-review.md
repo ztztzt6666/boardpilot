@@ -193,6 +193,54 @@ manifest 原来只哈希证据产物和 `feedback.json`。`result.json` 里的 `
 
 写的时候自己踩了一次“假测试”：第一版改 `result.json` 是把某个 check 置 `True`，可它本来就是 `True`，`json.dumps(indent=2)` 又正好还原成同样的字节——文件根本没变，测试自然“通过”。补了“注入额外字段 + 改 `duration_s`”才是真的改动。这和上面第 19 条是同一类错：**断言要证明的是“改动被抓住”，先得确认真的改动了。**
 
+### 23. 器件挨太近时，后端会把两个网络标签并成一个
+
+做第五个案例（22 器件的 STM32 最小系统）时，`labels` 模式在写到第 10 个网络时直接失败：
+
+```
+EXECUTION_ERROR: label OSC_IN:
+{"code":"PARAM_INVALID","message":"网络名冲突：目标名称 \"OSC_IN\" 与已连接导线组不一致：导线组 …（网络名 \"GND\"）"}
+```
+
+这时工程已经建好、器件已经放完，报错点却是一句“名字冲突”，看不出是坐标问题。逐段二分定位（把网络一条一条加进同一个工程）后才确认：**`addNetLabel` 会按锚点附近的既有导线组反推网络名**，两个标签只要贴得够近，就会被判成“要给 GND 导线组改名”。LQFP-48 的引脚间距只有 10 单位，同一颗芯片上 VBAT/PC13、OSC_IN/NRST/VSSA 这种相邻引脚必然挨得很近，所以这不是“摆得丑”，是**拓扑上就会踩到的坑**。
+
+试过但没用：把电源/地放到最后加（只是把冲突换到 V3V3 与 PC13）；把器件拉得更开（只能解决跨器件，解决不了同一颗芯片内部相邻引脚）。真正有效的是给每个标签一条**自己的短导线**：先按引脚朝向画 25 单位短线并写入网络名，再把标签放在线的端点。后端按“连到哪根线”判定归属，不再靠邻近猜——79 条标签一次通过。
+
+落地：
+
+- `boardpilot/schcheck.py`：纯函数 `label_collisions()`，按引脚朝向（stub）计算标签锚点，分档间距（标签↔标签 45、标签↔未连接叉 25）。
+- `pipeline.py`：`GET_PINS` 之后、写任何图元之前先跑这个检查，有冲突直接抛 `原理图坐标冲突…把冲突器件拉开，或改用 connectivity=wires`，不浪费一次 3 分钟的真实运行。
+- `spec.load` 新增 `label_stub`（默认 0，老案例行为一字不变）；`05` 用 `label_stub: 25`。
+- `tests/test_schcheck.py`：10 例，含“40 单位会撞、60 单位不撞”“同网络可以重合”“未连接叉只需 25”“引脚找不到要报出来”，外加一条“仓库里每个已交付案例都必须通过同一道闸门”。
+
+顺带记一条死路：headless 下 `lib_Device.search(关键字)`（中英文都试过）恒返回空数组，`searchByProperties({name})` 会退化成模糊匹配给出无关器件，`batchSearchDevices` 在当前桥版本返回结构异常。**新器件只能靠已知立创编号逐个 `getByLcscIds` 校验**，这条写进了选型流程，免得下次又有人以为“搜一下就有了”。
+
+### 24. 命名为 `.pdf` 的导出其实是压缩包
+
+`pcb_ManufactureData.getPdfFile(name, 'merged', …)` 的 `'merged'` 对应 `SINGLE_PAGE_PDF`——按官方类型定义，它返回的是“每层一个 PDF 的压缩包”。管线把它原样存成 `<case>_pcb.pdf`，检查项 `pcb_pdf_saved` 只看文件存在，于是：
+
+- 文件头是 `PK\x03\x04`，不是 `%PDF`；
+- 评委或用户双击打不开，得先解压；
+- 我们的 `checks` 一路绿，属于**指标假绿**——和第 19/22 条是同一类错误：校验条件比“用户能不能用”松。
+
+修法：改用 `'paged'`（`MULTI_PAGE_PDF`），拿到的就是单个多页 PDF；同时把所有交付案例的证据重跑一遍，让 `evidence/` 里的 PDF 与代码行为一致（01/02/04/05 现在都是 `%PDF-1.4`，03 无 PCB）。这条也提醒：**“文件存在”不等于“文件是那个格式”**，后续再导出别的东西，校验要先验魔数。
+
+### 25. 跑完不等于证据可用：`run` 不封自己的证据
+
+重跑 8 个案例后，`python -m boardpilot accept evidence/02_555_astable` 报红：`manifest fail 产物大小与清单不一致: feedback.json`。查下去是两个叠在一起的问题：
+
+1. `run` 只写 `result.json`，`manifest.json` 要另外跑 `boardpilot manifest`，`feedback.json` 又要跑 `boardpilot feedback`，而 `manifest` 会把 `feedback.json` 一起封进去。三步里漏一步或顺序颠倒，证据就是“产出来了但验不过”——这跟“计划跑过、实际没跑”是同一种失败。
+2. `placement` 的器件盒当前挂在 `body.parts`，旧证据挂在 `parts`。管线里两处读取只认 `parts`，于是新跑出来的 `boardpilot-packing floor`（板框物理下界）拿到空列表，**静默跳过**；不报错、不留痕，只是这块能力没了。
+
+改法：
+
+- `run` 在写 `result.json` 之后自己写 `feedback.json`、再封 `manifest.json`；封存失败直接判 `ok=false` 并抛错，不再当成提示。
+- 新增单一读取入口 `placement_part_boxes()`，`body.parts` / `parts` 两种形状都认，`tests/test_packing.py` 加一条形状等价测试；所有调用点改用它。
+- `boardpilot feedback`（带约束锁刷新时）写完后重新封存，否则下一次 `accept` 必然报漂移。
+- 重跑 6 份主证据后，`accept` 全部 `pass`（01/02/04/05 各 24 项、03 16 项 + 4 项 not_checked 因为无 PCB）。
+
+顺带修了两个测试的“硬编码漂移”：验收篡改用例原先写死 `781.08`，布局一变就变成假失败；改成从当前文件里取一个真实坐标、保持字节数不变地改掉。`test_schcheck` 的出厂案例回归漏传 `label_stub`，导致 05 用 0 单位去判 25 单位的标签——测试本身错了，不是案例错了。
+
 ### 信任边界（写清楚，免得被误读成更强的东西）
 
 这套验收能抓的是：误操作、手改 JSON、拿错产物、改了 spec 没重跑。它抓不了的是：**改完之后重跑 `write_manifest()`**——清单是流水线自己签的，没有外部锚点，重签之后哈希自然一致。真要防这一步，得把清单哈希锚在仓库历史里（commit 即签名），或者引入外部时间戳服务。当前项目没有做，也不假装做了：`evidence/` 下的哈希只证明“这些字节自某次运行后没被动过”，不证明“某次运行真的发生过”。这一点也写进 `evidence/README.md` 的边界段。

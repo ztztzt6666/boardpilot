@@ -192,6 +192,7 @@ assert.strictEqual(advDefault.min_height, advExplicit.min_height);
 const candidates = bpRelocateCandidates({minX: 10, minY: 10, maxX: 20, maxY: 20}, 100, 80, 10, 20, 5);
 assert.deepStrictEqual(candidates[0], [0, 0, 0]);
 assert.strictEqual(candidates.length, 5);
+
 console.log('geometry-ok');
 """
 

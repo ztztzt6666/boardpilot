@@ -1,0 +1,60 @@
+{
+  "schema": "boardpilot-placement-v1",
+  "strategy": "auto",
+  "board": {
+    "width": 1200.0,
+    "height": 900.0,
+    "edge": 150.0
+  },
+  "parts": [
+    {
+      "designator": "C1",
+      "minX": 775.86,
+      "maxX": 853.01,
+      "minY": 355.19,
+      "maxY": 515.8
+    },
+    {
+      "designator": "C2",
+      "minX": 679.03,
+      "maxX": 756.18,
+      "minY": 355.19,
+      "maxY": 515.8
+    },
+    {
+      "designator": "D1",
+      "minX": 480.2,
+      "maxX": 698.23,
+      "minY": 113.4,
+      "maxY": 280.88
+    },
+    {
+      "designator": "R1",
+      "minX": 363.26,
+      "maxX": 421.28,
+      "minY": 395.28,
+      "maxY": 510.34
+    },
+    {
+      "designator": "R2",
+      "minX": 679.03,
+      "maxX": 823.7,
+      "minY": 633.38,
+      "maxY": 711.59
+    },
+    {
+      "designator": "R3",
+      "minX": 679.03,
+      "maxX": 823.7,
+      "minY": 535.48,
+      "maxY": 613.7
+    },
+    {
+      "designator": "U1",
+      "minX": 440.96,
+      "maxX": 659.34,
+      "minY": 300.57,
+      "maxY": 598.64
+    }
+  ]
+}

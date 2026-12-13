@@ -303,7 +303,7 @@ R0805
 PARTTYPE
 FRD0805J122 TS
 DESCRIPTION
-电阻类型:厚膜电阻;阻值:1.2kΩ;精度:±5%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+电阻类型:厚膜电阻;阻值:1.2kΩ;精度:±5%;精度:±5%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;温度系数:±100ppm/℃;
 Component Kind
 Standard
 Add into BOM
@@ -355,7 +355,7 @@ Temperature Coefficient
 Operating Temperature
 -55℃~+155℃
 Description
-电阻类型:厚膜电阻;阻值:1.2kΩ;精度:±5%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;
+电阻类型:厚膜电阻;阻值:1.2kΩ;精度:±5%;精度:±5%;功率:125mW;工作电压:150V;温度系数:±100ppm/℃;温度系数:±100ppm/℃;
 Reuse Block
 
 Group ID

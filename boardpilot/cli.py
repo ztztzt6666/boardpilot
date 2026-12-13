@@ -320,6 +320,14 @@ def _feedback(args: argparse.Namespace) -> int:
     out = Path(args.out).resolve() if args.out else evidence / "feedback.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(feedback, ensure_ascii=False, indent=2), encoding="utf-8")
+    # feedback.json is sealed by the manifest, so a refresh after the run (e.g.
+    # with a constraint lock) has to re-seal; otherwise every later `accept`
+    # reports the sealed copy as drifted.
+    if out == evidence / "feedback.json":
+        try:
+            write_manifest(evidence)
+        except Exception as exc:  # keep the report readable, but say it loudly
+            print(f"[BoardPilot] 重新封存失败: {exc}", file=sys.stderr)
 
     summary = feedback["summary"]
     if args.json:

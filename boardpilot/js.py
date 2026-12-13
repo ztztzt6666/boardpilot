@@ -1288,7 +1288,10 @@ try {
 try {
   const pdf = await eda.pcb_ManufactureData.getPdfFile(
     a.name + '_PCB',
-    'merged',
+    // 'merged' (SINGLE_PAGE_PDF) hands back a zip of per-layer PDFs; 'paged'
+    // (MULTI_PAGE_PDF) is the real single multi-page PDF we promise in the
+    // manifest, so the file we save is a PDF and not a mislabelled archive.
+    'paged',
     { displayAttributesAsMenu: true, showOutlineOnly: false }
   );
   out.exports.pdf = pdf

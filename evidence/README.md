@@ -19,7 +19,21 @@ python scripts/offline_check.py
 | `*_placement.json` | 最终布局的器件本体盒原始几何；`accept` 会独立复算重叠、出界、零尺寸盒和位号完整性，不读取管线自报的 overlap 计数。旧证据没有该文件时记为 `not_checked`。 |
 | `*_gerber.zip` | Gerber 制造层文件；离线复核会检查必备层是否齐全。 |
 | `*_eprj3.zip` | 嘉立创EDA Pro `.eprj3` 工程归档；复核会确认归档可打开、不含绝对路径或 `..`，且工程描述 JSON 可解析。 |
-| `*_schematic.png` / `*_pcb.png` / `*_pcb.pdf` | 原理图、PCB 截图和 PDF 快照，便于不打开工程时浏览。 |
+| `*_schematic.png` / `*_pcb.png` / `*_pcb.pdf` | 原理图、PCB 截图和 PDF 快照，便于不打开工程时浏览。`*_pcb.pdf` 是真正的多页 PDF（位号图、BOM、装配图、钻孔图），不是“每层一个 PDF 的压缩包”。 |
+| `*_3d.step` | 整板 3D 装配体导出（`Export_3D=true` 的案例才有）。 |
+| `manifest.json` | 产物 SHA-256 清单，由 `run` 在 `result.json` 落盘后自动封存；`accept` 会重算并核对。 |
+
+## 五个主案例
+
+| 目录 | 器件 / 网络 | 校核 | 单次耗时 | 备注 |
+|---|---|---|---|---|
+| `01_led_series` | 2 / 1 | 24/24 | 35–40 s | 最小链路，用来验证整条管线 |
+| `02_555_astable` | 7 / 7 | 41/41 | 36–40 s | 555 无稳态，含 PCB 布线 |
+| `03_voltage_divider` | 2 / 2 | 9/9 | 18–19 s | 只到原理图，验证多网络与电源符号 |
+| `04_type_c_555` | 15 / 11 | 57/57 | 45–68 s | 官方练习题，Type-C + TP4056 + 555 |
+| `05_mcu_min_system` | 22 / 17 | 77/77 | 45–52 s | STM32F103C8T6 最小系统；`labels` 模式 + 25 单位标签短导线，35 个未连接引脚；不导出 STEP（18 MB 会让仓库膨胀） |
+
+`04_compact` 是同一份 04 设计在更小输入板（`spec.compact.json`）下的复跑，57/57，用来证明“板框卡紧时也能收敛”。`autocorrect` / `autocorrect-04` 是自动修正路径的证据（分别 41/41、57/57）。
 
 `review.json` 由 `boardpilot review --out evidence/<case>/review.json` 生成；它只复核已提交证据的完整性、一致性和校核记录，不把旧证据补写成新的 EDA 运行结果。
 
@@ -49,7 +63,6 @@ python scripts/offline_check.py
 | `01_canonical` / `02_canonical` / `03_canonical` / `04_canonical` | 3 | 3/3，24/24、41/41、9/9、57/57 |
 | `02_autocorrect` | 3 | 3/3，41/41，DRC 0 |
 | `04_autocorrect` | 5 | 5/5，57/57，DRC 0（完整产物） |
-
 `repeat.json` 的 `artifact_policy` 说明该目录是否精简：`full` 保留全部产物，`slim` 只留 `result.json`、`*_placement.json` 和 PCB/原理图，Gerber/STEP/PDF/`.eprj3` 在正式案例证据里各有一份。slim 的每轮用 `dropped_artifacts` 列出删掉的文件，`scripts/check_repeat.py` 会核对它们确实不存在——避免“说精简了、其实还留着一份大文件”或反过来。
 
 ## 板框建议稳定性：`evidence/advice-stability/`

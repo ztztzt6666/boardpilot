@@ -13,7 +13,8 @@
       "rule": "DFM_UNAVAILABLE",
       "message": "DFM 检查当前不可用: NOT_PRIVATE",
       "designators": [],
-      "nets": []
+      "nets": [],
+      "count": 1
     }
   ],
   "constraints_to_preserve": {

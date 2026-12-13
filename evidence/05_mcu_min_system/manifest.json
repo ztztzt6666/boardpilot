@@ -1,0 +1,71 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "name": "05_mcu_min_system.net",
+      "sha256": "55ec667fe558b0862eeaf89bda3750472d3801c6a8477071564cfe8ead720bff",
+      "bytes": 24233
+    },
+    {
+      "name": "05_mcu_min_system_bom.csv",
+      "sha256": "583c5716748ba11e33d9ec96fe3dcbcc4d336ed9409a173254ad8f23d1f71f42",
+      "bytes": 1189
+    },
+    {
+      "name": "05_mcu_min_system_eprj3.zip",
+      "sha256": "3b377dcc8bfd912f5d628eb8dcaaff488485ac1b5a8fa12c4cf6f977bd6b7321",
+      "bytes": 153653
+    },
+    {
+      "name": "05_mcu_min_system_gerber.zip",
+      "sha256": "52d4c64466795c4d0e9ffac80a370ae60b0c4fe509d616b6eb24dd74f007dcd3",
+      "bytes": 51413
+    },
+    {
+      "name": "05_mcu_min_system_pcb.pdf",
+      "sha256": "940e852d28066ada1206c53f58356acdaf9ee5e7d8c6e8471506dc3f430bd3b1",
+      "bytes": 584409
+    },
+    {
+      "name": "05_mcu_min_system_pcb.png",
+      "sha256": "0bc631da0e1ba2e36272eadeb1e7313ff1c076a0ca935cef4c5892c962728f20",
+      "bytes": 5709
+    },
+    {
+      "name": "05_mcu_min_system_placement.json",
+      "sha256": "bd40f386adadfbc7f8e8be06c41e032eb9245c3750289c92ab02f6a2c06e2ec8",
+      "bytes": 2917
+    },
+    {
+      "name": "05_mcu_min_system_pnp.csv",
+      "sha256": "aff778d7f5bd6b4f42fe292125e50d7216d2925a3642aa6b69077f39951e18de",
+      "bytes": 4808
+    },
+    {
+      "name": "05_mcu_min_system_schematic.png",
+      "sha256": "8289ac99a4954a7bcff045b08f85758f5323be8df99edd7b966b857aae5ab92b",
+      "bytes": 400702
+    },
+    {
+      "name": "feedback.json",
+      "sha256": "b80cd2be140a62c42146a82417de262056d8277252bf1d16d8de1d496c2f14dc",
+      "bytes": 2662
+    },
+    {
+      "name": "result.json",
+      "sha256": "ebaf2a1c182f5dcd2245d093f71cb9225db794182c6519683e05ccf6554b131d",
+      "bytes": 113024
+    }
+  ],
+  "artifacts": {
+    "bom": "05_mcu_min_system_bom.csv",
+    "eprj3": "05_mcu_min_system_eprj3.zip",
+    "gerber": "05_mcu_min_system_gerber.zip",
+    "netlist": "05_mcu_min_system.net",
+    "pcb_pdf": "05_mcu_min_system_pcb.pdf",
+    "pcb_png": "05_mcu_min_system_pcb.png",
+    "placement": "05_mcu_min_system_placement.json",
+    "png": "05_mcu_min_system_schematic.png",
+    "pnp": "05_mcu_min_system_pnp.csv"
+  }
+}
