@@ -321,6 +321,70 @@ Channel ID
 ]
 [
 DESIGNATOR
+C3
+FOOTPRINT
+C0603
+PARTTYPE
+CC0603KRX7R9BB104
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CC0603KRX7R9BB104
+PCB Layer
+Default
+Name
+CC0603KRX7R9BB104
+Designator
+C3
+Symbol
+CC0603KRX7R9BB104
+Unique ID
+gge6
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C14663
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0603KRX7R9BB104
+Supplier Footprint
+0603
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html
+Supplier
+LCSC
+3D Model Title
+C0603_L1.6-W0.8-H0.8
+Value
+100nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
 R3
 FOOTPRINT
 R0805
@@ -343,7 +407,7 @@ Symbol
 Designator
 R3
 Unique ID
-gge6
+gge7
 LCSC Part Name
 100Ω ±1% 125mW 厚膜电阻
 Supplier Part
@@ -413,7 +477,7 @@ LED_C9900015665
 Designator
 D1
 Unique ID
-gge7
+gge8
 LCSC Part Name
 LED
 Supplier Part
@@ -450,6 +514,7 @@ VCC
 U1-8 NE555-VCC Passive 
 U1-4 NE555-RESET Passive 
 R1-1 0603WAF1002T5E-1 Input   
+C3-1 CC0603KRX7R9BB104-1 Passive 
 )
 (
 DISCH 
@@ -479,6 +544,7 @@ GND
 U1-1 NE555-GND Passive 
 C1-2 CL21A106KAYNNNE_C15850-2 Passive 
 C2-2 CL21B104KBCNNNC-2 Passive 
+C3-2 CC0603KRX7R9BB104-2 Passive 
 D1-2 LED-- Passive 
 )
 (

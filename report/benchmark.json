@@ -14,10 +14,10 @@
     },
     {
       "case": "02_555_astable",
-      "parts": 7,
+      "parts": 8,
       "nets": 7,
       "pcb": true,
-      "checks": "41/41",
+      "checks": "42/42",
       "schematic_drc_errors": 0,
       "pcb_drc_errors": 0,
       "net_membership": "7/7",

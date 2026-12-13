@@ -76,7 +76,7 @@
       "id": "netlist_designators",
       "title": "网表位号",
       "status": "pass",
-      "detail": "7 个位号与 spec 一致"
+      "detail": "8 个位号与 spec 一致"
     },
     {
       "id": "netlist_membership",
@@ -88,7 +88,7 @@
       "id": "bom_designators",
       "title": "BOM 位号",
       "status": "pass",
-      "detail": "7 个位号与 spec 一致"
+      "detail": "8 个位号与 spec 一致"
     },
     {
       "id": "bom_quantity",
@@ -106,7 +106,7 @@
       "id": "pnp_designators",
       "title": "PnP 位号",
       "status": "pass",
-      "detail": "7 个贴装位号与 spec 一致"
+      "detail": "8 个贴装位号与 spec 一致"
     },
     {
       "id": "pnp_inside_board",
@@ -124,7 +124,7 @@
       "id": "placement",
       "title": "布局几何",
       "status": "pass",
-      "detail": "7 个器件盒独立复算：无重叠、无出界、无零尺寸盒"
+      "detail": "8 个器件盒独立复算：无重叠、无出界、无零尺寸盒"
     },
     {
       "id": "archive",

@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+from .audit import ERROR, audit_file, summarize
 from .acceptance import accept_evidence
 from .constraints import Lock, create_lock, eco_report
 from .manifest import write_manifest
@@ -247,6 +248,28 @@ def _speccheck(args: argparse.Namespace) -> int:
     return 1 if has_error(issues) else 0
 
 
+def _audit(args: argparse.Namespace) -> int:
+    spec_path = Path(args.spec).resolve()
+    spec, findings = audit_file(spec_path)
+    summary = summarize(findings)
+    if args.json:
+        print(json.dumps(
+            {"case": spec.get("name", spec_path.parent.name),
+             "summary": summary,
+             "findings": [f.as_dict() for f in findings]},
+            ensure_ascii=False, indent=2,
+        ))
+        return 0 if summary["passed"] else 1
+    print(f"[BoardPilot] 设计审计: {spec.get('name', spec_path.parent.name)}"
+          f" — {summary['errors']} 错误，{summary['warnings']} 警告")
+    for item in findings:
+        prefix = "错误" if item.severity == ERROR else "警告"
+        print(f"  [{prefix}] {item.rule} {item.subject}: {item.message}")
+    if not findings:
+        print("  [通过] 没有发现结构性或电学上的明显错误")
+    return 0 if summary["passed"] else 1
+
+
 def _fit(args: argparse.Namespace) -> int:
     spec_path = Path(args.spec).resolve()
     data = json.loads(spec_path.read_text(encoding="utf-8"))
@@ -465,6 +488,10 @@ def main(argv: list[str] | None = None) -> int:
     fit_parser.add_argument("spec", help="BoardPilot spec.json 路径")
     fit_parser.add_argument("--json", action="store_true", help="输出 JSON 机械适配报告")
 
+    audit_parser = sub.add_parser("audit", help="网表级设计审计：去耦、晶振、复位、USB 等易漏项")
+    audit_parser.add_argument("spec", help="BoardPilot spec.json 路径")
+    audit_parser.add_argument("--json", action="store_true", help="输出 JSON 审计报告")
+
     args = parser.parse_args(argv)
     if args.command == "doctor":
         return _doctor()
@@ -496,6 +523,8 @@ def main(argv: list[str] | None = None) -> int:
         return _speccheck(args)
     if args.command == "fit":
         return _fit(args)
+    if args.command == "audit":
+        return _audit(args)
     parser.print_help()
     return 2
 

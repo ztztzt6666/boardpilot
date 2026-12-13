@@ -53,6 +53,12 @@ def main() -> int:
     cases = sorted(path.parent.name for path in ROOT.glob("cases/*/spec.json"))
 
     run("validate case specs", [PYTHON, "scripts/validate_specs.py"], env)
+    for case in cases:
+        run(
+            f"design audit: {case}",
+            [PYTHON, "-m", "boardpilot", "audit", f"cases/{case}/spec.json"],
+            env,
+        )
     run("regenerate local ECO evidence", [PYTHON, "scripts/run_eco_evidence.py"], env)
     ensure_clean_git_path("committed ECO evidence", "evidence/eco", env)
 

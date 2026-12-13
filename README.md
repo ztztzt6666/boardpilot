@@ -111,7 +111,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 案例 | 目标 | 预期结果 | 状态 |
 |---|---|---|---|
 | `01_led_series` | VCC → 电阻 → LED → GND 最小链路 | 2 个器件；`LED_A` 网络；原理图 + PCB + Gerber/PnP + `.eprj3` 归档；24/24 校核 | ✅ 已通过 |
-| `02_555_astable` | NE555 无稳态多谐振荡器驱动 LED | 7 个器件；7 个网络；PCB 7/7 网络布通；DRC 0 error；41/41 校核 | ✅ 已通过 |
+| `02_555_astable` | NE555 无稳态多谐振荡器驱动 LED | 8 个器件；7 个网络；PCB 7/7 网络布通；DRC 0 error；42/42 校核 | ✅ 已通过 |
 | `03_voltage_divider` | 电阻分压，验证多网络与电源符号 | 2 个器件；`MID` 网络；DRC 0 error；9/9 校核 | ✅ 已通过 |
 | `04_type_c_555` | Type-C + TP4056 + 555 呼吸灯（官方练习题） | 15 个器件；11 个网络；PCB 11/11 布通；57/57 校核 | ✅ 已通过 |
 | `05_mcu_min_system` | STM32F103C8T6 最小系统：Type-C 供 5V、AMS1117-3.3、8MHz 晶振、复位/BOOT、SWD + UART 排针、去耦组 | 22 个器件；17 个网络；PCB 22/22 摆件、17/17 网络布通；DRC 0 error；77/77 校核；单次端到端 45 秒左右 | ✅ 已通过 |
@@ -134,6 +134,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 制造文件 | Gerber / Pick&Place / PCB PDF | ✅ | `evidence/` |
 | 程序化校核 | 位号/网络/产物/DRC 逐项断言 | ✅ | `checks` |
 | spec 离线预检 | 重复位号/网络、未知引脚、引脚短接、no-connect 冲突、板框尺寸等一致性检查 | ✅ | `boardpilot speccheck`、`result.spec_check` |
+| 网表级设计审计 | 离线检查“新手最容易漏”的电学项：电源网络去耦电容数量、晶振两端负载电容、NRST 上拉、BOOT0 下拉、Type-C CC 下拉、VBUS 储能、USB 差分引脚数；错误阻塞离线复验，警告如实列出 | ✅ | `boardpilot audit <spec>`、[docs/design-audit.md](docs/design-audit.md) |
 | 证据完整性 | `.eprj3` 归档可打开、无不安全路径且项目描述 JSON 可解析；Gerber/PnP 离线检查；feedback 与 result 诊断一致 | ✅ | `boardpilot review` |
 | 约束锁 | `constraints.lock.json` 锁定器件/网络/板框 | ✅ | `constraints.lock.json` |
 | 增量 ECO | 差异分析、影响面、约束冲突检测、允许改版与违规改版证据 | ✅ | `boardpilot eco`、`evidence/eco/` |
@@ -334,7 +335,7 @@ boardpilot/
 - [x] v0.40.1 回读残差回灌：04 autocorrect 从 56/57 恢复到 57/57；连接器优先不搬、电池座让位，J1 留在板边；回读仍有重叠就补修两轮，修不动如实报失败；布线 DRC 失败后再多试两次，04 连续 5 次 5/5、57/57、DRC 0
 - [x] v0.40.2 稳定性矩阵：4 个案例 + 2 个 autocorrect 各连续跑 3 次全部通过；`repeat --slim` 只留可复核证据，6 份记录从 63 MB 降到 7.8 MB；审计同时核对 slim 目录确实删了所列文件
 - [x] v0.40.3 连接器按封装分类：Type-C/USB/DC 座/电池座/卡座 700、排针/轻触按键 100、认不出封装的连接器维持 700；`connector_labels` 记录判定依据，`mechanical.connector_kinds` 可显式覆盖并做 spec 校验；04 建议仍 3600×2600，02/04 实跑 41/41、57/57 不变
-- [x] v0.41.0 第五个案例 + 标签坐标预检：STM32F103C8T6 最小系统 22 器件 / 17 网络，77/77、DRC 0、单次约 45 秒；`labels` 模式在写任何图元之前先按引脚朝向算标签锚点（标签↔标签 45、标签↔未连接叉 25），冲突直接报错而不是写到一半被后端拒绝；每条标签配 25 单位短导线，解决“相邻引脚标签被并成一个网络”；`run` 自己写 `feedback.json` 并封 `manifest.json`，跑完即可 `accept`；PCB PDF 从“每层一个 PDF 的压缩包”改为真多页 PDF；五个案例重新实跑 24/41/9/57/77
+- [x] v0.41.0 第五个案例 + 标签坐标预检：STM32F103C8T6 最小系统 22 器件 / 17 网络，77/77、DRC 0、单次约 45 秒；`labels` 模式在写任何图元之前先按引脚朝向算标签锚点（标签↔标签 45、标签↔未连接叉 25），冲突直接报错而不是写到一半被后端拒绝；每条标签配 25 单位短导线，解决“相邻引脚标签被并成一个网络”；`run` 自己写 `feedback.json` 并封 `manifest.json`，跑完即可 `accept`；PCB PDF 从“每层一个 PDF 的压缩包”改为真多页 PDF；五个案例重新实跑 24/42/9/57/77
 - [x] v0.40.5 验收可篡改测试：新增 `tests/test_acceptance_tamper.py`，拿真实 02 证据用 8 种方式改坏（缩盒、等字节改数字、注入 result 字段、删/换 PNG、改 spec、伪造 `remaining_overlaps=0`），要求独立验收全部报红；同时把“清单自签、重签即失效”的信任边界写进 `evidence/README.md` 和 code-review
 - [x] v0.40.4 建议值可复验：板框建议抽成纯函数 `bpPlanAdvice`，改用**导入时刻**的器件包围盒计算，不再随优化后的摆放漂移（此前同一 spec 出现过 base 1900 / 2500 两种高度）；同一 2000×1500 输入连续两次实跑都给出 3600×2600，按建议尺寸再跑一次 57/57、DRC 0；建议数学补 Node 断言（含变异验证：改 1.1 系数、100 取整、宽度余量条件、默认值都会被用例抓到）；修掉“边距吃掉整块板”时 `usable` 被夹到 1、建议爆到 53 万 mil 的退化分支；改完四个案例全部重跑：01 24/24、02 41/41、03 9/9、04 57/57，04 autocorrect 57/57 且 `remaining_overlaps=0`
 - [ ] v1.0 打样验证与上电视频
@@ -348,6 +349,8 @@ boardpilot/
 ## 许可
 
 MIT
+
+
 
 
 

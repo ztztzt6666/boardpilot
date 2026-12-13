@@ -88,6 +88,7 @@ def check_cli_commands() -> None:
         "feedback",
         "speccheck",
         "fit",
+        "audit",
         "repeat",
     }
     for path in markdown_files():
@@ -279,3 +280,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
