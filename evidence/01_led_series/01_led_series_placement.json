@@ -9,17 +9,17 @@
   "parts": [
     {
       "designator": "D1",
-      "minX": 397.45,
-      "maxX": 615.47,
-      "minY": 310.48,
-      "maxY": 477.96
+      "minX": 415.21,
+      "maxX": 582.69,
+      "minY": 290.56,
+      "maxY": 508.58
     },
     {
       "designator": "R1",
-      "minX": 439.66,
-      "maxX": 584.33,
-      "minY": 497.64,
-      "maxY": 575.85
+      "minX": 602.38,
+      "maxX": 680.59,
+      "minY": 349.47,
+      "maxY": 494.14
     }
   ]
 }

@@ -13,13 +13,13 @@
     },
     {
       "name": "03_voltage_divider_eprj3.zip",
-      "sha256": "aac9b2eaac11f88402e066324816d9c30a24e64f435266287a9905ce50ea94ec",
-      "bytes": 35274
+      "sha256": "59b63e1705f595b94601b6accc5f3ede59942934c7a24d84c7e1a65ab3086475",
+      "bytes": 35236
     },
     {
       "name": "03_voltage_divider_schematic.png",
-      "sha256": "4497c8cd1b278f97fbf5310b8537f64a444734e6920b3830c20334259f745f98",
-      "bytes": 263276
+      "sha256": "d2db3adb19af2c8f5befb29c5dcfd28b596e2b36168e5ac0f1dbff64bb4db092",
+      "bytes": 263037
     },
     {
       "name": "feedback.json",
@@ -28,8 +28,8 @@
     },
     {
       "name": "result.json",
-      "sha256": "6ca5f4301b13e266367af68d0b59f3226416cf7fb4d5f77faea11de4ebe83a5f",
-      "bytes": 8230
+      "sha256": "0e9691b1ff6396b4910b42519b7cae3dbeb2bdb2ac0d77d6156f8864c816e05c",
+      "bytes": 8231
     }
   ],
   "artifacts": {

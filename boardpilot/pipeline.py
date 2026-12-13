@@ -835,7 +835,19 @@ class Pipeline:
                 )
                 data = archive.read(preferred)
         doc = pymupdf.open(stream=data, filetype="pdf")
-        pix = doc[0].get_pixmap(matrix=pymupdf.Matrix(2, 2))
+        # Page 1 of the paged export is the designator map: grey body boxes and
+        # refdes text, which reads like a diagram of nothing. The assembly view
+        # (most vector paths, and not the BOM table) is the page people
+        # recognise as "the board", so render that and keep page 1 as fallback.
+        page_index = 0
+        best = -1
+        for index, page in enumerate(doc):
+            if "Quantity" in (page.get_text() or ""):
+                continue
+            count = len(page.get_drawings())
+            if count > best:
+                best, page_index = count, index
+        pix = doc[page_index].get_pixmap(matrix=pymupdf.Matrix(2, 2))
         pix.save(out_png)
         return out_png.as_posix()
 

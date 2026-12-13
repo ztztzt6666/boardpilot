@@ -2,17 +2,17 @@
   "case": "03_voltage_divider",
   "cli": "lceda-pro.EXE",
   "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
-  "session": "53d62ab6-6360-451f-a0fe-9c09636181ae",
+  "session": "bd051ff3-0dc0-4fe4-94b7-86a909dd6eb6",
   "spec": "cases/03_voltage_divider/spec.json",
   "spec_sha256": "ea5b3f381716e1b4f8ecb4b8d8cea1e78239714b65a12e2659312a9aa322047e",
   "spec_check": [],
   "steps": {
     "bootstrap": {
-      "projectId": "27119265cb48bf0b0a8c0e5ee1a66cfaaa383e75042230ce9696158c201eb70d",
-      "schematicUuid": "edec153334045cb7",
+      "projectId": "572f75d20d0251164ae44a4bfa865bc13bbd6cf60b052b002ddb11dc07262356",
+      "schematicUuid": "bff969f34736cace",
       "schematicName": "Schematic1",
       "pageName": "P1",
-      "tabId": "876acc8ec8c33e2a@27119265cb48bf0b0a8c0e5ee1a66cfaaa383e75042230ce9696158c201eb70d",
+      "tabId": "9e9df16b99eb0e7c@572f75d20d0251164ae44a4bfa865bc13bbd6cf60b052b002ddb11dc07262356",
       "docReady": true,
       "projectDir": "[local LCEDA-Pro project directory]"
     },
@@ -35,18 +35,18 @@
     },
     "added": {
       "R1": {
-        "primitiveId": "a3e069b80808ff75",
+        "primitiveId": "7bac667cb70d0217",
         "designator": "R1"
       },
       "R2": {
-        "primitiveId": "cbd88c63ba5f1038",
+        "primitiveId": "afebd57b3b7f1c85",
         "designator": "R2"
       }
     },
     "pins": {
       "R1": [
         {
-          "pinId": "a3e069b80808ff75-e3",
+          "pinId": "7bac667cb70d0217-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 320,
@@ -62,7 +62,7 @@
           }
         },
         {
-          "pinId": "a3e069b80808ff75-e7",
+          "pinId": "7bac667cb70d0217-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 280,
@@ -80,7 +80,7 @@
       ],
       "R2": [
         {
-          "pinId": "cbd88c63ba5f1038-e3",
+          "pinId": "afebd57b3b7f1c85-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 620,
@@ -96,7 +96,7 @@
           }
         },
         {
-          "pinId": "cbd88c63ba5f1038-e7",
+          "pinId": "afebd57b3b7f1c85-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 580,
@@ -125,19 +125,19 @@
     "flags": [],
     "labels": [
       {
-        "primitiveId": "4d72273daab56664",
+        "primitiveId": "4293e94a5060d4fd",
         "net": "VCC"
       },
       {
-        "primitiveId": "b52fa850899f0839",
+        "primitiveId": "aed1130c19567380",
         "net": "GND"
       },
       {
-        "primitiveId": "b9ed09e496c39add",
+        "primitiveId": "c454875b735f9640",
         "net": "MID"
       },
       {
-        "primitiveId": "ebd0bb9049489eb0",
+        "primitiveId": "78ff8fdf7ee3108a",
         "net": "MID"
       }
     ],
@@ -162,8 +162,8 @@
       "consistent": {
         "ok": true,
         "timeout": false,
-        "startTime": 1797165544900,
-        "endTime": 1797165544908
+        "startTime": 1797166041918,
+        "endTime": 1797166041927
       }
     },
     "drc": {
@@ -176,8 +176,8 @@
           "rule": "SHOWDANDLING",
           "primitives": [
             {
-              "primitiveId": "684e9c31dcccd4b0",
-              "sheet": "876acc8ec8c33e2a",
+              "primitiveId": "be843a0b4f3390d9",
+              "sheet": "9e9df16b99eb0e7c",
               "name": "$1N2"
             }
           ]
@@ -187,8 +187,8 @@
           "rule": "SHOWDANDLING",
           "primitives": [
             {
-              "primitiveId": "2fd366e9e909948d",
-              "sheet": "876acc8ec8c33e2a",
+              "primitiveId": "6e3e6fc75063a376",
+              "sheet": "9e9df16b99eb0e7c",
               "name": "$1N1"
             }
           ]
@@ -299,5 +299,5 @@
     }
   ],
   "ok": true,
-  "duration_s": 18.0
+  "duration_s": 18.13
 }

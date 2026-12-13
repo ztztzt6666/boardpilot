@@ -13,23 +13,23 @@
     },
     {
       "name": "05_mcu_min_system_eprj3.zip",
-      "sha256": "3b377dcc8bfd912f5d628eb8dcaaff488485ac1b5a8fa12c4cf6f977bd6b7321",
-      "bytes": 153653
+      "sha256": "374b025a5f9abca7201a8e8462ae1cabb95fbe11ff87ec58f8bd4ce0aa7cf057",
+      "bytes": 153590
     },
     {
       "name": "05_mcu_min_system_gerber.zip",
-      "sha256": "52d4c64466795c4d0e9ffac80a370ae60b0c4fe509d616b6eb24dd74f007dcd3",
+      "sha256": "a74d753f94c16982e54dcb1fbe10ea3d0824cd5f489deaf0313ed10107f17357",
       "bytes": 51413
     },
     {
       "name": "05_mcu_min_system_pcb.pdf",
-      "sha256": "940e852d28066ada1206c53f58356acdaf9ee5e7d8c6e8471506dc3f430bd3b1",
+      "sha256": "1a881e9e901151961c6220695d673c474d8f6a5fb0f62fdc73bcc03e378b4323",
       "bytes": 584409
     },
     {
       "name": "05_mcu_min_system_pcb.png",
-      "sha256": "0bc631da0e1ba2e36272eadeb1e7313ff1c076a0ca935cef4c5892c962728f20",
-      "bytes": 5709
+      "sha256": "d7af59d0dcdd57c15671493cd7c53f66d843aeaf6b8dbfb1e006c5b1645440d0",
+      "bytes": 23685
     },
     {
       "name": "05_mcu_min_system_placement.json",
@@ -43,8 +43,8 @@
     },
     {
       "name": "05_mcu_min_system_schematic.png",
-      "sha256": "8289ac99a4954a7bcff045b08f85758f5323be8df99edd7b966b857aae5ab92b",
-      "bytes": 400702
+      "sha256": "f8e76bb412d71f910a38985c17ff0abdced3d50fccab676780e83352daf1b413",
+      "bytes": 400011
     },
     {
       "name": "feedback.json",
@@ -53,7 +53,7 @@
     },
     {
       "name": "result.json",
-      "sha256": "ebaf2a1c182f5dcd2245d093f71cb9225db794182c6519683e05ccf6554b131d",
+      "sha256": "e6e930f7e7c62e40f1825c108d2fd20252327603342ecdae64a3f077d41f7977",
       "bytes": 113024
     }
   ],
