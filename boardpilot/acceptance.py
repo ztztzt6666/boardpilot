@@ -560,14 +560,17 @@ def _accept_freehand(
     if bool(spec.get("pcb")):
         checks.extend(_check_pnp(evidence_dir, result, spec))
         checks.extend(_check_gerber(evidence_dir, result))
-        checks.append(
-            _item(
-                "placement",
-                "布局几何",
-                STATUS_NOT_CHECKED,
-                "freehand 没有导出布局本体盒；这一项看 PnP 坐标与 PCB DRC",
+        if (result.get("evidence") or {}).get("placement"):
+            checks.extend(_check_placement(evidence_dir, result, spec))
+        else:
+            checks.append(
+                _item(
+                    "placement",
+                    "布局几何",
+                    STATUS_NOT_CHECKED,
+                    "freehand 没有导出布局本体盒；这一项看 PnP 坐标与 PCB DRC",
+                )
             )
-        )
     else:
         checks.append(_item("pnp", "PnP", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
         checks.append(_item("gerber", "Gerber", STATUS_NOT_CHECKED, "该案例不生成 PCB"))

@@ -33,7 +33,7 @@ from typing import Any, Callable
 from . import js
 from .audit import audit_file, summarize
 from .eda import LcedaCLI
-from .pipeline import Net, Router
+from .pipeline import Net, Router, placement_part_boxes
 from .schcheck import describe, label_collisions
 from .spechash import normalized_spec_hash
 from .txn import Transaction
@@ -114,6 +114,11 @@ TOOLS: dict[str, dict[str, Any]] = {
     "archive_project": {
         "summary": "把 .eprj3 工程目录打成 zip（排除已收集的导出件），供独立验收重读",
         "required": ["zip_name"],
+        "optional": {},
+    },
+    "export_placement": {
+        "summary": "把布局作业回读的真实本体盒写成 placement.json，供验收独立复算重叠/出界",
+        "required": ["file", "board_width", "board_height", "edge"],
         "optional": {},
     },
     "check_drc": {
@@ -207,6 +212,7 @@ class FreehandRunner:
         self.outputs: dict[str, dict[str, Any]] = {}
         self.evidence_dir: Path | None = None
         self.drc: dict[str, Any] = {}
+        self.placement: dict[str, Any] | None = None
         self.journal: list[dict[str, Any]] = []
         self.started = time.time()
         self.error: str | None = None
@@ -586,6 +592,7 @@ class FreehandRunner:
             if args.get(arg) is not None:
                 params[key] = args[arg]
         out = self._eda(js.PCB_AUTO, params, timeout_ms=budget * 2 + 120_000)
+        self.placement = out.get("placement")
         return {
             "drcAfterRoute": out.get("drcAfterRoute"),
             "attempts": out.get("routeAttempts"),
@@ -662,6 +669,42 @@ class FreehandRunner:
         self.artifacts[zip_path.name] = hashlib.sha256(data).hexdigest()
         self.evidence_map["eprj3"] = zip_path.name
         return {"name": zip_path.name, "members": members, "bytes": len(data)}
+
+    def _op_export_placement(self, args: dict[str, Any]) -> dict[str, Any]:
+        if self.evidence_dir is None:
+            raise ToolError("没有证据目录，布局几何无处落盘")
+        placement = self.placement
+        if not isinstance(placement, dict) or not placement:
+            raise ToolError("还没有布局结果：先跑 layout_and_route")
+        boxes = [
+            {
+                "designator": str(item.get("designator") or ""),
+                "minX": item.get("minX"),
+                "maxX": item.get("maxX"),
+                "minY": item.get("minY"),
+                "maxY": item.get("maxY"),
+            }
+            for item in placement_part_boxes(placement)
+            if isinstance(item, dict) and item.get("designator")
+        ]
+        if not boxes:
+            raise ToolError("布局结果里没有带位号的本体盒，无法写出几何")
+        payload = {
+            "schema": "boardpilot-placement-v1",
+            "strategy": placement.get("strategy"),
+            "board": {
+                "width": args["board_width"],
+                "height": args["board_height"],
+                "edge": args["edge"],
+            },
+            "parts": boxes,
+        }
+        path = self.evidence_dir / args["file"]
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        data = path.read_bytes()
+        self.artifacts[path.name] = hashlib.sha256(data).hexdigest()
+        self.evidence_map["placement"] = path.name
+        return {"file": path.name, "parts": len(boxes)}
 
     def _op_check_drc(self, args: dict[str, Any]) -> dict[str, Any]:
         scope = str(args["scope"])

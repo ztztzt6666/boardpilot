@@ -6,7 +6,7 @@
 
 ## 它是什么
 
-只暴露 16 个工具，不规定顺序、不给默认值：
+只暴露 17 个工具，不规定顺序、不给默认值：
 
 ```text
 python -m boardpilot freehand tools                                  # 打印工具目录
@@ -42,7 +42,7 @@ python -m boardpilot accept evidence/06_sensor_node/freehand --spec cases/06_sen
 ```
 
 - 03：`pass`，17 项通过、0 失败、4 项不适用（该案例不做 PCB）。
-- 06：`pass`，24 项通过、0 失败、1 项未检查（freehand 不导出布局本体盒，这一项由 PnP 坐标 + PCB DRC 兜）。
+- 06：`pass`，25 项通过、0 失败、0 未检查。计划里多了一步 `export_placement`，把布局作业回读的真实本体盒写成 `boardpilot-placement-v1`；验收据此独立复算 35 个本体盒是否重叠、是否出板（按 150 单位边缘余量），不再依赖 PnP 坐标兜底。
 
 也就是说，“模型自己定参数”和“产物仍可被第三方重算验证”这两件事并不冲突：台账由 harness 出，决定权在调用方。
 
@@ -63,26 +63,27 @@ python -m boardpilot accept evidence/06_sensor_node/freehand --spec cases/06_sen
 
 ### 大案例：`06_sensor_node`（35 器件 / 24 网络 / 29 no-connect）
 
-同一份意图，freehand 走 15 个工具、15/15 成功、379.07 s（同计划另两次 373.13 s、791.01 s），PCB DRC `passed`（`totalCount 0`），原理图 DRC `errorCount 0`：
+同一份意图，freehand 走 16 个工具、16/16 成功、871.04 s（同计划另三次 373.13 s、791.01 s、379.07 s），PCB DRC `passed`（`totalCount 0`），原理图 DRC `errorCount 0`（2 条 warn，与基线记录同一条规则、同样两条）：
 
 | 指标 | 基线 `run` | `freehand` |
 | --- | --- | --- |
 | 器件 / 网络 / NC | 35 / 24 / 29（spec 给定） | 35 / 24 / 29（计划给定） |
-| 校核 | 104/104 | 15/15 次工具调用成功 |
+| 校核 | 104/104 | 16/16 次工具调用成功 |
 | 原理图 DRC | errorCount 0 | errorCount 0 |
 | PCB DRC | passed，`totalCount 0` | passed，`totalCount 0` |
 | 导出网表 | — | 24 个网络、35 个位号，与基线逐网络成员一致 |
-| 产物 | Gerber/PnP/PDF/PNG/3D/网表/BOM | 同上 7 件，全部落在 `evidence/06_sensor_node/freehand/` 并记 SHA-256 |
-| 耗时 | 331.87 s | 379.07 s（同平台另两次 373.13 s、791.01 s） |
-| 布线路径 | ultra-fast 失败 → completion-first 通过（代码内写死） | 同一顺序，但写在计划的 `engine_plan` 里 |
+| 产物 | Gerber/PnP/PDF/PNG/3D/网表/BOM | 同上 7 件，加 `placement.json` 与 `.eprj3.zip`，全部落在 `evidence/06_sensor_node/freehand/` 并记 SHA-256 |
+| 耗时 | 331.87 s | 871.04 s（同平台另三次 373.13 s、791.01 s、379.07 s） |
+| 布线路径 | ultra-fast 失败 → completion-first 通过（代码内写死） | 同一顺序，但写在计划的 `engine_plan` 里；本次三步全用上，前两次只用两步 |
 
-**耗时这一项不做结论。**03 上两次 freehand 是 20.1 s 和 15.84 s、基线 18.13 s；06 上同一份计划跑了三次，373.13 s、791.01 s、379.07 s，基线 331.87 s。差距的主要来源是布线引擎试了几轮（两次 vs 三次），不是参数变了——所以这里只记账，不做“更快/更慢”的结论。基线固定参数清单见 `boardpilot/freehand.py` 的 `BASELINE_FIXED_KNOBS`，共 12 条。
+**耗时这一项不做结论。**03 上两次 freehand 是 20.1 s 和 15.84 s、基线 18.13 s；06 上同一份计划跑了四次，373.13 s、791.01 s、379.07 s、871.04 s，基线 331.87 s。差距的主要来源是布线引擎试了几轮（两次 vs 三次）和本轮多导了一份布局几何，不是参数变了——所以这里只记账，不做“更快/更慢”的结论。基线固定参数清单见 `boardpilot/freehand.py` 的 `BASELINE_FIXED_KNOBS`，共 12 条。
 
 **计划里的 `$ref`。**板框尺寸、布线预算这些参数在写计划时就知道，但 PCB uuid 要等 `create_pcb` 跑完才有。计划里写 `{"$ref": "create_pcb.pcbUuid"}`，运行时按前序结果解析；引用不到就报错，而不是由 harness 猜一个板子。
 
 ## 现在还不能声称的部分
 
-- **引擎阶梯现在写在计划里，不再藏在片段里。**`layout_and_route` 把调用方给的 `engine_plan` 原样交给 EDA：06 的计划是 `ultra-fast(2)` → `completion-first(1)`（先清线）→ `completion-first(0)`（先清线），`stop_on_pass: true`。这条顺序曾经是 `PCB_AUTO` 内部的硬编码，现在基线与 freehand 的差别被摆到明面上：基线跑的是代码里的那一串，freehand 跑的是计划里的这一串。仍然属于“一次调用”的是摆件：`placement` 策略由调用方选，但摆件作业内部的压实/间距算法没有拆成更细的工具。
+- **引擎阶梯现在写在计划里，不再藏在片段里。**`layout_and_route` 把调用方给的 `engine_plan` 原样交给 EDA：06 的计划是 `ultra-fast(2)` → `completion-first(1)`（先清线）→ `completion-first(0)`（先清线），`stop_on_pass: true`。这条顺序曾经是 `PCB_AUTO` 内部的硬编码，现在基线与 freehand 的差别被摆到明面上：基线跑的是代码里的那一串，freehand 跑的是计划里的这一串。
+- **布局几何现在是独立复算的。**`export_placement` 要求调用方给出文件名、板宽、板高与边缘余量，它只把 EDA 回读的本体盒按 `boardpilot-placement-v1` 落盘并记哈希；验收端拿这份文件重算重叠与出界，不再给“未检查”。仍然属于“一次调用”的是摆件本身：`placement` 策略由调用方选，但摆件作业内部的压实/间距算法没有拆成更细的工具。
 - **计划沿用了基线板框。**06 的 freehand 计划用 4200×2600，3D 预览里能看到下半块板是空的。这不是 freehand 做不到，而是这份计划没有去改——板框尺寸现在就在调用方手里，改一行 JSON 就能试别的尺寸，不用改代码。另试过 3200×2000：DRC 仍然 `passed`，但布线耗时从 291 s 涨到 802 s、多跑一轮引擎（当时还是代码内的阶梯：`ultra-fast` 失败 → `completion-first` 两次，第三次才过）。那次试验只为量清代价，没有入库。
 - **审计对象是“计划里声明的网络表”**，不是 EDA 内部拓扑；计划写错了，审计也会跟着错。真正的独立口径是导出网表后跑 `accept`。
 - **器件只能按已知 C 编号解析。**headless 下 `lib_Device.search()` 恒空，这一步没有捷径。

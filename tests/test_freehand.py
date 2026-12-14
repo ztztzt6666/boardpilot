@@ -191,6 +191,45 @@ class RefTests(unittest.TestCase):
         self.assertEqual(runner._resolve_refs({"a": 1, "b": ["x"]}), {"a": 1, "b": ["x"]})
 
 
+class PlacementExportTests(unittest.TestCase):
+    def test_exporting_without_a_layout_names_the_prerequisite(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runner = FakeRunner()
+            runner.evidence_dir = Path(tmp)
+            with self.assertRaises(ToolError) as ctx:
+                runner._op_export_placement(
+                    {"file": "p.json", "board_width": 10, "board_height": 10, "edge": 1}
+                )
+            self.assertIn("layout_and_route", str(ctx.exception))
+
+    def test_export_writes_the_pipeline_schema_and_hashes_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runner = FakeRunner()
+            runner.evidence_dir = Path(tmp)
+            runner.placement = {
+                "strategy": "shelf",
+                "body": {
+                    "parts": [
+                        {"designator": "U1", "minX": 1, "maxX": 2, "minY": 3, "maxY": 4},
+                        {"designator": "", "minX": 0, "maxX": 0, "minY": 0, "maxY": 0},
+                    ]
+                },
+            }
+            out = runner._op_export_placement(
+                {"file": "p.json", "board_width": 10, "board_height": 10, "edge": 1}
+            )
+            self.assertEqual(out["parts"], 1)
+            data = json.loads((Path(tmp) / "p.json").read_text(encoding="utf-8"))
+            self.assertEqual(data["schema"], "boardpilot-placement-v1")
+            self.assertEqual(data["board"], {"width": 10, "height": 10, "edge": 1})
+            self.assertEqual(data["parts"][0]["designator"], "U1")
+            self.assertEqual(runner.evidence_map["placement"], "p.json")
+            digest = runner.artifacts["p.json"]
+            self.assertEqual(
+                digest, __import__("hashlib").sha256((Path(tmp) / "p.json").read_bytes()).hexdigest()
+            )
+
+
 class CompareTests(unittest.TestCase):
     def test_rows_cover_the_claimed_differences(self):
         baseline = {

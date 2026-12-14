@@ -1,16 +1,16 @@
 {
   "status": "pass",
   "summary": {
-    "pass": 24,
+    "pass": 25,
     "fail": 0,
-    "not_checked": 1
+    "not_checked": 0
   },
   "checks": [
     {
       "id": "result",
       "title": "运行记录",
       "status": "pass",
-      "detail": "freehand 计划 examples/freehand/06_sensor_node.plan.json，15 次工具调用"
+      "detail": "freehand 计划 examples/freehand/06_sensor_node.plan.json，16 次工具调用"
     },
     {
       "id": "spec",
@@ -76,7 +76,7 @@
       "id": "manifest",
       "title": "产物哈希",
       "status": "pass",
-      "detail": "8 件产物与 freehand.json 记录的 SHA-256 一致"
+      "detail": "9 件产物与 freehand.json 记录的 SHA-256 一致"
     },
     {
       "id": "netlist_designators",
@@ -129,8 +129,8 @@
     {
       "id": "placement",
       "title": "布局几何",
-      "status": "not_checked",
-      "detail": "freehand 没有导出布局本体盒；这一项看 PnP 坐标与 PCB DRC"
+      "status": "pass",
+      "detail": "35 个器件盒独立复算：无重叠、无出界、无零尺寸盒"
     },
     {
       "id": "archive",

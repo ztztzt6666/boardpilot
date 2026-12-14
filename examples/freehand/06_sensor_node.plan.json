@@ -987,6 +987,15 @@
       }
     },
     {
+      "op": "export_placement",
+      "args": {
+        "file": "06_sensor_node_placement.json",
+        "board_width": 4200,
+        "board_height": 2600,
+        "edge": 150
+      }
+    },
+    {
       "op": "archive_project",
       "args": {
         "zip_name": "06_sensor_node_eprj3.zip"
