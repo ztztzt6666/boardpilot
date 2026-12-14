@@ -61,6 +61,20 @@ python -m boardpilot accept evidence/06_sensor_node/freehand --spec cases/06_sen
 | 耗时 | 18.13 s | 15.84 s（前一次 20.1 s） |
 | 失败处理 | 固定六步，失败即抛 | 按计划顺序，可中止回滚，也可继续收集错误 |
 
+### 最小 PCB 案例：`01_led_series`（2 器件 / 3 网络，1000×800）
+
+03 的 spec 本身就只到原理图（没有板框），所以“布线对照”要靠 01 和 06 一前一后：01 是能在几秒内跑完的完整链路，06 是 35 器件的大板。
+
+| 指标 | 基线 `run` | `freehand` |
+| --- | --- | --- |
+| 器件 / 网络 | 2 / 3（spec 给定） | 2 / 3（计划给定） |
+| 校核 | 24/24 | 16/16 次工具调用成功 |
+| PCB DRC | passed | passed |
+| 布线路径 | ultra-fast 一次通过 | 同一份 `engine_plan`，`stop_on_pass` 在第一步行就停 |
+| harness 替调用方决定的参数 | 12 | 0 |
+| 耗时 | 34.53 s | 50.52 s |
+| 验收 | 24 pass / 0 fail / 0 not_checked | 25 pass / 0 fail / 0 not_checked |
+
 ### 大案例：`06_sensor_node`（35 器件 / 24 网络 / 29 no-connect）
 
 同一份意图，freehand 走 16 个工具、16/16 成功、871.04 s（同计划另三次 373.13 s、791.01 s、379.07 s），PCB DRC `passed`（`totalCount 0`），原理图 DRC `errorCount 0`（2 条 warn，与基线记录同一条规则、同样两条）：

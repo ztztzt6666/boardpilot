@@ -1,0 +1,216 @@
+{
+  "case": "01_led_series",
+  "spec": "cases/01_led_series/spec.json",
+  "intent": {},
+  "ops": [
+    {
+      "op": "open_project",
+      "args": {
+        "friendly_name": "BoardPilot 01 LED Series",
+        "project_name": "01-led-series",
+        "description": "VCC -> R1 (100 ohm) -> D1 LED -> GND。最小可验证链路。"
+      }
+    },
+    {
+      "op": "resolve_parts",
+      "args": {
+        "lcsc_ids": [
+          "C17408",
+          "C9900015665"
+        ]
+      }
+    },
+    {
+      "op": "place_parts",
+      "args": {
+        "parts": [
+          {
+            "ref": "R1",
+            "lcsc": "C17408",
+            "x": 300,
+            "y": 300
+          },
+          {
+            "ref": "D1",
+            "lcsc": "C9900015665",
+            "x": 600,
+            "y": 300
+          }
+        ]
+      }
+    },
+    {
+      "op": "read_pins",
+      "args": {
+        "refs": [
+          "R1",
+          "D1"
+        ]
+      }
+    },
+    {
+      "op": "check_label_layout",
+      "args": {
+        "nets": [
+          {
+            "name": "VCC",
+            "pins": [
+              "R1.1"
+            ],
+            "kind": "power",
+            "trunk": "above"
+          },
+          {
+            "name": "GND",
+            "pins": [
+              "D1.2"
+            ],
+            "kind": "ground",
+            "trunk": "below"
+          },
+          {
+            "name": "LED_A",
+            "pins": [
+              "R1.2",
+              "D1.1"
+            ],
+            "trunk": "above"
+          }
+        ],
+        "label_stub": 0,
+        "no_connect": []
+      }
+    },
+    {
+      "op": "connect",
+      "args": {
+        "nets": [
+          {
+            "name": "VCC",
+            "pins": [
+              "R1.1"
+            ],
+            "kind": "power",
+            "trunk": "above"
+          },
+          {
+            "name": "GND",
+            "pins": [
+              "D1.2"
+            ],
+            "kind": "ground",
+            "trunk": "below"
+          },
+          {
+            "name": "LED_A",
+            "pins": [
+              "R1.2",
+              "D1.1"
+            ],
+            "trunk": "above"
+          }
+        ],
+        "connectivity": "labels",
+        "label_stub": 0
+      }
+    },
+    {
+      "op": "mark_no_connect",
+      "args": {
+        "pins": []
+      }
+    },
+    {
+      "op": "export_schematic",
+      "args": {
+        "netlist": "01_led_series",
+        "bom": "01_led_series_bom",
+        "png": "01_led_series_schematic"
+      }
+    },
+    {
+      "op": "check_drc",
+      "args": {
+        "scope": "schematic"
+      }
+    },
+    {
+      "op": "audit",
+      "args": {}
+    },
+    {
+      "op": "create_pcb",
+      "args": {
+        "board_width": 1000,
+        "board_height": 800
+      }
+    },
+    {
+      "op": "layout_and_route",
+      "args": {
+        "pcb_uuid": {
+          "$ref": "create_pcb.pcbUuid"
+        },
+        "placement": "auto",
+        "board_width": 1000,
+        "board_height": 800,
+        "route_budget_ms": 600000,
+        "layout_budget_ms": 180000,
+        "engine_plan": [
+          {
+            "engine": "ultra-fast",
+            "optimization": 2
+          },
+          {
+            "engine": "completion-first",
+            "optimization": 1,
+            "clear_before": true
+          },
+          {
+            "engine": "completion-first",
+            "optimization": 0,
+            "clear_before": true
+          }
+        ],
+        "stop_on_pass": true
+      }
+    },
+    {
+      "op": "export_fabrication",
+      "args": {
+        "name": "01_led_series",
+        "pcb_uuid": {
+          "$ref": "create_pcb.pcbUuid"
+        },
+        "skip_3d": false,
+        "files": {
+          "gerber": "01_led_series_gerber.zip",
+          "pnp": "01_led_series_pnp.csv",
+          "pdf": "01_led_series_pcb.pdf",
+          "step": "01_led_series_3d.step",
+          "pcb3d": "01_led_series_pcb3d.png",
+          "order_url": "01_led_series_order_url.txt"
+        }
+      }
+    },
+    {
+      "op": "export_placement",
+      "args": {
+        "file": "01_led_series_placement.json",
+        "board_width": 1000,
+        "board_height": 800,
+        "edge": 150
+      }
+    },
+    {
+      "op": "archive_project",
+      "args": {
+        "zip_name": "01_led_series_eprj3.zip"
+      }
+    },
+    {
+      "op": "finish",
+      "args": {}
+    }
+  ]
+}

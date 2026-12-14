@@ -1,0 +1,435 @@
+{
+  "plan": "examples/freehand/01_led_series.plan.json",
+  "plan_sha256": "d7e12e3804baa5565d02f8035df0f349d618d5942e40f90acf686de83d38faac",
+  "case": "01_led_series",
+  "intent": {},
+  "spec": "cases/01_led_series/spec.json",
+  "spec_sha256": "126bb4e7f403ecc55e1b01ec347e992bfa171bf17e97a68a0a5717ef94408c1f",
+  "status": "ok",
+  "error": null,
+  "meter": {
+    "calls": 16,
+    "ok": 16,
+    "failed": 0,
+    "wall_s": 50.52,
+    "harness_decided_knobs": 0,
+    "baseline_fixed_knobs": 12,
+    "error": null,
+    "journal": [
+      {
+        "seq": 1,
+        "op": "open_project",
+        "args": "4d2e0ce45882",
+        "keys": [
+          "description",
+          "friendly_name",
+          "project_name"
+        ],
+        "status": "ok",
+        "ms": 9288,
+        "result": {
+          "projectId": "1ce3f21190913574bbc73e2cc6189e9e0c7a859045ce307c2cd2b7e3af70c291",
+          "projectDir": "[local LCEDA-Pro project directory]",
+          "txn": "txn-1797248682573"
+        }
+      },
+      {
+        "seq": 2,
+        "op": "resolve_parts",
+        "args": "976f25bccac1",
+        "keys": [
+          "lcsc_ids"
+        ],
+        "status": "ok",
+        "ms": 1194,
+        "result": {
+          "C17408": "0805W8F1000T5E",
+          "C9900015665": "LED"
+        }
+      },
+      {
+        "seq": 3,
+        "op": "place_parts",
+        "args": "ee2a858368b8",
+        "keys": [
+          "parts"
+        ],
+        "status": "ok",
+        "ms": 1512,
+        "result": {
+          "placed": [
+            "D1",
+            "R1"
+          ],
+          "count": 2
+        }
+      },
+      {
+        "seq": 4,
+        "op": "read_pins",
+        "args": "c173b1e0cc96",
+        "keys": [
+          "refs"
+        ],
+        "status": "ok",
+        "ms": 1047,
+        "result": {
+          "R1": 2,
+          "D1": 2
+        }
+      },
+      {
+        "seq": 5,
+        "op": "check_label_layout",
+        "args": "fb7192f5b08d",
+        "keys": [
+          "label_stub",
+          "nets",
+          "no_connect"
+        ],
+        "status": "ok",
+        "ms": 0,
+        "result": {
+          "collisions": [],
+          "count": 0,
+          "summary": "clean"
+        }
+      },
+      {
+        "seq": 6,
+        "op": "connect",
+        "args": "08c33624634d",
+        "keys": [
+          "connectivity",
+          "label_stub",
+          "nets"
+        ],
+        "status": "ok",
+        "ms": 1042,
+        "result": {
+          "wires": 0,
+          "flags": 0,
+          "labels": 4
+        }
+      },
+      {
+        "seq": 7,
+        "op": "mark_no_connect",
+        "args": "57cf2135be78",
+        "keys": [
+          "pins"
+        ],
+        "status": "ok",
+        "ms": 0,
+        "result": {
+          "marked": 0
+        }
+      },
+      {
+        "seq": 8,
+        "op": "export_schematic",
+        "args": "98832ae1acd2",
+        "keys": [
+          "bom",
+          "netlist",
+          "png"
+        ],
+        "status": "ok",
+        "ms": 2255,
+        "result": {
+          "netlist_lines": 0,
+          "files": {
+            "netlist": "01_led_series.net",
+            "bom": "01_led_series_bom.csv",
+            "png": "01_led_series_schematic.png"
+          },
+          "collected": {
+            "01_led_series.net": "2f5c46ae6fde48a65778d4e64dcef02f8d3ff2f321ce32903a95fa4b948916b8",
+            "01_led_series_bom.csv": "a633e9db9afa96711b2b0fca3441eed1f45a455095d5fd3af251277963da3c81",
+            "01_led_series_schematic.png": "92f61ab03d87b2349fb3f8cee9c0f7e9d90ce1c50ca815789c17addb52f7094b"
+          }
+        }
+      },
+      {
+        "seq": 9,
+        "op": "check_drc",
+        "args": "fa9db73b4660",
+        "keys": [
+          "scope"
+        ],
+        "status": "ok",
+        "ms": 885,
+        "result": {
+          "errorCount": 0,
+          "warnings": 2
+        }
+      },
+      {
+        "seq": 10,
+        "op": "audit",
+        "args": "44136fa355b3",
+        "keys": [],
+        "status": "ok",
+        "ms": 2,
+        "result": {
+          "errors": 0,
+          "warnings": 2,
+          "passed": true,
+          "rules": []
+        }
+      },
+      {
+        "seq": 11,
+        "op": "create_pcb",
+        "args": "f8225d221e35",
+        "keys": [
+          "board_height",
+          "board_width"
+        ],
+        "status": "ok",
+        "ms": 7773,
+        "result": {
+          "pcbUuid": "075b22fcf93c4b51",
+          "imported": true,
+          "outline": "57b2fa2c20376f77"
+        }
+      },
+      {
+        "seq": 12,
+        "op": "layout_and_route",
+        "args": "cbf6bdf39c2f",
+        "keys": [
+          "board_height",
+          "board_width",
+          "engine_plan",
+          "layout_budget_ms",
+          "pcb_uuid",
+          "placement",
+          "route_budget_ms",
+          "stop_on_pass"
+        ],
+        "status": "ok",
+        "ms": 5795,
+        "result": {
+          "drcAfterRoute": true,
+          "attempts": [
+            {
+              "engine": "ultra-fast",
+              "optimization": 2,
+              "drcPassed": true
+            }
+          ],
+          "enginePlan": [
+            {
+              "engine": "ultra-fast",
+              "optimization": 2,
+              "clearBefore": false
+            },
+            {
+              "engine": "completion-first",
+              "optimization": 1,
+              "clearBefore": true
+            },
+            {
+              "engine": "completion-first",
+              "optimization": 0,
+              "clearBefore": true
+            }
+          ],
+          "restored": false,
+          "layout": null
+        }
+      },
+      {
+        "seq": 13,
+        "op": "export_fabrication",
+        "args": "57c83fa1a2b8",
+        "keys": [
+          "files",
+          "name",
+          "pcb_uuid",
+          "skip_3d"
+        ],
+        "status": "ok",
+        "ms": 18704,
+        "result": {
+          "pcb_drc": "passed",
+          "orderUrl": null,
+          "orderUrlUnavailable": "getComponentsOrderUrl returned undefined",
+          "pcb3d_saved": true,
+          "collected": {
+            "01_led_series_gerber.zip": "1f57226a052ab07bb37940e3d973c00d7737f92d29c3dd1450893503e48ee77f",
+            "01_led_series_pnp.csv": "633a4a36f453326f076544b7656cb522b5420cb980c5b33f076c826a85ca24e5",
+            "01_led_series_pcb.pdf": "0a6ea7b5907318a97de4d972c883b97c70011725ec61087d3f44eea759840ab9",
+            "01_led_series_3d.step": "881402226c177a37533c0a27761b15f07c92dc6df82611493845477bc58fbf80"
+          },
+          "absent": [
+            "01_led_series_order_url.txt"
+          ]
+        }
+      },
+      {
+        "seq": 14,
+        "op": "export_placement",
+        "args": "9e7cd254aecd",
+        "keys": [
+          "board_height",
+          "board_width",
+          "edge",
+          "file"
+        ],
+        "status": "ok",
+        "ms": 0,
+        "result": {
+          "file": "01_led_series_placement.json",
+          "parts": 2
+        }
+      },
+      {
+        "seq": 15,
+        "op": "archive_project",
+        "args": "e7bc98837d55",
+        "keys": [
+          "zip_name"
+        ],
+        "status": "ok",
+        "ms": 14,
+        "result": {
+          "name": "01_led_series_eprj3.zip",
+          "members": 9,
+          "bytes": 48602
+        }
+      },
+      {
+        "seq": 16,
+        "op": "finish",
+        "args": "44136fa355b3",
+        "keys": [],
+        "status": "ok",
+        "ms": 48,
+        "result": {
+          "id": "txn-1797248682573",
+          "state": "committed",
+          "files_before": 7,
+          "files_after": 17,
+          "diff": {
+            "added": [
+              "01_led_series.net",
+              "01_led_series_3d.step",
+              "01_led_series_bom.csv",
+              "01_led_series_gerber.zip",
+              "01_led_series_pcb.pdf",
+              "01_led_series_pcb3d.png",
+              "01_led_series_pnp.csv",
+              "01_led_series_schematic.png",
+              "panel/Panel1.epan2",
+              "pcb/PCB2.epcb2"
+            ],
+            "changed": [
+              "BoardPilot 01 LED Series 1214-194437.eprj3",
+              "sch/Schematic1/P1.esch2",
+              "sch/Schematic1/Schematic1.ecfg"
+            ],
+            "removed": []
+          }
+        }
+      }
+    ]
+  },
+  "exported": {
+    "netlist": "01_led_series.net",
+    "bom": "01_led_series_bom.csv",
+    "png": "01_led_series_schematic.png"
+  },
+  "artifacts": {
+    "01_led_series.net": "2f5c46ae6fde48a65778d4e64dcef02f8d3ff2f321ce32903a95fa4b948916b8",
+    "01_led_series_bom.csv": "a633e9db9afa96711b2b0fca3441eed1f45a455095d5fd3af251277963da3c81",
+    "01_led_series_schematic.png": "92f61ab03d87b2349fb3f8cee9c0f7e9d90ce1c50ca815789c17addb52f7094b",
+    "01_led_series_gerber.zip": "1f57226a052ab07bb37940e3d973c00d7737f92d29c3dd1450893503e48ee77f",
+    "01_led_series_pnp.csv": "633a4a36f453326f076544b7656cb522b5420cb980c5b33f076c826a85ca24e5",
+    "01_led_series_pcb.pdf": "0a6ea7b5907318a97de4d972c883b97c70011725ec61087d3f44eea759840ab9",
+    "01_led_series_3d.step": "881402226c177a37533c0a27761b15f07c92dc6df82611493845477bc58fbf80",
+    "01_led_series_pcb3d.png": "dbd12e635b4ae049cd797b30c3566007ede595ebe3ec6fa0725df59ca3a91db8",
+    "01_led_series_placement.json": "7d5927df7b8ea166718b3cfefd1840b19e77d9fa449306134f40cc9992e9e9d0",
+    "01_led_series_eprj3.zip": "a179f896fcf2eb4c222e463136bd00da80a63c722d717a12877c118646183781"
+  },
+  "evidence": {
+    "netlist": "01_led_series.net",
+    "bom": "01_led_series_bom.csv",
+    "png": "01_led_series_schematic.png",
+    "gerber": "01_led_series_gerber.zip",
+    "pnp": "01_led_series_pnp.csv",
+    "pcb_pdf": "01_led_series_pcb.pdf",
+    "pcb3d": "01_led_series_pcb3d.png",
+    "step": "01_led_series_3d.step",
+    "placement": "01_led_series_placement.json",
+    "eprj3": "01_led_series_eprj3.zip"
+  },
+  "steps": {
+    "pins": {
+      "R1": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "D1": [
+        {
+          "pinNumber": "2",
+          "pinName": "-"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "+"
+        }
+      ]
+    }
+  },
+  "drc": {
+    "schematic": {
+      "passed": false,
+      "count": 2,
+      "errorCount": 0,
+      "violations": [
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "f471e99cb7bfb554",
+              "sheet": "e3a659a78f21a46f",
+              "name": "$1N2"
+            }
+          ]
+        },
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "3a2fdaa85b7a78ad",
+              "sheet": "e3a659a78f21a46f",
+              "name": "$1N1"
+            }
+          ]
+        }
+      ]
+    },
+    "pcb": {
+      "state": "passed",
+      "totalCount": 0,
+      "failedItems": 0,
+      "violations": [],
+      "checkedAt": 1797248707775
+    }
+  },
+  "declared": {
+    "parts": 2,
+    "nets": 3,
+    "no_connect": 0
+  }
+}
