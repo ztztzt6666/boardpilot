@@ -1,5 +1,6 @@
 {
   "case": "03_voltage_divider",
+  "spec": "cases/03_voltage_divider/spec.json",
   "intent": {
     "friendly_name": "BoardPilot Freehand 03",
     "project_name": "freehand_03",
@@ -70,6 +71,10 @@
     {
       "op": "audit",
       "args": {}
+    },
+    {
+      "op": "archive_project",
+      "args": { "zip_name": "03_voltage_divider_eprj3.zip" }
     },
     {
       "op": "finish",

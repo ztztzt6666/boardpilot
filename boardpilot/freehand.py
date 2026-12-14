@@ -26,6 +26,7 @@ import hashlib
 import json
 import tempfile
 import time
+import zipfile
 from pathlib import Path
 from typing import Any, Callable
 
@@ -34,6 +35,7 @@ from .audit import audit_file, summarize
 from .eda import LcedaCLI
 from .pipeline import Net, Router
 from .schcheck import describe, label_collisions
+from .spechash import normalized_spec_hash
 from .txn import Transaction
 
 #: Parameter schema per tool. ``required`` lists every argument the harness
@@ -104,6 +106,11 @@ TOOLS: dict[str, dict[str, Any]] = {
     "export_fabrication": {
         "summary": "导出 Gerber/PnP/PDF/STEP/3D 预览/下单 URL，并记录 PCB DRC",
         "required": ["name", "pcb_uuid", "files", "skip_3d"],
+        "optional": {},
+    },
+    "archive_project": {
+        "summary": "把 .eprj3 工程目录打成 zip（排除已收集的导出件），供独立验收重读",
+        "required": ["zip_name"],
         "optional": {},
     },
     "check_drc": {
@@ -185,6 +192,7 @@ class FreehandRunner:
         self.project: dict[str, Any] = {}
         self.resolved: dict[str, dict[str, Any]] = {}
         self.pins: dict[str, list[dict[str, Any]]] = {}
+        self.pin_index: dict[str, list[dict[str, str]]] = {}
         self.primitive_ids: dict[str, str] = {}
         self.part_lcsc: dict[str, str] = {}
         self.nets_declared: list[dict[str, Any]] = []
@@ -192,6 +200,7 @@ class FreehandRunner:
         self.netlist_text: str = ""
         self.exported: dict[str, str] = {}
         self.artifacts: dict[str, str] = {}
+        self.evidence_map: dict[str, str] = {}
         self.outputs: dict[str, dict[str, Any]] = {}
         self.evidence_dir: Path | None = None
         self.drc: dict[str, Any] = {}
@@ -400,6 +409,13 @@ class FreehandRunner:
             },
         )
         self.pins.update(pins)
+        for ref, items in pins.items():
+            # Only numbers and names are recorded: the acceptance step needs the
+            # alias map, not another copy of the geometry.
+            self.pin_index[ref] = [
+                {"pinNumber": str(item.get("pinNumber", "")), "pinName": str(item.get("pinName", ""))}
+                for item in items
+            ]
         return {ref: len(items) for ref, items in pins.items()}
 
     def _op_check_label_layout(self, args: dict[str, Any]) -> dict[str, Any]:
@@ -486,6 +502,13 @@ class FreehandRunner:
             "png": args["png"] + ".png",
         }
         collected = self._collect(list(self.exported.values()))
+        self.evidence_map.update(
+            {
+                "netlist": self.exported["netlist"],
+                "bom": self.exported["bom"],
+                "png": self.exported["png"],
+            }
+        )
         return {
             "netlist_lines": len(self.netlist_text.splitlines()),
             "files": self.exported,
@@ -570,6 +593,17 @@ class FreehandRunner:
             strict.append(files["step"])
         collected = self._collect(strict)
         optional = self._collect([files["pcb3d"], files["order_url"]], strict=False)
+        self.evidence_map.update(
+            {
+                "gerber": files["gerber"],
+                "pnp": files["pnp"],
+                "pcb_pdf": files["pdf"],
+            }
+        )
+        if files["pcb3d"] in self.artifacts:
+            self.evidence_map["pcb3d"] = files["pcb3d"]
+        if files["step"] in self.artifacts:
+            self.evidence_map["step"] = files["step"]
         return {
             "pcb_drc": (out.get("drc") or {}).get("state"),
             "orderUrl": out.get("orderUrl"),
@@ -578,6 +612,28 @@ class FreehandRunner:
             "collected": collected["files"],
             "absent": optional["absent"],
         }
+
+    def _op_archive_project(self, args: dict[str, Any]) -> dict[str, Any]:
+        if self.evidence_dir is None:
+            raise ToolError("没有证据目录，无处落归档")
+        source = Path(self.project["projectDir"])
+        if not source.is_dir():
+            raise ToolError(f"工程目录不存在: {source.name}")
+        zip_path = self.evidence_dir / args["zip_name"]
+        skip = set(self.artifacts)
+        members = 0
+        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as archive:
+            for path in sorted(source.rglob("*")):
+                if not path.is_file() or path.name in skip:
+                    continue
+                archive.write(path, path.relative_to(source).as_posix())
+                members += 1
+        data = zip_path.read_bytes()
+        if not data:
+            raise ToolError("归档为空，工程目录可能已经被回滚")
+        self.artifacts[zip_path.name] = hashlib.sha256(data).hexdigest()
+        self.evidence_map["eprj3"] = zip_path.name
+        return {"name": zip_path.name, "members": members, "bytes": len(data)}
 
     def _op_check_drc(self, args: dict[str, Any]) -> dict[str, Any]:
         scope = str(args["scope"])
@@ -711,11 +767,14 @@ def run_plan(
         "plan_sha256": hashlib.sha256(Path(plan_path).read_bytes()).hexdigest(),
         "case": plan.get("case"),
         "intent": plan.get("intent", {}),
+        **_spec_link(plan),
         "status": status,
         "error": error,
         "meter": runner.meter(),
         "exported": runner.exported,
         "artifacts": runner.artifacts,
+        "evidence": runner.evidence_map,
+        "steps": {"pins": runner.pin_index},
         "drc": runner.drc,
         "declared": {
             "parts": len(runner.part_lcsc),
@@ -727,6 +786,26 @@ def run_plan(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     return summary
+
+
+def _spec_link(plan: dict[str, Any]) -> dict[str, Any]:
+    """Record which spec the plan was derived from, if it says so.
+
+    A plan may be written from scratch, in which case there is no spec and no
+    hash to record. Claiming one anyway would make acceptance vouch for a link
+    that does not exist.
+    """
+
+    reference = plan.get("spec")
+    if not reference:
+        return {}
+    root = Path(__file__).resolve().parents[1]
+    path = Path(reference)
+    if not path.is_absolute():
+        path = root / path
+    if not path.is_file():
+        raise ToolError(f"计划声明的 spec 不存在: {reference}")
+    return {"spec": reference, "spec_sha256": normalized_spec_hash(path)}
 
 
 def _repo_path(path: Path) -> str:

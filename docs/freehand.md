@@ -6,7 +6,7 @@
 
 ## 它是什么
 
-只暴露 15 个工具，不规定顺序、不给默认值：
+只暴露 16 个工具，不规定顺序、不给默认值：
 
 ```text
 python -m boardpilot freehand tools                                  # 打印工具目录
@@ -17,9 +17,12 @@ python -m boardpilot freehand compare evidence/03_voltage_divider evidence/03_vo
 计划文件由调用方（人或模型）自己写：
 
 ```json
-{"case": "03_voltage_divider", "ops": [{"op": "place_parts",
+{"case": "03_voltage_divider", "spec": "cases/03_voltage_divider/spec.json",
+ "ops": [{"op": "place_parts",
   "args": {"parts": [{"ref": "R1", "lcsc": "C25804", "x": 300, "y": 300}]}}]}
 ```
+
+`spec` 是可选的：写了就记录来源 spec 的仓库相对路径与 SHA-256，验收时能证明“这份计划对应哪版规格”；不写就只记计划自身的哈希，验收会要求 `--spec` 显式指一份。
 
 三条硬规则：
 
@@ -28,6 +31,20 @@ python -m boardpilot freehand compare evidence/03_voltage_divider evidence/03_vo
 - **每次调用都进计量器。**`freehand.json` 记录序号、工具名、参数摘要（SHA-256 前 12 位）、状态、耗时，以及失败原因。
 
 harness 唯一保留的是**验收**：真实 EDA 执行、原理图/PCB DRC、14 条网表审计、写入事务（快照 + 回滚）、产物哈希。这些是模型自己编不出来的事实。
+
+## 产物照样能被独立验收
+
+freehand 的证据目录里没有 `result.json`（那是流水线的记录格式），但 `accept` 认得 `freehand.json`：它只从中取产物文件名、DRC 记录和引脚别名表这些**簿记字段**，然后照旧重读字节、重算哈希、重解网表。
+
+```text
+python -m boardpilot accept evidence/03_voltage_divider/freehand
+python -m boardpilot accept evidence/06_sensor_node/freehand --spec cases/06_sensor_node/spec.json
+```
+
+- 03：`pass`，17 项通过、0 失败、4 项不适用（该案例不做 PCB）。
+- 06：`pass`，24 项通过、0 失败、1 项未检查（freehand 不导出布局本体盒，这一项由 PnP 坐标 + PCB DRC 兜）。
+
+也就是说，“模型自己定参数”和“产物仍可被第三方重算验证”这两件事并不冲突：台账由 harness 出，决定权在调用方。
 
 ## 与 `run` 的对照
 
@@ -46,20 +63,20 @@ harness 唯一保留的是**验收**：真实 EDA 执行、原理图/PCB DRC、1
 
 ### 大案例：`06_sensor_node`（35 器件 / 24 网络 / 29 no-connect）
 
-同一份意图，freehand 走 14 个工具、14/14 成功、340.48 s，PCB DRC `passed`（`totalCount 0`），原理图 DRC `errorCount 0`：
+同一份意图，freehand 走 15 个工具、15/15 成功、373.13 s，PCB DRC `passed`（`totalCount 0`），原理图 DRC `errorCount 0`：
 
 | 指标 | 基线 `run` | `freehand` |
 | --- | --- | --- |
 | 器件 / 网络 / NC | 35 / 24 / 29（spec 给定） | 35 / 24 / 29（计划给定） |
-| 校核 | 104/104 | 14/14 次工具调用成功 |
+| 校核 | 104/104 | 15/15 次工具调用成功 |
 | 原理图 DRC | errorCount 0 | errorCount 0 |
 | PCB DRC | passed，`totalCount 0` | passed，`totalCount 0` |
 | 导出网表 | — | 24 个网络、35 个位号，与基线逐网络成员一致 |
 | 产物 | Gerber/PnP/PDF/PNG/3D/网表/BOM | 同上 7 件，全部落在 `evidence/06_sensor_node/freehand/` 并记 SHA-256 |
-| 耗时 | 331.87 s | 340.48 s |
+| 耗时 | 331.87 s | 373.13 s |
 | 布线路径 | ultra-fast 失败 → completion-first 通过（基线内部固定） | 同一条阶梯，由 `PCB_AUTO` 一次调用完成（见下方限制） |
 
-**耗时这一项不做结论。**03 上两次 freehand 是 20.1 s 和 15.84 s、基线 18.13 s；06 上 340.48 s 对 331.87 s。差异都在单次 EDA 往返的噪声量级内，本轮没有把速度当卖点。基线固定参数清单见 `boardpilot/freehand.py` 的 `BASELINE_FIXED_KNOBS`，共 12 条。
+**耗时这一项不做结论。**03 上两次 freehand 是 20.1 s 和 15.84 s、基线 18.13 s；06 上 373.13 s 对 331.87 s。差异都在单次 EDA 往返的噪声量级内，本轮没有把速度当卖点。基线固定参数清单见 `boardpilot/freehand.py` 的 `BASELINE_FIXED_KNOBS`，共 12 条。
 
 **计划里的 `$ref`。**板框尺寸、布线预算这些参数在写计划时就知道，但 PCB uuid 要等 `create_pcb` 跑完才有。计划里写 `{"$ref": "create_pcb.pcbUuid"}`，运行时按前序结果解析；引用不到就报错，而不是由 harness 猜一个板子。
 

@@ -11,6 +11,7 @@ without reading the pipeline's verdict.
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import re
@@ -395,7 +396,11 @@ def accept_evidence(
     """Re-derive acceptance from artifacts and return a machine-readable report."""
     evidence_dir = evidence_dir.resolve()
     result_path = evidence_dir / "result.json"
+    freehand_path = evidence_dir / "freehand.json"
     checks: list[dict[str, Any]] = []
+
+    if not result_path.exists() and freehand_path.exists():
+        return _accept_freehand(evidence_dir, freehand_path, spec_path, out)
 
     if not result_path.exists():
         checks.append(_item("result", "result.json", STATUS_FAIL, f"缺少 {result_path}"))
@@ -438,6 +443,131 @@ def accept_evidence(
         checks.extend(_check_pnp(evidence_dir, result, spec))
         checks.extend(_check_gerber(evidence_dir, result))
         checks.extend(_check_placement(evidence_dir, result, spec))
+    else:
+        checks.append(_item("pnp", "PnP", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
+        checks.append(_item("gerber", "Gerber", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
+        checks.append(_item("placement", "布局几何", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
+    checks.extend(_check_archive(evidence_dir, result))
+    checks.extend(_check_drc(result, spec))
+
+    report = _report(checks)
+    if out:
+        _write(out, report)
+    return report
+
+
+def _freehand_result(summary: dict[str, Any]) -> dict[str, Any]:
+    """Reshape a freehand meter into the record the checks consume.
+
+    Only bookkeeping fields are translated (artifact names, DRC record, pin
+    alias). Nothing here re-derives a verdict: every check still reads the
+    artifact bytes.
+    """
+
+    drc = summary.get("drc") or {}
+    return {
+        "case": summary.get("case"),
+        "spec": summary.get("spec"),
+        "spec_sha256": summary.get("spec_sha256"),
+        "evidence": summary.get("evidence") or {},
+        "steps": {
+            "pins": (summary.get("steps") or {}).get("pins") or {},
+            "drc": drc.get("schematic"),
+            "pcb_export": {"drc": drc.get("pcb")},
+        },
+        "error": summary.get("error"),
+    }
+
+
+def _verify_freehand_hashes(evidence_dir: Path, summary: dict[str, Any]) -> tuple[bool, str]:
+    recorded = summary.get("artifacts") or {}
+    if not recorded:
+        return False, "freehand.json 未记录产物哈希"
+    bad: list[str] = []
+    for name, digest in recorded.items():
+        path = evidence_dir / name
+        if not path.is_file():
+            bad.append(f"{name} 缺失")
+            continue
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        if actual != digest:
+            bad.append(f"{name} 哈希不一致")
+    if bad:
+        return False, "；".join(bad[:4])
+    return True, f"{len(recorded)} 件产物与 freehand.json 记录的 SHA-256 一致"
+
+
+def _accept_freehand(
+    evidence_dir: Path,
+    freehand_path: Path,
+    spec_path: Path | None,
+    out: Path | None,
+) -> dict[str, Any]:
+    checks: list[dict[str, Any]] = []
+    try:
+        summary = json.loads(freehand_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        checks.append(_item("result", "freehand.json", STATUS_FAIL, f"无法解析: {exc}"))
+        report = _report(checks)
+        if out:
+            _write(out, report)
+        return report
+
+    result = _freehand_result(summary)
+    checks.append(
+        _item(
+            "result",
+            "运行记录",
+            STATUS_PASS if summary.get("status") == "ok" else STATUS_FAIL,
+            f"freehand 计划 {summary.get('plan')}，{summary.get('meter', {}).get('calls')} 次工具调用",
+        )
+    )
+
+    resolved_spec_path = _load_spec(evidence_dir, result, spec_path)
+    spec: dict[str, Any] | None = None
+    if resolved_spec_path and resolved_spec_path.exists():
+        try:
+            spec = json.loads(resolved_spec_path.read_text(encoding="utf-8"))
+        except Exception:
+            spec = None
+    if resolved_spec_path is None:
+        checks.append(
+            _item(
+                "spec",
+                "spec",
+                STATUS_FAIL,
+                "freehand 计划没有声明来源 spec，请用 --spec 指一份再验收",
+            )
+        )
+        report = _report(checks)
+        if out:
+            _write(out, report)
+        return report
+
+    checks.extend(_check_spec(resolved_spec_path, result, spec))
+    if spec is None:
+        checks.append(_item("spec", "spec", STATUS_FAIL, "spec 不可用，无法继续独立验收"))
+        report = _report(checks)
+        if out:
+            _write(out, report)
+        return report
+
+    checks.extend(_check_artifacts(evidence_dir, result, spec))
+    ok, detail = _verify_freehand_hashes(evidence_dir, summary)
+    checks.append(_item("manifest", "产物哈希", STATUS_PASS if ok else STATUS_FAIL, detail))
+    checks.extend(_check_netlist(evidence_dir, result, spec))
+    checks.extend(_check_bom(evidence_dir, result, spec))
+    if bool(spec.get("pcb")):
+        checks.extend(_check_pnp(evidence_dir, result, spec))
+        checks.extend(_check_gerber(evidence_dir, result))
+        checks.append(
+            _item(
+                "placement",
+                "布局几何",
+                STATUS_NOT_CHECKED,
+                "freehand 没有导出布局本体盒；这一项看 PnP 坐标与 PCB DRC",
+            )
+        )
     else:
         checks.append(_item("pnp", "PnP", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
         checks.append(_item("gerber", "Gerber", STATUS_NOT_CHECKED, "该案例不生成 PCB"))

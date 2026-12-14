@@ -1,15 +1,17 @@
 {
   "plan": "examples/freehand/06_sensor_node.plan.json",
-  "plan_sha256": "909779c8fa39171871a15d3d1bc81c0551c5936c2185e15d90f765a15057c4c5",
+  "plan_sha256": "b3c7c13681b6b7e8bb1c21057a1e976efd2fb8289806712911b96acaf19a1539",
   "case": "06_sensor_node",
   "intent": {},
+  "spec": "cases/06_sensor_node/spec.json",
+  "spec_sha256": "4ec9daa597b3ec343d1c3fa5b7c9be26211c4c95ac5c33bf4f9c95a2df9e17b6",
   "status": "ok",
   "error": null,
   "meter": {
-    "calls": 14,
-    "ok": 14,
+    "calls": 15,
+    "ok": 15,
     "failed": 0,
-    "wall_s": 340.48,
+    "wall_s": 373.13,
     "harness_decided_knobs": 0,
     "baseline_fixed_knobs": 12,
     "error": null,
@@ -24,11 +26,11 @@
           "project_name"
         ],
         "status": "ok",
-        "ms": 8468,
+        "ms": 8875,
         "result": {
-          "projectId": "a97973415504edb02d8e6b00efde21e8258f153bda4f2ce558128c4bfcea71db",
+          "projectId": "131a55c04235dda9f59e6e570d498fdb39a5ffaa95595adc73c3690fa8b71145",
           "projectDir": "[local LCEDA-Pro project directory]",
-          "txn": "txn-1797241366168"
+          "txn": "txn-1797243320299"
         }
       },
       {
@@ -39,7 +41,7 @@
           "lcsc_ids"
         ],
         "status": "ok",
-        "ms": 1486,
+        "ms": 1550,
         "result": {
           "C115962": "X50328MSB2GI",
           "C15850": "CL21A106KAYNNNE_C15850",
@@ -65,7 +67,7 @@
           "parts"
         ],
         "status": "ok",
-        "ms": 3436,
+        "ms": 3418,
         "result": {
           "placed": [
             "C1",
@@ -115,7 +117,7 @@
           "refs"
         ],
         "status": "ok",
-        "ms": 791,
+        "ms": 891,
         "result": {
           "J1": 16,
           "C3": 2,
@@ -181,7 +183,7 @@
           "nets"
         ],
         "status": "ok",
-        "ms": 3858,
+        "ms": 4188,
         "result": {
           "wires": 122,
           "flags": 3,
@@ -196,7 +198,7 @@
           "pins"
         ],
         "status": "ok",
-        "ms": 866,
+        "ms": 922,
         "result": {
           "marked": 29
         }
@@ -211,7 +213,7 @@
           "png"
         ],
         "status": "ok",
-        "ms": 2226,
+        "ms": 2218,
         "result": {
           "netlist_lines": 0,
           "files": {
@@ -222,7 +224,7 @@
           "collected": {
             "06_sensor_node.net": "479f7d4e88a25611730008f4595d54c4fe5bb6b4a783e49f915c52c63eaf19e5",
             "06_sensor_node_bom.csv": "b0f12c69207fa573a8000579dc2396334a0304f2eebd16ef3403bbe7ec2c2cc0",
-            "06_sensor_node_schematic.png": "19b77eceb509735a1c1474bd9197f694a3a381bf2e8df87f8beabc5cf343ba75"
+            "06_sensor_node_schematic.png": "3ad679f2d7e69a993511bf6dcf8cbde75d3047e684ee8edba28f5a8a13baf271"
           }
         }
       },
@@ -234,7 +236,7 @@
           "scope"
         ],
         "status": "ok",
-        "ms": 826,
+        "ms": 946,
         "result": {
           "errorCount": 0,
           "warnings": 2
@@ -263,11 +265,11 @@
           "board_width"
         ],
         "status": "ok",
-        "ms": 6926,
+        "ms": 7784,
         "result": {
-          "pcbUuid": "e01dd5cbf05254aa",
+          "pcbUuid": "5508c449f026556c",
           "imported": true,
-          "outline": "0e8b8bbfc18d08e2"
+          "outline": "413406d487a844b3"
         }
       },
       {
@@ -282,7 +284,7 @@
           "route_budget_ms"
         ],
         "status": "ok",
-        "ms": 291651,
+        "ms": 322186,
         "result": {
           "drcAfterRoute": false,
           "attempts": [
@@ -311,16 +313,16 @@
           "skip_3d"
         ],
         "status": "ok",
-        "ms": 19068,
+        "ms": 19191,
         "result": {
           "pcb_drc": "passed",
           "orderUrl": null,
           "orderUrlUnavailable": "getComponentsOrderUrl returned undefined",
           "pcb3d_saved": true,
           "collected": {
-            "06_sensor_node_gerber.zip": "88c1a31bdece75b2b9b5e903ba48d0de05323529a7e32a8541acba1b1744bba0",
+            "06_sensor_node_gerber.zip": "b57840e0a28c7c684a374af99ed46cd4abab8c35c8d0e7ded8ea6976beb5b9ec",
             "06_sensor_node_pnp.csv": "a84b23dc6f9bc727615ee0d75bdf9305097adb3b440aecdd428768f0c4397dab",
-            "06_sensor_node_pcb.pdf": "adb63973441f9e5f7107959488a00d3f8c04289e0ba3698f22b3d75757a8f534"
+            "06_sensor_node_pcb.pdf": "ac4c421df9eacaa29eebafc0f50ade4f8e9d0e5eddfd5fd943bd81b866834398"
           },
           "absent": [
             "06_sensor_node_order_url.txt"
@@ -329,13 +331,28 @@
       },
       {
         "seq": 14,
+        "op": "archive_project",
+        "args": "375638f0e339",
+        "keys": [
+          "zip_name"
+        ],
+        "status": "ok",
+        "ms": 32,
+        "result": {
+          "name": "06_sensor_node_eprj3.zip",
+          "members": 9,
+          "bytes": 192761
+        }
+      },
+      {
+        "seq": 15,
         "op": "finish",
         "args": "44136fa355b3",
         "keys": [],
         "status": "ok",
-        "ms": 48,
+        "ms": 53,
         "result": {
-          "id": "txn-1797241366168",
+          "id": "txn-1797243320299",
           "state": "committed",
           "files_before": 8,
           "files_after": 16,
@@ -351,7 +368,7 @@
               "pcb/PCB2.epcb2"
             ],
             "changed": [
-              "BoardPilot 06 传感器节点 1214-174240.eprj3",
+              "BoardPilot 06 传感器节点 1214-181514.eprj3",
               "sch/Schematic1/P1.esch2",
               "sch/Schematic1/Schematic1.ecfg"
             ],
@@ -369,11 +386,704 @@
   "artifacts": {
     "06_sensor_node.net": "479f7d4e88a25611730008f4595d54c4fe5bb6b4a783e49f915c52c63eaf19e5",
     "06_sensor_node_bom.csv": "b0f12c69207fa573a8000579dc2396334a0304f2eebd16ef3403bbe7ec2c2cc0",
-    "06_sensor_node_schematic.png": "19b77eceb509735a1c1474bd9197f694a3a381bf2e8df87f8beabc5cf343ba75",
-    "06_sensor_node_gerber.zip": "88c1a31bdece75b2b9b5e903ba48d0de05323529a7e32a8541acba1b1744bba0",
+    "06_sensor_node_schematic.png": "3ad679f2d7e69a993511bf6dcf8cbde75d3047e684ee8edba28f5a8a13baf271",
+    "06_sensor_node_gerber.zip": "b57840e0a28c7c684a374af99ed46cd4abab8c35c8d0e7ded8ea6976beb5b9ec",
     "06_sensor_node_pnp.csv": "a84b23dc6f9bc727615ee0d75bdf9305097adb3b440aecdd428768f0c4397dab",
-    "06_sensor_node_pcb.pdf": "adb63973441f9e5f7107959488a00d3f8c04289e0ba3698f22b3d75757a8f534",
-    "06_sensor_node_pcb3d.png": "c2299c04da91323ca411d4b304888cc2caa890994e5ce98840f64242c777eff0"
+    "06_sensor_node_pcb.pdf": "ac4c421df9eacaa29eebafc0f50ade4f8e9d0e5eddfd5fd943bd81b866834398",
+    "06_sensor_node_pcb3d.png": "e71767075aeafc47043b5e58cc7f7de460907acc1f3781ead365d0035288499b",
+    "06_sensor_node_eprj3.zip": "e55683bc9cb58d0c732af585f5242b983ec11939f6d3ae447f6282a77919d2ba"
+  },
+  "evidence": {
+    "netlist": "06_sensor_node.net",
+    "bom": "06_sensor_node_bom.csv",
+    "png": "06_sensor_node_schematic.png",
+    "gerber": "06_sensor_node_gerber.zip",
+    "pnp": "06_sensor_node_pnp.csv",
+    "pcb_pdf": "06_sensor_node_pcb.pdf",
+    "pcb3d": "06_sensor_node_pcb3d.png",
+    "eprj3": "06_sensor_node_eprj3.zip"
+  },
+  "steps": {
+    "pins": {
+      "J1": [
+        {
+          "pinNumber": "15",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "14",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "13",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "12",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "B8",
+          "pinName": "SBU2"
+        },
+        {
+          "pinNumber": "B7",
+          "pinName": "DN2"
+        },
+        {
+          "pinNumber": "B6",
+          "pinName": "DP2"
+        },
+        {
+          "pinNumber": "B5",
+          "pinName": "CC2"
+        },
+        {
+          "pinNumber": "B4A9",
+          "pinName": "VBUS"
+        },
+        {
+          "pinNumber": "B1A12",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "A8",
+          "pinName": "SBU1"
+        },
+        {
+          "pinNumber": "A7",
+          "pinName": "DN1"
+        },
+        {
+          "pinNumber": "A6",
+          "pinName": "DP1"
+        },
+        {
+          "pinNumber": "A5",
+          "pinName": "CC1"
+        },
+        {
+          "pinNumber": "A4B9",
+          "pinName": "VBUS"
+        },
+        {
+          "pinNumber": "A1B12",
+          "pinName": "GND"
+        }
+      ],
+      "C3": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "U2": [
+        {
+          "pinNumber": "1",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "VOUT"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "VIN"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "VOUT"
+        }
+      ],
+      "C4": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "R4": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "R5": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "J2": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "3"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "4"
+        }
+      ],
+      "J3": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "3"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "4"
+        }
+      ],
+      "C5": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "C6": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "C7": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "C8": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "U1": [
+        {
+          "pinNumber": "1",
+          "pinName": "VBAT"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "PC13-TAMPER-RTC"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "PC14-OSC32_IN"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "PC15-OSC32_OUT"
+        },
+        {
+          "pinNumber": "5",
+          "pinName": "PD0-OSC_IN"
+        },
+        {
+          "pinNumber": "6",
+          "pinName": "PD1-OSC_OUT"
+        },
+        {
+          "pinNumber": "7",
+          "pinName": "NRST"
+        },
+        {
+          "pinNumber": "8",
+          "pinName": "VSSA"
+        },
+        {
+          "pinNumber": "9",
+          "pinName": "VDDA"
+        },
+        {
+          "pinNumber": "10",
+          "pinName": "PA0-WKUP"
+        },
+        {
+          "pinNumber": "11",
+          "pinName": "PA1"
+        },
+        {
+          "pinNumber": "12",
+          "pinName": "PA2"
+        },
+        {
+          "pinNumber": "13",
+          "pinName": "PA3"
+        },
+        {
+          "pinNumber": "14",
+          "pinName": "PA4"
+        },
+        {
+          "pinNumber": "15",
+          "pinName": "PA5"
+        },
+        {
+          "pinNumber": "16",
+          "pinName": "PA6"
+        },
+        {
+          "pinNumber": "17",
+          "pinName": "PA7"
+        },
+        {
+          "pinNumber": "18",
+          "pinName": "PB0"
+        },
+        {
+          "pinNumber": "19",
+          "pinName": "PB1"
+        },
+        {
+          "pinNumber": "20",
+          "pinName": "PB2"
+        },
+        {
+          "pinNumber": "21",
+          "pinName": "PB10"
+        },
+        {
+          "pinNumber": "22",
+          "pinName": "PB11"
+        },
+        {
+          "pinNumber": "23",
+          "pinName": "VSS_1"
+        },
+        {
+          "pinNumber": "24",
+          "pinName": "VDD_1"
+        },
+        {
+          "pinNumber": "25",
+          "pinName": "PB12"
+        },
+        {
+          "pinNumber": "26",
+          "pinName": "PB13"
+        },
+        {
+          "pinNumber": "27",
+          "pinName": "PB14"
+        },
+        {
+          "pinNumber": "28",
+          "pinName": "PB15"
+        },
+        {
+          "pinNumber": "29",
+          "pinName": "PA8"
+        },
+        {
+          "pinNumber": "30",
+          "pinName": "PA9"
+        },
+        {
+          "pinNumber": "31",
+          "pinName": "PA10"
+        },
+        {
+          "pinNumber": "32",
+          "pinName": "PA11"
+        },
+        {
+          "pinNumber": "33",
+          "pinName": "PA12"
+        },
+        {
+          "pinNumber": "34",
+          "pinName": "PA13"
+        },
+        {
+          "pinNumber": "35",
+          "pinName": "VSS_2"
+        },
+        {
+          "pinNumber": "36",
+          "pinName": "VDD_2"
+        },
+        {
+          "pinNumber": "37",
+          "pinName": "PA14"
+        },
+        {
+          "pinNumber": "38",
+          "pinName": "PA15"
+        },
+        {
+          "pinNumber": "39",
+          "pinName": "PB3"
+        },
+        {
+          "pinNumber": "40",
+          "pinName": "PB4"
+        },
+        {
+          "pinNumber": "41",
+          "pinName": "PB5"
+        },
+        {
+          "pinNumber": "42",
+          "pinName": "PB6"
+        },
+        {
+          "pinNumber": "43",
+          "pinName": "PB7"
+        },
+        {
+          "pinNumber": "44",
+          "pinName": "BOOT0"
+        },
+        {
+          "pinNumber": "45",
+          "pinName": "PB8"
+        },
+        {
+          "pinNumber": "46",
+          "pinName": "PB9"
+        },
+        {
+          "pinNumber": "47",
+          "pinName": "VSS_3"
+        },
+        {
+          "pinNumber": "48",
+          "pinName": "VDD_3"
+        }
+      ],
+      "Y1": [
+        {
+          "pinNumber": "1",
+          "pinName": "OSC1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "OSC2"
+        }
+      ],
+      "C1": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "C2": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "R1": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "SW1": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "3"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "4"
+        }
+      ],
+      "R3": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "SW2": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "3"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "4"
+        }
+      ],
+      "U3": [
+        {
+          "pinNumber": "1",
+          "pinName": "NC"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "VDD"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "SCL"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "SDA"
+        },
+        {
+          "pinNumber": "5",
+          "pinName": "GND"
+        },
+        {
+          "pinNumber": "6",
+          "pinName": "NC"
+        }
+      ],
+      "C9": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "C10": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "C11": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "C12": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "C13": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "R8": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "D2": [
+        {
+          "pinNumber": "2",
+          "pinName": "-"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "+"
+        }
+      ],
+      "J4": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "3"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "4"
+        }
+      ],
+      "J5": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "3"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "4"
+        }
+      ],
+      "J6": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "3"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "4"
+        }
+      ],
+      "J7": [
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "3",
+          "pinName": "3"
+        },
+        {
+          "pinNumber": "4",
+          "pinName": "4"
+        }
+      ],
+      "R6": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "R7": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ],
+      "C14": [
+        {
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "pinNumber": "1",
+          "pinName": "1"
+        }
+      ]
+    }
   },
   "drc": {
     "schematic": {
@@ -386,23 +1096,23 @@
           "rule": "ATTRMATCHCODE",
           "primitives": [
             {
-              "primitiveId": "24cf7a456e2aeed4",
-              "sheet": "0550ac76a64572eb",
+              "primitiveId": "cba98c15b2fb540c",
+              "sheet": "584366567dd0ff13",
               "name": "R4($1I6)"
             },
             {
-              "primitiveId": "4ac93ac58fde0c9f",
-              "sheet": "0550ac76a64572eb",
+              "primitiveId": "14841e86a16ad10c",
+              "sheet": "584366567dd0ff13",
               "name": "R5($1I7)"
             },
             {
-              "primitiveId": "57c3d53c8c946fbd",
-              "sheet": "0550ac76a64572eb",
+              "primitiveId": "87843fcafa938bc8",
+              "sheet": "584366567dd0ff13",
               "name": "C1($1I16)"
             },
             {
-              "primitiveId": "701842feee771e2b",
-              "sheet": "0550ac76a64572eb",
+              "primitiveId": "59fc4e5f25d5a4c6",
+              "sheet": "584366567dd0ff13",
               "name": "C2($1I17)"
             }
           ]
@@ -412,8 +1122,8 @@
           "rule": "CHECKFLOATPIN",
           "primitives": [
             {
-              "primitiveId": "196003ea6e8658c8-e9",
-              "sheet": "0550ac76a64572eb",
+              "primitiveId": "f73511a795adccef-e9",
+              "sheet": "584366567dd0ff13",
               "designator": "U1",
               "name": "2"
             }
@@ -426,7 +1136,7 @@
       "totalCount": 0,
       "failedItems": 0,
       "violations": [],
-      "checkedAt": 1797241683346
+      "checkedAt": 1797243669633
     }
   },
   "declared": {

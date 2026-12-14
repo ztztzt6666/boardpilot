@@ -1,5 +1,6 @@
 {
   "case": "06_sensor_node",
+  "spec": "cases/06_sensor_node/spec.json",
   "intent": {},
   "ops": [
     {
@@ -965,6 +966,12 @@
           "pcb3d": "06_sensor_node_pcb3d.png",
           "order_url": "06_sensor_node_order_url.txt"
         }
+      }
+    },
+    {
+      "op": "archive_project",
+      "args": {
+        "zip_name": "06_sensor_node_eprj3.zip"
       }
     },
     {
