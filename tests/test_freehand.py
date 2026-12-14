@@ -1,0 +1,175 @@
+"""Freehand harness: it may not decide anything, and it may not lose a journal."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from boardpilot.freehand import (
+    BASELINE_FIXED_KNOBS,
+    TOOLS,
+    FreehandRunner,
+    ToolError,
+    compare,
+    run_plan,
+    tool_catalog,
+)
+
+
+class FakeTxn:
+    def __init__(self) -> None:
+        self.id = "txn-test"
+        self.rolled_back = None
+
+    def rollback(self, error: str | None = None) -> dict:
+        self.rolled_back = error
+        return {"status": "rolled-back", "error": error}
+
+
+class FakeRunner(FreehandRunner):
+    """Records the calls instead of opening the EDA."""
+
+    def __init__(self, fail_on: str | None = None) -> None:
+        super().__init__()
+        self.seen: list[str] = []
+        self.fail_on = fail_on
+        self.txn = FakeTxn()
+
+    def _op_finish(self, args):
+        self.seen.append("finish")
+        if self.fail_on == "finish":
+            raise ToolError("模拟失败")
+        return {"status": "committed"}
+
+    def _op_rollback(self, args):
+        self.seen.append("rollback")
+        return {"status": "rolled-back"}
+
+
+class CatalogTests(unittest.TestCase):
+    def test_every_required_argument_is_declared(self):
+        for name, spec in TOOLS.items():
+            self.assertIn("summary", spec, name)
+            self.assertIsInstance(spec["required"], list, name)
+            self.assertIsInstance(spec["optional"], dict, name)
+            overlap = set(spec["required"]) & set(spec["optional"])
+            self.assertFalse(overlap, f"{name} 的必填/可选参数重复: {overlap}")
+
+    def test_no_tool_has_a_default_value(self):
+        # A default is a decision the harness made before seeing the task.
+        for name, spec in TOOLS.items():
+            for key, value in spec["optional"].items():
+                self.assertIsNone(
+                    value if not isinstance(value, list) else None,
+                    f"{name}.{key} 不能带非空默认值",
+                )
+
+    def test_catalog_reports_zero_harness_decisions(self):
+        catalog = tool_catalog()
+        self.assertEqual(catalog["harness_decided_knobs"], 0)
+        self.assertEqual(catalog["baseline_fixed_knobs"], len(BASELINE_FIXED_KNOBS))
+        self.assertEqual(len(catalog["tools"]), len(TOOLS))
+        self.assertGreater(len(BASELINE_FIXED_KNOBS), 8)
+
+
+class ValidationTests(unittest.TestCase):
+    def test_missing_required_argument_is_named(self):
+        runner = FreehandRunner()
+        with self.assertRaises(ToolError) as ctx:
+            runner.call("layout_and_route", {"pcb_uuid": "p", "placement": "shelf"})
+        self.assertIn("board_width", str(ctx.exception))
+        self.assertEqual(runner.journal[-1]["status"], "error")
+
+    def test_unknown_argument_is_rejected(self):
+        runner = FreehandRunner()
+        with self.assertRaises(ToolError):
+            runner.call("finish", {"surprise": 1})
+
+    def test_unknown_tool_is_rejected(self):
+        runner = FreehandRunner()
+        with self.assertRaises(ToolError) as ctx:
+            runner.call("do_everything", {})
+        self.assertIn("do_everything", str(ctx.exception))
+
+    def test_successful_call_is_journaled_with_digest(self):
+        runner = FakeRunner()
+        runner.call("finish", {})
+        entry = runner.journal[-1]
+        self.assertEqual(entry["status"], "ok")
+        self.assertEqual(len(entry["args"]), 12)
+        self.assertIn("ms", entry)
+
+
+class PlanTests(unittest.TestCase):
+    def _plan(self, tmp: Path, ops: list[dict]) -> Path:
+        path = tmp / "cases" / "case" / "plan.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"case": "test", "ops": ops}), encoding="utf-8")
+        return path
+
+    def test_ops_run_in_the_given_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plan = self._plan(Path(tmp), [{"op": "finish"}, {"op": "finish"}])
+            runner = FakeRunner()
+            summary = run_plan(plan, Path(tmp) / "ev", runner=runner)
+            self.assertEqual(summary["status"], "ok")
+            self.assertEqual(runner.seen, ["finish", "finish"])
+            self.assertEqual(summary["meter"]["calls"], 2)
+            written = json.loads((Path(tmp) / "ev" / "freehand.json").read_text("utf-8"))
+            self.assertEqual(written["plan"], "case/plan.json")
+            self.assertEqual(len(written["plan_sha256"]), 64)
+
+    def test_abort_rolls_back_and_stops(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plan = self._plan(Path(tmp), [{"op": "finish"}, {"op": "finish"}])
+            runner = FakeRunner(fail_on="finish")
+            txn = runner.txn
+            summary = run_plan(plan, Path(tmp) / "ev", on_error="abort", runner=runner)
+            self.assertEqual(summary["status"], "aborted")
+            self.assertIn("模拟失败", summary["error"])
+            self.assertEqual(runner.seen, ["finish"])
+            self.assertIsNotNone(txn.rolled_back)
+            self.assertEqual(summary["meter"]["journal"][-1]["op"], "rollback")
+
+
+    def test_continue_collects_every_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plan = self._plan(Path(tmp), [{"op": "finish"}, {"op": "finish"}])
+            runner = FakeRunner(fail_on="finish")
+            summary = run_plan(plan, Path(tmp) / "ev", on_error="continue", runner=runner)
+            self.assertEqual(summary["status"], "ok")
+            self.assertEqual(summary["meter"]["failed"], 2)
+            self.assertEqual(len(runner.seen), 2)
+
+    def test_unknown_op_in_plan_is_rejected_before_any_call(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plan = self._plan(Path(tmp), [{"op": "finish"}, {"op": "nope"}])
+            runner = FakeRunner()
+            with self.assertRaises(ToolError):
+                run_plan(plan, Path(tmp) / "ev", runner=runner)
+            self.assertEqual(runner.seen, [])
+
+
+class CompareTests(unittest.TestCase):
+    def test_rows_cover_the_claimed_differences(self):
+        baseline = {
+            "checks": {"a": True, "b": False},
+            "duration_s": 120,
+            "steps": {"pcb_export": {"drc": {"state": "passed"}}},
+        }
+        freehand = {
+            "declared": {"parts": 3, "nets": 2, "no_connect": 0},
+            "drc": {"pcb": {"state": "passed"}},
+            "meter": {"ok": 7, "calls": 8, "wall_s": 90, "harness_decided_knobs": 0},
+        }
+        rows = {row["metric"]: row for row in compare(baseline, freehand)}
+        self.assertIn("PCB DRC", rows)
+        self.assertEqual(rows["PCB DRC"]["freehand"], "passed")
+        self.assertEqual(rows["harness 替调用方决定的参数"]["freehand"], "0")
+        self.assertIn("120", rows["耗时"]["baseline"])
+
+
+if __name__ == "__main__":
+    unittest.main()

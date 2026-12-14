@@ -6,6 +6,7 @@ polish loop can fix one thing at a time instead of hand-waving "make it better".
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -73,24 +74,13 @@ def check_absolute_paths() -> None:
 def check_cli_commands() -> None:
     import boardpilot.cli as cli
 
-    known = {
-        "doctor",
-        "run",
-        "lock",
-        "eco",
-        "verify",
-        "accept",
-        "manifest",
-        "matrix",
-        "review",
-        "revise",
-        "repair",
-        "feedback",
-        "speccheck",
-        "fit",
-        "audit",
-        "repeat",
-    }
+    # Read the real parser instead of keeping a hand-written list here: the list
+    # is exactly the kind of thing that silently drifts when a command is added.
+    parser = cli.build_parser()
+    known = set()
+    for action in parser._actions:
+        if isinstance(action, argparse._SubParsersAction):
+            known.update(action.choices)
     for path in markdown_files():
         text = path.read_text(encoding="utf-8", errors="replace")
         for command in CLI_CMD_RE.findall(text):

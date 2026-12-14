@@ -24,6 +24,7 @@ python scripts/offline_check.py
 | `*_pcb3d.png` | 从 EDA 的 PCB 3D 预览页轮询到非空渲染帧后截下的预览图，和 STEP 不是同一份数据。 |
 | `*_order_url.txt` | 元件下单页 URL（`getComponentsOrderUrl`）。半离线模式没有实时 BOM/库存，接口返回空时该文件不存在，`result.json` 记 `orderUrlUnavailable`。 |
 | `manifest.json` | 产物 SHA-256 清单，由 `run` 在 `result.json` 落盘后自动封存；`accept` 会重算并核对。 |
+| `freehand/freehand.json` | 薄 harness 的计量器：计划文件的仓库相对路径与 SHA-256、每次工具调用的序号/参数摘要/状态/耗时、声明的器件与网络数、导出文件名、DRC 记录。只在跑过 `freehand run` 的案例下出现（目前是 03），与 `result.json` 是两条独立的路。 |
 
 ## 五个主案例
 

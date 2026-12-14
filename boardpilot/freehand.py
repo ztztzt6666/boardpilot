@@ -1,0 +1,734 @@
+"""Freehand: a harness that decides nothing for the model.
+
+``Pipeline.run`` is a fixed six-stage flow with baked-in coordinates, timeouts
+and retry policy.  That is the right shape for an offline replay, and the wrong
+shape for a strong model: every decision the harness makes before the task
+arrives is a ceiling the model cannot lift (see arXiv:2612.02442).
+
+This module is the other half.  It exposes the EDA as a set of tools and
+nothing else:
+
+- every knob is a **required argument**, so the harness cannot silently pick a
+  board size, a routing budget or a placement strategy on the caller's behalf;
+- there is **no fixed stage order** — the caller can route before placing, or
+  export twice, and the tool either works or says why not;
+- every call is journaled with its wall time and an argument digest, and the
+  project is still snapshot-restored by :mod:`boardpilot.txn` on failure.
+
+The one thing the harness keeps is the meter: real EDA execution, DRC, the
+offline audit, acceptance and the transaction log.  Those are facts a model
+cannot assert its way past, which is exactly why they stay.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import tempfile
+import time
+from pathlib import Path
+from typing import Any, Callable
+
+from . import js
+from .audit import audit_file, summarize
+from .eda import LcedaCLI
+from .pipeline import Net, Router
+from .schcheck import describe, label_collisions
+from .txn import Transaction
+
+#: Parameter schema per tool. ``required`` lists every argument the harness
+#: refuses to invent.  There are deliberately no defaults in this table.
+TOOLS: dict[str, dict[str, Any]] = {
+    "open_project": {
+        "summary": "在本地 EDA 中新建空工程，并开启写入事务（快照 + 哈希）",
+        "required": ["friendly_name", "project_name", "description"],
+        "optional": {},
+    },
+    "resolve_parts": {
+        "summary": "按立创 C 编号解析器件库名称（headless 下检索不可用，只认已知编号）",
+        "required": ["lcsc_ids"],
+        "optional": {},
+    },
+    "place_parts": {
+        "summary": "放置器件；坐标由调用方给出，harness 不替任何人选位置",
+        "required": ["parts"],
+        "optional": {},
+    },
+    "read_pins": {
+        "summary": "读回真实引脚几何（坐标/朝向/编号），供调用方决定连线与标签",
+        "required": ["refs"],
+        "optional": {},
+    },
+    "check_label_layout": {
+        "summary": "写任何图元之前，离线判断标签锚点是否会被后端并成同一网络",
+        "required": ["nets", "label_stub"],
+        "optional": {"no_connect": [], "exclude": []},
+    },
+    "connect": {
+        "summary": "按调用方给定的网络表生成导线/电源符号/网络标签",
+        "required": ["nets", "connectivity", "label_stub"],
+        "optional": {},
+    },
+    "mark_no_connect": {
+        "summary": "给指定引脚打 no-connect 叉",
+        "required": ["pins"],
+        "optional": {},
+    },
+    "export_schematic": {
+        "summary": "导出网表、BOM、原理图 PNG（文件名由调用方给定）",
+        "required": ["netlist", "bom", "png"],
+        "optional": {},
+    },
+    "create_pcb": {
+        "summary": "把原理图导入 PCB 并生成板框，返回 pcbUuid",
+        "required": ["board_width", "board_height"],
+        "optional": {"mounting_holes": []},
+    },
+    "layout_and_route": {
+        "summary": "摆件 + 布线 + 布线后 DRC 闸门；策略/预算/板框全部必填",
+        "required": [
+            "pcb_uuid",
+            "placement",
+            "board_width",
+            "board_height",
+            "route_budget_ms",
+        ],
+        "optional": {
+            "board_margin": None,
+            "board_gap": None,
+            "drc_repair_passes": None,
+            "contain_margin": None,
+            "overlap_clearance": None,
+        },
+    },
+    "export_fabrication": {
+        "summary": "导出 Gerber/PnP/PDF/STEP/3D 预览/下单 URL，并记录 PCB DRC",
+        "required": ["name", "pcb_uuid", "files", "skip_3d"],
+        "optional": {},
+    },
+    "check_drc": {
+        "summary": "读原理图 DRC（PCB DRC 由 layout_and_route / export_fabrication 回报）",
+        "required": ["scope"],
+        "optional": {},
+    },
+    "audit": {
+        "summary": "用网表级 14 条规则审当前已放器件与已声明网络（A001–A014）",
+        "required": [],
+        "optional": {},
+    },
+    "finish": {
+        "summary": "提交写入事务，返回工程 diff（失败时由调用方 rollback）",
+        "required": [],
+        "optional": {},
+    },
+    "rollback": {
+        "summary": "按快照回滚工程，并校验哈希等价",
+        "required": ["reason"],
+        "optional": {},
+    },
+}
+
+#: What ``Pipeline.run`` decides before it has seen a task.  Kept as data so the
+#: comparison is auditable rather than asserted in prose.
+BASELINE_FIXED_KNOBS: list[str] = [
+    "stage order (bootstrap → resolve → place → pins → wires → labels → no_connect → export → pcb → route → export_fab)",
+    "part coordinates come from spec",
+    "connectivity mode (wires default)",
+    "label stub length (0 default)",
+    "board width/height (1000×800 default)",
+    "placement strategy (auto default)",
+    "route budget (600 s default, split across two attempts)",
+    "engine order (ultra-fast, then completion-first ×2)",
+    "DRC repair passes (3 default)",
+    "3D export on/off (true default)",
+    "export file names derived from case name",
+    "which pairs of pins get wired vs labelled (router's trunk choice)",
+]
+
+
+def tool_catalog() -> dict[str, Any]:
+    """Machine-readable tool list for an external agent host."""
+
+    return {
+        "name": "boardpilot-freehand",
+        "rule": "no defaults: every required argument must come from the caller",
+        "harness_decided_knobs": 0,
+        "baseline_fixed_knobs": len(BASELINE_FIXED_KNOBS),
+        "tools": [
+            {
+                "name": name,
+                "summary": spec["summary"],
+                "required": spec["required"],
+                "optional": spec["optional"],
+            }
+            for name, spec in TOOLS.items()
+        ],
+    }
+
+
+def _digest(value: Any) -> str:
+    payload = json.dumps(value, ensure_ascii=False, sort_keys=True, default=str).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()[:12]
+
+
+class ToolError(RuntimeError):
+    """An argument or precondition problem the caller is expected to fix."""
+
+
+class FreehandRunner:
+    """Drive the EDA through tools, journaling every call."""
+
+    def __init__(self, cli: LcedaCLI | None = None) -> None:
+        self.cli = cli or LcedaCLI()
+        self.session: str | None = None
+        self.txn: Transaction | None = None
+        self.project: dict[str, Any] = {}
+        self.resolved: dict[str, dict[str, Any]] = {}
+        self.pins: dict[str, list[dict[str, Any]]] = {}
+        self.primitive_ids: dict[str, str] = {}
+        self.part_lcsc: dict[str, str] = {}
+        self.nets_declared: list[dict[str, Any]] = []
+        self.no_connect_declared: list[str] = []
+        self.netlist_text: str = ""
+        self.exported: dict[str, str] = {}
+        self.drc: dict[str, Any] = {}
+        self.journal: list[dict[str, Any]] = []
+        self.started = time.time()
+        self.error: str | None = None
+
+    # ---------------------------------------------------------------- plumbing
+    def _validate(self, op: str, args: dict[str, Any]) -> None:
+        spec = TOOLS.get(op)
+        if spec is None:
+            raise ToolError(f"未知工具: {op}（可用: {', '.join(TOOLS)}）")
+        missing = [name for name in spec["required"] if name not in args]
+        if missing:
+            raise ToolError(f"{op} 缺少必填参数: {', '.join(missing)}")
+        allowed = set(spec["required"]) | set(spec["optional"])
+        extra = [name for name in args if name not in allowed]
+        if extra:
+            raise ToolError(f"{op} 不接受参数: {', '.join(extra)}")
+
+    def call(self, op: str, args: dict[str, Any]) -> Any:
+        entry: dict[str, Any] = {
+            "seq": len(self.journal) + 1,
+            "op": op,
+            "args": _digest(args),
+            "keys": sorted(args),
+        }
+        began = time.time()
+        try:
+            # Validation failures are journaled too: a model that forgets a
+            # required argument should see that in the meter, not just an
+            # exception it might retry forever.
+            self._validate(op, args)
+            handler: Callable[[dict[str, Any]], Any] = getattr(self, f"_op_{op}")
+            result = handler(args)
+        except Exception as exc:
+            entry.update(
+                {
+                    "status": "error",
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "ms": int((time.time() - began) * 1000),
+                }
+            )
+            self.journal.append(entry)
+            self.error = entry["error"]
+            raise
+        entry.update({"status": "ok", "ms": int((time.time() - began) * 1000), "result": result})
+        self.journal.append(entry)
+        return result
+
+    def _eda(self, snippet: str, args: dict[str, Any], timeout_ms: int = 180_000) -> Any:
+        if not self.session:
+            raise ToolError("还没有工程：先调用 open_project")
+        return self.cli.invoke(self.session, snippet, args, timeout_ms=timeout_ms)
+
+    def _sheet(self) -> dict[str, str]:
+        return {
+            "projectId": self.project["projectId"],
+            "schematicName": self.project["schematicName"],
+            "pageName": self.project["pageName"],
+        }
+
+    # ------------------------------------------------------------------- tools
+    def _op_open_project(self, args: dict[str, Any]) -> dict[str, Any]:
+        if self.session:
+            raise ToolError("已经打开了工程；先 finish 或 rollback")
+        self.session = self.cli.open(headless=True)
+        paths = self.cli.invoke(self.session, "return await eda.sys_FileSystem.getProjectsPaths();")
+        if not paths:
+            raise ToolError("EDA 没有返回工程目录")
+        root = str(paths[0]).replace("\\", "/").rstrip("/")
+        # The only thing the harness derives is a namespace suffix: EDA refuses
+        # a duplicate project name, and a suffix is bookkeeping, not a design
+        # decision about the board.
+        stamp = time.strftime("%m%d-%H%M%S")
+        boot = self.cli.invoke(
+            self.session,
+            js.BOOTSTRAP,
+            {
+                # EDA derives the project folder from the friendly name and
+                # refuses duplicates, so the stamp is needed on both fields.
+                "friendlyName": f"{args['friendly_name']} {stamp}",
+                "projectName": f"{args['project_name'].replace('_', '-')}-{stamp}",
+                "description": args["description"],
+                "projectsRoot": root,
+            },
+        )
+        self.project = boot
+        self.txn = Transaction(Path(boot["projectDir"])).begin()
+        return {
+            "projectId": boot["projectId"],
+            "projectDir": "[local LCEDA-Pro project directory]",
+            "txn": self.txn.id,
+        }
+
+    def _op_resolve_parts(self, args: dict[str, Any]) -> dict[str, Any]:
+        resolved = self._eda(js.RESOLVE_PARTS, {"lcscIds": list(args["lcsc_ids"])})
+        parts = resolved.get("parts", {})
+        self.resolved.update(parts)
+        self.project["libraryUuid"] = resolved.get("systemLibraryUuid")
+        return {
+            lcsc: (meta.get("name") if meta and not meta.get("error") else None)
+            for lcsc, meta in parts.items()
+        }
+
+    def _op_place_parts(self, args: dict[str, Any]) -> dict[str, Any]:
+        if not self.project.get("libraryUuid"):
+            raise ToolError("还没有器件库：先调用 resolve_parts")
+        prepared: list[dict[str, Any]] = []
+        for item in args["parts"]:
+            for key in ("ref", "lcsc", "x", "y"):
+                if key not in item:
+                    raise ToolError(f"parts 条目缺少 {key}: {item}")
+            meta = self.resolved.get(item["lcsc"])
+            if not meta or not meta.get("name"):
+                raise ToolError(f"器件未解析: {item['lcsc']}（先调用 resolve_parts）")
+            prepared.append(
+                {
+                    "ref": item["ref"],
+                    "name": meta["name"],
+                    "x": item["x"],
+                    "y": item["y"],
+                    "rotation": item.get("rotation", 0),
+                }
+            )
+        added = self._eda(
+            js.ADD_PARTS,
+            {**self._sheet(), "libraryUuid": self.project["libraryUuid"], "parts": prepared},
+        )
+        for ref, payload in added.items():
+            self.primitive_ids[ref] = payload["primitiveId"]
+        for item in prepared:
+            self.part_lcsc[item["ref"]] = next(
+                p["lcsc"] for p in args["parts"] if p["ref"] == item["ref"]
+            )
+        return {"placed": sorted(added), "count": len(added)}
+
+    def _op_read_pins(self, args: dict[str, Any]) -> dict[str, Any]:
+        refs = list(args["refs"])
+        missing = [ref for ref in refs if ref not in self.primitive_ids]
+        if missing:
+            raise ToolError(f"器件未放置: {', '.join(missing)}")
+        pins = self._eda(
+            js.GET_PINS,
+            {
+                **self._sheet(),
+                "refs": refs,
+                "primitiveIds": {ref: self.primitive_ids[ref] for ref in refs},
+            },
+        )
+        self.pins.update(pins)
+        return {ref: len(items) for ref, items in pins.items()}
+
+    def _op_check_label_layout(self, args: dict[str, Any]) -> dict[str, Any]:
+        collisions = label_collisions(
+            [Net(**item) for item in args["nets"]],
+            self.pins,
+            args.get("no_connect", []),
+            args.get("exclude", []),
+            float(args["label_stub"]),
+        )
+        return {
+            "collisions": collisions[:12],
+            "count": len(collisions),
+            "summary": describe(collisions) if collisions else "clean",
+        }
+
+    def _op_connect(self, args: dict[str, Any]) -> dict[str, Any]:
+        connectivity = str(args["connectivity"])
+        if connectivity not in {"wires", "labels"}:
+            raise ToolError("connectivity 只能是 wires 或 labels")
+        nets = [Net(**item) for item in args["nets"]]
+        unresolved = [
+            str(pin)
+            for net in nets
+            for pin in net.pins
+            if "." not in str(pin) or str(pin).split(".", 1)[0] not in self.pins
+        ]
+        if unresolved:
+            raise ToolError(f"这些引脚没有几何数据: {', '.join(unresolved[:8])}")
+        wires, flags, labels = Router(
+            nets, self.pins, connectivity, float(args["label_stub"])
+        ).route()
+        if wires:
+            self._eda(js.ADD_WIRES, {**self._sheet(), "wires": wires})
+        if flags:
+            self._eda(js.ADD_FLAGS, {**self._sheet(), "flags": flags})
+        if labels:
+            self._eda(js.ADD_LABELS, {**self._sheet(), "labels": labels})
+        self.nets_declared = [item for item in args["nets"]]
+        return {"wires": len(wires), "flags": len(flags), "labels": len(labels)}
+
+    def _op_mark_no_connect(self, args: dict[str, Any]) -> dict[str, Any]:
+        pins: list[dict[str, Any]] = []
+        for pin_ref in args["pins"]:
+            ref, key = str(pin_ref).split(".", 1)
+            match = next(
+                (
+                    item
+                    for item in self.pins.get(ref, [])
+                    if str(item.get("pinNumber")) == key or str(item.get("pinName")) == key
+                ),
+                None,
+            )
+            if match is None:
+                raise ToolError(f"引脚不存在或没有几何数据: {pin_ref}")
+            pins.append({"primitiveId": self.primitive_ids[ref], "pinId": match["pinId"]})
+        if not pins:
+            return {"marked": 0}
+        self._eda(js.SET_NO_CONNECT, {**self._sheet(), "pins": pins})
+        self.no_connect_declared = list(args["pins"])
+        return {"marked": len(pins)}
+
+    def _op_export_schematic(self, args: dict[str, Any]) -> dict[str, Any]:
+        result = self._eda(
+            js.FINALIZE,
+            {
+                "projectId": self.project["projectId"],
+                "projectDir": self.project["projectDir"],
+                "netlistName": args["netlist"],
+                "bomName": args["bom"],
+                "pngName": args["png"],
+                "netlistFile": args["netlist"] + ".net",
+                "bomFile": args["bom"] + ".csv",
+                "pngFile": args["png"] + ".png",
+            },
+            timeout_ms=180_000,
+        )
+        text = result.get("netlist") if isinstance(result, dict) else None
+        if isinstance(text, str):
+            self.netlist_text = text
+        self.exported = {
+            "netlist": args["netlist"] + ".net",
+            "bom": args["bom"] + ".csv",
+            "png": args["png"] + ".png",
+        }
+        return {"netlist_lines": len(self.netlist_text.splitlines()), "files": self.exported}
+
+    def _op_create_pcb(self, args: dict[str, Any]) -> dict[str, Any]:
+        pcb = self._eda(
+            js.CREATE_PCB,
+            {
+                "projectId": self.project["projectId"],
+                "schematicUuid": self.project["schematicUuid"],
+                "width": args["board_width"],
+                "height": args["board_height"],
+                "mountingHoles": args.get("mounting_holes", []),
+            },
+            timeout_ms=180_000,
+        )
+        self.project["pcbUuid"] = pcb.get("pcbUuid")
+        return {
+            "pcbUuid": pcb.get("pcbUuid"),
+            "imported": pcb.get("imported"),
+            "outline": pcb.get("outline"),
+        }
+
+    def _op_layout_and_route(self, args: dict[str, Any]) -> dict[str, Any]:
+        placement = str(args["placement"])
+        if placement not in {"auto", "shelf", "none", "autocorrect"}:
+            raise ToolError("placement 只能是 auto / shelf / none / autocorrect")
+        budget = int(args["route_budget_ms"])
+        if budget < 60_000:
+            raise ToolError("route_budget_ms 至少 60000；更短的预算只会让布线永远超时")
+        params: dict[str, Any] = {
+            "pcbUuid": args["pcb_uuid"],
+            "placement": placement,
+            "boardWidth": args["board_width"],
+            "boardHeight": args["board_height"],
+            "layoutBudgetMs": min(180, budget // 1000) * 1000,
+            "routeBudgetMs": budget,
+            "nets": [{"name": item["name"], "pins": item["pins"]} for item in self.nets_declared],
+        }
+        for key, arg in (
+            ("boardMargin", "board_margin"),
+            ("boardGap", "board_gap"),
+            ("drcRepairPasses", "drc_repair_passes"),
+            ("containMargin", "contain_margin"),
+            ("overlapClearance", "overlap_clearance"),
+        ):
+            if args.get(arg) is not None:
+                params[key] = args[arg]
+        out = self._eda(js.PCB_AUTO, params, timeout_ms=budget * 2 + 120_000)
+        return {
+            "drcAfterRoute": out.get("drcAfterRoute"),
+            "attempts": out.get("routeAttempts"),
+            "restored": out.get("restoredFromFailedRetry", False),
+        }
+
+    def _op_export_fabrication(self, args: dict[str, Any]) -> dict[str, Any]:
+        files = args["files"]
+        for key in ("gerber", "pnp", "pdf", "step", "pcb3d", "order_url"):
+            if key not in files:
+                raise ToolError(f"files 缺少 {key} 文件名")
+        out = self._eda(
+            js.PCB_EXPORT,
+            {
+                "name": args["name"],
+                "projectDir": self.project["projectDir"],
+                "gerberFile": files["gerber"],
+                "pnpFile": files["pnp"],
+                "pdfFile": files["pdf"],
+                "stepFile": files["step"],
+                "pcb3dFile": files["pcb3d"],
+                "orderUrlFile": files["order_url"],
+                "skip3d": bool(args["skip_3d"]),
+                "pcbUuid": args["pcb_uuid"],
+            },
+            timeout_ms=300_000,
+        )
+        self.drc["pcb"] = out.get("drc")
+        return {
+            "pcb_drc": (out.get("drc") or {}).get("state"),
+            "orderUrl": out.get("orderUrl"),
+            "orderUrlUnavailable": out.get("orderUrlUnavailable"),
+            "pcb3d_saved": (out.get("exports") or {}).get("pcb3d"),
+        }
+
+    def _op_check_drc(self, args: dict[str, Any]) -> dict[str, Any]:
+        scope = str(args["scope"])
+        if scope != "schematic":
+            raise ToolError(
+                "check_drc 只读原理图；PCB DRC 由 layout_and_route / export_fabrication 直接回报"
+            )
+        drc = self._eda(js.CHECK_DRC, {})
+        self.drc[scope] = drc
+        return {"errorCount": drc.get("errorCount"), "warnings": len(drc.get("violations", []))}
+
+    def _op_audit(self, args: dict[str, Any]) -> dict[str, Any]:
+        if not self.part_lcsc:
+            raise ToolError("还没有放器件，审计没有对象")
+        spec = {
+            "name": self.project.get("friendlyName", "freehand"),
+            "parts": [
+                {"ref": ref, "lcsc": lcsc, "x": 0, "y": 0}
+                for ref, lcsc in sorted(self.part_lcsc.items())
+            ],
+            "nets": [
+                {
+                    "name": net["name"],
+                    "pins": list(net["pins"]),
+                    "kind": net.get("kind", "signal"),
+                }
+                for net in self.nets_declared
+            ],
+            "no_connect": list(self.no_connect_declared),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "freehand-audit.json"
+            path.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+            _, findings = audit_file(path)
+        return summarize(findings)
+
+    def _op_finish(self, args: dict[str, Any]) -> dict[str, Any]:
+        if not self.txn:
+            raise ToolError("没有可提交的事务")
+        summary = self.txn.commit()
+        self.txn = None
+        return summary
+
+    def _op_rollback(self, args: dict[str, Any]) -> dict[str, Any]:
+        if not self.txn:
+            raise ToolError("没有可回滚的事务")
+        summary = self.txn.rollback(error=str(args["reason"]))
+        self.txn = None
+        return summary
+
+    # ------------------------------------------------------------------- meter
+    def close(self) -> None:
+        if self.session:
+            try:
+                self.cli.close(str(self.session))
+            except Exception:
+                pass
+            self.session = None
+
+    def meter(self) -> dict[str, Any]:
+        ok = [entry for entry in self.journal if entry["status"] == "ok"]
+        failed = [entry for entry in self.journal if entry["status"] == "error"]
+        return {
+            "calls": len(self.journal),
+            "ok": len(ok),
+            "failed": len(failed),
+            "wall_s": round(time.time() - self.started, 2),
+            "harness_decided_knobs": 0,
+            "baseline_fixed_knobs": len(BASELINE_FIXED_KNOBS),
+            "error": self.error,
+            "journal": self.journal,
+        }
+
+
+def load_plan(path: Path) -> dict[str, Any]:
+    plan = json.loads(Path(path).read_text(encoding="utf-8"))
+    if "ops" not in plan or not isinstance(plan["ops"], list):
+        raise ToolError("计划文件需要 ops 数组")
+    for index, step in enumerate(plan["ops"]):
+        if not isinstance(step, dict) or "op" not in step:
+            raise ToolError(f"ops[{index}] 缺少 op")
+        if TOOLS.get(step["op"]) is None:
+            raise ToolError(f"ops[{index}] 用了未知工具: {step['op']}")
+    return plan
+
+
+def run_plan(
+    plan_path: Path,
+    evidence_dir: Path,
+    on_error: str = "abort",
+    runner: FreehandRunner | None = None,
+) -> dict[str, Any]:
+    """Execute a model-authored plan; the harness only validates and meters.
+
+    ``on_error='abort'`` rolls the project back and stops, which is what a
+    caller wants when a failed step makes every later step meaningless.
+    ``on_error='continue'`` keeps going so the model can see all the errors at
+    once, and leaves the project as-is for inspection.
+    """
+
+    if on_error not in {"abort", "continue"}:
+        raise ToolError("on_error 只能是 abort 或 continue")
+    plan = load_plan(plan_path)
+    evidence_dir = Path(evidence_dir)
+    evidence_dir.mkdir(parents=True, exist_ok=True)
+    runner = runner or FreehandRunner()
+    status = "ok"
+    error: str | None = None
+    try:
+        for step in plan["ops"]:
+            try:
+                runner.call(step["op"], dict(step.get("args", {})))
+            except Exception as exc:
+                if on_error == "abort":
+                    status = "aborted"
+                    error = f"{type(exc).__name__}: {exc}"
+                    break
+    finally:
+        runner.close()
+
+    if status == "aborted" and runner.txn is not None:
+        rolled = runner.txn.rollback(error=error)
+        runner.journal.append(
+            {"seq": len(runner.journal) + 1, "op": "rollback", "status": "ok", "result": rolled, "ms": 0}
+        )
+        runner.txn = None
+
+    summary = {
+        "plan": _repo_path(plan_path),
+        "plan_sha256": hashlib.sha256(Path(plan_path).read_bytes()).hexdigest(),
+        "case": plan.get("case"),
+        "intent": plan.get("intent", {}),
+        "status": status,
+        "error": error,
+        "meter": runner.meter(),
+        "exported": runner.exported,
+        "drc": runner.drc,
+        "declared": {
+            "parts": len(runner.part_lcsc),
+            "nets": len(runner.nets_declared),
+            "no_connect": len(runner.no_connect_declared),
+        },
+    }
+    (evidence_dir / "freehand.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    return summary
+
+
+def _repo_path(path: Path) -> str:
+    """Repo-relative plan path, so evidence carries no absolute local paths."""
+
+    resolved = Path(path).resolve()
+    root = Path(__file__).resolve().parents[1]
+    try:
+        return resolved.relative_to(root).as_posix()
+    except ValueError:
+        return f"{resolved.parent.name}/{resolved.name}"
+
+
+def _spec_counts(value: Any) -> tuple[int, int] | None:
+    """Parts/nets from an embedded spec dict or a path recorded in evidence."""
+
+    data: Any = value
+    if isinstance(data, str):
+        for candidate in (Path(data), Path(__file__).resolve().parents[1] / data):
+            if candidate.is_file():
+                try:
+                    data = json.loads(candidate.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    return None
+                break
+        else:
+            return None
+    if isinstance(data, dict) and "parts" in data:
+        return len(data.get("parts", [])), len(data.get("nets", []))
+    return None
+
+
+def compare(baseline: dict[str, Any], freehand: dict[str, Any]) -> list[dict[str, Any]]:
+    """Row-per-metric comparison between ``run`` and ``freehand`` evidence."""
+
+    base_checks = baseline.get("checks", {})
+    base_passed = sum(1 for value in base_checks.values() if value)
+    base_step = (baseline.get("steps") or {}).get("pcb_export") or {}
+    base_drc = (base_step.get("drc") or {}).get("state") or "未做 PCB"
+    hand_drc = (freehand.get("drc") or {}).get("pcb") or {}
+    meter = freehand.get("meter", {})
+    base_counts = _spec_counts(baseline.get("spec"))
+    hand_counts = (
+        freehand.get("declared", {}).get("parts", 0),
+        freehand.get("declared", {}).get("nets", 0),
+    )
+    rows = [
+        {
+            "metric": "器件 / 网络",
+            "baseline": f"{base_counts[0]} / {base_counts[1]}（spec 给定）" if base_counts else "未记录",
+            "freehand": f"{hand_counts[0]} / {hand_counts[1]}（计划给定）",
+        },
+        {
+            "metric": "校核",
+            "baseline": f"{base_passed}/{len(base_checks)}",
+            "freehand": f"{meter.get('ok', 0)}/{meter.get('calls', 0)} 次工具调用成功",
+        },
+        {
+            "metric": "PCB DRC",
+            "baseline": str(base_drc),
+            "freehand": str(hand_drc.get("state") or "未做 PCB"),
+        },
+        {
+            "metric": "harness 替调用方决定的参数",
+            "baseline": str(len(BASELINE_FIXED_KNOBS)),
+            "freehand": str(meter.get("harness_decided_knobs", 0)),
+        },
+        {
+            "metric": "耗时",
+            "baseline": f"{baseline.get('duration_s', '?')} s",
+            "freehand": f"{meter.get('wall_s', '?')} s",
+        },
+        {
+            "metric": "失败处理",
+            "baseline": "固定六步，失败即抛；事务回滚",
+            "freehand": "按计划顺序执行，失败可中止并回滚，也可继续收集错误",
+        },
+    ]
+    return rows

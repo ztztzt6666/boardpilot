@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import unicodedata
 from pathlib import Path
 
 from .audit import ERROR, audit_file, summarize
@@ -14,6 +15,7 @@ from .manifest import write_manifest
 from .mechanical import mechanical_report
 from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
+from .freehand import compare as compare_freehand, run_plan, tool_catalog
 from .matrix import run_matrix
 from .pipeline import DesignSpec, Pipeline
 from .repair import build_repair_plan
@@ -270,6 +272,68 @@ def _audit(args: argparse.Namespace) -> int:
     return 0 if summary["passed"] else 1
 
 
+def _freehand(args: argparse.Namespace) -> int:
+    if not args.freehand_command:
+        print("用法: boardpilot freehand {tools,run,compare}")
+        return 2
+    if args.freehand_command == "tools":
+        print(json.dumps(tool_catalog(), ensure_ascii=False, indent=2))
+        return 0
+    if args.freehand_command == "run":
+        plan_path = Path(args.plan).resolve()
+        plan_case = plan_path.parent.name
+        try:
+            declared = json.loads(plan_path.read_text(encoding="utf-8")).get("case")
+            plan_case = declared or plan_case
+        except (OSError, json.JSONDecodeError):
+            declared = None
+        evidence = Path(args.evidence) if args.evidence else ROOT / "evidence" / plan_case / "freehand"
+        summary = run_plan(plan_path, evidence, on_error=args.on_error)
+        meter = summary["meter"]
+        print(
+            f"[BoardPilot] freehand: {summary.get('case') or case}"
+            f" — {summary['status']}，{meter['ok']}/{meter['calls']} 次调用成功，"
+            f"{meter['wall_s']} s"
+        )
+        if summary["error"]:
+            print(f"  失败: {summary['error']}")
+        for entry in meter["journal"]:
+            mark = "ok  " if entry["status"] == "ok" else "fail"
+            print(f"  [{mark}] {entry['seq']:>2} {entry['op']} ({entry['ms']} ms)")
+        print(f"  证据: {evidence}")
+        return 0 if summary["status"] == "ok" else 1
+    baseline_path = Path(args.baseline)
+    hand_path = Path(args.freehand)
+    if baseline_path.is_dir():
+        baseline_path = baseline_path / "result.json"
+    if hand_path.is_dir():
+        hand_path = hand_path / "freehand.json"
+    baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+    hand = json.loads(hand_path.read_text(encoding="utf-8"))
+    rows = compare_freehand(baseline, hand)
+    if args.json:
+        print(json.dumps(rows, ensure_ascii=False, indent=2))
+        return 0
+    width = max(sum(_visual_len(ch) for ch in row["metric"]) for row in rows)
+    print(f"{_pad('指标', width)}  {'基线 run'.ljust(30)}freehand")
+    for row in rows:
+        base_width = sum(_visual_len(ch) for ch in row["baseline"])
+        print(
+            f"{_pad(row['metric'], width)}  {row['baseline']}{' ' * max(2, 32 - base_width)}"
+            f"{row['freehand']}"
+        )
+    return 0
+
+
+def _visual_len(ch: str) -> int:
+    return 2 if unicodedata.east_asian_width(ch) in {"W", "F"} else 1
+
+
+def _pad(text: str, width: int) -> str:
+    used = sum(_visual_len(ch) for ch in text)
+    return text + " " * max(0, width - used)
+
+
 def _fit(args: argparse.Namespace) -> int:
     spec_path = Path(args.spec).resolve()
     data = json.loads(spec_path.read_text(encoding="utf-8"))
@@ -394,7 +458,14 @@ def _manifest(args: argparse.Namespace) -> int:
     return 0
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
+    """Single source of truth for subcommands.
+
+    The polish audit reads this to check that every ``boardpilot <cmd>`` in the
+    docs really exists; a hardcoded list in the audit drifted the moment a new
+    command was added.
+    """
+
     parser = argparse.ArgumentParser(prog="boardpilot")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -492,6 +563,30 @@ def main(argv: list[str] | None = None) -> int:
     audit_parser.add_argument("spec", help="BoardPilot spec.json 路径")
     audit_parser.add_argument("--json", action="store_true", help="输出 JSON 审计报告")
 
+    freehand_parser = sub.add_parser(
+        "freehand", help="薄 harness：只暴露工具，不预设流程/尺寸/预算"
+    )
+    freehand_sub = freehand_parser.add_subparsers(dest="freehand_command")
+    freehand_sub.add_parser("tools", help="打印工具目录与对照的基线固定参数")
+    fh_run = freehand_sub.add_parser("run", help="执行一份调用方自己写的计划")
+    fh_run.add_argument("plan", help="计划文件（ops 数组）")
+    fh_run.add_argument("--evidence", help="证据目录（默认 evidence/<case>/freehand）")
+    fh_run.add_argument(
+        "--on-error",
+        choices=["abort", "continue"],
+        default="abort",
+        help="失败即回滚中止，或继续执行收集全部错误",
+    )
+    fh_compare = freehand_sub.add_parser("compare", help="基线 run 与 freehand 证据对照")
+    fh_compare.add_argument("baseline", help="基线证据目录或 result.json")
+    fh_compare.add_argument("freehand", help="freehand 证据目录或 freehand.json")
+    fh_compare.add_argument("--json", action="store_true", help="输出 JSON")
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
     args = parser.parse_args(argv)
     if args.command == "doctor":
         return _doctor()
@@ -525,6 +620,8 @@ def main(argv: list[str] | None = None) -> int:
         return _fit(args)
     if args.command == "audit":
         return _audit(args)
+    if args.command == "freehand":
+        return _freehand(args)
     parser.print_help()
     return 2
 

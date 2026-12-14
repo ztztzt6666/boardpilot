@@ -1,0 +1,233 @@
+{
+  "plan": "examples/freehand/03_voltage_divider.plan.json",
+  "plan_sha256": "eb1e720737a5019415ae7660b8de5e3d09c0f17c9b9b5a6e273dc79a20d907c9",
+  "case": "03_voltage_divider",
+  "intent": {
+    "friendly_name": "BoardPilot Freehand 03",
+    "project_name": "freehand_03",
+    "description": "VCC -> R1 10k -> MID -> R2 100k -> GND"
+  },
+  "status": "ok",
+  "error": null,
+  "meter": {
+    "calls": 10,
+    "ok": 10,
+    "failed": 0,
+    "wall_s": 15.84,
+    "harness_decided_knobs": 0,
+    "baseline_fixed_knobs": 12,
+    "error": null,
+    "journal": [
+      {
+        "seq": 1,
+        "op": "open_project",
+        "args": "112c8f3d54fc",
+        "keys": [
+          "description",
+          "friendly_name",
+          "project_name"
+        ],
+        "status": "ok",
+        "ms": 8499,
+        "result": {
+          "projectId": "75cfc306ceeef855044d7a3beaa2f146b2626ea87134c9166afc905e9c6b97a4",
+          "projectDir": "[local LCEDA-Pro project directory]",
+          "txn": "txn-1797241140720"
+        }
+      },
+      {
+        "seq": 2,
+        "op": "resolve_parts",
+        "args": "04c04fb694d5",
+        "keys": [
+          "lcsc_ids"
+        ],
+        "status": "ok",
+        "ms": 949,
+        "result": {
+          "C25804": "0603WAF1002T5E",
+          "C17407": "0805W8F1003T5E (SMT业务专用)"
+        }
+      },
+      {
+        "seq": 3,
+        "op": "place_parts",
+        "args": "502b2fd19f62",
+        "keys": [
+          "parts"
+        ],
+        "status": "ok",
+        "ms": 1212,
+        "result": {
+          "placed": [
+            "R1",
+            "R2"
+          ],
+          "count": 2
+        }
+      },
+      {
+        "seq": 4,
+        "op": "read_pins",
+        "args": "1b90011e6733",
+        "keys": [
+          "refs"
+        ],
+        "status": "ok",
+        "ms": 789,
+        "result": {
+          "R1": 2,
+          "R2": 2
+        }
+      },
+      {
+        "seq": 5,
+        "op": "check_label_layout",
+        "args": "1ed3e23f2afd",
+        "keys": [
+          "label_stub",
+          "nets"
+        ],
+        "status": "ok",
+        "ms": 0,
+        "result": {
+          "collisions": [],
+          "count": 0,
+          "summary": "clean"
+        }
+      },
+      {
+        "seq": 6,
+        "op": "connect",
+        "args": "ed6b0876dd29",
+        "keys": [
+          "connectivity",
+          "label_stub",
+          "nets"
+        ],
+        "status": "ok",
+        "ms": 746,
+        "result": {
+          "wires": 0,
+          "flags": 0,
+          "labels": 4
+        }
+      },
+      {
+        "seq": 7,
+        "op": "export_schematic",
+        "args": "c15b356d317a",
+        "keys": [
+          "bom",
+          "netlist",
+          "png"
+        ],
+        "status": "ok",
+        "ms": 2046,
+        "result": {
+          "netlist_lines": 0,
+          "files": {
+            "netlist": "freehand_03.net",
+            "bom": "freehand_03_BOM.csv",
+            "png": "freehand_03_SCH.png"
+          }
+        }
+      },
+      {
+        "seq": 8,
+        "op": "check_drc",
+        "args": "fa9db73b4660",
+        "keys": [
+          "scope"
+        ],
+        "status": "ok",
+        "ms": 783,
+        "result": {
+          "errorCount": 0,
+          "warnings": 2
+        }
+      },
+      {
+        "seq": 9,
+        "op": "audit",
+        "args": "44136fa355b3",
+        "keys": [],
+        "status": "ok",
+        "ms": 2,
+        "result": {
+          "errors": 0,
+          "warnings": 2,
+          "passed": true,
+          "rules": []
+        }
+      },
+      {
+        "seq": 10,
+        "op": "finish",
+        "args": "44136fa355b3",
+        "keys": [],
+        "status": "ok",
+        "ms": 41,
+        "result": {
+          "id": "txn-1797241140720",
+          "state": "committed",
+          "files_before": 8,
+          "files_after": 11,
+          "diff": {
+            "added": [
+              "freehand_03.net",
+              "freehand_03_BOM.csv",
+              "freehand_03_SCH.png"
+            ],
+            "changed": [
+              "BoardPilot Freehand 03 1214-173855.eprj3",
+              "sch/Schematic1/P1.esch2"
+            ],
+            "removed": []
+          }
+        }
+      }
+    ]
+  },
+  "exported": {
+    "netlist": "freehand_03.net",
+    "bom": "freehand_03_BOM.csv",
+    "png": "freehand_03_SCH.png"
+  },
+  "drc": {
+    "schematic": {
+      "passed": false,
+      "count": 2,
+      "errorCount": 0,
+      "violations": [
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "effe7b413c31dc90",
+              "sheet": "ce68dec231178616",
+              "name": "$1N2"
+            }
+          ]
+        },
+        {
+          "type": "warn",
+          "rule": "SHOWDANDLING",
+          "primitives": [
+            {
+              "primitiveId": "d7999461c5a9afac",
+              "sheet": "ce68dec231178616",
+              "name": "$1N1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "declared": {
+    "parts": 2,
+    "nets": 3,
+    "no_connect": 0
+  }
+}
