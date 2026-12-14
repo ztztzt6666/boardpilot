@@ -111,7 +111,9 @@ def check_freehand_evidence() -> None:
             if not plan_path.is_file():
                 add("error", "freehand-plan", where, f"计划文件不存在: {plan}", "修正路径")
             else:
-                digest = hashlib.sha256(plan_path.read_bytes()).hexdigest()
+                # Normalized like freehand.py: git checks text out as CRLF on
+                # Windows, and the plan's content is what must match.
+                digest = hashlib.sha256(plan_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
                 if digest != summary.get("plan_sha256"):
                     add(
                         "error",

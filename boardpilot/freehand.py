@@ -768,7 +768,7 @@ def run_plan(
 
     summary = {
         "plan": _repo_path(plan_path),
-        "plan_sha256": hashlib.sha256(Path(plan_path).read_bytes()).hexdigest(),
+        "plan_sha256": _plan_digest(plan_path),
         "case": plan.get("case"),
         "intent": plan.get("intent", {}),
         **_spec_link(plan),
@@ -790,6 +790,17 @@ def run_plan(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     return summary
+
+
+def _plan_digest(path: Path) -> str:
+    """Hash a plan with line endings normalized.
+
+    Git checks text files out with CRLF on Windows, so a raw byte hash of the
+    plan would differ between the machine that produced the evidence and a
+    fresh clone of the same commit. The plan's *content* is what has to match.
+    """
+
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def _spec_link(plan: dict[str, Any]) -> dict[str, Any]:

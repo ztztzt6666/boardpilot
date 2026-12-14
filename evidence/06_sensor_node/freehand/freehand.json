@@ -1,6 +1,6 @@
 {
   "plan": "examples/freehand/06_sensor_node.plan.json",
-  "plan_sha256": "973b438fd8dc7fa21ff5d072d918bf8adb9fe1a878b1652b4e10661e3a70e7c8",
+  "plan_sha256": "66cff3e220c174678ae2b9cd1a00d6dcb7fa3f6c841a7c206ff905b797c3b8e5",
   "case": "06_sensor_node",
   "intent": {},
   "spec": "cases/06_sensor_node/spec.json",
