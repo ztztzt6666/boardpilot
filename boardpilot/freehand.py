@@ -191,6 +191,9 @@ class FreehandRunner:
         self.no_connect_declared: list[str] = []
         self.netlist_text: str = ""
         self.exported: dict[str, str] = {}
+        self.artifacts: dict[str, str] = {}
+        self.outputs: dict[str, dict[str, Any]] = {}
+        self.evidence_dir: Path | None = None
         self.drc: dict[str, Any] = {}
         self.journal: list[dict[str, Any]] = []
         self.started = time.time()
@@ -209,6 +212,30 @@ class FreehandRunner:
         if extra:
             raise ToolError(f"{op} 不接受参数: {', '.join(extra)}")
 
+    def _resolve_refs(self, value: Any) -> Any:
+        """Resolve ``{"$ref": "create_pcb.pcbUuid"}`` against earlier results.
+
+        A plan file is written before anything runs, so it cannot contain the
+        PCB uuid the EDA hands out mid-run. A reference token keeps the plan
+        declarative without the harness guessing which board the caller meant:
+        the reference either names a field that exists or the call fails.
+        """
+
+        if isinstance(value, dict):
+            if set(value) == {"$ref"}:
+                target = str(value["$ref"])
+                op, _, field = target.partition(".")
+                output = self.outputs.get(op)
+                if not isinstance(output, dict) or field not in output:
+                    raise ToolError(
+                        f"$ref {target} 无法解析：{op} 还没跑过或没有 {field or '字段'}"
+                    )
+                return output[field]
+            return {key: self._resolve_refs(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [self._resolve_refs(item) for item in value]
+        return value
+
     def call(self, op: str, args: dict[str, Any]) -> Any:
         entry: dict[str, Any] = {
             "seq": len(self.journal) + 1,
@@ -223,7 +250,7 @@ class FreehandRunner:
             # exception it might retry forever.
             self._validate(op, args)
             handler: Callable[[dict[str, Any]], Any] = getattr(self, f"_op_{op}")
-            result = handler(args)
+            result = handler(self._resolve_refs(args))
         except Exception as exc:
             entry.update(
                 {
@@ -237,6 +264,7 @@ class FreehandRunner:
             raise
         entry.update({"status": "ok", "ms": int((time.time() - began) * 1000), "result": result})
         self.journal.append(entry)
+        self.outputs[op] = result if isinstance(result, dict) else {"value": result}
         return result
 
     def _eda(self, snippet: str, args: dict[str, Any], timeout_ms: int = 180_000) -> Any:
@@ -249,6 +277,38 @@ class FreehandRunner:
             "projectId": self.project["projectId"],
             "schematicName": self.project["schematicName"],
             "pageName": self.project["pageName"],
+        }
+
+    def _collect(self, names: list[str], strict: bool = True) -> dict[str, str]:
+        """Copy requested exports next to the meter and hash them.
+
+        Copying is bookkeeping, not a design decision: it only decides where the
+        bytes live so a later reviewer can check them without opening the EDA.
+        ``strict=False`` is for artifacts the EDA may legitimately not produce
+        (3D frame, order URL in half-offline mode) — those are recorded as
+        absent rather than quietly passed over.
+        """
+
+        if self.evidence_dir is None:
+            return {}
+        source_dir = Path(self.project["projectDir"])
+        if strict:
+            missing = [name for name in names if not (source_dir / name).is_file()]
+            if missing:
+                raise ToolError(f"导出没有产出这些文件: {', '.join(missing)}")
+        self.evidence_dir.mkdir(parents=True, exist_ok=True)
+        absent: list[str] = []
+        for name in names:
+            source = source_dir / name
+            if not source.is_file():
+                absent.append(name)
+                continue
+            data = source.read_bytes()
+            (self.evidence_dir / name).write_bytes(data)
+            self.artifacts[name] = hashlib.sha256(data).hexdigest()
+        return {
+            "files": {name: self.artifacts[name] for name in names if name in self.artifacts},
+            "absent": absent,
         }
 
     # ------------------------------------------------------------------- tools
@@ -425,7 +485,12 @@ class FreehandRunner:
             "bom": args["bom"] + ".csv",
             "png": args["png"] + ".png",
         }
-        return {"netlist_lines": len(self.netlist_text.splitlines()), "files": self.exported}
+        collected = self._collect(list(self.exported.values()))
+        return {
+            "netlist_lines": len(self.netlist_text.splitlines()),
+            "files": self.exported,
+            "collected": collected.get("files", {}),
+        }
 
     def _op_create_pcb(self, args: dict[str, Any]) -> dict[str, Any]:
         pcb = self._eda(
@@ -500,11 +565,18 @@ class FreehandRunner:
             timeout_ms=300_000,
         )
         self.drc["pcb"] = out.get("drc")
+        strict = [files["gerber"], files["pnp"], files["pdf"]]
+        if not args["skip_3d"]:
+            strict.append(files["step"])
+        collected = self._collect(strict)
+        optional = self._collect([files["pcb3d"], files["order_url"]], strict=False)
         return {
             "pcb_drc": (out.get("drc") or {}).get("state"),
             "orderUrl": out.get("orderUrl"),
             "orderUrlUnavailable": out.get("orderUrlUnavailable"),
             "pcb3d_saved": (out.get("exports") or {}).get("pcb3d"),
+            "collected": collected["files"],
+            "absent": optional["absent"],
         }
 
     def _op_check_drc(self, args: dict[str, Any]) -> dict[str, Any]:
@@ -612,6 +684,7 @@ def run_plan(
     evidence_dir = Path(evidence_dir)
     evidence_dir.mkdir(parents=True, exist_ok=True)
     runner = runner or FreehandRunner()
+    runner.evidence_dir = evidence_dir
     status = "ok"
     error: str | None = None
     try:
@@ -642,6 +715,7 @@ def run_plan(
         "error": error,
         "meter": runner.meter(),
         "exported": runner.exported,
+        "artifacts": runner.artifacts,
         "drc": runner.drc,
         "declared": {
             "parts": len(runner.part_lcsc),

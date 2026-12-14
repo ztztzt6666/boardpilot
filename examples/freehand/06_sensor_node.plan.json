@@ -1,0 +1,975 @@
+{
+  "case": "06_sensor_node",
+  "intent": {},
+  "ops": [
+    {
+      "op": "open_project",
+      "args": {
+        "friendly_name": "BoardPilot 06 传感器节点",
+        "project_name": "06-sensor-node",
+        "description": "Type-C 供电 + AMS1117-3.3 + STM32F103C8T6 + AHT20 温湿度传感器（I2C）的开发板：SWD/UART/I2C/GPIO 排针、复位与 BOOT0、电源指示、晶振与去耦。"
+      }
+    },
+    {
+      "op": "resolve_parts",
+      "args": {
+        "lcsc_ids": [
+          "C115962",
+          "C15850",
+          "C1653",
+          "C1711",
+          "C21190",
+          "C221879",
+          "C25804",
+          "C2691448",
+          "C2757850",
+          "C2889536",
+          "C6186",
+          "C8734",
+          "C9900015665",
+          "C9900022254"
+        ]
+      }
+    },
+    {
+      "op": "place_parts",
+      "args": {
+        "parts": [
+          {
+            "ref": "J1",
+            "lcsc": "C9900022254",
+            "x": 150,
+            "y": 470
+          },
+          {
+            "ref": "C3",
+            "lcsc": "C15850",
+            "x": 120,
+            "y": 660
+          },
+          {
+            "ref": "U2",
+            "lcsc": "C6186",
+            "x": 290,
+            "y": 650
+          },
+          {
+            "ref": "C4",
+            "lcsc": "C15850",
+            "x": 450,
+            "y": 660
+          },
+          {
+            "ref": "R4",
+            "lcsc": "C2889536",
+            "x": 150,
+            "y": 310
+          },
+          {
+            "ref": "R5",
+            "lcsc": "C2889536",
+            "x": 160,
+            "y": 200
+          },
+          {
+            "ref": "J2",
+            "lcsc": "C2691448",
+            "x": 300,
+            "y": 380
+          },
+          {
+            "ref": "J3",
+            "lcsc": "C2691448",
+            "x": 320,
+            "y": 520
+          },
+          {
+            "ref": "C5",
+            "lcsc": "C1711",
+            "x": 600,
+            "y": 660
+          },
+          {
+            "ref": "C6",
+            "lcsc": "C1711",
+            "x": 440,
+            "y": 570
+          },
+          {
+            "ref": "C7",
+            "lcsc": "C1711",
+            "x": 440,
+            "y": 470
+          },
+          {
+            "ref": "C8",
+            "lcsc": "C1711",
+            "x": 430,
+            "y": 380
+          },
+          {
+            "ref": "U1",
+            "lcsc": "C8734",
+            "x": 660,
+            "y": 470
+          },
+          {
+            "ref": "Y1",
+            "lcsc": "C115962",
+            "x": 550,
+            "y": 320
+          },
+          {
+            "ref": "C1",
+            "lcsc": "C1653",
+            "x": 390,
+            "y": 320
+          },
+          {
+            "ref": "C2",
+            "lcsc": "C1653",
+            "x": 680,
+            "y": 320
+          },
+          {
+            "ref": "R1",
+            "lcsc": "C25804",
+            "x": 370,
+            "y": 240
+          },
+          {
+            "ref": "SW1",
+            "lcsc": "C221879",
+            "x": 220,
+            "y": 240
+          },
+          {
+            "ref": "R3",
+            "lcsc": "C25804",
+            "x": 700,
+            "y": 240
+          },
+          {
+            "ref": "SW2",
+            "lcsc": "C221879",
+            "x": 530,
+            "y": 240
+          },
+          {
+            "ref": "U3",
+            "lcsc": "C2757850",
+            "x": 340,
+            "y": 180
+          },
+          {
+            "ref": "C9",
+            "lcsc": "C1711",
+            "x": 900,
+            "y": 330
+          },
+          {
+            "ref": "C10",
+            "lcsc": "C1711",
+            "x": 900,
+            "y": 460
+          },
+          {
+            "ref": "C11",
+            "lcsc": "C15850",
+            "x": 900,
+            "y": 590
+          },
+          {
+            "ref": "C12",
+            "lcsc": "C15850",
+            "x": 1080,
+            "y": 200
+          },
+          {
+            "ref": "C13",
+            "lcsc": "C1711",
+            "x": 1080,
+            "y": 330
+          },
+          {
+            "ref": "R8",
+            "lcsc": "C21190",
+            "x": 1080,
+            "y": 460
+          },
+          {
+            "ref": "D2",
+            "lcsc": "C9900015665",
+            "x": 1080,
+            "y": 590
+          },
+          {
+            "ref": "J4",
+            "lcsc": "C2691448",
+            "x": 200,
+            "y": 760
+          },
+          {
+            "ref": "J5",
+            "lcsc": "C2691448",
+            "x": 340,
+            "y": 760
+          },
+          {
+            "ref": "J6",
+            "lcsc": "C2691448",
+            "x": 480,
+            "y": 760
+          },
+          {
+            "ref": "J7",
+            "lcsc": "C2691448",
+            "x": 620,
+            "y": 760
+          },
+          {
+            "ref": "R6",
+            "lcsc": "C25804",
+            "x": 760,
+            "y": 760
+          },
+          {
+            "ref": "R7",
+            "lcsc": "C25804",
+            "x": 900,
+            "y": 760
+          },
+          {
+            "ref": "C14",
+            "lcsc": "C1711",
+            "x": 1040,
+            "y": 760
+          }
+        ]
+      }
+    },
+    {
+      "op": "read_pins",
+      "args": {
+        "refs": [
+          "J1",
+          "C3",
+          "U2",
+          "C4",
+          "R4",
+          "R5",
+          "J2",
+          "J3",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "U1",
+          "Y1",
+          "C1",
+          "C2",
+          "R1",
+          "SW1",
+          "R3",
+          "SW2",
+          "U3",
+          "C9",
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "R8",
+          "D2",
+          "J4",
+          "J5",
+          "J6",
+          "J7",
+          "R6",
+          "R7",
+          "C14"
+        ]
+      }
+    },
+    {
+      "op": "check_label_layout",
+      "args": {
+        "nets": [
+          {
+            "name": "VBUS",
+            "pins": [
+              "J1.A4B9",
+              "J1.B4A9",
+              "U2.3",
+              "C3.1"
+            ],
+            "kind": "power",
+            "trunk": "above"
+          },
+          {
+            "name": "V3V3",
+            "pins": [
+              "U2.2",
+              "U2.4",
+              "C4.1",
+              "U1.1",
+              "U1.9",
+              "U1.24",
+              "U1.36",
+              "U1.48",
+              "C5.1",
+              "C6.1",
+              "C7.1",
+              "C8.1",
+              "R1.2",
+              "J2.1",
+              "J3.1",
+              "U3.2",
+              "C9.1",
+              "C10.1",
+              "C11.1",
+              "C12.1",
+              "C13.1",
+              "C14.1",
+              "D2.1",
+              "R6.2",
+              "R7.2",
+              "J4.1",
+              "J5.1",
+              "J6.1",
+              "J7.1"
+            ],
+            "kind": "power",
+            "trunk": "above"
+          },
+          {
+            "name": "GND",
+            "pins": [
+              "J1.12",
+              "J1.13",
+              "J1.14",
+              "J1.15",
+              "J1.A1B12",
+              "J1.B1A12",
+              "U2.1",
+              "C3.2",
+              "C4.2",
+              "C5.2",
+              "C6.2",
+              "C7.2",
+              "C8.2",
+              "U1.8",
+              "U1.20",
+              "U1.23",
+              "U1.35",
+              "U1.47",
+              "C1.2",
+              "C2.2",
+              "SW1.3",
+              "SW2.3",
+              "R3.2",
+              "R4.2",
+              "R5.2",
+              "J2.4",
+              "J3.4",
+              "U3.5",
+              "C9.2",
+              "C10.2",
+              "C11.2",
+              "C12.2",
+              "C13.2",
+              "C14.2",
+              "R8.2",
+              "J4.4",
+              "J5.4",
+              "J6.4",
+              "J7.4"
+            ],
+            "kind": "ground",
+            "trunk": "below"
+          },
+          {
+            "name": "CC1",
+            "pins": [
+              "J1.A5",
+              "R4.1"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "CC2",
+            "pins": [
+              "J1.B5",
+              "R5.1"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "USB_DP",
+            "pins": [
+              "J1.A6",
+              "J1.B6"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "USB_DM",
+            "pins": [
+              "J1.A7",
+              "J1.B7"
+            ],
+            "trunk": "below"
+          },
+          {
+            "name": "NRST",
+            "pins": [
+              "U1.7",
+              "R1.1",
+              "SW1.1"
+            ],
+            "trunk": "below"
+          },
+          {
+            "name": "BOOT0",
+            "pins": [
+              "U1.44",
+              "R3.1",
+              "SW2.1"
+            ],
+            "trunk": "below"
+          },
+          {
+            "name": "OSC_IN",
+            "pins": [
+              "U1.5",
+              "Y1.1",
+              "C1.1"
+            ],
+            "trunk": "below"
+          },
+          {
+            "name": "OSC_OUT",
+            "pins": [
+              "U1.6",
+              "Y1.2",
+              "C2.1"
+            ],
+            "trunk": "below"
+          },
+          {
+            "name": "SWDIO",
+            "pins": [
+              "U1.34",
+              "J2.2"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "SWCLK",
+            "pins": [
+              "U1.37",
+              "J2.3"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "UART_TX",
+            "pins": [
+              "U1.30",
+              "J3.2"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "UART_RX",
+            "pins": [
+              "U1.31",
+              "J3.3"
+            ],
+            "trunk": "below"
+          },
+          {
+            "name": "I2C_SCL",
+            "pins": [
+              "U1.42",
+              "U3.3",
+              "R6.1",
+              "J4.2"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "I2C_SDA",
+            "pins": [
+              "U1.43",
+              "U3.4",
+              "R7.1",
+              "J4.3"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "GPIO_PA0",
+            "pins": [
+              "U1.10",
+              "J5.2"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "GPIO_PA1",
+            "pins": [
+              "U1.11",
+              "J5.3"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "GPIO_PA2",
+            "pins": [
+              "U1.12",
+              "J6.2"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "GPIO_PA3",
+            "pins": [
+              "U1.13",
+              "J6.3"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "GPIO_PA4",
+            "pins": [
+              "U1.14",
+              "J7.2"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "GPIO_PA5",
+            "pins": [
+              "U1.15",
+              "J7.3"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "PWR_LED_K",
+            "pins": [
+              "R8.1",
+              "D2.2"
+            ],
+            "trunk": "below"
+          }
+        ],
+        "label_stub": 25,
+        "no_connect": [
+          "U1.3",
+          "U1.4",
+          "U1.16",
+          "U1.17",
+          "U1.18",
+          "U1.19",
+          "U1.21",
+          "U1.22",
+          "U1.25",
+          "U1.26",
+          "U1.27",
+          "U1.28",
+          "U1.29",
+          "U1.32",
+          "U1.33",
+          "U1.38",
+          "U1.39",
+          "U1.40",
+          "U1.41",
+          "U1.45",
+          "U1.46",
+          "J1.A8",
+          "J1.B8",
+          "SW1.2",
+          "SW1.4",
+          "SW2.2",
+          "SW2.4",
+          "U3.1",
+          "U3.6"
+        ]
+      }
+    },
+    {
+      "op": "connect",
+      "args": {
+        "nets": [
+          {
+            "name": "VBUS",
+            "pins": [
+              "J1.A4B9",
+              "J1.B4A9",
+              "U2.3",
+              "C3.1"
+            ],
+            "kind": "power",
+            "trunk": "above"
+          },
+          {
+            "name": "V3V3",
+            "pins": [
+              "U2.2",
+              "U2.4",
+              "C4.1",
+              "U1.1",
+              "U1.9",
+              "U1.24",
+              "U1.36",
+              "U1.48",
+              "C5.1",
+              "C6.1",
+              "C7.1",
+              "C8.1",
+              "R1.2",
+              "J2.1",
+              "J3.1",
+              "U3.2",
+              "C9.1",
+              "C10.1",
+              "C11.1",
+              "C12.1",
+              "C13.1",
+              "C14.1",
+              "D2.1",
+              "R6.2",
+              "R7.2",
+              "J4.1",
+              "J5.1",
+              "J6.1",
+              "J7.1"
+            ],
+            "kind": "power",
+            "trunk": "above"
+          },
+          {
+            "name": "GND",
+            "pins": [
+              "J1.12",
+              "J1.13",
+              "J1.14",
+              "J1.15",
+              "J1.A1B12",
+              "J1.B1A12",
+              "U2.1",
+              "C3.2",
+              "C4.2",
+              "C5.2",
+              "C6.2",
+              "C7.2",
+              "C8.2",
+              "U1.8",
+              "U1.20",
+              "U1.23",
+              "U1.35",
+              "U1.47",
+              "C1.2",
+              "C2.2",
+              "SW1.3",
+              "SW2.3",
+              "R3.2",
+              "R4.2",
+              "R5.2",
+              "J2.4",
+              "J3.4",
+              "U3.5",
+              "C9.2",
+              "C10.2",
+              "C11.2",
+              "C12.2",
+              "C13.2",
+              "C14.2",
+              "R8.2",
+              "J4.4",
+              "J5.4",
+              "J6.4",
+              "J7.4"
+            ],
+            "kind": "ground",
+            "trunk": "below"
+          },
+          {
+            "name": "CC1",
+            "pins": [
+              "J1.A5",
+              "R4.1"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "CC2",
+            "pins": [
+              "J1.B5",
+              "R5.1"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "USB_DP",
+            "pins": [
+              "J1.A6",
+              "J1.B6"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "USB_DM",
+            "pins": [
+              "J1.A7",
+              "J1.B7"
+            ],
+            "trunk": "below"
+          },
+          {
+            "name": "NRST",
+            "pins": [
+              "U1.7",
+              "R1.1",
+              "SW1.1"
+            ],
+            "trunk": "below"
+          },
+          {
+            "name": "BOOT0",
+            "pins": [
+              "U1.44",
+              "R3.1",
+              "SW2.1"
+            ],
+            "trunk": "below"
+          },
+          {
+            "name": "OSC_IN",
+            "pins": [
+              "U1.5",
+              "Y1.1",
+              "C1.1"
+            ],
+            "trunk": "below"
+          },
+          {
+            "name": "OSC_OUT",
+            "pins": [
+              "U1.6",
+              "Y1.2",
+              "C2.1"
+            ],
+            "trunk": "below"
+          },
+          {
+            "name": "SWDIO",
+            "pins": [
+              "U1.34",
+              "J2.2"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "SWCLK",
+            "pins": [
+              "U1.37",
+              "J2.3"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "UART_TX",
+            "pins": [
+              "U1.30",
+              "J3.2"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "UART_RX",
+            "pins": [
+              "U1.31",
+              "J3.3"
+            ],
+            "trunk": "below"
+          },
+          {
+            "name": "I2C_SCL",
+            "pins": [
+              "U1.42",
+              "U3.3",
+              "R6.1",
+              "J4.2"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "I2C_SDA",
+            "pins": [
+              "U1.43",
+              "U3.4",
+              "R7.1",
+              "J4.3"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "GPIO_PA0",
+            "pins": [
+              "U1.10",
+              "J5.2"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "GPIO_PA1",
+            "pins": [
+              "U1.11",
+              "J5.3"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "GPIO_PA2",
+            "pins": [
+              "U1.12",
+              "J6.2"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "GPIO_PA3",
+            "pins": [
+              "U1.13",
+              "J6.3"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "GPIO_PA4",
+            "pins": [
+              "U1.14",
+              "J7.2"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "GPIO_PA5",
+            "pins": [
+              "U1.15",
+              "J7.3"
+            ],
+            "trunk": "above"
+          },
+          {
+            "name": "PWR_LED_K",
+            "pins": [
+              "R8.1",
+              "D2.2"
+            ],
+            "trunk": "below"
+          }
+        ],
+        "connectivity": "labels",
+        "label_stub": 25
+      }
+    },
+    {
+      "op": "mark_no_connect",
+      "args": {
+        "pins": [
+          "U1.3",
+          "U1.4",
+          "U1.16",
+          "U1.17",
+          "U1.18",
+          "U1.19",
+          "U1.21",
+          "U1.22",
+          "U1.25",
+          "U1.26",
+          "U1.27",
+          "U1.28",
+          "U1.29",
+          "U1.32",
+          "U1.33",
+          "U1.38",
+          "U1.39",
+          "U1.40",
+          "U1.41",
+          "U1.45",
+          "U1.46",
+          "J1.A8",
+          "J1.B8",
+          "SW1.2",
+          "SW1.4",
+          "SW2.2",
+          "SW2.4",
+          "U3.1",
+          "U3.6"
+        ]
+      }
+    },
+    {
+      "op": "export_schematic",
+      "args": {
+        "netlist": "06_sensor_node",
+        "bom": "06_sensor_node_bom",
+        "png": "06_sensor_node_schematic"
+      }
+    },
+    {
+      "op": "check_drc",
+      "args": {
+        "scope": "schematic"
+      }
+    },
+    {
+      "op": "audit",
+      "args": {}
+    },
+    {
+      "op": "create_pcb",
+      "args": {
+        "board_width": 4200,
+        "board_height": 2600
+      }
+    },
+    {
+      "op": "layout_and_route",
+      "args": {
+        "pcb_uuid": {
+          "$ref": "create_pcb.pcbUuid"
+        },
+        "placement": "shelf",
+        "board_width": 4200,
+        "board_height": 2600,
+        "route_budget_ms": 600000
+      }
+    },
+    {
+      "op": "export_fabrication",
+      "args": {
+        "name": "06_sensor_node",
+        "pcb_uuid": {
+          "$ref": "create_pcb.pcbUuid"
+        },
+        "skip_3d": true,
+        "files": {
+          "gerber": "06_sensor_node_gerber.zip",
+          "pnp": "06_sensor_node_pnp.csv",
+          "pdf": "06_sensor_node_pcb.pdf",
+          "step": "06_sensor_node_3d.step",
+          "pcb3d": "06_sensor_node_pcb3d.png",
+          "order_url": "06_sensor_node_order_url.txt"
+        }
+      }
+    },
+    {
+      "op": "finish",
+      "args": {}
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "plan": "examples/freehand/06_sensor_node.plan.json",
+  "plan_sha256": "909779c8fa39171871a15d3d1bc81c0551c5936c2185e15d90f765a15057c4c5",
+  "case": "06_sensor_node",
+  "intent": {},
+  "status": "ok",
+  "error": null,
+  "meter": {
+    "calls": 14,
+    "ok": 14,
+    "failed": 0,
+    "wall_s": 340.48,
+    "harness_decided_knobs": 0,
+    "baseline_fixed_knobs": 12,
+    "error": null,
+    "journal": [
+      {
+        "seq": 1,
+        "op": "open_project",
+        "args": "eaa35e8cde9a",
+        "keys": [
+          "description",
+          "friendly_name",
+          "project_name"
+        ],
+        "status": "ok",
+        "ms": 8468,
+        "result": {
+          "projectId": "a97973415504edb02d8e6b00efde21e8258f153bda4f2ce558128c4bfcea71db",
+          "projectDir": "[local LCEDA-Pro project directory]",
+          "txn": "txn-1797241366168"
+        }
+      },
+      {
+        "seq": 2,
+        "op": "resolve_parts",
+        "args": "72c93736763b",
+        "keys": [
+          "lcsc_ids"
+        ],
+        "status": "ok",
+        "ms": 1486,
+        "result": {
+          "C115962": "X50328MSB2GI",
+          "C15850": "CL21A106KAYNNNE_C15850",
+          "C1653": "CL10C220JB8NNNC",
+          "C1711": "CL21B104KBCNNNC",
+          "C21190": "0603WAF1001T5E",
+          "C221879": "PTS645SL95-2LFS",
+          "C25804": "0603WAF1002T5E",
+          "C2691448": "PZ254V-11-04P",
+          "C2757850": "AHT20",
+          "C2889536": "0805 ±5% 5K1",
+          "C6186": "AMS1117-3.3_C6186",
+          "C8734": "STM32F103C8T6",
+          "C9900015665": "LED",
+          "C9900022254": "CONNECTOR,USB,TYPEC,RTANG,16PIN"
+        }
+      },
+      {
+        "seq": 3,
+        "op": "place_parts",
+        "args": "11f88878913f",
+        "keys": [
+          "parts"
+        ],
+        "status": "ok",
+        "ms": 3436,
+        "result": {
+          "placed": [
+            "C1",
+            "C10",
+            "C11",
+            "C12",
+            "C13",
+            "C14",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "C8",
+            "C9",
+            "D2",
+            "J1",
+            "J2",
+            "J3",
+            "J4",
+            "J5",
+            "J6",
+            "J7",
+            "R1",
+            "R3",
+            "R4",
+            "R5",
+            "R6",
+            "R7",
+            "R8",
+            "SW1",
+            "SW2",
+            "U1",
+            "U2",
+            "U3",
+            "Y1"
+          ],
+          "count": 35
+        }
+      },
+      {
+        "seq": 4,
+        "op": "read_pins",
+        "args": "a22ab57bbe4a",
+        "keys": [
+          "refs"
+        ],
+        "status": "ok",
+        "ms": 791,
+        "result": {
+          "J1": 16,
+          "C3": 2,
+          "U2": 4,
+          "C4": 2,
+          "R4": 2,
+          "R5": 2,
+          "J2": 4,
+          "J3": 4,
+          "C5": 2,
+          "C6": 2,
+          "C7": 2,
+          "C8": 2,
+          "U1": 48,
+          "Y1": 2,
+          "C1": 2,
+          "C2": 2,
+          "R1": 2,
+          "SW1": 4,
+          "R3": 2,
+          "SW2": 4,
+          "U3": 6,
+          "C9": 2,
+          "C10": 2,
+          "C11": 2,
+          "C12": 2,
+          "C13": 2,
+          "R8": 2,
+          "D2": 2,
+          "J4": 4,
+          "J5": 4,
+          "J6": 4,
+          "J7": 4,
+          "R6": 2,
+          "R7": 2,
+          "C14": 2
+        }
+      },
+      {
+        "seq": 5,
+        "op": "check_label_layout",
+        "args": "7bb906c76b1c",
+        "keys": [
+          "label_stub",
+          "nets",
+          "no_connect"
+        ],
+        "status": "ok",
+        "ms": 5,
+        "result": {
+          "collisions": [],
+          "count": 0,
+          "summary": "clean"
+        }
+      },
+      {
+        "seq": 6,
+        "op": "connect",
+        "args": "d8c15a8a2140",
+        "keys": [
+          "connectivity",
+          "label_stub",
+          "nets"
+        ],
+        "status": "ok",
+        "ms": 3858,
+        "result": {
+          "wires": 122,
+          "flags": 3,
+          "labels": 122
+        }
+      },
+      {
+        "seq": 7,
+        "op": "mark_no_connect",
+        "args": "03c735b68226",
+        "keys": [
+          "pins"
+        ],
+        "status": "ok",
+        "ms": 866,
+        "result": {
+          "marked": 29
+        }
+      },
+      {
+        "seq": 8,
+        "op": "export_schematic",
+        "args": "7abbd8d465f4",
+        "keys": [
+          "bom",
+          "netlist",
+          "png"
+        ],
+        "status": "ok",
+        "ms": 2226,
+        "result": {
+          "netlist_lines": 0,
+          "files": {
+            "netlist": "06_sensor_node.net",
+            "bom": "06_sensor_node_bom.csv",
+            "png": "06_sensor_node_schematic.png"
+          },
+          "collected": {
+            "06_sensor_node.net": "479f7d4e88a25611730008f4595d54c4fe5bb6b4a783e49f915c52c63eaf19e5",
+            "06_sensor_node_bom.csv": "b0f12c69207fa573a8000579dc2396334a0304f2eebd16ef3403bbe7ec2c2cc0",
+            "06_sensor_node_schematic.png": "19b77eceb509735a1c1474bd9197f694a3a381bf2e8df87f8beabc5cf343ba75"
+          }
+        }
+      },
+      {
+        "seq": 9,
+        "op": "check_drc",
+        "args": "fa9db73b4660",
+        "keys": [
+          "scope"
+        ],
+        "status": "ok",
+        "ms": 826,
+        "result": {
+          "errorCount": 0,
+          "warnings": 2
+        }
+      },
+      {
+        "seq": 10,
+        "op": "audit",
+        "args": "44136fa355b3",
+        "keys": [],
+        "status": "ok",
+        "ms": 2,
+        "result": {
+          "errors": 0,
+          "warnings": 0,
+          "passed": true,
+          "rules": []
+        }
+      },
+      {
+        "seq": 11,
+        "op": "create_pcb",
+        "args": "d86e777a6128",
+        "keys": [
+          "board_height",
+          "board_width"
+        ],
+        "status": "ok",
+        "ms": 6926,
+        "result": {
+          "pcbUuid": "e01dd5cbf05254aa",
+          "imported": true,
+          "outline": "0e8b8bbfc18d08e2"
+        }
+      },
+      {
+        "seq": 12,
+        "op": "layout_and_route",
+        "args": "41194d7d16f0",
+        "keys": [
+          "board_height",
+          "board_width",
+          "pcb_uuid",
+          "placement",
+          "route_budget_ms"
+        ],
+        "status": "ok",
+        "ms": 291651,
+        "result": {
+          "drcAfterRoute": false,
+          "attempts": [
+            {
+              "engine": "ultra-fast",
+              "optimization": 2,
+              "drcPassed": false
+            },
+            {
+              "engine": "completion-first",
+              "optimization": 1,
+              "drcPassed": true
+            }
+          ],
+          "restored": false
+        }
+      },
+      {
+        "seq": 13,
+        "op": "export_fabrication",
+        "args": "4ad966a3b0c4",
+        "keys": [
+          "files",
+          "name",
+          "pcb_uuid",
+          "skip_3d"
+        ],
+        "status": "ok",
+        "ms": 19068,
+        "result": {
+          "pcb_drc": "passed",
+          "orderUrl": null,
+          "orderUrlUnavailable": "getComponentsOrderUrl returned undefined",
+          "pcb3d_saved": true,
+          "collected": {
+            "06_sensor_node_gerber.zip": "88c1a31bdece75b2b9b5e903ba48d0de05323529a7e32a8541acba1b1744bba0",
+            "06_sensor_node_pnp.csv": "a84b23dc6f9bc727615ee0d75bdf9305097adb3b440aecdd428768f0c4397dab",
+            "06_sensor_node_pcb.pdf": "adb63973441f9e5f7107959488a00d3f8c04289e0ba3698f22b3d75757a8f534"
+          },
+          "absent": [
+            "06_sensor_node_order_url.txt"
+          ]
+        }
+      },
+      {
+        "seq": 14,
+        "op": "finish",
+        "args": "44136fa355b3",
+        "keys": [],
+        "status": "ok",
+        "ms": 48,
+        "result": {
+          "id": "txn-1797241366168",
+          "state": "committed",
+          "files_before": 8,
+          "files_after": 16,
+          "diff": {
+            "added": [
+              "06_sensor_node.net",
+              "06_sensor_node_bom.csv",
+              "06_sensor_node_gerber.zip",
+              "06_sensor_node_pcb.pdf",
+              "06_sensor_node_pcb3d.png",
+              "06_sensor_node_pnp.csv",
+              "06_sensor_node_schematic.png",
+              "pcb/PCB2.epcb2"
+            ],
+            "changed": [
+              "BoardPilot 06 传感器节点 1214-174240.eprj3",
+              "sch/Schematic1/P1.esch2",
+              "sch/Schematic1/Schematic1.ecfg"
+            ],
+            "removed": []
+          }
+        }
+      }
+    ]
+  },
+  "exported": {
+    "netlist": "06_sensor_node.net",
+    "bom": "06_sensor_node_bom.csv",
+    "png": "06_sensor_node_schematic.png"
+  },
+  "artifacts": {
+    "06_sensor_node.net": "479f7d4e88a25611730008f4595d54c4fe5bb6b4a783e49f915c52c63eaf19e5",
+    "06_sensor_node_bom.csv": "b0f12c69207fa573a8000579dc2396334a0304f2eebd16ef3403bbe7ec2c2cc0",
+    "06_sensor_node_schematic.png": "19b77eceb509735a1c1474bd9197f694a3a381bf2e8df87f8beabc5cf343ba75",
+    "06_sensor_node_gerber.zip": "88c1a31bdece75b2b9b5e903ba48d0de05323529a7e32a8541acba1b1744bba0",
+    "06_sensor_node_pnp.csv": "a84b23dc6f9bc727615ee0d75bdf9305097adb3b440aecdd428768f0c4397dab",
+    "06_sensor_node_pcb.pdf": "adb63973441f9e5f7107959488a00d3f8c04289e0ba3698f22b3d75757a8f534",
+    "06_sensor_node_pcb3d.png": "c2299c04da91323ca411d4b304888cc2caa890994e5ce98840f64242c777eff0"
+  },
+  "drc": {
+    "schematic": {
+      "passed": false,
+      "count": 2,
+      "errorCount": 0,
+      "violations": [
+        {
+          "type": "warn",
+          "rule": "ATTRMATCHCODE",
+          "primitives": [
+            {
+              "primitiveId": "24cf7a456e2aeed4",
+              "sheet": "0550ac76a64572eb",
+              "name": "R4($1I6)"
+            },
+            {
+              "primitiveId": "4ac93ac58fde0c9f",
+              "sheet": "0550ac76a64572eb",
+              "name": "R5($1I7)"
+            },
+            {
+              "primitiveId": "57c3d53c8c946fbd",
+              "sheet": "0550ac76a64572eb",
+              "name": "C1($1I16)"
+            },
+            {
+              "primitiveId": "701842feee771e2b",
+              "sheet": "0550ac76a64572eb",
+              "name": "C2($1I17)"
+            }
+          ]
+        },
+        {
+          "type": "warn",
+          "rule": "CHECKFLOATPIN",
+          "primitives": [
+            {
+              "primitiveId": "196003ea6e8658c8-e9",
+              "sheet": "0550ac76a64572eb",
+              "designator": "U1",
+              "name": "2"
+            }
+          ]
+        }
+      ]
+    },
+    "pcb": {
+      "state": "passed",
+      "totalCount": 0,
+      "failedItems": 0,
+      "violations": [],
+      "checkedAt": 1797241683346
+    }
+  },
+  "declared": {
+    "parts": 35,
+    "nets": 24,
+    "no_connect": 29
+  }
+}

@@ -156,7 +156,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 安装孔落板 | 预检通过后把 `mechanical.mounting_holes` 写成非金属化自由焊盘，校核实际数量与 API 异常；02 演示 4 个 M3 孔、43/43、DRC 0 | ✅ | `demo/mechanical/02_mounting_holes.json`、`evidence/mechanical/02_mounting_holes/` |
 | 离线复验 | 不打开 EDA 客户端即可复跑 spec 校验、案例 review、合规检查、单元测试、BoardBench 和报告 | ✅ | `python scripts/offline_check.py` |
 | 布线作业与 DRC 闸门 | 极速引擎布线失败时自动清线重试，两次状态和日志都留痕 | ✅ | `steps.pcb_auto` |
-| 薄 harness（freehand） | 只暴露 15 个工具、不预设顺序、无默认参数：坐标/板框/布线预算/连通方式/标签长度/导出名都由调用方给；每次调用记参数摘要与耗时，失败可中止回滚或继续收错；`compare` 与基线同案对照 | ✅ 03 实跑 10/10 | `boardpilot/freehand.py`、`docs/freehand.md`、`evidence/03_voltage_divider/freehand/` |
+| 薄 harness（freehand） | 只暴露 15 个工具、不预设顺序、无默认参数：坐标/板框/布线预算/连通方式/标签长度/导出名都由调用方给；每次调用记参数摘要与耗时，失败可中止回滚或继续收错；`compare` 与基线同案对照 | ✅ 03 实跑 10/10、06 实跑 14/14（35 器件，PCB DRC 0） | `boardpilot/freehand.py`、`docs/freehand.md`、`examples/freehand/`、`evidence/03_voltage_divider/freehand/`、`evidence/06_sensor_node/freehand/` |
 | 问题回灌 | DRC/DFM 问题结构化、影响器件/网络、锁定项保留要求和规划器修复提示 | ✅ | `boardpilot feedback`、`evidence/<case>/feedback.json` |
 | 修复复验计划 | 关联原始诊断与候选修复 spec，预检候选 spec 并检查约束影响面，要求第二轮独立证据复验 | ✅ | `boardpilot repair`、`evidence/repair/repair-plan.json` |
 | 修复闭环实跑 | 第 1 轮真实失败（PNP 超板框 + 20 处 No Connection）→ 计划拒绝冒充修复 → 第 2 轮真实 EDA 复验 38/38、记分卡 100 | ✅ | `evidence/repair/cycle.json`、`scripts/run_repair_cycle.py` |
@@ -347,7 +347,7 @@ boardpilot/
 - [x] v0.40.1 回读残差回灌：04 autocorrect 从 56/57 恢复到 57/57；连接器优先不搬、电池座让位，J1 留在板边；回读仍有重叠就补修两轮，修不动如实报失败；布线 DRC 失败后再多试两次，04 连续 5 次 5/5、57/57、DRC 0
 - [x] v0.40.2 稳定性矩阵：4 个案例 + 2 个 autocorrect 各连续跑 3 次全部通过；`repeat --slim` 只留可复核证据，6 份记录从 63 MB 降到 7.8 MB；审计同时核对 slim 目录确实删了所列文件
 - [x] v0.40.3 连接器按封装分类：Type-C/USB/DC 座/电池座/卡座 700、排针/轻触按键 100、认不出封装的连接器维持 700；`connector_labels` 记录判定依据，`mechanical.connector_kinds` 可显式覆盖并做 spec 校验；04 建议仍 3600×2600，02/04 实跑 41/41、57/57 不变
-- [x] v0.43.0 薄 harness（freehand）：`run` 那条固定六步、12 个写死参数的流水线现在有对照实现——`boardpilot freehand` 只暴露 15 个工具，坐标/板框/布线预算/连通方式/标签长度/导出名全部必填，harness 不给默认值；每次调用都记参数摘要、状态与耗时，工程仍受事务快照保护，`abort` 失败即回滚、`continue` 一次收齐错误；03 实跑 10/10 次调用，导出网表与基线逐脚一致；`freehand compare` 把同一案例的两条路放在一张表里对照。限制如实写在 `docs/freehand.md`：布线引擎阶梯仍是片段内的能力级默认，大案例未验证
+- [x] v0.43.0 薄 harness（freehand）：`run` 那条固定六步、12 个写死参数的流水线现在有对照实现——`boardpilot freehand` 只暴露 15 个工具，坐标/板框/布线预算/连通方式/标签长度/导出名全部必填，harness 不给默认值；每次调用都记参数摘要、状态与耗时，工程仍受事务快照保护，`abort` 失败即回滚、`continue` 一次收齐错误；03 实跑 10/10 次调用、06（35 器件）实跑 14/14 且 PCB DRC 0，导出网表与基线逐网络成员一致；`freehand compare` 把同一案例的两条路放在一张表里对照。限制如实写在 `docs/freehand.md`：布线引擎阶梯仍是片段内的能力级默认；`PCB_AUTO` 那种“先极速再补全”的顺序还没拆成调用方可编排的单次布线
 - [x] v0.42.0 第六个案例 + 3D 预览 + 写入事务：AHT20 传感器节点 35 器件 / 24 网络，104/104、DRC 0；PCB 导出同批产出 3D 预览截图（轮询到非空渲染帧才落盘）；`getComponentsOrderUrl` 半离线返回空时只记 `orderUrlUnavailable`；新增目录级写入事务（快照 + 逐文件哈希 + 提交 diff + 失败回滚校验），并把路由重试改成“等 DRC 稳定 + 重试失败就恢复上一次可用的快线路由”
 - [x] v0.41.0 第五个案例 + 标签坐标预检：STM32F103C8T6 最小系统 22 器件 / 17 网络，77/77、DRC 0、单次约 45 秒；`labels` 模式在写任何图元之前先按引脚朝向算标签锚点（标签↔标签 45、标签↔未连接叉 25），冲突直接报错而不是写到一半被后端拒绝；每条标签配 25 单位短导线，解决“相邻引脚标签被并成一个网络”；`run` 自己写 `feedback.json` 并封 `manifest.json`，跑完即可 `accept`；PCB PDF 从“每层一个 PDF 的压缩包”改为真多页 PDF；五个案例重新实跑 24/42/9/57/77
 - [x] v0.40.5 验收可篡改测试：新增 `tests/test_acceptance_tamper.py`，拿真实 02 证据用 8 种方式改坏（缩盒、等字节改数字、注入 result 字段、删/换 PNG、改 spec、伪造 `remaining_overlaps=0`），要求独立验收全部报红；同时把“清单自签、重签即失效”的信任边界写进 `evidence/README.md` 和 code-review

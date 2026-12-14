@@ -31,7 +31,9 @@ harness 唯一保留的是**验收**：真实 EDA 执行、原理图/PCB DRC、1
 
 ## 与 `run` 的对照
 
-同一案例（`03_voltage_divider`，2 器件 / 3 网络），两边产物一致（网表 `MID=R1-2,R2-1`、`VCC=R1-1`、`GND=R2-2`），`compare` 输出：
+### 小案例：`03_voltage_divider`（2 器件 / 3 网络）
+
+两边导出网表逐脚一致（`MID=R1-2,R2-1`、`VCC=R1-1`、`GND=R2-2`），`compare` 输出：
 
 | 指标 | 基线 `run` | `freehand` |
 | --- | --- | --- |
@@ -42,12 +44,29 @@ harness 唯一保留的是**验收**：真实 EDA 执行、原理图/PCB DRC、1
 | 耗时 | 18.13 s | 15.84 s（前一次 20.1 s） |
 | 失败处理 | 固定六步，失败即抛 | 按计划顺序，可中止回滚，也可继续收集错误 |
 
-**耗时这一项不做结论。**两次 freehand 实测分别是 20.1 s 和 15.84 s，基线是 18.13 s，差异在单次 EDA 往返的噪声量级内；2 器件规模下固定开销占大头，论文里 −49% 的成本收益要在长任务、多次返工的场景才会显出来，本轮没有把它当卖点。基线固定参数清单见 `boardpilot/freehand.py` 的 `BASELINE_FIXED_KNOBS`，共 12 条。
+### 大案例：`06_sensor_node`（35 器件 / 24 网络 / 29 no-connect）
+
+同一份意图，freehand 走 14 个工具、14/14 成功、340.48 s，PCB DRC `passed`（`totalCount 0`），原理图 DRC `errorCount 0`：
+
+| 指标 | 基线 `run` | `freehand` |
+| --- | --- | --- |
+| 器件 / 网络 / NC | 35 / 24 / 29（spec 给定） | 35 / 24 / 29（计划给定） |
+| 校核 | 104/104 | 14/14 次工具调用成功 |
+| 原理图 DRC | errorCount 0 | errorCount 0 |
+| PCB DRC | passed，`totalCount 0` | passed，`totalCount 0` |
+| 导出网表 | — | 24 个网络、35 个位号，与基线逐网络成员一致 |
+| 产物 | Gerber/PnP/PDF/PNG/3D/网表/BOM | 同上 7 件，全部落在 `evidence/06_sensor_node/freehand/` 并记 SHA-256 |
+| 耗时 | 331.87 s | 340.48 s |
+| 布线路径 | ultra-fast 失败 → completion-first 通过（基线内部固定） | 同一条阶梯，由 `PCB_AUTO` 一次调用完成（见下方限制） |
+
+**耗时这一项不做结论。**03 上两次 freehand 是 20.1 s 和 15.84 s、基线 18.13 s；06 上 340.48 s 对 331.87 s。差异都在单次 EDA 往返的噪声量级内，本轮没有把速度当卖点。基线固定参数清单见 `boardpilot/freehand.py` 的 `BASELINE_FIXED_KNOBS`，共 12 条。
+
+**计划里的 `$ref`。**板框尺寸、布线预算这些参数在写计划时就知道，但 PCB uuid 要等 `create_pcb` 跑完才有。计划里写 `{"$ref": "create_pcb.pcbUuid"}`，运行时按前序结果解析；引用不到就报错，而不是由 harness 猜一个板子。
 
 ## 现在还不能声称的部分
 
-- **布线引擎阶梯仍在片段里。**`layout_and_route` 调用的是现成的 `PCB_AUTO`，内部先 `ultra-fast` 再 `completion-first` 重试。这是**能力级默认**，不是流程级默认。要在文档里说“零预设”，得再拆一个只做单次布线的片段，由调用方自己决定重试几次。
-- **只在一个小案例上跑通。**03 是 2 器件；06（35 器件）还没用 freehand 走过，`layout_and_route` 在这种规模上的预算与摆件策略没有验证。
+- **布线引擎阶梯仍在片段里。**`layout_and_route` 调用的是现成的 `PCB_AUTO`，内部先 `ultra-fast` 再 `completion-first`；06 两条路都走了这条阶梯。这是**能力级默认**：`route_budget_ms` 由调用方给，但“先试哪台引擎、失败换哪台”还写在片段里。要彻底零预设，得再拆一个只做单次布线的工具，由调用方决定重试几次。
+- **计划沿用了基线板框。**06 的 freehand 计划用 4200×2600，3D 预览里能看到下半块板是空的。这不是 freehand 做不到，而是这份计划没有去改——板框尺寸现在就在调用方手里，改一行 JSON 就能试别的尺寸，不用改代码。另试过 3200×2000：DRC 仍然 `passed`，但布线耗时从 291 s 涨到 802 s、引擎多跑一轮（`ultra-fast` 失败 → `completion-first` 两次，第三次才过）。那次试验只为量清代价，没有入库。
 - **审计对象是“计划里声明的网络表”**，不是 EDA 内部拓扑；计划写错了，审计也会跟着错。真正的独立口径是导出网表后跑 `accept`。
 - **器件只能按已知 C 编号解析。**headless 下 `lib_Device.search()` 恒空，这一步没有捷径。
 

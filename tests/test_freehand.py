@@ -152,6 +152,27 @@ class PlanTests(unittest.TestCase):
             self.assertEqual(runner.seen, [])
 
 
+class RefTests(unittest.TestCase):
+    def test_ref_resolves_from_an_earlier_result(self):
+        runner = FakeRunner()
+        runner.outputs["create_pcb"] = {"pcbUuid": "uuid-1"}
+        resolved = runner._resolve_refs(
+            {"pcb_uuid": {"$ref": "create_pcb.pcbUuid"}, "files": {"a": {"$ref": "create_pcb.pcbUuid"}}}
+        )
+        self.assertEqual(resolved["pcb_uuid"], "uuid-1")
+        self.assertEqual(resolved["files"]["a"], "uuid-1")
+
+    def test_unresolvable_ref_names_the_target(self):
+        runner = FakeRunner()
+        with self.assertRaises(ToolError) as ctx:
+            runner._resolve_refs({"pcb_uuid": {"$ref": "create_pcb.pcbUuid"}})
+        self.assertIn("create_pcb.pcbUuid", str(ctx.exception))
+
+    def test_plain_values_survive_untouched(self):
+        runner = FakeRunner()
+        self.assertEqual(runner._resolve_refs({"a": 1, "b": ["x"]}), {"a": 1, "b": ["x"]})
+
+
 class CompareTests(unittest.TestCase):
     def test_rows_cover_the_claimed_differences(self):
         baseline = {
