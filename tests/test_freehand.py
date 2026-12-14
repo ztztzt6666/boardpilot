@@ -205,6 +205,28 @@ class DrcGateTests(unittest.TestCase):
         self.assertIn("schematic", str(ctx.exception))
 
 
+class ManualPlacementTests(unittest.TestCase):
+    def test_without_a_board_names_the_prerequisite(self):
+        runner = FakeRunner()
+        with self.assertRaises(ToolError) as ctx:
+            runner._op_place_on_pcb({"placements": [{"ref": "R1", "x": 1, "y": 2, "rotation": 0}]})
+        self.assertIn("create_pcb", str(ctx.exception))
+
+    def test_rotation_has_no_default(self):
+        runner = FakeRunner()
+        runner.project["pcbUuid"] = "pcb-test"
+        with self.assertRaises(ToolError) as ctx:
+            runner._op_place_on_pcb({"placements": [{"ref": "R1", "x": 1, "y": 2}]})
+        self.assertIn("rotation", str(ctx.exception))
+
+    def test_empty_placement_list_is_rejected(self):
+        runner = FakeRunner()
+        runner.project["pcbUuid"] = "pcb-test"
+        with self.assertRaises(ToolError) as ctx:
+            runner._op_place_on_pcb({"placements": []})
+        self.assertIn("不能为空", str(ctx.exception))
+
+
 class PlacementExportTests(unittest.TestCase):
     def test_exporting_without_a_layout_names_the_prerequisite(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -242,6 +264,21 @@ class PlacementExportTests(unittest.TestCase):
             self.assertEqual(
                 digest, __import__("hashlib").sha256((Path(tmp) / "p.json").read_bytes()).hexdigest()
             )
+
+
+def test_manual_placement_can_be_exported_without_a_layout_job(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runner = FakeRunner()
+            runner.evidence_dir = Path(tmp)
+            runner.pcb_body = [
+                {"designator": "R1", "minX": 1, "maxX": 2, "minY": 3, "maxY": 4},
+            ]
+            out = runner._op_export_placement(
+                {"file": "p.json", "board_width": 10, "board_height": 10, "edge": 1}
+            )
+            self.assertEqual(out["parts"], 1)
+            data = json.loads((Path(tmp) / "p.json").read_text(encoding="utf-8"))
+            self.assertEqual(data["strategy"], "manual")
 
 
 class CompareTests(unittest.TestCase):

@@ -205,6 +205,99 @@ if (out.pcbUuid) {
 return out;
 """
 
+PCB_PLACE = GEOMETRY_SOURCE + r"""
+const a = __CLI__.args || {};
+const target = a.placements || [];
+
+async function bpBodyBox(comp) {
+  const id = comp.getState_PrimitiveId();
+  // The primitive bbox covers the drawn body, not just pad centres: a pad-only
+  // box is zero-height on a 0603 whose pads report no width, and the geometry
+  // check then (correctly) refuses the report.
+  try {
+    const box = await eda.pcb_Primitive.getPrimitivesBBox([id]);
+    if (box && box.maxX > box.minX && box.maxY > box.minY) {
+      return { minX: box.minX, maxX: box.maxX, minY: box.minY, maxY: box.maxY };
+    }
+  } catch (e) { /* fall back to pads below */ }
+  const xs = [];
+  const ys = [];
+  try {
+    const pads = await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id);
+    for (const pad of pads || []) {
+      const x = pad.getState_X();
+      const y = pad.getState_Y();
+      const w = Number(pad.getState_Width ? pad.getState_Width() : 0) || 0;
+      const h = Number(pad.getState_Height ? pad.getState_Height() : 0) || 0;
+      const half = Math.max(w, h) / 2;
+      xs.push(x - half, x + half);
+      ys.push(y - half, y + half);
+    }
+  } catch (e) { return null; }
+  if (!xs.length) return null;
+  return {
+    minX: Math.min.apply(null, xs),
+    maxX: Math.max.apply(null, xs),
+    minY: Math.min.apply(null, ys),
+    maxY: Math.max.apply(null, ys)
+  };
+}
+
+async function bpIndex() {
+  const map = new Map();
+  const comps = await eda.pcb_PrimitiveComponent.getAll();
+  for (const comp of comps) {
+    const designator = String(comp.getState_Designator() || '');
+    if (designator) map.set(designator, comp);
+  }
+  return map;
+}
+
+const out = { placed: [], missing: [], body: [] };
+let byRef = await bpIndex();
+for (const req of target) {
+  const ref = String(req.ref);
+  const comp = byRef.get(ref);
+  if (!comp) { out.missing.push(ref); continue; }
+  const before = await bpBodyBox(comp);
+  const originX = comp.getState_X();
+  const originY = comp.getState_Y();
+  const centerX = before ? (before.minX + before.maxX) / 2 : originX;
+  const centerY = before ? (before.minY + before.maxY) / 2 : originY;
+  await eda.pcb_PrimitiveComponent.modify(comp.getState_PrimitiveId(), {
+    x: originX + (req.x - centerX),
+    y: originY + (req.y - centerY),
+    rotation: req.rotation
+  });
+  await new Promise((resolve) => setTimeout(resolve, 80));
+  byRef = await bpIndex();
+  const fresh = byRef.get(ref);
+  const after = fresh ? await bpBodyBox(fresh) : null;
+  const cx = after ? (after.minX + after.maxX) / 2 : null;
+  const cy = after ? (after.minY + after.maxY) / 2 : null;
+  out.placed.push({
+    ref: ref,
+    requested: { x: req.x, y: req.y },
+    center: cx === null ? null : { x: cx, y: cy },
+    deviation: cx === null ? null : { x: cx - req.x, y: cy - req.y },
+    rotation: fresh ? fresh.getState_Rotation() : null
+  });
+}
+for (const [ref, comp] of byRef) {
+  const box = await bpBodyBox(comp);
+  if (box) {
+    out.body.push({
+      designator: ref,
+      minX: box.minX,
+      maxX: box.maxX,
+      minY: box.minY,
+      maxY: box.maxY
+    });
+  }
+}
+return out;
+"""
+
 PCB_AUTO = GEOMETRY_SOURCE + r"""
 const a = __CLI__.args || {};
 const out = { placement: null, layout: null, route: null };

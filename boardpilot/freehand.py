@@ -86,6 +86,11 @@ TOOLS: dict[str, dict[str, Any]] = {
         "required": ["board_width", "board_height"],
         "optional": {"mounting_holes": []},
     },
+    "place_on_pcb": {
+        "summary": "把指定器件按调用方给的 (x, y) 与角度摆到 PCB 上，回读本体中心与偏差",
+        "required": ["placements"],
+        "optional": {},
+    },
     "layout_and_route": {
         "summary": "摆件 + 按调用方的引擎序列布线 + 布线后 DRC；策略/预算/板框/引擎序列全部必填",
         "required": [
@@ -213,6 +218,7 @@ class FreehandRunner:
         self.evidence_dir: Path | None = None
         self.drc: dict[str, Any] = {}
         self.placement: dict[str, Any] | None = None
+        self.pcb_body: list[dict[str, Any]] = []
         self.journal: list[dict[str, Any]] = []
         self.started = time.time()
         self.error: str | None = None
@@ -543,6 +549,48 @@ class FreehandRunner:
             "outline": pcb.get("outline"),
         }
 
+    def _op_place_on_pcb(self, args: dict[str, Any]) -> dict[str, Any]:
+        if not self.project.get("pcbUuid"):
+            raise ToolError("还没有 PCB：先 create_pcb")
+        placements = args["placements"]
+        if not isinstance(placements, list) or not placements:
+            raise ToolError("placements 不能为空")
+        for item in placements:
+            if not isinstance(item, dict):
+                raise ToolError("placements 的每一项都要是对象")
+            for key in ("ref", "x", "y", "rotation"):
+                if key not in item:
+                    raise ToolError(f"placements 每项都要有 {key}，没有默认值")
+        out = self._eda(js.PCB_PLACE, {"placements": placements}, timeout_ms=240_000)
+        missing = out.get("missing") or []
+        if missing:
+            raise ToolError(f"PCB 上没有这些位号: {missing}")
+        placed = out.get("placed") or []
+        off = [
+            item
+            for item in placed
+            if item.get("deviation")
+            and (abs(item["deviation"]["x"]) > 5 or abs(item["deviation"]["y"]) > 5)
+        ]
+        if off:
+            first = off[0]
+            raise ToolError(
+                f"{len(off)} 个器件没落到要求的位置，例如 {first['ref']} 偏 "
+                f"({first['deviation']['x']:.1f}, {first['deviation']['y']:.1f})"
+            )
+        self.pcb_body = out.get("body") or []
+        return {
+            "placed": len(placed),
+            "deviations": [
+                {
+                    "ref": item["ref"],
+                    "dx": round(item["deviation"]["x"], 2) if item.get("deviation") else None,
+                    "dy": round(item["deviation"]["y"], 2) if item.get("deviation") else None,
+                }
+                for item in placed
+            ],
+        }
+
     def _op_layout_and_route(self, args: dict[str, Any]) -> dict[str, Any]:
         placement = str(args["placement"])
         if placement not in {"auto", "shelf", "none", "autocorrect"}:
@@ -675,7 +723,10 @@ class FreehandRunner:
             raise ToolError("没有证据目录，布局几何无处落盘")
         placement = self.placement
         if not isinstance(placement, dict) or not placement:
-            raise ToolError("还没有布局结果：先跑 layout_and_route")
+            if self.pcb_body:
+                placement = {"strategy": "manual", "parts": self.pcb_body}
+        if not isinstance(placement, dict) or not placement:
+            raise ToolError("还没有布局结果：先跑 layout_and_route 或 place_on_pcb")
         boxes = [
             {
                 "designator": str(item.get("designator") or ""),
