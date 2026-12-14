@@ -156,7 +156,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 安装孔落板 | 预检通过后把 `mechanical.mounting_holes` 写成非金属化自由焊盘，校核实际数量与 API 异常；02 演示 4 个 M3 孔、43/43、DRC 0 | ✅ | `demo/mechanical/02_mounting_holes.json`、`evidence/mechanical/02_mounting_holes/` |
 | 离线复验 | 不打开 EDA 客户端即可复跑 spec 校验、案例 review、合规检查、单元测试、BoardBench 和报告 | ✅ | `python scripts/offline_check.py` |
 | 布线作业与 DRC 闸门 | 极速引擎布线失败时自动清线重试，两次状态和日志都留痕 | ✅ | `steps.pcb_auto` |
-| 薄 harness（freehand） | 只暴露 18 个工具、不预设顺序、无默认参数：坐标/板框/摆件与布线预算/连通方式/标签长度/**引擎序列**/导出名都由调用方给；每次调用记参数摘要与耗时，失败可中止回滚或继续收错；产物 `accept` 仍能独立重算哈希、网表与本体盒几何 | ✅ 01 实跑 17/17、01 手动摆件 17/17、03 实跑 11/11、06 实跑 17/17（35 器件，PCB DRC 0，验收 27 pass / 0 fail） | `boardpilot/freehand.py`、`docs/freehand.md`、`examples/freehand/`、`evidence/03_voltage_divider/freehand/`、`evidence/06_sensor_node/freehand/` |
+| 薄 harness（freehand） | 只暴露 18 个工具、不预设顺序、无默认参数：坐标/板框/摆件与布线预算/连通方式/标签长度/**引擎序列**/导出名都由调用方给；每次调用记参数摘要与耗时，失败可中止回滚或继续收错；产物 `accept` 仍能独立重算哈希、网表与本体盒几何 | ✅ 01 实跑 17/17、01 手动摆件 17/17、03 实跑 11/11、06 实跑 17/17、06 手写坐标 18/18（35 器件，PCB DRC 0，验收 27 pass / 0 fail） | `boardpilot/freehand.py`、`docs/freehand.md`、`examples/freehand/`、`evidence/03_voltage_divider/freehand/`、`evidence/06_sensor_node/freehand/` |
 | 问题回灌 | DRC/DFM 问题结构化、影响器件/网络、锁定项保留要求和规划器修复提示 | ✅ | `boardpilot feedback`、`evidence/<case>/feedback.json` |
 | 修复复验计划 | 关联原始诊断与候选修复 spec，预检候选 spec 并检查约束影响面，要求第二轮独立证据复验 | ✅ | `boardpilot repair`、`evidence/repair/repair-plan.json` |
 | 修复闭环实跑 | 第 1 轮真实失败（PNP 超板框 + 20 处 No Connection）→ 计划拒绝冒充修复 → 第 2 轮真实 EDA 复验 38/38、记分卡 100 | ✅ | `evidence/repair/cycle.json`、`scripts/run_repair_cycle.py` |

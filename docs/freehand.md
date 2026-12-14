@@ -92,7 +92,23 @@ python -m boardpilot accept evidence/06_sensor_node/freehand --spec cases/06_sen
 | 耗时 | 331.87 s | 404.83 s（同平台另四次 373.13 s、791.01 s、379.07 s、871.04 s） |
 | 布线路径 | ultra-fast 失败 → completion-first 通过（代码内写死） | 同一顺序，但写在计划的 `engine_plan` 里；本次两步过，另一跑三步全用上 |
 
-**耗时这一项不做结论。**03 上两次 freehand 是 20.1 s 和 15.84 s、基线 18.13 s；01 上 freehand 59.08 s、基线 34.53 s；06 上同一份计划跑了五次，373.13 s、791.01 s、379.07 s、871.04 s、404.83 s，基线 331.87 s。差距的主要来源是布线引擎试了几轮（两步 vs 三步）和每次导出制造文件的固定开销，不是参数变了——所以这里只记账，不做“更快/更慢”的结论。基线固定参数清单见 `boardpilot/freehand.py` 的 `BASELINE_FIXED_KNOBS`，共 12 条。
+### 同一块板，坐标由调用方给：`06_sensor_node_hand`（35 器件）
+
+换一份计划，摆件不再交给 EDA：坐标由写计划的一侧算好（`examples/freehand/06_sensor_node_hand.plan.json`），逐颗交给 `place_on_pcb`，`layout_and_route` 只负责布线（`placement: "none"`）。
+
+| 指标 | shelf 版（EDA 摆件） | hand 版（调用方给坐标） |
+| --- | --- | --- |
+| 工具调用 | 17/17 | 18/18（多一步 `place_on_pcb`，3.94 s） |
+| 摆件偏差 | — | 35 颗全部 0（回读本体中心 vs 要求坐标） |
+| PCB DRC | passed，0 violation | passed，0 violation |
+| 布线 | 337 s（两步引擎） | 479 s（同三步计划） |
+| 器件包围盒覆盖率 | 59.4%（y 808–2502） | **78.5%（y 150–2450）** |
+| 本体面积占比 | 10.2% | 10.2%（同一批器件） |
+| 验收 | 27 pass / 0 fail / 0 not_checked | 27 pass / 0 fail / 0 not_checked |
+
+两版用的是同一块 4200×2600 板、同一批器件，布线都过 DRC，验收都是 27 项全过；差别在板面利用——shelf 把器件压在画布下半区（y 808–2502），hand 版铺满 150–2450，包围盒覆盖率从 59.4% 提到 78.5%。本体面积占比两版一样（10.2%），说明这块板本来就偏空，摆件只决定"空在哪里"。
+
+**耗时这一项不做结论。**03 上两次 freehand 是 20.1 s 和 15.84 s、基线 18.13 s；01 上 freehand 59.08 s、基线 34.53 s；01 手动摆件 51.82 s；06 的 shelf 版同一份计划跑了五次；06 的 hand 版 548.21 s（其中布线 479 s），373.13 s、791.01 s、379.07 s、871.04 s、404.83 s，基线 331.87 s。差距的主要来源是布线引擎试了几轮（两步 vs 三步）和每次导出制造文件的固定开销，不是参数变了——所以这里只记账，不做“更快/更慢”的结论。基线固定参数清单见 `boardpilot/freehand.py` 的 `BASELINE_FIXED_KNOBS`，共 12 条。
 
 **计划里的 `$ref`。**板框尺寸、布线预算这些参数在写计划时就知道，但 PCB uuid 要等 `create_pcb` 跑完才有。计划里写 `{"$ref": "create_pcb.pcbUuid"}`，运行时按前序结果解析；引用不到就报错，而不是由 harness 猜一个板子。
 
