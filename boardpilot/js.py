@@ -1243,6 +1243,41 @@ function drcOk(report) {
   return report.failedItems === 0 && (report.violations || []).length === 0;
 }
 
+// Two ways to drive the router. With no `enginePlan`, keep the built-in ladder
+// (fast engine, then completion-first with decreasing optimization) so the
+// offline pipeline behaves exactly as before. With an `enginePlan`, execute the
+// caller's steps verbatim: the harness then does not choose engines at all.
+const enginePlan = Array.isArray(a.enginePlan) && a.enginePlan.length ? a.enginePlan : null;
+const stopOnPass = a.stopOnPass === undefined ? true : !!a.stopOnPass;
+out.routeAttempts = [];
+
+if (enginePlan) {
+  out.enginePlan = enginePlan;
+  for (const step of enginePlan) {
+    const optimization = Number(step.optimization);
+    const engine = String(step.engine);
+    try {
+      if (step.clearBefore) {
+        try { await eda.pcb_Document.clearRouting(); } catch (e) { out.clearError = String(e); }
+      }
+      const run = await routeWith(optimization, engine);
+      out.route = run.result;
+      out.jobId = run.result.jobId;
+      const report = await drcSettled();
+      out.drcReport = report;
+      const passed = drcOk(report);
+      out.drcAfterRoute = passed;
+      out.routeAttempts.push({ engine, optimization, drcPassed: passed });
+      if (passed && stopOnPass) break;
+    } catch (e) {
+      out.routeError = String(e);
+      out.routeAttempts.push({ engine, optimization, error: String(e) });
+    }
+  }
+  try { out.saved = await eda.pcb_Document.save(); } catch (e) { out.saveError = String(e); }
+  return out;
+}
+
 let routed = false;
 try {
   const first = await routeWith(2, 'ultra-fast');
@@ -1267,11 +1302,11 @@ if (!routed) {
 // only accepts the board when DRC actually passes.
 out.drcReport = await drcSettled();
 out.drcAfterRoute = drcOk(out.drcReport);
-out.routeAttempts = [{
+out.routeAttempts.push({
   engine: 'ultra-fast',
   optimization: 2,
   drcPassed: out.drcAfterRoute
-}];
+});
 if (out.drcAfterRoute === false) {
   // The retry clears routing first, so a retry that dies halfway leaves the
   // board worse than the first attempt.  Remember the first attempt's DRC

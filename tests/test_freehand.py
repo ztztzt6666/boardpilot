@@ -87,6 +87,24 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaises(ToolError):
             runner.call("finish", {"surprise": 1})
 
+    def test_engine_plan_must_be_a_non_empty_list(self):
+        runner = FreehandRunner()
+        base = {
+            "pcb_uuid": "p",
+            "placement": "shelf",
+            "board_width": 1000,
+            "board_height": 800,
+            "layout_budget_ms": 180_000,
+            "route_budget_ms": 600_000,
+            "stop_on_pass": True,
+        }
+        with self.assertRaises(ToolError) as ctx:
+            runner.call("layout_and_route", {**base, "engine_plan": []})
+        self.assertIn("engine_plan", str(ctx.exception))
+        with self.assertRaises(ToolError) as ctx:
+            runner.call("layout_and_route", {**base, "engine_plan": [{"engine": "x"}]})
+        self.assertIn("optimization", str(ctx.exception))
+
     def test_unknown_tool_is_rejected(self):
         runner = FreehandRunner()
         with self.assertRaises(ToolError) as ctx:

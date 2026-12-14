@@ -95,6 +95,8 @@ TOOLS: dict[str, dict[str, Any]] = {
             "board_height",
             "layout_budget_ms",
             "route_budget_ms",
+            "engine_plan",
+            "stop_on_pass",
         ],
         "optional": {
             "board_margin": None,
@@ -545,6 +547,24 @@ class FreehandRunner:
         layout_budget = int(args["layout_budget_ms"])
         if layout_budget < 30_000:
             raise ToolError("layout_budget_ms 至少 30000；摆件作业跑不完就谈不上布线")
+        ops: list[dict[str, Any]] = []
+        plan_arg = args["engine_plan"]
+        if not isinstance(plan_arg, list) or not plan_arg:
+            raise ToolError("engine_plan 必须是非空数组：先试哪台引擎、试几次，由调用方写")
+        for index, step in enumerate(plan_arg):
+            if not isinstance(step, dict):
+                raise ToolError(f"engine_plan[{index}] 必须是对象")
+            if not step.get("engine"):
+                raise ToolError(f"engine_plan[{index}] 缺少 engine")
+            if step.get("optimization") is None:
+                raise ToolError(f"engine_plan[{index}] 缺少 optimization")
+            ops.append(
+                {
+                    "engine": str(step["engine"]),
+                    "optimization": int(step["optimization"]),
+                    "clearBefore": bool(step.get("clear_before", False)),
+                }
+            )
         params: dict[str, Any] = {
             "pcbUuid": args["pcb_uuid"],
             "placement": placement,
@@ -552,6 +572,8 @@ class FreehandRunner:
             "boardHeight": args["board_height"],
             "layoutBudgetMs": layout_budget,
             "routeBudgetMs": budget,
+            "enginePlan": ops,
+            "stopOnPass": bool(args["stop_on_pass"]),
             "nets": [{"name": item["name"], "pins": item["pins"]} for item in self.nets_declared],
         }
         for key, arg in (
@@ -567,7 +589,9 @@ class FreehandRunner:
         return {
             "drcAfterRoute": out.get("drcAfterRoute"),
             "attempts": out.get("routeAttempts"),
+            "enginePlan": out.get("enginePlan"),
             "restored": out.get("restoredFromFailedRetry", False),
+            "layout": out.get("layout"),
         }
 
     def _op_export_fabrication(self, args: dict[str, Any]) -> dict[str, Any]:

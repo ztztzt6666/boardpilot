@@ -948,7 +948,24 @@
         "board_width": 4200,
         "board_height": 2600,
         "route_budget_ms": 600000,
-        "layout_budget_ms": 180000
+        "layout_budget_ms": 180000,
+        "engine_plan": [
+          {
+            "engine": "ultra-fast",
+            "optimization": 2
+          },
+          {
+            "engine": "completion-first",
+            "optimization": 1,
+            "clear_before": true
+          },
+          {
+            "engine": "completion-first",
+            "optimization": 0,
+            "clear_before": true
+          }
+        ],
+        "stop_on_pass": true
       }
     },
     {
