@@ -947,7 +947,8 @@
         "placement": "shelf",
         "board_width": 4200,
         "board_height": 2600,
-        "route_budget_ms": 600000
+        "route_budget_ms": 600000,
+        "layout_budget_ms": 180000
       }
     },
     {

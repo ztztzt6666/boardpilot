@@ -7,6 +7,7 @@ polish loop can fix one thing at a time instead of hand-waving "make it better".
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -92,6 +93,39 @@ def check_cli_commands() -> None:
                     f"文档里的 boardpilot 子命令不存在: {command}",
                     "改成真实子命令或删除该示例",
                 )
+
+
+def check_freehand_evidence() -> None:
+    """A freehand run is only evidence if its plan and artifacts still match."""
+
+    for path in sorted(ROOT.glob("evidence/**/freehand.json")):
+        try:
+            summary = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            add("error", "freehand-json", str(path.relative_to(ROOT)), f"无法解析: {exc}", "重跑")
+            continue
+        where = str(path.relative_to(ROOT))
+        plan = summary.get("plan")
+        if plan:
+            plan_path = ROOT / plan
+            if not plan_path.is_file():
+                add("error", "freehand-plan", where, f"计划文件不存在: {plan}", "修正路径")
+            else:
+                digest = hashlib.sha256(plan_path.read_bytes()).hexdigest()
+                if digest != summary.get("plan_sha256"):
+                    add(
+                        "error",
+                        "freehand-plan",
+                        where,
+                        "计划已改动，证据过期",
+                        "按当前计划重跑 freehand 并重跑 accept",
+                    )
+        for name, digest in (summary.get("artifacts") or {}).items():
+            artifact = path.parent / name
+            if not artifact.is_file():
+                add("error", "freehand-artifact", where, f"产物缺失: {name}", "重跑")
+            elif hashlib.sha256(artifact.read_bytes()).hexdigest() != digest:
+                add("error", "freehand-artifact", where, f"产物哈希不一致: {name}", "重跑或重新收集")
 
 
 def check_version() -> None:
@@ -246,6 +280,7 @@ def main() -> int:
     check_links()
     check_absolute_paths()
     check_cli_commands()
+    check_freehand_evidence()
     check_version()
     check_case_evidence()
     check_repair_cycle()

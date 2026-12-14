@@ -93,6 +93,7 @@ TOOLS: dict[str, dict[str, Any]] = {
             "placement",
             "board_width",
             "board_height",
+            "layout_budget_ms",
             "route_budget_ms",
         ],
         "optional": {
@@ -541,12 +542,15 @@ class FreehandRunner:
         budget = int(args["route_budget_ms"])
         if budget < 60_000:
             raise ToolError("route_budget_ms 至少 60000；更短的预算只会让布线永远超时")
+        layout_budget = int(args["layout_budget_ms"])
+        if layout_budget < 30_000:
+            raise ToolError("layout_budget_ms 至少 30000；摆件作业跑不完就谈不上布线")
         params: dict[str, Any] = {
             "pcbUuid": args["pcb_uuid"],
             "placement": placement,
             "boardWidth": args["board_width"],
             "boardHeight": args["board_height"],
-            "layoutBudgetMs": min(180, budget // 1000) * 1000,
+            "layoutBudgetMs": layout_budget,
             "routeBudgetMs": budget,
             "nets": [{"name": item["name"], "pins": item["pins"]} for item in self.nets_declared],
         }
