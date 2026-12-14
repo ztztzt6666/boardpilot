@@ -87,7 +87,7 @@ TOOLS: dict[str, dict[str, Any]] = {
         "optional": {"mounting_holes": []},
     },
     "layout_and_route": {
-        "summary": "摆件 + 布线 + 布线后 DRC 闸门；策略/预算/板框全部必填",
+        "summary": "摆件 + 按调用方的引擎序列布线 + 布线后 DRC；策略/预算/板框/引擎序列全部必填",
         "required": [
             "pcb_uuid",
             "placement",
