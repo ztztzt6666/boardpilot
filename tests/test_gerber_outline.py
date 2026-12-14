@@ -52,6 +52,45 @@ class GerberExtentsTests(unittest.TestCase):
         self.assertIn("坐标", info["error"])
 
 
+class GerberArcTests(unittest.TestCase):
+    """弧段会鼓出包围盒：只记端点会把圆角板量小。"""
+
+    @staticmethod
+    def _mm(value: float) -> str:
+        return str(int(round(value * 100000)))
+
+    def test_semicircular_cap_adds_its_bulge(self):
+        text = (
+            "%FSLAX45Y45*%\n%MOMM*%\n"
+            "X0Y0D02*\n"
+            f"G02X{self._mm(10)}Y0I{self._mm(5)}J0D01*\n"
+            "M02*\n"
+        )
+        info = gerber_extents(text)
+        self.assertEqual(info["arcs"], 1)
+        self.assertAlmostEqual(info["width_mm"], 10.0, places=3)
+        self.assertAlmostEqual(info["height_mm"], 5.0, places=3)
+
+    def test_rounded_rectangle_stays_inside_its_frame(self):
+        text = (
+            "%FSLAX45Y45*%\n%MOMM*%\n"
+            f"X{self._mm(2)}Y0D02*\n"
+            f"G01X{self._mm(23.4)}Y0D01*\n"
+            f"G03X{self._mm(25.4)}Y{self._mm(2)}I0J{self._mm(2)}D01*\n"
+            f"G01X{self._mm(25.4)}Y{self._mm(18.32)}D01*\n"
+            f"G03X{self._mm(23.4)}Y{self._mm(20.32)}I{self._mm(-2)}J0D01*\n"
+            f"G01X{self._mm(2)}Y{self._mm(20.32)}D01*\n"
+            f"G03X0Y{self._mm(18.32)}I0J{self._mm(-2)}D01*\n"
+            f"G01X0Y{self._mm(2)}D01*\n"
+            f"G03X{self._mm(2)}Y0I{self._mm(2)}J0D01*\n"
+            "M02*\n"
+        )
+        info = gerber_extents(text)
+        self.assertEqual(info["arcs"], 4)
+        self.assertAlmostEqual(info["width_mm"], 25.4, places=3)
+        self.assertAlmostEqual(info["height_mm"], 20.32, places=3)
+
+
 class GerberOutlineCheckTests(unittest.TestCase):
     def test_matching_frame_passes(self):
         with tempfile.TemporaryDirectory() as tmp:

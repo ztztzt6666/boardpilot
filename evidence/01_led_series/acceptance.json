@@ -124,7 +124,7 @@
       "id": "gerber_outline",
       "title": "Gerber 板框尺寸",
       "status": "pass",
-      "detail": "25.40×20.32 mm 与声明板框一致（容差 0.5 mm，弧段不计鼓出）"
+      "detail": "25.40×20.32 mm 与声明板框一致（容差 0.5 mm，弧段按扫过角度计算鼓出）"
     },
     {
       "id": "placement",

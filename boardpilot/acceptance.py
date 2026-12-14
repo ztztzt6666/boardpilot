@@ -412,7 +412,8 @@ def _check_gerber_outline(gerber_path: Path, spec: dict[str, Any]) -> list[dict[
     Layers being present says nothing about scale or origin: an exporter that
     writes the outline in the wrong unit still produces a complete six-layer
     zip.  The declared frame is in canvas units (mil), so it converts 1:1 with
-    the outline's millimetres.
+    the outline's millimetres.  Arcs are followed too, so a rounded corner
+    measures at the bulge it draws, not at its endpoints.
     """
 
     width_mil = float(spec.get("board_width") or 0)
@@ -453,7 +454,7 @@ def _check_gerber_outline(gerber_path: Path, spec: dict[str, Any]) -> list[dict[
             "gerber_outline",
             "Gerber 板框尺寸",
             STATUS_PASS,
-            f"{drawn_w:.2f}×{drawn_h:.2f} mm 与声明板框一致（容差 {tolerance} mm，弧段不计鼓出）",
+            f"{drawn_w:.2f}×{drawn_h:.2f} mm 与声明板框一致（容差 {tolerance} mm，弧段按扫过角度计算鼓出）",
         )
     ]
 

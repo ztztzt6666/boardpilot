@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 import zipfile
 from pathlib import Path
@@ -22,15 +23,47 @@ LAYER_PATTERNS = {
 _FS_RE = re.compile(r"%FSLAX(\d)(\d)Y(\d)(\d)\*%")
 _MO_RE = re.compile(r"%MO(MM|IN)\*%")
 _XY_RE = re.compile(r"X(-?\d+)|Y(-?\d+)")
+_IJ_RE = re.compile(r"I(-?\d+)|J(-?\d+)")
+_ARC_RE = re.compile(r"G0?([23])")
+
+
+def _arc_extremes(
+    cx: float, cy: float, radius: float, start: float, end: float, ccw: bool
+) -> list[tuple[float, float]]:
+    """Points where an arc reaches an axis extreme (the bulge a bbox misses).
+
+    A straight-segment reader records only the arc's endpoints, so a rounded
+    corner or a semicircular cap looks smaller than it is drawn.  Walking the
+    four axis directions and keeping the ones the arc actually sweeps gives the
+    exact extremes without sampling.
+    """
+
+    if radius <= 0:
+        return []
+    two_pi = 2 * math.pi
+    if ccw:
+        sweep = (end - start) % two_pi
+    else:
+        sweep = -((start - end) % two_pi)
+    if abs(sweep) < 1e-12:
+        sweep = two_pi if ccw else -two_pi
+    points = []
+    for quarter in range(4):
+        angle = quarter * math.pi / 2
+        offset = (angle - start) % two_pi if ccw else (start - angle) % two_pi
+        if offset <= abs(sweep) + 1e-9:
+            points.append((cx + radius * math.cos(angle), cy + radius * math.sin(angle)))
+    return points
 
 
 def gerber_extents(text: str) -> dict[str, Any]:
-    """Bounding box of the coordinates a Gerber file actually draws.
+    """Bounding box of what a Gerber file actually draws.
 
-    Only the outline layer is read, and only straight segments / flashes are
-    followed: arcs would bulge slightly outside the recorded corners, which is
-    why the caller compares with a tolerance instead of demanding equality.
-    The format section (``%FSLAX45Y45*%``) decides the decimal count, so the
+    Only the outline layer is read.  Straight segments, flashes and ``G02`` /
+    ``G03`` arcs are all followed: an arc adds the axis extremes it sweeps
+    through, so rounded corners and circular cut-outs measure at their real
+    size instead of at their endpoints.  The format section (``%FSLAX45Y45*%``)
+    decides the decimal count and ``%MOMM*%`` / ``%MOIN*%`` the unit, so the
     same code works for mil and mm exports.
     """
 
@@ -40,6 +73,7 @@ def gerber_extents(text: str) -> dict[str, Any]:
     xs: list[float] = []
     ys: list[float] = []
     x = y = 0.0
+    arcs = 0
     for raw in text.splitlines():
         line = raw.strip()
         if not found_fs:
@@ -54,22 +88,46 @@ def gerber_extents(text: str) -> dict[str, Any]:
             continue
         if line.startswith("G04") or line.startswith("%"):
             continue
+        divisor = 10**decimals
+        arc = _ARC_RE.search(line)
+        target_x, target_y = x, y
         moved = False
         for match in _XY_RE.finditer(line):
-            value = int(match.group(1) or match.group(2)) / (10**decimals) * scale
+            value = int(match.group(1) or match.group(2)) / divisor * scale
             if match.group(1):
-                x = value
+                target_x = value
             else:
-                y = value
+                target_y = value
             moved = True
-        if moved:
-            xs.append(x)
-            ys.append(y)
+        if not moved:
+            continue
+        if arc:
+            offset_x = offset_y = 0.0
+            for match in _IJ_RE.finditer(line):
+                value = int(match.group(1) or match.group(2)) / divisor * scale
+                if match.group(1):
+                    offset_x = value
+                else:
+                    offset_y = value
+            center_x, center_y = x + offset_x, y + offset_y
+            start_angle = math.atan2(y - center_y, x - center_x)
+            end_angle = math.atan2(target_y - center_y, target_x - center_x)
+            radius = math.hypot(offset_x, offset_y)
+            for point in _arc_extremes(
+                center_x, center_y, radius, start_angle, end_angle, arc.group(1) == "3"
+            ):
+                xs.append(point[0])
+                ys.append(point[1])
+            arcs += 1
+        x, y = target_x, target_y
+        xs.append(x)
+        ys.append(y)
     if len(xs) < 2 or not found_fs:
         return {"ok": False, "error": "轮廓层没有可解析的坐标", "points": len(xs)}
     return {
         "ok": True,
         "points": len(xs),
+        "arcs": arcs,
         "min_x": min(xs),
         "max_x": max(xs),
         "min_y": min(ys),
