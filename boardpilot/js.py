@@ -1358,6 +1358,33 @@ try { out.saved = await eda.pcb_Document.save(); } catch (e) { out.saveError = S
 return out;
 """
 
+PCB_DRC = r"""
+const out = {};
+// Same two-read rule as the exporter: a single read right after a route job can
+// still see stale "No Connection" markers.
+async function stableDrc() {
+  let last = null;
+  for (let i = 0; i < 5; i++) {
+    const report = await eda.pcb_Drc.checkDetailed({ includeGroups: false });
+    const signature = JSON.stringify({
+      state: report && report.state,
+      total: report && report.totalCount,
+      failed: report && report.failedItems
+    });
+    if (signature === last) return report;
+    last = signature;
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  }
+  return await eda.pcb_Drc.checkDetailed({ includeGroups: false });
+}
+const report = await stableDrc();
+out.state = report && report.state;
+out.totalCount = report && report.totalCount;
+out.failedItems = report && report.failedItems;
+out.violations = (report && report.violations) || [];
+return out;
+"""
+
 PCB_EXPORT = r"""
 const a = __CLI__.args;
 const out = { exports: {} };

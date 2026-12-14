@@ -122,7 +122,7 @@ TOOLS: dict[str, dict[str, Any]] = {
         "optional": {},
     },
     "check_drc": {
-        "summary": "读原理图 DRC（PCB DRC 由 layout_and_route / export_fabrication 回报）",
+        "summary": "读 DRC：scope=schematic 只回报，scope=pcb 不通过就抛错（调用即表示要这道闸门）",
         "required": ["scope"],
         "optional": {},
     },
@@ -708,10 +708,17 @@ class FreehandRunner:
 
     def _op_check_drc(self, args: dict[str, Any]) -> dict[str, Any]:
         scope = str(args["scope"])
+        if scope == "pcb":
+            if not self.project.get("pcbUuid"):
+                raise ToolError("还没有 PCB：先 create_pcb")
+            drc = self._eda(js.PCB_DRC, {}, timeout_ms=120_000)
+            self.drc["pcb"] = drc
+            total = drc.get("totalCount")
+            if drc.get("state") != "passed":
+                raise ToolError(f"PCB DRC 未通过：{total} 项违规")
+            return {"state": drc.get("state"), "totalCount": total}
         if scope != "schematic":
-            raise ToolError(
-                "check_drc 只读原理图；PCB DRC 由 layout_and_route / export_fabrication 直接回报"
-            )
+            raise ToolError("check_drc 的 scope 只能是 schematic 或 pcb")
         drc = self._eda(js.CHECK_DRC, {})
         self.drc[scope] = drc
         return {"errorCount": drc.get("errorCount"), "warnings": len(drc.get("violations", []))}

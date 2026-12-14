@@ -176,6 +176,12 @@
       }
     },
     {
+      "op": "check_drc",
+      "args": {
+        "scope": "pcb"
+      }
+    },
+    {
       "op": "export_fabrication",
       "args": {
         "name": "01_led_series",

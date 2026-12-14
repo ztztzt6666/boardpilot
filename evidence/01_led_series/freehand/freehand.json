@@ -1,6 +1,6 @@
 {
   "plan": "examples/freehand/01_led_series.plan.json",
-  "plan_sha256": "d7e12e3804baa5565d02f8035df0f349d618d5942e40f90acf686de83d38faac",
+  "plan_sha256": "7f96f43656707ec914058af307ab435224a06bf7bd4c4b1ef59cad24db8745c1",
   "case": "01_led_series",
   "intent": {},
   "spec": "cases/01_led_series/spec.json",
@@ -8,10 +8,10 @@
   "status": "ok",
   "error": null,
   "meter": {
-    "calls": 16,
-    "ok": 16,
+    "calls": 17,
+    "ok": 17,
     "failed": 0,
-    "wall_s": 50.52,
+    "wall_s": 59.08,
     "harness_decided_knobs": 0,
     "baseline_fixed_knobs": 12,
     "error": null,
@@ -26,11 +26,11 @@
           "project_name"
         ],
         "status": "ok",
-        "ms": 9288,
+        "ms": 9547,
         "result": {
-          "projectId": "1ce3f21190913574bbc73e2cc6189e9e0c7a859045ce307c2cd2b7e3af70c291",
+          "projectId": "ed38b1e3c44398532d12e3147d3533aea72f70e86d4f0f6050b526eb9326f228",
           "projectDir": "[local LCEDA-Pro project directory]",
-          "txn": "txn-1797248682573"
+          "txn": "txn-1797249588206"
         }
       },
       {
@@ -41,7 +41,7 @@
           "lcsc_ids"
         ],
         "status": "ok",
-        "ms": 1194,
+        "ms": 979,
         "result": {
           "C17408": "0805W8F1000T5E",
           "C9900015665": "LED"
@@ -55,7 +55,7 @@
           "parts"
         ],
         "status": "ok",
-        "ms": 1512,
+        "ms": 1240,
         "result": {
           "placed": [
             "D1",
@@ -72,7 +72,7 @@
           "refs"
         ],
         "status": "ok",
-        "ms": 1047,
+        "ms": 860,
         "result": {
           "R1": 2,
           "D1": 2
@@ -105,7 +105,7 @@
           "nets"
         ],
         "status": "ok",
-        "ms": 1042,
+        "ms": 866,
         "result": {
           "wires": 0,
           "flags": 0,
@@ -135,7 +135,7 @@
           "png"
         ],
         "status": "ok",
-        "ms": 2255,
+        "ms": 2226,
         "result": {
           "netlist_lines": 0,
           "files": {
@@ -146,7 +146,7 @@
           "collected": {
             "01_led_series.net": "2f5c46ae6fde48a65778d4e64dcef02f8d3ff2f321ce32903a95fa4b948916b8",
             "01_led_series_bom.csv": "a633e9db9afa96711b2b0fca3441eed1f45a455095d5fd3af251277963da3c81",
-            "01_led_series_schematic.png": "92f61ab03d87b2349fb3f8cee9c0f7e9d90ce1c50ca815789c17addb52f7094b"
+            "01_led_series_schematic.png": "3206ed43c09778297c12886a905d75ec5ed59dacf8a4e4aeb3b7b5b61c67389d"
           }
         }
       },
@@ -158,7 +158,7 @@
           "scope"
         ],
         "status": "ok",
-        "ms": 885,
+        "ms": 1086,
         "result": {
           "errorCount": 0,
           "warnings": 2
@@ -187,11 +187,11 @@
           "board_width"
         ],
         "status": "ok",
-        "ms": 7773,
+        "ms": 8301,
         "result": {
-          "pcbUuid": "075b22fcf93c4b51",
+          "pcbUuid": "555bb85b01da99b3",
           "imported": true,
-          "outline": "57b2fa2c20376f77"
+          "outline": "685848c4556f4347"
         }
       },
       {
@@ -209,7 +209,7 @@
           "stop_on_pass"
         ],
         "status": "ok",
-        "ms": 5795,
+        "ms": 5708,
         "result": {
           "drcAfterRoute": true,
           "attempts": [
@@ -242,6 +242,20 @@
       },
       {
         "seq": 13,
+        "op": "check_drc",
+        "args": "b8528fbf7cb1",
+        "keys": [
+          "scope"
+        ],
+        "status": "ok",
+        "ms": 3580,
+        "result": {
+          "state": "passed",
+          "totalCount": 0
+        }
+      },
+      {
+        "seq": 14,
         "op": "export_fabrication",
         "args": "57c83fa1a2b8",
         "keys": [
@@ -251,17 +265,17 @@
           "skip_3d"
         ],
         "status": "ok",
-        "ms": 18704,
+        "ms": 23696,
         "result": {
           "pcb_drc": "passed",
           "orderUrl": null,
           "orderUrlUnavailable": "getComponentsOrderUrl returned undefined",
           "pcb3d_saved": true,
           "collected": {
-            "01_led_series_gerber.zip": "1f57226a052ab07bb37940e3d973c00d7737f92d29c3dd1450893503e48ee77f",
-            "01_led_series_pnp.csv": "633a4a36f453326f076544b7656cb522b5420cb980c5b33f076c826a85ca24e5",
-            "01_led_series_pcb.pdf": "0a6ea7b5907318a97de4d972c883b97c70011725ec61087d3f44eea759840ab9",
-            "01_led_series_3d.step": "881402226c177a37533c0a27761b15f07c92dc6df82611493845477bc58fbf80"
+            "01_led_series_gerber.zip": "b063e36a3796121918ca99d92565fff9cf463ba6b15c7ce55088105a90d6a9e7",
+            "01_led_series_pnp.csv": "792d023a890d62cd5a996ac2aa3fa3c5f58a91263902c9a1bcf20227a8bba50e",
+            "01_led_series_pcb.pdf": "a7d08829f3ad78e1b590838ee15250e926eb423780301e50144f4a363047bc01",
+            "01_led_series_3d.step": "b3fb6e35b6d836429f490d7c20598c23fe7687a2c50aef94f023e238684b6ff2"
           },
           "absent": [
             "01_led_series_order_url.txt"
@@ -269,7 +283,7 @@
         }
       },
       {
-        "seq": 14,
+        "seq": 15,
         "op": "export_placement",
         "args": "9e7cd254aecd",
         "keys": [
@@ -286,7 +300,7 @@
         }
       },
       {
-        "seq": 15,
+        "seq": 16,
         "op": "archive_project",
         "args": "e7bc98837d55",
         "keys": [
@@ -297,20 +311,20 @@
         "result": {
           "name": "01_led_series_eprj3.zip",
           "members": 9,
-          "bytes": 48602
+          "bytes": 48636
         }
       },
       {
-        "seq": 16,
+        "seq": 17,
         "op": "finish",
         "args": "44136fa355b3",
         "keys": [],
         "status": "ok",
-        "ms": 48,
+        "ms": 53,
         "result": {
-          "id": "txn-1797248682573",
+          "id": "txn-1797249588206",
           "state": "committed",
-          "files_before": 7,
+          "files_before": 8,
           "files_after": 17,
           "diff": {
             "added": [
@@ -322,11 +336,10 @@
               "01_led_series_pcb3d.png",
               "01_led_series_pnp.csv",
               "01_led_series_schematic.png",
-              "panel/Panel1.epan2",
               "pcb/PCB2.epcb2"
             ],
             "changed": [
-              "BoardPilot 01 LED Series 1214-194437.eprj3",
+              "BoardPilot 01 LED Series 1214-195942.eprj3",
               "sch/Schematic1/P1.esch2",
               "sch/Schematic1/Schematic1.ecfg"
             ],
@@ -344,14 +357,14 @@
   "artifacts": {
     "01_led_series.net": "2f5c46ae6fde48a65778d4e64dcef02f8d3ff2f321ce32903a95fa4b948916b8",
     "01_led_series_bom.csv": "a633e9db9afa96711b2b0fca3441eed1f45a455095d5fd3af251277963da3c81",
-    "01_led_series_schematic.png": "92f61ab03d87b2349fb3f8cee9c0f7e9d90ce1c50ca815789c17addb52f7094b",
-    "01_led_series_gerber.zip": "1f57226a052ab07bb37940e3d973c00d7737f92d29c3dd1450893503e48ee77f",
-    "01_led_series_pnp.csv": "633a4a36f453326f076544b7656cb522b5420cb980c5b33f076c826a85ca24e5",
-    "01_led_series_pcb.pdf": "0a6ea7b5907318a97de4d972c883b97c70011725ec61087d3f44eea759840ab9",
-    "01_led_series_3d.step": "881402226c177a37533c0a27761b15f07c92dc6df82611493845477bc58fbf80",
-    "01_led_series_pcb3d.png": "dbd12e635b4ae049cd797b30c3566007ede595ebe3ec6fa0725df59ca3a91db8",
-    "01_led_series_placement.json": "7d5927df7b8ea166718b3cfefd1840b19e77d9fa449306134f40cc9992e9e9d0",
-    "01_led_series_eprj3.zip": "a179f896fcf2eb4c222e463136bd00da80a63c722d717a12877c118646183781"
+    "01_led_series_schematic.png": "3206ed43c09778297c12886a905d75ec5ed59dacf8a4e4aeb3b7b5b61c67389d",
+    "01_led_series_gerber.zip": "b063e36a3796121918ca99d92565fff9cf463ba6b15c7ce55088105a90d6a9e7",
+    "01_led_series_pnp.csv": "792d023a890d62cd5a996ac2aa3fa3c5f58a91263902c9a1bcf20227a8bba50e",
+    "01_led_series_pcb.pdf": "a7d08829f3ad78e1b590838ee15250e926eb423780301e50144f4a363047bc01",
+    "01_led_series_3d.step": "b3fb6e35b6d836429f490d7c20598c23fe7687a2c50aef94f023e238684b6ff2",
+    "01_led_series_pcb3d.png": "40b6be777a2462a90870c9330ae5c78acc891ab3ad91bc92d917de98a19c9aed",
+    "01_led_series_placement.json": "a91e731044ec148b0f5e14d1967fa7922883b8d2b01f74f531a1889d774ad8ab",
+    "01_led_series_eprj3.zip": "885566c718d26fae2c434f3c6faecb4e7d57ff255b2de8c6788d3b0287f7b6a2"
   },
   "evidence": {
     "netlist": "01_led_series.net",
@@ -400,8 +413,8 @@
           "rule": "SHOWDANDLING",
           "primitives": [
             {
-              "primitiveId": "f471e99cb7bfb554",
-              "sheet": "e3a659a78f21a46f",
+              "primitiveId": "fbf3af46e89d3fda",
+              "sheet": "3c1ba5d20e9b660a",
               "name": "$1N2"
             }
           ]
@@ -411,8 +424,8 @@
           "rule": "SHOWDANDLING",
           "primitives": [
             {
-              "primitiveId": "3a2fdaa85b7a78ad",
-              "sheet": "e3a659a78f21a46f",
+              "primitiveId": "0aed4ed69df207cb",
+              "sheet": "3c1ba5d20e9b660a",
               "name": "$1N1"
             }
           ]
@@ -424,7 +437,7 @@
       "totalCount": 0,
       "failedItems": 0,
       "violations": [],
-      "checkedAt": 1797248707775
+      "checkedAt": 1797249616689
     }
   },
   "declared": {

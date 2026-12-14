@@ -191,6 +191,20 @@ class RefTests(unittest.TestCase):
         self.assertEqual(runner._resolve_refs({"a": 1, "b": ["x"]}), {"a": 1, "b": ["x"]})
 
 
+class DrcGateTests(unittest.TestCase):
+    def test_pcb_scope_without_a_board_names_the_prerequisite(self):
+        runner = FakeRunner()
+        with self.assertRaises(ToolError) as ctx:
+            runner._op_check_drc({"scope": "pcb"})
+        self.assertIn("create_pcb", str(ctx.exception))
+
+    def test_unknown_scope_is_rejected(self):
+        runner = FakeRunner()
+        with self.assertRaises(ToolError) as ctx:
+            runner._op_check_drc({"scope": "gerber"})
+        self.assertIn("schematic", str(ctx.exception))
+
+
 class PlacementExportTests(unittest.TestCase):
     def test_exporting_without_a_layout_names_the_prerequisite(self):
         with tempfile.TemporaryDirectory() as tmp:

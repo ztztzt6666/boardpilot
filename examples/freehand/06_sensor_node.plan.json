@@ -969,6 +969,12 @@
       }
     },
     {
+      "op": "check_drc",
+      "args": {
+        "scope": "pcb"
+      }
+    },
+    {
       "op": "export_fabrication",
       "args": {
         "name": "06_sensor_node",
