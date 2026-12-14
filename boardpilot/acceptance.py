@@ -313,6 +313,81 @@ def _check_placement(
     return [_item("placement", "布局几何", STATUS_FAIL, detail)]
 
 
+def _check_pnp_matches_placement(
+    evidence_dir: Path,
+    result: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Cross-read the two position records: PnP point vs body box, same part.
+
+    They are written by different exporters and neither is derived from the
+    other, so a part that moved, rotated or got mirrored after the layout
+    report shows up here as a point outside its own body box.  The layout
+    report is in canvas units (1 unit = 1 mil); PnP is in mm.
+    """
+
+    evidence = result.get("evidence") or {}
+    pnp_path = _resolve(evidence_dir, evidence.get("pnp"))
+    placement_path = _resolve(evidence_dir, evidence.get("placement"))
+    if not pnp_path or not placement_path:
+        return [
+            _item(
+                "pnp_placement",
+                "PnP 与本体盒一致",
+                STATUS_NOT_CHECKED,
+                "缺 PnP 或 placement.json，两份位置记录无法互相核对",
+            )
+        ]
+    try:
+        placement = json.loads(placement_path.read_text(encoding="utf-8"))
+        info = inspect_pnp(pnp_path)
+    except Exception as exc:
+        return [_item("pnp_placement", "PnP 与本体盒一致", STATUS_FAIL, f"无法核对: {exc}")]
+    boxes = {
+        str(part.get("designator")): part
+        for part in placement.get("parts") or []
+        if isinstance(part, dict) and part.get("designator")
+    }
+    unit_mm = 0.0254
+    tolerance_mm = 0.1
+    missing: list[str] = []
+    outside: list[str] = []
+    checked = 0
+    for item in info.get("positions") or []:
+        ref = str(item.get("designator") or "")
+        box = boxes.get(ref)
+        if box is None:
+            missing.append(ref)
+            continue
+        checked += 1
+        x = float(item["x_mm"])
+        y = float(item["y_mm"])
+        min_x = float(box["minX"]) * unit_mm
+        max_x = float(box["maxX"]) * unit_mm
+        min_y = float(box["minY"]) * unit_mm
+        max_y = float(box["maxY"]) * unit_mm
+        if not (
+            min_x - tolerance_mm <= x <= max_x + tolerance_mm
+            and min_y - tolerance_mm <= y <= max_y + tolerance_mm
+        ):
+            over = max(min_x - x, x - max_x, min_y - y, y - max_y)
+            outside.append(f"{ref}(偏 {over:.2f} mm)")
+    if missing or outside:
+        parts = []
+        if outside:
+            parts.append(f"贴装点跑出本体盒: {outside[:4]}")
+        if missing:
+            parts.append(f"placement.json 里没有这些位号: {missing[:4]}")
+        return [_item("pnp_placement", "PnP 与本体盒一致", STATUS_FAIL, "；".join(parts))]
+    return [
+        _item(
+            "pnp_placement",
+            "PnP 与本体盒一致",
+            STATUS_PASS,
+            f"{checked} 个贴装点都落在各自本体盒内（画布单位按 1 mil 换算）",
+        )
+    ]
+
+
 def _check_gerber(evidence_dir: Path, result: dict[str, Any]) -> list[dict[str, Any]]:
     stored = (result.get("evidence") or {}).get("gerber")
     resolved = _resolve(evidence_dir, stored)
@@ -443,10 +518,14 @@ def accept_evidence(
         checks.extend(_check_pnp(evidence_dir, result, spec))
         checks.extend(_check_gerber(evidence_dir, result))
         checks.extend(_check_placement(evidence_dir, result, spec))
+        checks.extend(_check_pnp_matches_placement(evidence_dir, result))
     else:
         checks.append(_item("pnp", "PnP", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
         checks.append(_item("gerber", "Gerber", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
         checks.append(_item("placement", "布局几何", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
+        checks.append(
+            _item("pnp_placement", "PnP 与本体盒一致", STATUS_NOT_CHECKED, "该案例不生成 PCB")
+        )
     checks.extend(_check_archive(evidence_dir, result))
     checks.extend(_check_drc(result, spec))
 
@@ -562,6 +641,7 @@ def _accept_freehand(
         checks.extend(_check_gerber(evidence_dir, result))
         if (result.get("evidence") or {}).get("placement"):
             checks.extend(_check_placement(evidence_dir, result, spec))
+            checks.extend(_check_pnp_matches_placement(evidence_dir, result))
         else:
             checks.append(
                 _item(
@@ -569,6 +649,14 @@ def _accept_freehand(
                     "布局几何",
                     STATUS_NOT_CHECKED,
                     "freehand 没有导出布局本体盒；这一项看 PnP 坐标与 PCB DRC",
+                )
+            )
+            checks.append(
+                _item(
+                    "pnp_placement",
+                    "PnP 与本体盒一致",
+                    STATUS_NOT_CHECKED,
+                    "freehand 没有导出布局本体盒，无法与 PnP 互核",
                 )
             )
     else:

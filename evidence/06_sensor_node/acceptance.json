@@ -1,7 +1,7 @@
 {
   "status": "pass",
   "summary": {
-    "pass": 24,
+    "pass": 25,
     "fail": 0,
     "not_checked": 0
   },
@@ -125,6 +125,12 @@
       "title": "布局几何",
       "status": "pass",
       "detail": "35 个器件盒独立复算：无重叠、无出界、无零尺寸盒"
+    },
+    {
+      "id": "pnp_placement",
+      "title": "PnP 与本体盒一致",
+      "status": "pass",
+      "detail": "35 个贴装点都落在各自本体盒内（画布单位按 1 mil 换算）"
     },
     {
       "id": "archive",

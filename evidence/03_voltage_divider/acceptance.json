@@ -3,7 +3,7 @@
   "summary": {
     "pass": 16,
     "fail": 0,
-    "not_checked": 4
+    "not_checked": 5
   },
   "checks": [
     {
@@ -99,6 +99,12 @@
     {
       "id": "placement",
       "title": "布局几何",
+      "status": "not_checked",
+      "detail": "该案例不生成 PCB"
+    },
+    {
+      "id": "pnp_placement",
+      "title": "PnP 与本体盒一致",
       "status": "not_checked",
       "detail": "该案例不生成 PCB"
     },
