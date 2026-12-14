@@ -1,7 +1,7 @@
 {
   "status": "pass",
   "summary": {
-    "pass": 25,
+    "pass": 26,
     "fail": 0,
     "not_checked": 0
   },
@@ -119,6 +119,12 @@
       "title": "Gerber",
       "status": "pass",
       "detail": "15 个层文件齐全"
+    },
+    {
+      "id": "gerber_outline",
+      "title": "Gerber 板框尺寸",
+      "status": "pass",
+      "detail": "106.68×66.04 mm 与声明板框一致（容差 0.5 mm，弧段不计鼓出）"
     },
     {
       "id": "placement",

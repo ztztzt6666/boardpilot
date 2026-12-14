@@ -43,7 +43,7 @@ python -m boardpilot accept evidence/06_sensor_node/freehand --spec cases/06_sen
 ```
 
 - 03：`pass`，17 项通过、0 失败、5 项不适用（该案例不做 PCB）。
-- 06：`pass`，26 项通过、0 失败、0 未检查。计划里多了一步 `export_placement`，把布局作业回读的真实本体盒写成 `boardpilot-placement-v1`；验收据此独立复算 35 个本体盒是否重叠、是否出板（按 150 单位边缘余量），再把 PnP 的 35 个贴装点逐个对回自己的本体盒——两份位置记录由不同导出器写，谁也不是从谁推出来的。
+- 06：`pass`，27 项通过、0 失败、0 未检查。计划里多了一步 `export_placement`，把布局作业回读的真实本体盒写成 `boardpilot-placement-v1`；验收据此独立复算 35 个本体盒是否重叠、是否出板（按 150 单位边缘余量），再把 PnP 的 35 个贴装点逐个对回自己的本体盒——两份位置记录由不同导出器写，谁也不是从谁推出来的。另外从 Gerber 的板框层量出实际外形（106.68×66.04 mm），与声明板框按 0.5 mm 容差比对。
 
 也就是说，“模型自己定参数”和“产物仍可被第三方重算验证”这两件事并不冲突：台账由 harness 出，决定权在调用方。
 
@@ -74,7 +74,7 @@ python -m boardpilot accept evidence/06_sensor_node/freehand --spec cases/06_sen
 | 布线路径 | ultra-fast 一次通过 | 同一份 `engine_plan`，`stop_on_pass` 在第一步行就停 |
 | harness 替调用方决定的参数 | 12 | 0 |
 | 耗时 | 34.53 s | 59.08 s |
-| 验收 | 25 pass / 0 fail / 0 not_checked | 26 pass / 0 fail / 0 not_checked |
+| 验收 | 26 pass / 0 fail / 0 not_checked | 26 pass / 0 fail / 0 not_checked |
 
 ### 大案例：`06_sensor_node`（35 器件 / 24 网络 / 29 no-connect）
 

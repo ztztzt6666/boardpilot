@@ -19,7 +19,7 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-from .fab import inspect_gerber, inspect_pnp
+from .fab import gerber_outline_size, inspect_gerber, inspect_pnp
 from .geometry import check_placement_file
 from .manifest import verify_manifest
 from .netlist import parse_designator_list, parse_protel, pin_alias
@@ -388,7 +388,9 @@ def _check_pnp_matches_placement(
     ]
 
 
-def _check_gerber(evidence_dir: Path, result: dict[str, Any]) -> list[dict[str, Any]]:
+def _check_gerber(
+    evidence_dir: Path, result: dict[str, Any], spec: dict[str, Any]
+) -> list[dict[str, Any]]:
     stored = (result.get("evidence") or {}).get("gerber")
     resolved = _resolve(evidence_dir, stored)
     if not resolved:
@@ -397,9 +399,63 @@ def _check_gerber(evidence_dir: Path, result: dict[str, Any]) -> list[dict[str, 
         info = inspect_gerber(resolved)
     except Exception as exc:
         return [_item("gerber", "Gerber", STATUS_FAIL, f"Gerber 无法解析: {exc}")]
-    if info.get("ok"):
-        return [_item("gerber", "Gerber", STATUS_PASS, f"{info.get('file_count', 0)} 个层文件齐全")]
-    return [_item("gerber", "Gerber", STATUS_FAIL, f"缺少层: {info.get('missing')}")]
+    if not info.get("ok"):
+        return [_item("gerber", "Gerber", STATUS_FAIL, f"缺少层: {info.get('missing')}")]
+    items = [_item("gerber", "Gerber", STATUS_PASS, f"{info.get('file_count', 0)} 个层文件齐全")]
+    items.extend(_check_gerber_outline(resolved, spec))
+    return items
+
+
+def _check_gerber_outline(gerber_path: Path, spec: dict[str, Any]) -> list[dict[str, Any]]:
+    """Measure the drawn outline and compare it with the declared board frame.
+
+    Layers being present says nothing about scale or origin: an exporter that
+    writes the outline in the wrong unit still produces a complete six-layer
+    zip.  The declared frame is in canvas units (mil), so it converts 1:1 with
+    the outline's millimetres.
+    """
+
+    width_mil = float(spec.get("board_width") or 0)
+    height_mil = float(spec.get("board_height") or 0)
+    if not width_mil or not height_mil:
+        return [
+            _item(
+                "gerber_outline",
+                "Gerber 板框尺寸",
+                STATUS_NOT_CHECKED,
+                "spec 没声明板框尺寸，无法比对",
+            )
+        ]
+    try:
+        size = gerber_outline_size(gerber_path)
+    except Exception as exc:
+        return [_item("gerber_outline", "Gerber 板框尺寸", STATUS_FAIL, f"轮廓层无法解析: {exc}")]
+    if not size.get("ok"):
+        return [
+            _item("gerber_outline", "Gerber 板框尺寸", STATUS_FAIL, str(size.get("error") or "轮廓层为空"))
+        ]
+    expected_w = width_mil * 0.0254
+    expected_h = height_mil * 0.0254
+    tolerance = 0.5
+    drawn_w = float(size["width_mm"])
+    drawn_h = float(size["height_mm"])
+    if abs(drawn_w - expected_w) > tolerance or abs(drawn_h - expected_h) > tolerance:
+        return [
+            _item(
+                "gerber_outline",
+                "Gerber 板框尺寸",
+                STATUS_FAIL,
+                f"画出来的是 {drawn_w:.2f}×{drawn_h:.2f} mm，声明的是 {expected_w:.2f}×{expected_h:.2f} mm",
+            )
+        ]
+    return [
+        _item(
+            "gerber_outline",
+            "Gerber 板框尺寸",
+            STATUS_PASS,
+            f"{drawn_w:.2f}×{drawn_h:.2f} mm 与声明板框一致（容差 {tolerance} mm，弧段不计鼓出）",
+        )
+    ]
 
 
 def _check_archive(evidence_dir: Path, result: dict[str, Any]) -> list[dict[str, Any]]:
@@ -516,7 +572,7 @@ def accept_evidence(
     checks.extend(_check_bom(evidence_dir, result, spec))
     if bool(spec.get("pcb")):
         checks.extend(_check_pnp(evidence_dir, result, spec))
-        checks.extend(_check_gerber(evidence_dir, result))
+        checks.extend(_check_gerber(evidence_dir, result, spec))
         checks.extend(_check_placement(evidence_dir, result, spec))
         checks.extend(_check_pnp_matches_placement(evidence_dir, result))
     else:
@@ -638,7 +694,7 @@ def _accept_freehand(
     checks.extend(_check_bom(evidence_dir, result, spec))
     if bool(spec.get("pcb")):
         checks.extend(_check_pnp(evidence_dir, result, spec))
-        checks.extend(_check_gerber(evidence_dir, result))
+        checks.extend(_check_gerber(evidence_dir, result, spec))
         if (result.get("evidence") or {}).get("placement"):
             checks.extend(_check_placement(evidence_dir, result, spec))
             checks.extend(_check_pnp_matches_placement(evidence_dir, result))

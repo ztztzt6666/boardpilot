@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -16,6 +17,84 @@ LAYER_PATTERNS = {
     "board_outline": (".gko", ".gm1"),
     "drill": (".drl",),
 }
+
+
+_FS_RE = re.compile(r"%FSLAX(\d)(\d)Y(\d)(\d)\*%")
+_MO_RE = re.compile(r"%MO(MM|IN)\*%")
+_XY_RE = re.compile(r"X(-?\d+)|Y(-?\d+)")
+
+
+def gerber_extents(text: str) -> dict[str, Any]:
+    """Bounding box of the coordinates a Gerber file actually draws.
+
+    Only the outline layer is read, and only straight segments / flashes are
+    followed: arcs would bulge slightly outside the recorded corners, which is
+    why the caller compares with a tolerance instead of demanding equality.
+    The format section (``%FSLAX45Y45*%``) decides the decimal count, so the
+    same code works for mil and mm exports.
+    """
+
+    scale = 1.0
+    decimals = 5
+    found_fs = False
+    xs: list[float] = []
+    ys: list[float] = []
+    x = y = 0.0
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not found_fs:
+            match = _FS_RE.search(line)
+            if match:
+                decimals = int(match.group(2))
+                found_fs = True
+                continue
+        unit = _MO_RE.search(line)
+        if unit:
+            scale = 25.4 if unit.group(1) == "IN" else 1.0
+            continue
+        if line.startswith("G04") or line.startswith("%"):
+            continue
+        moved = False
+        for match in _XY_RE.finditer(line):
+            value = int(match.group(1) or match.group(2)) / (10**decimals) * scale
+            if match.group(1):
+                x = value
+            else:
+                y = value
+            moved = True
+        if moved:
+            xs.append(x)
+            ys.append(y)
+    if len(xs) < 2 or not found_fs:
+        return {"ok": False, "error": "轮廓层没有可解析的坐标", "points": len(xs)}
+    return {
+        "ok": True,
+        "points": len(xs),
+        "min_x": min(xs),
+        "max_x": max(xs),
+        "min_y": min(ys),
+        "max_y": max(ys),
+        "width_mm": max(xs) - min(xs),
+        "height_mm": max(ys) - min(ys),
+    }
+
+
+def gerber_outline_size(path: Path) -> dict[str, Any]:
+    """Read the board outline layer out of a Gerber zip and measure it."""
+
+    with zipfile.ZipFile(path) as archive:
+        names = archive.namelist()
+        outline = [
+            name
+            for name in names
+            if any(name.lower().endswith(suffix) for suffix in LAYER_PATTERNS["board_outline"])
+        ]
+        if not outline:
+            return {"ok": False, "error": "压缩包里没有板框层"}
+        text = archive.read(outline[0]).decode("utf-8", errors="replace")
+    result = gerber_extents(text)
+    result["layer"] = outline[0]
+    return result
 
 
 def inspect_gerber(path: Path) -> dict[str, Any]:
