@@ -663,6 +663,9 @@ def _accept_freehand(
         checks.append(_item("pnp", "PnP", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
         checks.append(_item("gerber", "Gerber", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
         checks.append(_item("placement", "布局几何", STATUS_NOT_CHECKED, "该案例不生成 PCB"))
+        checks.append(
+            _item("pnp_placement", "PnP 与本体盒一致", STATUS_NOT_CHECKED, "该案例不生成 PCB")
+        )
     checks.extend(_check_archive(evidence_dir, result))
     checks.extend(_check_drc(result, spec))
 

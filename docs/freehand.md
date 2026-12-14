@@ -42,8 +42,8 @@ python -m boardpilot accept evidence/03_voltage_divider/freehand
 python -m boardpilot accept evidence/06_sensor_node/freehand --spec cases/06_sensor_node/spec.json
 ```
 
-- 03：`pass`，17 项通过、0 失败、4 项不适用（该案例不做 PCB）。
-- 06：`pass`，25 项通过、0 失败、0 未检查。计划里多了一步 `export_placement`，把布局作业回读的真实本体盒写成 `boardpilot-placement-v1`；验收据此独立复算 35 个本体盒是否重叠、是否出板（按 150 单位边缘余量），不再依赖 PnP 坐标兜底。
+- 03：`pass`，17 项通过、0 失败、5 项不适用（该案例不做 PCB）。
+- 06：`pass`，26 项通过、0 失败、0 未检查。计划里多了一步 `export_placement`，把布局作业回读的真实本体盒写成 `boardpilot-placement-v1`；验收据此独立复算 35 个本体盒是否重叠、是否出板（按 150 单位边缘余量），再把 PnP 的 35 个贴装点逐个对回自己的本体盒——两份位置记录由不同导出器写，谁也不是从谁推出来的。
 
 也就是说，“模型自己定参数”和“产物仍可被第三方重算验证”这两件事并不冲突：台账由 harness 出，决定权在调用方。
 
@@ -74,7 +74,7 @@ python -m boardpilot accept evidence/06_sensor_node/freehand --spec cases/06_sen
 | 布线路径 | ultra-fast 一次通过 | 同一份 `engine_plan`，`stop_on_pass` 在第一步行就停 |
 | harness 替调用方决定的参数 | 12 | 0 |
 | 耗时 | 34.53 s | 59.08 s |
-| 验收 | 24 pass / 0 fail / 0 not_checked | 25 pass / 0 fail / 0 not_checked |
+| 验收 | 25 pass / 0 fail / 0 not_checked | 26 pass / 0 fail / 0 not_checked |
 
 ### 大案例：`06_sensor_node`（35 器件 / 24 网络 / 29 no-connect）
 
@@ -98,7 +98,7 @@ python -m boardpilot accept evidence/06_sensor_node/freehand --spec cases/06_sen
 ## 现在还不能声称的部分
 
 - **引擎阶梯现在写在计划里，不再藏在片段里。**`layout_and_route` 把调用方给的 `engine_plan` 原样交给 EDA：06 的计划是 `ultra-fast(2)` → `completion-first(1)`（先清线）→ `completion-first(0)`（先清线），`stop_on_pass: true`。这条顺序曾经是 `PCB_AUTO` 内部的硬编码，现在基线与 freehand 的差别被摆到明面上：基线跑的是代码里的那一串，freehand 跑的是计划里的这一串。
-- **布局几何现在是独立复算的。**`export_placement` 要求调用方给出文件名、板宽、板高与边缘余量，它只把 EDA 回读的本体盒按 `boardpilot-placement-v1` 落盘并记哈希；验收端拿这份文件重算重叠与出界，不再给“未检查”。仍然属于“一次调用”的是摆件本身：`placement` 策略由调用方选，但摆件作业内部的压实/间距算法没有拆成更细的工具。
+- **布局几何现在是独立复算的，而且两份位置记录互相咬合。**`export_placement` 要求调用方给出文件名、板宽、板高与边缘余量，它只把 EDA 回读的本体盒按 `boardpilot-placement-v1` 落盘并记哈希；验收端拿这份文件重算重叠与出界，再把 PnP 的贴装点逐个对回本体盒（画布单位按 1 mil 换算，容差 0.1 mm）。摆件之后如果器件被挪动或镜像错了，这里会立刻报“贴装点跑出本体盒”。仍然属于“一次调用”的是摆件本身：`placement` 策略由调用方选，但摆件作业内部的压实/间距算法没有拆成更细的工具。
 - **板框不是越小越好，这一点是实测出来的。**06 的示例计划用 4200×2600，3D 预览里下半块板是空的；想压紧就试了两个更小的板框：3200×2000 时 DRC 仍然 `passed`，但布线从 291 s 涨到 802 s、引擎多跑一轮；3600×2200 这次直接失败——三步引擎全不过（第三步报“自动布线作业启动失败”），PCB DRC 122 项违规，耗时 670 s。两次试验都没入库，只为量清“压板框”的代价。所以现在保留 4200×2600：空出来的面积是有意的布线余量，不是没人管。尺寸在调用方手里，改一行 JSON 就能再试。
 - **因此计划里必须自己加 DRC 闸门。**3600×2200 那次还暴露出一个真问题：当时计划没查 PCB DRC，违规的板照样导了 Gerber。现在示例计划在导出前都有 `check_drc(scope=pcb)`（不通过就抛错、`abort` 回滚），这类“跑通了但板子是坏的”情况会被挡住。
 - **审计对象是“计划里声明的网络表”**，不是 EDA 内部拓扑；计划写错了，审计也会跟着错。真正的独立口径是导出网表后跑 `accept`。
