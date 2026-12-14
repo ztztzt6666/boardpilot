@@ -1213,6 +1213,36 @@ async function drcPassed() {
   try { return await eda.pcb_Drc.check(true, false, false); } catch (e) { out.drcError = String(e); return null; }
 }
 
+// Write-back is asynchronous: the first DRC read after a route job can still
+// see "No Connection" everywhere even though the lines are already queued.
+// Poll until two consecutive reads agree before judging the attempt.
+async function drcSettled() {
+  let last = null;
+  for (let i = 0; i < 6; i++) {
+    let report = null;
+    try { report = await eda.pcb_Drc.checkDetailed({ includeGroups: false }); }
+    catch (e) { out.drcError = String(e); }
+    if (report) {
+      const signature = JSON.stringify({
+        state: report.state,
+        total: report.totalCount,
+        failed: report.failedItems
+      });
+      if (signature === last) return report;
+      last = signature;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  }
+  try { return await eda.pcb_Drc.checkDetailed({ includeGroups: false }); }
+  catch (e) { out.drcError = String(e); return null; }
+}
+
+function drcOk(report) {
+  if (!report) return false;
+  if (report.state === 'passed') return true;
+  return report.failedItems === 0 && (report.violations || []).length === 0;
+}
+
 let routed = false;
 try {
   const first = await routeWith(2, 'ultra-fast');
@@ -1235,25 +1265,32 @@ if (!routed) {
 // engine. A single retry can still leave an open net on a hard board, so keep
 // trying with decreasing optimization and record every attempt; the caller
 // only accepts the board when DRC actually passes.
-out.drcAfterRoute = await drcPassed();
+out.drcReport = await drcSettled();
+out.drcAfterRoute = drcOk(out.drcReport);
 out.routeAttempts = [{
   engine: 'ultra-fast',
   optimization: 2,
   drcPassed: out.drcAfterRoute
 }];
 if (out.drcAfterRoute === false) {
+  // The retry clears routing first, so a retry that dies halfway leaves the
+  // board worse than the first attempt.  Remember the first attempt's DRC
+  // count and restore the fast route afterwards when every retry failed.
+  const firstCount = out.drcReport ? out.drcReport.totalCount : null;
+  let retryWorked = false;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       await eda.pcb_Document.clearRouting();
       const retry = await routeWith(attempt === 0 ? 1 : 0, 'completion-first');
       out.routeRetry = retry.result;
-      out.drcAfterRetry = await drcPassed();
+      out.drcReportAfterRetry = await drcSettled();
+      out.drcAfterRetry = drcOk(out.drcReportAfterRetry);
       out.routeAttempts.push({
         engine: 'completion-first',
         optimization: attempt === 0 ? 1 : 0,
         drcPassed: out.drcAfterRetry
       });
-      if (out.drcAfterRetry === true) break;
+      if (out.drcAfterRetry === true) { retryWorked = true; break; }
     } catch (e) {
       out.routeRetryError = String(e);
       out.routeAttempts.push({
@@ -1263,6 +1300,23 @@ if (out.drcAfterRoute === false) {
       });
     }
   }
+  if (!retryWorked) {
+    try {
+      await eda.pcb_Document.clearRouting();
+      const restore = await routeWith(2, 'ultra-fast');
+      out.routeRestore = { engine: 'ultra-fast', jobId: restore.result.jobId, completed: restore.completed };
+      out.drcReportRestored = await drcSettled();
+      out.routeAttempts.push({
+        engine: 'ultra-fast',
+        optimization: 2,
+        restored: true,
+        drcPassed: drcOk(out.drcReportRestored)
+      });
+      out.drcAfterRetry = drcOk(out.drcReportRestored);
+      out.restoredFromFailedRetry = true;
+    } catch (e) { out.routeRestoreError = String(e); }
+  }
+  if (firstCount !== null) out.firstAttemptDrcCount = firstCount;
 }
 
 try { out.saved = await eda.pcb_Document.save(); } catch (e) { out.saveError = String(e); }
@@ -1272,7 +1326,24 @@ return out;
 PCB_EXPORT = r"""
 const a = __CLI__.args;
 const out = { exports: {} };
-try { out.drc = await eda.pcb_Drc.checkDetailed({ includeGroups: false }); } catch (e) { out.drcError = String(e); }
+// Write-back is async; two identical consecutive reads before exporting keeps
+// the recorded DRC honest instead of racing the canvas.
+async function stableDrc() {
+  let last = null;
+  for (let i = 0; i < 5; i++) {
+    const report = await eda.pcb_Drc.checkDetailed({ includeGroups: false });
+    const signature = JSON.stringify({
+      state: report && report.state,
+      total: report && report.totalCount,
+      failed: report && report.failedItems
+    });
+    if (signature === last) return report;
+    last = signature;
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  }
+  return await eda.pcb_Drc.checkDetailed({ includeGroups: false });
+}
+try { out.drc = await stableDrc(); } catch (e) { out.drcError = String(e); }
 try {
   const gerber = await eda.pcb_ManufactureData.getGerberFile(a.name + '_Gerber');
   out.exports.gerber = gerber
@@ -1317,6 +1388,55 @@ try {
       : false;
   }
 } catch (e) { out.stepError = String(e); }
+try {
+  if (!a.pcb3dFile) {
+    out.pcb3dSkipped = 'no pcb3dFile';
+  } else if (!a.pcbUuid) {
+    out.pcb3dSkipped = 'no pcbUuid';
+  } else {
+    const pcbTab = await eda.dmt_EditorControl.openDocument(a.pcbUuid);
+    try { await eda.dmt_EditorControl.waitForDocumentReady(pcbTab); } catch (e) {}
+    // openPcb3DPreview resolves the PCB tab into a read-only 3D preview tab;
+    // it returns undefined when the PCB tab is not a PCB document.
+    let tab3d = await eda.dmt_EditorControl.openPcb3DPreview(pcbTab);
+    out.pcb3dTab = tab3d || null;
+    if (tab3d) {
+      try { await eda.dmt_EditorControl.waitForDocumentReady(tab3d); } catch (e) {}
+      // waitForDocumentReady only waits for the tab, not for the 3D assets,
+      // so poll the rendered frame until it is a real render instead of an
+      // empty viewport, with a hard cap so a missing model cannot hang us.
+      let frame = null;
+      for (let i = 0; i < 40; i++) {
+        await new Promise(r => setTimeout(r, 500));
+        try {
+          frame = await eda.dmt_EditorControl.getCurrentRenderedAreaImage(tab3d);
+        } catch (e) { frame = null; }
+        if (frame && frame.size > 20000) break;
+      }
+      out.exports.pcb3d = frame
+        ? await eda.sys_FileSystem.saveFileToFileSystem(a.projectDir + a.pcb3dFile, frame)
+        : false;
+      if (!frame) out.pcb3dError = '3D preview did not render a frame';
+    } else {
+      out.pcb3dError = 'openPcb3DPreview returned no tab';
+    }
+  }
+} catch (e) { out.pcb3dError = String(e); }
+try {
+  const orderUrl = await eda.pcb_ManufactureData.getComponentsOrderUrl();
+  out.orderUrl = orderUrl || null;
+  if (!orderUrl) {
+    // Silent per API contract: returns undefined when the order checks are not
+    // met.  Typically means offline mode has no live BOM pricing/stock data.
+    out.orderUrlUnavailable = 'getComponentsOrderUrl returned undefined';
+  }
+  out.exports.orderUrl = orderUrl
+    ? await eda.sys_FileSystem.saveFileToFileSystem(
+        a.projectDir + a.orderUrlFile,
+        new Blob([orderUrl], { type: 'text/plain' })
+      )
+    : false;
+} catch (e) { out.orderUrlError = String(e); }
 return out;
 """
 

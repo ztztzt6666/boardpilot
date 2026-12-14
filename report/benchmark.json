@@ -59,6 +59,18 @@
       "net_membership": "17/17",
       "artifacts": "6/6",
       "score": 1.0
+    },
+    {
+      "case": "06_sensor_node",
+      "parts": 35,
+      "nets": 24,
+      "pcb": true,
+      "checks": "104/104",
+      "schematic_drc_errors": 0,
+      "pcb_drc_errors": 0,
+      "net_membership": "24/24",
+      "artifacts": "6/6",
+      "score": 1.0
     }
   ],
   "mean_score": 1.0

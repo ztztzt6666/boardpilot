@@ -2,17 +2,17 @@
   "case": "05_mcu_min_system",
   "cli": "lceda-pro.EXE",
   "cli_version": "JLCEDA Pro 4.1.126.e878aa07",
-  "session": "044f931a-4c2b-49f5-a4e1-b51dad7ba8aa",
+  "session": "d2073594-da28-4a07-937e-deb08b20bbaf",
   "spec": "cases/05_mcu_min_system/spec.json",
   "spec_sha256": "72132539e3baa7db83b95e8b8778526b0d046f124e7391cd92cf0febe7b0294d",
   "spec_check": [],
   "steps": {
     "bootstrap": {
-      "projectId": "20b00f542a03bca469ab7cbd1382316d5eaa211750c5c50d879fae359b17b841",
-      "schematicUuid": "6c85c3ef8e023426",
+      "projectId": "c40625242f7081af51964f9f786d8eb2b5bd0a043f1296276b1fd0e37c9b26a4",
+      "schematicUuid": "d240f700b9e3cbbb",
       "schematicName": "Schematic1",
       "pageName": "P1",
-      "tabId": "bf266c4a64dd4138@20b00f542a03bca469ab7cbd1382316d5eaa211750c5c50d879fae359b17b841",
+      "tabId": "a3a4570062aae782@c40625242f7081af51964f9f786d8eb2b5bd0a043f1296276b1fd0e37c9b26a4",
       "docReady": true,
       "projectDir": "[local LCEDA-Pro project directory]"
     },
@@ -95,98 +95,98 @@
     },
     "added": {
       "J1": {
-        "primitiveId": "42ee9abffc01f3a8",
+        "primitiveId": "2cb359b707f40e72",
         "designator": "J1"
       },
       "C3": {
-        "primitiveId": "052dd8ae6684d611",
+        "primitiveId": "31dff767f789abc4",
         "designator": "C3"
       },
       "U2": {
-        "primitiveId": "31ad61337ef8e2b6",
+        "primitiveId": "0b57cd1a569fc5c1",
         "designator": "U2"
       },
       "C4": {
-        "primitiveId": "77b24c1ca120f6dc",
+        "primitiveId": "7ce418f438640193",
         "designator": "C4"
       },
       "R4": {
-        "primitiveId": "25f267a2bcf363ef",
+        "primitiveId": "89ac1d5ac70f12ff",
         "designator": "R4"
       },
       "R5": {
-        "primitiveId": "d929f17435b6d7af",
+        "primitiveId": "d8aa52e26fa51b94",
         "designator": "R5"
       },
       "J2": {
-        "primitiveId": "b105e634af99fb78",
+        "primitiveId": "19aacb0c4f818afc",
         "designator": "J2"
       },
       "J3": {
-        "primitiveId": "9d82b48d02590723",
+        "primitiveId": "1becaca50c811dc6",
         "designator": "J3"
       },
       "C5": {
-        "primitiveId": "a03fb6aa619df18a",
+        "primitiveId": "c72451e40f39a472",
         "designator": "C5"
       },
       "C6": {
-        "primitiveId": "2b56ef612a16c318",
+        "primitiveId": "a8d0717367bde113",
         "designator": "C6"
       },
       "C7": {
-        "primitiveId": "e20352e3d119aa50",
+        "primitiveId": "6f6dbe1ef6915b15",
         "designator": "C7"
       },
       "C8": {
-        "primitiveId": "5dbd74ddc97c386d",
+        "primitiveId": "b4a2471c75e0642a",
         "designator": "C8"
       },
       "U1": {
-        "primitiveId": "250e522099424075",
+        "primitiveId": "6a81f1dbb77ca059",
         "designator": "U1"
       },
       "Y1": {
-        "primitiveId": "794cc134bdfb83f9",
+        "primitiveId": "4bc9c95359c19bbc",
         "designator": "Y1"
       },
       "C1": {
-        "primitiveId": "9b1f1cec6f1bd263",
+        "primitiveId": "6b7477205c548377",
         "designator": "C1"
       },
       "C2": {
-        "primitiveId": "0bac29b1e12873ee",
+        "primitiveId": "4a4465fd161a4c58",
         "designator": "C2"
       },
       "R1": {
-        "primitiveId": "96d784635fc798ff",
+        "primitiveId": "fc1f8d702bd114dc",
         "designator": "R1"
       },
       "SW1": {
-        "primitiveId": "cc3eca8542ed5f7d",
+        "primitiveId": "f44323b5f1184c25",
         "designator": "SW1"
       },
       "R3": {
-        "primitiveId": "cab4eb79ac7ebd4b",
+        "primitiveId": "2c5160ad4a9e7601",
         "designator": "R3"
       },
       "SW2": {
-        "primitiveId": "c09765b8014a6613",
+        "primitiveId": "97774f717c398a9c",
         "designator": "SW2"
       },
       "R2": {
-        "primitiveId": "862f12e1541264cc",
+        "primitiveId": "1980a9a7eb2505ca",
         "designator": "R2"
       },
       "D1": {
-        "primitiveId": "3710c3dab5c924a4",
+        "primitiveId": "ff14e0d77792b9af",
         "designator": "D1"
       }
     },
     "pins": {
       "J1": [
         {
-          "pinId": "42ee9abffc01f3a8-e3",
+          "pinId": "2cb359b707f40e72-e3",
           "pinNumber": "15",
           "pinName": "GND",
           "x": 265,
@@ -202,7 +202,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e7",
+          "pinId": "2cb359b707f40e72-e7",
           "pinNumber": "14",
           "pinName": "GND",
           "x": 265,
@@ -218,7 +218,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e11",
+          "pinId": "2cb359b707f40e72-e11",
           "pinNumber": "13",
           "pinName": "GND",
           "x": 265,
@@ -234,7 +234,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e15",
+          "pinId": "2cb359b707f40e72-e15",
           "pinNumber": "12",
           "pinName": "GND",
           "x": 265,
@@ -250,7 +250,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e19",
+          "pinId": "2cb359b707f40e72-e19",
           "pinNumber": "B8",
           "pinName": "SBU2",
           "x": 165,
@@ -266,7 +266,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e23",
+          "pinId": "2cb359b707f40e72-e23",
           "pinNumber": "B7",
           "pinName": "DN2",
           "x": 165,
@@ -282,7 +282,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e27",
+          "pinId": "2cb359b707f40e72-e27",
           "pinNumber": "B6",
           "pinName": "DP2",
           "x": 165,
@@ -298,7 +298,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e31",
+          "pinId": "2cb359b707f40e72-e31",
           "pinNumber": "B5",
           "pinName": "CC2",
           "x": 165,
@@ -314,7 +314,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e35",
+          "pinId": "2cb359b707f40e72-e35",
           "pinNumber": "B4A9",
           "pinName": "VBUS",
           "x": 165,
@@ -330,7 +330,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e39",
+          "pinId": "2cb359b707f40e72-e39",
           "pinNumber": "B1A12",
           "pinName": "GND",
           "x": 165,
@@ -346,7 +346,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e43",
+          "pinId": "2cb359b707f40e72-e43",
           "pinNumber": "A8",
           "pinName": "SBU1",
           "x": 165,
@@ -362,7 +362,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e47",
+          "pinId": "2cb359b707f40e72-e47",
           "pinNumber": "A7",
           "pinName": "DN1",
           "x": 165,
@@ -378,7 +378,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e51",
+          "pinId": "2cb359b707f40e72-e51",
           "pinNumber": "A6",
           "pinName": "DP1",
           "x": 165,
@@ -394,7 +394,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e55",
+          "pinId": "2cb359b707f40e72-e55",
           "pinNumber": "A5",
           "pinName": "CC1",
           "x": 165,
@@ -410,7 +410,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e59",
+          "pinId": "2cb359b707f40e72-e59",
           "pinNumber": "A4B9",
           "pinName": "VBUS",
           "x": 165,
@@ -426,7 +426,7 @@
           }
         },
         {
-          "pinId": "42ee9abffc01f3a8-e63",
+          "pinId": "2cb359b707f40e72-e63",
           "pinNumber": "A1B12",
           "pinName": "GND",
           "x": 165,
@@ -444,7 +444,7 @@
       ],
       "C3": [
         {
-          "pinId": "052dd8ae6684d611-e4",
+          "pinId": "31dff767f789abc4-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 200,
@@ -460,7 +460,7 @@
           }
         },
         {
-          "pinId": "052dd8ae6684d611-e10",
+          "pinId": "31dff767f789abc4-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 160,
@@ -478,7 +478,7 @@
       ],
       "U2": [
         {
-          "pinId": "31ad61337ef8e2b6-e2",
+          "pinId": "0b57cd1a569fc5c1-e2",
           "pinNumber": "1",
           "pinName": "GND",
           "x": 305,
@@ -494,7 +494,7 @@
           }
         },
         {
-          "pinId": "31ad61337ef8e2b6-e6",
+          "pinId": "0b57cd1a569fc5c1-e6",
           "pinNumber": "2",
           "pinName": "VOUT",
           "x": 305,
@@ -510,7 +510,7 @@
           }
         },
         {
-          "pinId": "31ad61337ef8e2b6-e10",
+          "pinId": "0b57cd1a569fc5c1-e10",
           "pinNumber": "3",
           "pinName": "VIN",
           "x": 305,
@@ -526,7 +526,7 @@
           }
         },
         {
-          "pinId": "31ad61337ef8e2b6-e14",
+          "pinId": "0b57cd1a569fc5c1-e14",
           "pinNumber": "4",
           "pinName": "VOUT",
           "x": 395,
@@ -544,7 +544,7 @@
       ],
       "C4": [
         {
-          "pinId": "77b24c1ca120f6dc-e4",
+          "pinId": "7ce418f438640193-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 530,
@@ -560,7 +560,7 @@
           }
         },
         {
-          "pinId": "77b24c1ca120f6dc-e10",
+          "pinId": "7ce418f438640193-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 490,
@@ -578,7 +578,7 @@
       ],
       "R4": [
         {
-          "pinId": "25f267a2bcf363ef-e1",
+          "pinId": "89ac1d5ac70f12ff-e1",
           "pinNumber": "2",
           "pinName": "2",
           "x": 230,
@@ -594,7 +594,7 @@
           }
         },
         {
-          "pinId": "25f267a2bcf363ef-e5",
+          "pinId": "89ac1d5ac70f12ff-e5",
           "pinNumber": "1",
           "pinName": "1",
           "x": 190,
@@ -612,7 +612,7 @@
       ],
       "R5": [
         {
-          "pinId": "d929f17435b6d7af-e1",
+          "pinId": "d8aa52e26fa51b94-e1",
           "pinNumber": "2",
           "pinName": "2",
           "x": 240,
@@ -628,7 +628,7 @@
           }
         },
         {
-          "pinId": "d929f17435b6d7af-e5",
+          "pinId": "d8aa52e26fa51b94-e5",
           "pinNumber": "1",
           "pinName": "1",
           "x": 200,
@@ -646,7 +646,7 @@
       ],
       "J2": [
         {
-          "pinId": "b105e634af99fb78-e5",
+          "pinId": "19aacb0c4f818afc-e5",
           "pinNumber": "1",
           "pinName": "1",
           "x": 340,
@@ -662,7 +662,7 @@
           }
         },
         {
-          "pinId": "b105e634af99fb78-e9",
+          "pinId": "19aacb0c4f818afc-e9",
           "pinNumber": "2",
           "pinName": "2",
           "x": 340,
@@ -678,7 +678,7 @@
           }
         },
         {
-          "pinId": "b105e634af99fb78-e13",
+          "pinId": "19aacb0c4f818afc-e13",
           "pinNumber": "3",
           "pinName": "3",
           "x": 340,
@@ -694,7 +694,7 @@
           }
         },
         {
-          "pinId": "b105e634af99fb78-e17",
+          "pinId": "19aacb0c4f818afc-e17",
           "pinNumber": "4",
           "pinName": "4",
           "x": 340,
@@ -712,7 +712,7 @@
       ],
       "J3": [
         {
-          "pinId": "9d82b48d02590723-e5",
+          "pinId": "1becaca50c811dc6-e5",
           "pinNumber": "1",
           "pinName": "1",
           "x": 360,
@@ -728,7 +728,7 @@
           }
         },
         {
-          "pinId": "9d82b48d02590723-e9",
+          "pinId": "1becaca50c811dc6-e9",
           "pinNumber": "2",
           "pinName": "2",
           "x": 360,
@@ -744,7 +744,7 @@
           }
         },
         {
-          "pinId": "9d82b48d02590723-e13",
+          "pinId": "1becaca50c811dc6-e13",
           "pinNumber": "3",
           "pinName": "3",
           "x": 360,
@@ -760,7 +760,7 @@
           }
         },
         {
-          "pinId": "9d82b48d02590723-e17",
+          "pinId": "1becaca50c811dc6-e17",
           "pinNumber": "4",
           "pinName": "4",
           "x": 360,
@@ -778,7 +778,7 @@
       ],
       "C5": [
         {
-          "pinId": "a03fb6aa619df18a-e4",
+          "pinId": "c72451e40f39a472-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 680,
@@ -794,7 +794,7 @@
           }
         },
         {
-          "pinId": "a03fb6aa619df18a-e10",
+          "pinId": "c72451e40f39a472-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 640,
@@ -812,7 +812,7 @@
       ],
       "C6": [
         {
-          "pinId": "2b56ef612a16c318-e4",
+          "pinId": "a8d0717367bde113-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 520,
@@ -828,7 +828,7 @@
           }
         },
         {
-          "pinId": "2b56ef612a16c318-e10",
+          "pinId": "a8d0717367bde113-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 480,
@@ -846,7 +846,7 @@
       ],
       "C7": [
         {
-          "pinId": "e20352e3d119aa50-e4",
+          "pinId": "6f6dbe1ef6915b15-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 520,
@@ -862,7 +862,7 @@
           }
         },
         {
-          "pinId": "e20352e3d119aa50-e10",
+          "pinId": "6f6dbe1ef6915b15-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 480,
@@ -880,7 +880,7 @@
       ],
       "C8": [
         {
-          "pinId": "5dbd74ddc97c386d-e4",
+          "pinId": "b4a2471c75e0642a-e4",
           "pinNumber": "2",
           "pinName": "2",
           "x": 510,
@@ -896,7 +896,7 @@
           }
         },
         {
-          "pinId": "5dbd74ddc97c386d-e10",
+          "pinId": "b4a2471c75e0642a-e10",
           "pinNumber": "1",
           "pinName": "1",
           "x": 470,
@@ -914,7 +914,7 @@
       ],
       "U1": [
         {
-          "pinId": "250e522099424075-e5",
+          "pinId": "6a81f1dbb77ca059-e5",
           "pinNumber": "1",
           "pinName": "VBAT",
           "x": 635,
@@ -930,7 +930,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e9",
+          "pinId": "6a81f1dbb77ca059-e9",
           "pinNumber": "2",
           "pinName": "PC13-TAMPER-RTC",
           "x": 635,
@@ -946,7 +946,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e13",
+          "pinId": "6a81f1dbb77ca059-e13",
           "pinNumber": "3",
           "pinName": "PC14-OSC32_IN",
           "x": 635,
@@ -962,7 +962,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e17",
+          "pinId": "6a81f1dbb77ca059-e17",
           "pinNumber": "4",
           "pinName": "PC15-OSC32_OUT",
           "x": 635,
@@ -978,7 +978,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e21",
+          "pinId": "6a81f1dbb77ca059-e21",
           "pinNumber": "5",
           "pinName": "PD0-OSC_IN",
           "x": 635,
@@ -994,7 +994,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e25",
+          "pinId": "6a81f1dbb77ca059-e25",
           "pinNumber": "6",
           "pinName": "PD1-OSC_OUT",
           "x": 635,
@@ -1010,7 +1010,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e29",
+          "pinId": "6a81f1dbb77ca059-e29",
           "pinNumber": "7",
           "pinName": "NRST",
           "x": 635,
@@ -1026,7 +1026,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e33",
+          "pinId": "6a81f1dbb77ca059-e33",
           "pinNumber": "8",
           "pinName": "VSSA",
           "x": 635,
@@ -1042,7 +1042,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e37",
+          "pinId": "6a81f1dbb77ca059-e37",
           "pinNumber": "9",
           "pinName": "VDDA",
           "x": 635,
@@ -1058,7 +1058,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e41",
+          "pinId": "6a81f1dbb77ca059-e41",
           "pinNumber": "10",
           "pinName": "PA0-WKUP",
           "x": 635,
@@ -1074,7 +1074,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e45",
+          "pinId": "6a81f1dbb77ca059-e45",
           "pinNumber": "11",
           "pinName": "PA1",
           "x": 635,
@@ -1090,7 +1090,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e49",
+          "pinId": "6a81f1dbb77ca059-e49",
           "pinNumber": "12",
           "pinName": "PA2",
           "x": 635,
@@ -1106,7 +1106,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e53",
+          "pinId": "6a81f1dbb77ca059-e53",
           "pinNumber": "13",
           "pinName": "PA3",
           "x": 635,
@@ -1122,7 +1122,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e57",
+          "pinId": "6a81f1dbb77ca059-e57",
           "pinNumber": "14",
           "pinName": "PA4",
           "x": 635,
@@ -1138,7 +1138,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e61",
+          "pinId": "6a81f1dbb77ca059-e61",
           "pinNumber": "15",
           "pinName": "PA5",
           "x": 635,
@@ -1154,7 +1154,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e65",
+          "pinId": "6a81f1dbb77ca059-e65",
           "pinNumber": "16",
           "pinName": "PA6",
           "x": 635,
@@ -1170,7 +1170,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e69",
+          "pinId": "6a81f1dbb77ca059-e69",
           "pinNumber": "17",
           "pinName": "PA7",
           "x": 635,
@@ -1186,7 +1186,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e73",
+          "pinId": "6a81f1dbb77ca059-e73",
           "pinNumber": "18",
           "pinName": "PB0",
           "x": 635,
@@ -1202,7 +1202,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e77",
+          "pinId": "6a81f1dbb77ca059-e77",
           "pinNumber": "19",
           "pinName": "PB1",
           "x": 635,
@@ -1218,7 +1218,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e81",
+          "pinId": "6a81f1dbb77ca059-e81",
           "pinNumber": "20",
           "pinName": "PB2",
           "x": 635,
@@ -1234,7 +1234,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e85",
+          "pinId": "6a81f1dbb77ca059-e85",
           "pinNumber": "21",
           "pinName": "PB10",
           "x": 635,
@@ -1250,7 +1250,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e89",
+          "pinId": "6a81f1dbb77ca059-e89",
           "pinNumber": "22",
           "pinName": "PB11",
           "x": 635,
@@ -1266,7 +1266,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e93",
+          "pinId": "6a81f1dbb77ca059-e93",
           "pinNumber": "23",
           "pinName": "VSS_1",
           "x": 635,
@@ -1282,7 +1282,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e97",
+          "pinId": "6a81f1dbb77ca059-e97",
           "pinNumber": "24",
           "pinName": "VDD_1",
           "x": 635,
@@ -1298,7 +1298,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e101",
+          "pinId": "6a81f1dbb77ca059-e101",
           "pinNumber": "25",
           "pinName": "PB12",
           "x": 805,
@@ -1314,7 +1314,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e105",
+          "pinId": "6a81f1dbb77ca059-e105",
           "pinNumber": "26",
           "pinName": "PB13",
           "x": 805,
@@ -1330,7 +1330,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e109",
+          "pinId": "6a81f1dbb77ca059-e109",
           "pinNumber": "27",
           "pinName": "PB14",
           "x": 805,
@@ -1346,7 +1346,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e113",
+          "pinId": "6a81f1dbb77ca059-e113",
           "pinNumber": "28",
           "pinName": "PB15",
           "x": 805,
@@ -1362,7 +1362,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e117",
+          "pinId": "6a81f1dbb77ca059-e117",
           "pinNumber": "29",
           "pinName": "PA8",
           "x": 805,
@@ -1378,7 +1378,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e121",
+          "pinId": "6a81f1dbb77ca059-e121",
           "pinNumber": "30",
           "pinName": "PA9",
           "x": 805,
@@ -1394,7 +1394,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e125",
+          "pinId": "6a81f1dbb77ca059-e125",
           "pinNumber": "31",
           "pinName": "PA10",
           "x": 805,
@@ -1410,7 +1410,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e129",
+          "pinId": "6a81f1dbb77ca059-e129",
           "pinNumber": "32",
           "pinName": "PA11",
           "x": 805,
@@ -1426,7 +1426,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e133",
+          "pinId": "6a81f1dbb77ca059-e133",
           "pinNumber": "33",
           "pinName": "PA12",
           "x": 805,
@@ -1442,7 +1442,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e137",
+          "pinId": "6a81f1dbb77ca059-e137",
           "pinNumber": "34",
           "pinName": "PA13",
           "x": 805,
@@ -1458,7 +1458,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e141",
+          "pinId": "6a81f1dbb77ca059-e141",
           "pinNumber": "35",
           "pinName": "VSS_2",
           "x": 805,
@@ -1474,7 +1474,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e145",
+          "pinId": "6a81f1dbb77ca059-e145",
           "pinNumber": "36",
           "pinName": "VDD_2",
           "x": 805,
@@ -1490,7 +1490,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e149",
+          "pinId": "6a81f1dbb77ca059-e149",
           "pinNumber": "37",
           "pinName": "PA14",
           "x": 805,
@@ -1506,7 +1506,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e153",
+          "pinId": "6a81f1dbb77ca059-e153",
           "pinNumber": "38",
           "pinName": "PA15",
           "x": 805,
@@ -1522,7 +1522,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e157",
+          "pinId": "6a81f1dbb77ca059-e157",
           "pinNumber": "39",
           "pinName": "PB3",
           "x": 805,
@@ -1538,7 +1538,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e161",
+          "pinId": "6a81f1dbb77ca059-e161",
           "pinNumber": "40",
           "pinName": "PB4",
           "x": 805,
@@ -1554,7 +1554,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e165",
+          "pinId": "6a81f1dbb77ca059-e165",
           "pinNumber": "41",
           "pinName": "PB5",
           "x": 805,
@@ -1570,7 +1570,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e169",
+          "pinId": "6a81f1dbb77ca059-e169",
           "pinNumber": "42",
           "pinName": "PB6",
           "x": 805,
@@ -1586,7 +1586,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e173",
+          "pinId": "6a81f1dbb77ca059-e173",
           "pinNumber": "43",
           "pinName": "PB7",
           "x": 805,
@@ -1602,7 +1602,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e177",
+          "pinId": "6a81f1dbb77ca059-e177",
           "pinNumber": "44",
           "pinName": "BOOT0",
           "x": 805,
@@ -1618,7 +1618,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e181",
+          "pinId": "6a81f1dbb77ca059-e181",
           "pinNumber": "45",
           "pinName": "PB8",
           "x": 805,
@@ -1634,7 +1634,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e185",
+          "pinId": "6a81f1dbb77ca059-e185",
           "pinNumber": "46",
           "pinName": "PB9",
           "x": 805,
@@ -1650,7 +1650,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e189",
+          "pinId": "6a81f1dbb77ca059-e189",
           "pinNumber": "47",
           "pinName": "VSS_3",
           "x": 805,
@@ -1666,7 +1666,7 @@
           }
         },
         {
-          "pinId": "250e522099424075-e193",
+          "pinId": "6a81f1dbb77ca059-e193",
           "pinNumber": "48",
           "pinName": "VDD_3",
           "x": 805,
@@ -1684,7 +1684,7 @@
       ],
       "Y1": [
         {
-          "pinId": "794cc134bdfb83f9-e3",
+          "pinId": "4bc9c95359c19bbc-e3",
           "pinNumber": "1",
           "pinName": "OSC1",
           "x": 590,
@@ -1700,7 +1700,7 @@
           }
         },
         {
-          "pinId": "794cc134bdfb83f9-e7",
+          "pinId": "4bc9c95359c19bbc-e7",
           "pinNumber": "2",
           "pinName": "OSC2",
           "x": 630,
@@ -1718,7 +1718,7 @@
       ],
       "C1": [
         {
-          "pinId": "9b1f1cec6f1bd263-e1",
+          "pinId": "6b7477205c548377-e1",
           "pinNumber": "2",
           "pinName": "2",
           "x": 470,
@@ -1734,7 +1734,7 @@
           }
         },
         {
-          "pinId": "9b1f1cec6f1bd263-e7",
+          "pinId": "6b7477205c548377-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 430,
@@ -1752,7 +1752,7 @@
       ],
       "C2": [
         {
-          "pinId": "0bac29b1e12873ee-e1",
+          "pinId": "4a4465fd161a4c58-e1",
           "pinNumber": "2",
           "pinName": "2",
           "x": 760,
@@ -1768,7 +1768,7 @@
           }
         },
         {
-          "pinId": "0bac29b1e12873ee-e7",
+          "pinId": "4a4465fd161a4c58-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 720,
@@ -1786,7 +1786,7 @@
       ],
       "R1": [
         {
-          "pinId": "96d784635fc798ff-e3",
+          "pinId": "fc1f8d702bd114dc-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 450,
@@ -1802,7 +1802,7 @@
           }
         },
         {
-          "pinId": "96d784635fc798ff-e7",
+          "pinId": "fc1f8d702bd114dc-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 410,
@@ -1820,7 +1820,7 @@
       ],
       "SW1": [
         {
-          "pinId": "cc3eca8542ed5f7d-e9",
+          "pinId": "f44323b5f1184c25-e9",
           "pinNumber": "1",
           "pinName": "1",
           "x": 250,
@@ -1836,7 +1836,7 @@
           }
         },
         {
-          "pinId": "cc3eca8542ed5f7d-e13",
+          "pinId": "f44323b5f1184c25-e13",
           "pinNumber": "2",
           "pinName": "2",
           "x": 310,
@@ -1852,7 +1852,7 @@
           }
         },
         {
-          "pinId": "cc3eca8542ed5f7d-e17",
+          "pinId": "f44323b5f1184c25-e17",
           "pinNumber": "3",
           "pinName": "3",
           "x": 250,
@@ -1868,7 +1868,7 @@
           }
         },
         {
-          "pinId": "cc3eca8542ed5f7d-e21",
+          "pinId": "f44323b5f1184c25-e21",
           "pinNumber": "4",
           "pinName": "4",
           "x": 310,
@@ -1886,7 +1886,7 @@
       ],
       "R3": [
         {
-          "pinId": "cab4eb79ac7ebd4b-e3",
+          "pinId": "2c5160ad4a9e7601-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 780,
@@ -1902,7 +1902,7 @@
           }
         },
         {
-          "pinId": "cab4eb79ac7ebd4b-e7",
+          "pinId": "2c5160ad4a9e7601-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 740,
@@ -1920,7 +1920,7 @@
       ],
       "SW2": [
         {
-          "pinId": "c09765b8014a6613-e9",
+          "pinId": "97774f717c398a9c-e9",
           "pinNumber": "1",
           "pinName": "1",
           "x": 560,
@@ -1936,7 +1936,7 @@
           }
         },
         {
-          "pinId": "c09765b8014a6613-e13",
+          "pinId": "97774f717c398a9c-e13",
           "pinNumber": "2",
           "pinName": "2",
           "x": 620,
@@ -1952,7 +1952,7 @@
           }
         },
         {
-          "pinId": "c09765b8014a6613-e17",
+          "pinId": "97774f717c398a9c-e17",
           "pinNumber": "3",
           "pinName": "3",
           "x": 560,
@@ -1968,7 +1968,7 @@
           }
         },
         {
-          "pinId": "c09765b8014a6613-e21",
+          "pinId": "97774f717c398a9c-e21",
           "pinNumber": "4",
           "pinName": "4",
           "x": 620,
@@ -1986,7 +1986,7 @@
       ],
       "R2": [
         {
-          "pinId": "862f12e1541264cc-e3",
+          "pinId": "1980a9a7eb2505ca-e3",
           "pinNumber": "2",
           "pinName": "2",
           "x": 950,
@@ -2002,7 +2002,7 @@
           }
         },
         {
-          "pinId": "862f12e1541264cc-e7",
+          "pinId": "1980a9a7eb2505ca-e7",
           "pinNumber": "1",
           "pinName": "1",
           "x": 910,
@@ -2020,7 +2020,7 @@
       ],
       "D1": [
         {
-          "pinId": "3710c3dab5c924a4-e5",
+          "pinId": "ff14e0d77792b9af-e5",
           "pinNumber": "2",
           "pinName": "-",
           "x": 950,
@@ -2036,7 +2036,7 @@
           }
         },
         {
-          "pinId": "3710c3dab5c924a4-e11",
+          "pinId": "ff14e0d77792b9af-e11",
           "pinNumber": "1",
           "pinName": "+",
           "x": 910,
@@ -2063,825 +2063,825 @@
     },
     "wires": [
       {
-        "primitiveId": "299dd971ee03884f",
+        "primitiveId": "dae5efd56fe80f24",
         "net": "VBUS"
       },
       {
-        "primitiveId": "37ff6687c9ef112e",
+        "primitiveId": "08a4bd857c3ce64b",
         "net": "VBUS"
       },
       {
-        "primitiveId": "e5367cd4d723f35a",
+        "primitiveId": "0ffb55ae8cf1c5ec",
         "net": "VBUS"
       },
       {
-        "primitiveId": "ed0cbd60f28a36e7",
+        "primitiveId": "db7efd5de7f04e21",
         "net": "VBUS"
       },
       {
-        "primitiveId": "cf0513216ebc32b0",
+        "primitiveId": "e3f01544262d64bf",
         "net": "V3V3"
       },
       {
-        "primitiveId": "bb1a7bbffc780e47",
+        "primitiveId": "88c73f9a4c3e1926",
         "net": "V3V3"
       },
       {
-        "primitiveId": "3a7be82ea989473b",
+        "primitiveId": "a45f767b4c87a99b",
         "net": "V3V3"
       },
       {
-        "primitiveId": "32d5c4e9e87de517",
+        "primitiveId": "d7b845fb607cfc4f",
         "net": "V3V3"
       },
       {
-        "primitiveId": "55b9b7dcf3e1b0ed",
+        "primitiveId": "0b32c66274d31204",
         "net": "V3V3"
       },
       {
-        "primitiveId": "279a5c51048d1a40",
+        "primitiveId": "59129081863c82ad",
         "net": "V3V3"
       },
       {
-        "primitiveId": "6da3763a785e335e",
+        "primitiveId": "c4a662c63cd53731",
         "net": "V3V3"
       },
       {
-        "primitiveId": "32fceba20d81bb14",
+        "primitiveId": "28abca1856ec10ee",
         "net": "V3V3"
       },
       {
-        "primitiveId": "c33a34f84c3822e1",
+        "primitiveId": "a2ea7ca3cc4bd4e9",
         "net": "V3V3"
       },
       {
-        "primitiveId": "aa99b4ad9a626dec",
+        "primitiveId": "b30980e26d6b3823",
         "net": "V3V3"
       },
       {
-        "primitiveId": "b186605468584c7c",
+        "primitiveId": "9a023d2bbecacc22",
         "net": "V3V3"
       },
       {
-        "primitiveId": "7d37fe37e7217bea",
+        "primitiveId": "01129690e4231cf9",
         "net": "V3V3"
       },
       {
-        "primitiveId": "ef36dce68b42e812",
+        "primitiveId": "7c6923c16ca15232",
         "net": "V3V3"
       },
       {
-        "primitiveId": "29bb3d10fbd1f69d",
+        "primitiveId": "1c669b58ef6873eb",
         "net": "V3V3"
       },
       {
-        "primitiveId": "5a2526e27d3f4635",
+        "primitiveId": "349742a61fce3d7c",
         "net": "V3V3"
       },
       {
-        "primitiveId": "1bd6d001497becb1",
+        "primitiveId": "4d340d3930ec61d4",
         "net": "V3V3"
       },
       {
-        "primitiveId": "6ca8cb17cd3c0177",
+        "primitiveId": "8614c1fe46da6fbf",
         "net": "GND"
       },
       {
-        "primitiveId": "c0bce0ca4c63a853",
+        "primitiveId": "75c62305d6105b15",
         "net": "GND"
       },
       {
-        "primitiveId": "8f8a65fd9d9d8e9e",
+        "primitiveId": "fc8d8864b0abf13c",
         "net": "GND"
       },
       {
-        "primitiveId": "8e0fe732a351350c",
+        "primitiveId": "47347ef1e27f07c2",
         "net": "GND"
       },
       {
-        "primitiveId": "b0593460f8bfec87",
+        "primitiveId": "7f0891003ee051cf",
         "net": "GND"
       },
       {
-        "primitiveId": "5db11babf06f7520",
+        "primitiveId": "7bbc134d18a704a3",
         "net": "GND"
       },
       {
-        "primitiveId": "3891538fbc9d48d7",
+        "primitiveId": "f6a18e7f3b8d42ff",
         "net": "GND"
       },
       {
-        "primitiveId": "139762a7b9349cfa",
+        "primitiveId": "5c3b856068f0f52a",
         "net": "GND"
       },
       {
-        "primitiveId": "1895262c492c78bd",
+        "primitiveId": "f26f9a1e6acf6baa",
         "net": "GND"
       },
       {
-        "primitiveId": "bec5c8652ce58f8b",
+        "primitiveId": "549dc458c4320777",
         "net": "GND"
       },
       {
-        "primitiveId": "63d332791de7d888",
+        "primitiveId": "88c790e69e30b595",
         "net": "GND"
       },
       {
-        "primitiveId": "5b580c67686a74e1",
+        "primitiveId": "1d7db3534dd82319",
         "net": "GND"
       },
       {
-        "primitiveId": "3265dfa2707c2113",
+        "primitiveId": "50af74cc14e87ebe",
         "net": "GND"
       },
       {
-        "primitiveId": "3e5a1ed2acdfbfbb",
+        "primitiveId": "1fac1d9802cd9457",
         "net": "GND"
       },
       {
-        "primitiveId": "fe5dd276d7f6eabc",
+        "primitiveId": "caf64b6792cf7003",
         "net": "GND"
       },
       {
-        "primitiveId": "5ffbecd1dce374ef",
+        "primitiveId": "e2ae25cf2bfa5af9",
         "net": "GND"
       },
       {
-        "primitiveId": "ed7a4d51b47b821c",
+        "primitiveId": "62ab690a073d4604",
         "net": "GND"
       },
       {
-        "primitiveId": "f2589277ab0dde91",
+        "primitiveId": "5fee6ae71781bb69",
         "net": "GND"
       },
       {
-        "primitiveId": "f059d86e730060d9",
+        "primitiveId": "d3c23de108586099",
         "net": "GND"
       },
       {
-        "primitiveId": "a1ed3bcb7cb7d7be",
+        "primitiveId": "b2e27637490d61af",
         "net": "GND"
       },
       {
-        "primitiveId": "2b8751000bf6f335",
+        "primitiveId": "2640c56a91cdb8a4",
         "net": "GND"
       },
       {
-        "primitiveId": "ca5c98523ca2c8df",
+        "primitiveId": "2e49680c9857c64b",
         "net": "GND"
       },
       {
-        "primitiveId": "5a0ea0f03b979b01",
+        "primitiveId": "e5361f203b88a1c8",
         "net": "GND"
       },
       {
-        "primitiveId": "c951ff9194afdcb3",
+        "primitiveId": "ff63d8ea56a8a994",
         "net": "GND"
       },
       {
-        "primitiveId": "49b576f3e38e459f",
+        "primitiveId": "6af460a00ead3df9",
         "net": "GND"
       },
       {
-        "primitiveId": "5ce34c355c9ff6e3",
+        "primitiveId": "eb95a94bf5e26e8b",
         "net": "GND"
       },
       {
-        "primitiveId": "79e75063649d9699",
+        "primitiveId": "30fcb71ce3607b4d",
         "net": "GND"
       },
       {
-        "primitiveId": "9ea5511711b46d68",
+        "primitiveId": "ca342079ad2ed8a1",
         "net": "CC1"
       },
       {
-        "primitiveId": "1095f32d17401817",
+        "primitiveId": "31962be4c0e7931c",
         "net": "CC1"
       },
       {
-        "primitiveId": "ad290570bf02b18f",
+        "primitiveId": "891da33416eadfd1",
         "net": "CC2"
       },
       {
-        "primitiveId": "a54c8c1274eea187",
+        "primitiveId": "1a8a217136bd25a3",
         "net": "CC2"
       },
       {
-        "primitiveId": "b49b5acd85cb8aae",
+        "primitiveId": "7ea83e7774cbeb71",
         "net": "USB_DP"
       },
       {
-        "primitiveId": "fa82cbdbde28e385",
+        "primitiveId": "80b6cb45d1e5b44f",
         "net": "USB_DP"
       },
       {
-        "primitiveId": "881f2b0c8714a0b6",
+        "primitiveId": "2b1d3c0309e743c4",
         "net": "USB_DM"
       },
       {
-        "primitiveId": "77ed306a45fd005d",
+        "primitiveId": "8b9f33decedfbe05",
         "net": "USB_DM"
       },
       {
-        "primitiveId": "877471b79c43810f",
+        "primitiveId": "e2fc9d3077e34195",
         "net": "NRST"
       },
       {
-        "primitiveId": "b13051f3c3a51d3a",
+        "primitiveId": "2574a9cfe5b53334",
         "net": "NRST"
       },
       {
-        "primitiveId": "ecc5780a0150418f",
+        "primitiveId": "c88b864d5bd373b3",
         "net": "NRST"
       },
       {
-        "primitiveId": "ed39a4e24a38d716",
+        "primitiveId": "c43919638c5c09ec",
         "net": "BOOT0"
       },
       {
-        "primitiveId": "ceb8135716c7ecd9",
+        "primitiveId": "9258252a58422452",
         "net": "BOOT0"
       },
       {
-        "primitiveId": "03c077c94f76b3a3",
+        "primitiveId": "5f0dd7bbd3511dd3",
         "net": "BOOT0"
       },
       {
-        "primitiveId": "3ff6e760a570bbdb",
+        "primitiveId": "82263f92ff414301",
         "net": "OSC_IN"
       },
       {
-        "primitiveId": "38eee316457b38ea",
+        "primitiveId": "b9e15964a53555ca",
         "net": "OSC_IN"
       },
       {
-        "primitiveId": "c5b7e9f19c5f3368",
+        "primitiveId": "af0a5a6f5439fd48",
         "net": "OSC_IN"
       },
       {
-        "primitiveId": "49ef0b9211c78dfd",
+        "primitiveId": "91aa43b563dc2601",
         "net": "OSC_OUT"
       },
       {
-        "primitiveId": "cd10ba1cf0f2f514",
+        "primitiveId": "d9976210709508cc",
         "net": "OSC_OUT"
       },
       {
-        "primitiveId": "5e9ce17563e50237",
+        "primitiveId": "0739dde6608d40ab",
         "net": "OSC_OUT"
       },
       {
-        "primitiveId": "52c79ce1e037a733",
+        "primitiveId": "7413dc8892885a00",
         "net": "SWDIO"
       },
       {
-        "primitiveId": "235300f56e5b06cc",
+        "primitiveId": "ec82d90b391cd3ec",
         "net": "SWDIO"
       },
       {
-        "primitiveId": "b43a9ce85c116d7d",
+        "primitiveId": "71597c94fd49492a",
         "net": "SWCLK"
       },
       {
-        "primitiveId": "e5e4f2d2d17e9a59",
+        "primitiveId": "b127a0751cf8e4ae",
         "net": "SWCLK"
       },
       {
-        "primitiveId": "3062e12c8cb5ff7d",
+        "primitiveId": "182fb17963b3a143",
         "net": "UART_TX"
       },
       {
-        "primitiveId": "3bb48934c7cf2cb3",
+        "primitiveId": "c2ed2b6ecc1b14fb",
         "net": "UART_TX"
       },
       {
-        "primitiveId": "9d5734ccc3d92160",
+        "primitiveId": "b2435ab32ab92741",
         "net": "UART_RX"
       },
       {
-        "primitiveId": "2873386610ffaa5d",
+        "primitiveId": "b74cd3d32b9a8170",
         "net": "UART_RX"
       },
       {
-        "primitiveId": "479c442ff0d1242d",
+        "primitiveId": "4f94ee85a10cf28b",
         "net": "PC13"
       },
       {
-        "primitiveId": "651dde9b307a76c9",
+        "primitiveId": "5dcb19d78b8496c7",
         "net": "PC13"
       },
       {
-        "primitiveId": "a126b2af52bbcfc3",
+        "primitiveId": "7e9476e5632f4467",
         "net": "LED_K"
       },
       {
-        "primitiveId": "2ef8fd44d8d965c0",
+        "primitiveId": "0fe4c8d975766918",
         "net": "LED_K"
       }
     ],
     "flags": [
       {
-        "primitiveId": "fce6d98c76646e41"
+        "primitiveId": "a622dd4f2ec411bc"
       },
       {
-        "primitiveId": "cedd578bc252b387"
+        "primitiveId": "a620cc55d8447a8f"
       },
       {
-        "primitiveId": "d411bd2328799556"
+        "primitiveId": "58d533b933481e98"
       }
     ],
     "labels": [
       {
-        "primitiveId": "fbb210f1a12dd34e",
+        "primitiveId": "df9b9b505ca2fcbd",
         "net": "VBUS"
       },
       {
-        "primitiveId": "ed6ad74ab508693c",
+        "primitiveId": "1b6cde808ead2e9e",
         "net": "VBUS"
       },
       {
-        "primitiveId": "7c5189333939c97c",
+        "primitiveId": "2d5fa4c3c74af09f",
         "net": "VBUS"
       },
       {
-        "primitiveId": "fe57b8f49a51f8cb",
+        "primitiveId": "26cd7c38dcd3479c",
         "net": "VBUS"
       },
       {
-        "primitiveId": "b72382478fc26b92",
+        "primitiveId": "17a02c5111d41b8e",
         "net": "V3V3"
       },
       {
-        "primitiveId": "c65e2ee705b5d53b",
+        "primitiveId": "de8f5f6bcc744466",
         "net": "V3V3"
       },
       {
-        "primitiveId": "cfaa1775144fea57",
+        "primitiveId": "bd7ea2a8f8566366",
         "net": "V3V3"
       },
       {
-        "primitiveId": "424320e1fdef797d",
+        "primitiveId": "5037d07ae3861dc0",
         "net": "V3V3"
       },
       {
-        "primitiveId": "68bc74631d013085",
+        "primitiveId": "5879423b659e4d45",
         "net": "V3V3"
       },
       {
-        "primitiveId": "c2d4464d5b686f86",
+        "primitiveId": "86bbc78e2324b409",
         "net": "V3V3"
       },
       {
-        "primitiveId": "ad3a8847cc7c8143",
+        "primitiveId": "e0902775765c1934",
         "net": "V3V3"
       },
       {
-        "primitiveId": "67ccf2883da6de5c",
+        "primitiveId": "363c2c7e908c3bcd",
         "net": "V3V3"
       },
       {
-        "primitiveId": "17f8574397e7c2c9",
+        "primitiveId": "aba6af1d845bc925",
         "net": "V3V3"
       },
       {
-        "primitiveId": "95fd496a8ff4f884",
+        "primitiveId": "c28c6d84412dfec6",
         "net": "V3V3"
       },
       {
-        "primitiveId": "d3fe79b32fdaaf1f",
+        "primitiveId": "f846a4053d5e5250",
         "net": "V3V3"
       },
       {
-        "primitiveId": "a5d31afd77ee6830",
+        "primitiveId": "5c5ea122cbee8a30",
         "net": "V3V3"
       },
       {
-        "primitiveId": "6b19f89ea1c31747",
+        "primitiveId": "01d680039f1dd76d",
         "net": "V3V3"
       },
       {
-        "primitiveId": "f18876c34a70119d",
+        "primitiveId": "e5515e8647ae3772",
         "net": "V3V3"
       },
       {
-        "primitiveId": "2cac6e6d6e7845d2",
+        "primitiveId": "f3e58f9ee4c341e3",
         "net": "V3V3"
       },
       {
-        "primitiveId": "4e14ea7bd57f5eaa",
+        "primitiveId": "695b34c1014a381e",
         "net": "V3V3"
       },
       {
-        "primitiveId": "00802e52a8f2a72b",
+        "primitiveId": "34eae6991c833b82",
         "net": "GND"
       },
       {
-        "primitiveId": "a4ac1f8d9c06c119",
+        "primitiveId": "98e1c24582dcc67e",
         "net": "GND"
       },
       {
-        "primitiveId": "97bbec04d1825ada",
+        "primitiveId": "d8ccde02e8c2913f",
         "net": "GND"
       },
       {
-        "primitiveId": "046226bf7efe2636",
+        "primitiveId": "54468d2c95ba395f",
         "net": "GND"
       },
       {
-        "primitiveId": "29140f0111f8c42e",
+        "primitiveId": "cdefed078447ce48",
         "net": "GND"
       },
       {
-        "primitiveId": "f22c26651a8d2d7f",
+        "primitiveId": "9a04387c48965025",
         "net": "GND"
       },
       {
-        "primitiveId": "f7d53c2d0ad6021d",
+        "primitiveId": "57bd0122990d50db",
         "net": "GND"
       },
       {
-        "primitiveId": "d02be3476244d976",
+        "primitiveId": "53836c7b30edfc99",
         "net": "GND"
       },
       {
-        "primitiveId": "ad49485157087305",
+        "primitiveId": "e8b20a4e9a3a22c1",
         "net": "GND"
       },
       {
-        "primitiveId": "2ab2d270dc08c4ba",
+        "primitiveId": "f103e29f69053b27",
         "net": "GND"
       },
       {
-        "primitiveId": "ed1eb93711bdf788",
+        "primitiveId": "6e1ce9d284817dae",
         "net": "GND"
       },
       {
-        "primitiveId": "3843a1633d0cad97",
+        "primitiveId": "b0f6c38957a3c268",
         "net": "GND"
       },
       {
-        "primitiveId": "deb015d28234d39a",
+        "primitiveId": "4928a7f10dc4a043",
         "net": "GND"
       },
       {
-        "primitiveId": "49fda75305f461e6",
+        "primitiveId": "07ea483c070b38c9",
         "net": "GND"
       },
       {
-        "primitiveId": "b690358b694023d3",
+        "primitiveId": "92d5543cbcfcf821",
         "net": "GND"
       },
       {
-        "primitiveId": "f4bd9a9d7c4abb9d",
+        "primitiveId": "414cd4f79a8dbd0a",
         "net": "GND"
       },
       {
-        "primitiveId": "4bd00d8d0f600295",
+        "primitiveId": "32dc8ad062f02356",
         "net": "GND"
       },
       {
-        "primitiveId": "7790d849d763d22a",
+        "primitiveId": "9a274afefa71e518",
         "net": "GND"
       },
       {
-        "primitiveId": "e0e7aa3abae4f2ba",
+        "primitiveId": "a67f669459dcc280",
         "net": "GND"
       },
       {
-        "primitiveId": "0553a6e5bd75963c",
+        "primitiveId": "0009ed692be9043d",
         "net": "GND"
       },
       {
-        "primitiveId": "1e7a7e2eee28139c",
+        "primitiveId": "bb27ff23285ea159",
         "net": "GND"
       },
       {
-        "primitiveId": "2540c9ba5821cd78",
+        "primitiveId": "4f404673a304fd82",
         "net": "GND"
       },
       {
-        "primitiveId": "a2f1ab50355dea79",
+        "primitiveId": "eb13726e06569497",
         "net": "GND"
       },
       {
-        "primitiveId": "e0de764c3722f940",
+        "primitiveId": "a2b9ac2190fcf832",
         "net": "GND"
       },
       {
-        "primitiveId": "a7baa6646478225d",
+        "primitiveId": "d8dd98dd97e24001",
         "net": "GND"
       },
       {
-        "primitiveId": "bfdbfa1923b98fc5",
+        "primitiveId": "23842c9016e08caf",
         "net": "GND"
       },
       {
-        "primitiveId": "e14c55ad9d883d38",
+        "primitiveId": "87737ed8f035b379",
         "net": "GND"
       },
       {
-        "primitiveId": "eb5cae8b351f1487",
+        "primitiveId": "94894fbb5ae25e57",
         "net": "CC1"
       },
       {
-        "primitiveId": "9739e9108eaee095",
+        "primitiveId": "5ff2d78088af9499",
         "net": "CC1"
       },
       {
-        "primitiveId": "cab510cf83a7ca18",
+        "primitiveId": "97ac682c7af37403",
         "net": "CC2"
       },
       {
-        "primitiveId": "fee0918b41c9a747",
+        "primitiveId": "22738797775ec11d",
         "net": "CC2"
       },
       {
-        "primitiveId": "f7871b5b77e0b5f8",
+        "primitiveId": "815c0827519e5936",
         "net": "USB_DP"
       },
       {
-        "primitiveId": "00965a183c57b464",
+        "primitiveId": "2f60292ea5946be5",
         "net": "USB_DP"
       },
       {
-        "primitiveId": "7026cc0a856600f7",
+        "primitiveId": "961c2cdce5fa3c9b",
         "net": "USB_DM"
       },
       {
-        "primitiveId": "aa151137540b8422",
+        "primitiveId": "5fa011d9197a0103",
         "net": "USB_DM"
       },
       {
-        "primitiveId": "5b108e060c8f4f0e",
+        "primitiveId": "5c7d0424832e8f34",
         "net": "NRST"
       },
       {
-        "primitiveId": "b424f3ec9d5ccc69",
+        "primitiveId": "14aebcbed89b08ff",
         "net": "NRST"
       },
       {
-        "primitiveId": "dcf6736372998e22",
+        "primitiveId": "7f6e32ab0876c35a",
         "net": "NRST"
       },
       {
-        "primitiveId": "a1acca9d9fd9aad9",
+        "primitiveId": "de2093834acb2837",
         "net": "BOOT0"
       },
       {
-        "primitiveId": "6d2a4a76a6985a80",
+        "primitiveId": "5651e6de3803846a",
         "net": "BOOT0"
       },
       {
-        "primitiveId": "c216a2ef8435fce8",
+        "primitiveId": "4fdef09cb4dd8187",
         "net": "BOOT0"
       },
       {
-        "primitiveId": "37565b6463b3c776",
+        "primitiveId": "dcd6a17436920827",
         "net": "OSC_IN"
       },
       {
-        "primitiveId": "78c507ba8d0c68c6",
+        "primitiveId": "4b6da841ba77dd12",
         "net": "OSC_IN"
       },
       {
-        "primitiveId": "d31198b991e9c114",
+        "primitiveId": "a1ca246b314b71b6",
         "net": "OSC_IN"
       },
       {
-        "primitiveId": "bd38258fb7696dfd",
+        "primitiveId": "711787368ca567cf",
         "net": "OSC_OUT"
       },
       {
-        "primitiveId": "0c47f824f0fef3bc",
+        "primitiveId": "d33d3c0c290b50cf",
         "net": "OSC_OUT"
       },
       {
-        "primitiveId": "592518b13c0444d3",
+        "primitiveId": "9436b6dd93fd32bd",
         "net": "OSC_OUT"
       },
       {
-        "primitiveId": "0347ca2ad9c55ded",
+        "primitiveId": "5bd9871bc94c6ac7",
         "net": "SWDIO"
       },
       {
-        "primitiveId": "d8b060588f5f7f87",
+        "primitiveId": "aea6bacfecee0549",
         "net": "SWDIO"
       },
       {
-        "primitiveId": "94252a0388e17c67",
+        "primitiveId": "d7f794958dbc5bb0",
         "net": "SWCLK"
       },
       {
-        "primitiveId": "439a2bc1158dba9f",
+        "primitiveId": "e5cf69c10c9b5041",
         "net": "SWCLK"
       },
       {
-        "primitiveId": "3b02b2e9224a19a5",
+        "primitiveId": "b42f98e73d8036d7",
         "net": "UART_TX"
       },
       {
-        "primitiveId": "632d06d146bedb60",
+        "primitiveId": "1719c60480b09c68",
         "net": "UART_TX"
       },
       {
-        "primitiveId": "a5309bf23f93467a",
+        "primitiveId": "4e0a67021caf3008",
         "net": "UART_RX"
       },
       {
-        "primitiveId": "ec1b56f6a3ca576d",
+        "primitiveId": "d2906e32527aa2ed",
         "net": "UART_RX"
       },
       {
-        "primitiveId": "815becf9817b6806",
+        "primitiveId": "ad23be38136cd341",
         "net": "PC13"
       },
       {
-        "primitiveId": "ca4297802e9bea83",
+        "primitiveId": "06cc713c7674ef50",
         "net": "PC13"
       },
       {
-        "primitiveId": "d5e26b5a38f63df0",
+        "primitiveId": "e39397635ebb4e4f",
         "net": "LED_K"
       },
       {
-        "primitiveId": "5bc83f8aa43df197",
+        "primitiveId": "67354d9f2afdeefd",
         "net": "LED_K"
       }
     ],
     "no_connect": [
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e13",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e13",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e17",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e17",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e41",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e41",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e45",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e45",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e49",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e49",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e53",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e53",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e57",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e57",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e61",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e61",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e65",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e65",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e69",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e69",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e73",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e73",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e77",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e77",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e85",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e85",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e89",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e89",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e101",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e101",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e105",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e105",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e109",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e109",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e113",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e113",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e117",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e117",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e129",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e129",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e133",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e133",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e153",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e153",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e157",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e157",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e161",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e161",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e165",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e165",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e169",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e169",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e173",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e173",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e181",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e181",
         "noConnect": true
       },
       {
-        "primitiveId": "250e522099424075",
-        "pinId": "250e522099424075-e185",
+        "primitiveId": "6a81f1dbb77ca059",
+        "pinId": "6a81f1dbb77ca059-e185",
         "noConnect": true
       },
       {
-        "primitiveId": "42ee9abffc01f3a8",
-        "pinId": "42ee9abffc01f3a8-e43",
+        "primitiveId": "2cb359b707f40e72",
+        "pinId": "2cb359b707f40e72-e43",
         "noConnect": true
       },
       {
-        "primitiveId": "42ee9abffc01f3a8",
-        "pinId": "42ee9abffc01f3a8-e19",
+        "primitiveId": "2cb359b707f40e72",
+        "pinId": "2cb359b707f40e72-e19",
         "noConnect": true
       },
       {
-        "primitiveId": "cc3eca8542ed5f7d",
-        "pinId": "cc3eca8542ed5f7d-e13",
+        "primitiveId": "f44323b5f1184c25",
+        "pinId": "f44323b5f1184c25-e13",
         "noConnect": true
       },
       {
-        "primitiveId": "cc3eca8542ed5f7d",
-        "pinId": "cc3eca8542ed5f7d-e21",
+        "primitiveId": "f44323b5f1184c25",
+        "pinId": "f44323b5f1184c25-e21",
         "noConnect": true
       },
       {
-        "primitiveId": "c09765b8014a6613",
-        "pinId": "c09765b8014a6613-e13",
+        "primitiveId": "97774f717c398a9c",
+        "pinId": "97774f717c398a9c-e13",
         "noConnect": true
       },
       {
-        "primitiveId": "c09765b8014a6613",
-        "pinId": "c09765b8014a6613-e21",
+        "primitiveId": "97774f717c398a9c",
+        "pinId": "97774f717c398a9c-e21",
         "noConnect": true
       }
     ],
@@ -2906,8 +2906,8 @@
       "consistent": {
         "ok": true,
         "timeout": false,
-        "startTime": 1797166187945,
-        "endTime": 1797166187973
+        "startTime": 1797222023778,
+        "endTime": 1797222023802
       }
     },
     "drc": {
@@ -2920,23 +2920,23 @@
           "rule": "ATTRMATCHCODE",
           "primitives": [
             {
-              "primitiveId": "25f267a2bcf363ef",
-              "sheet": "bf266c4a64dd4138",
+              "primitiveId": "89ac1d5ac70f12ff",
+              "sheet": "a3a4570062aae782",
               "name": "R4($1I6)"
             },
             {
-              "primitiveId": "d929f17435b6d7af",
-              "sheet": "bf266c4a64dd4138",
+              "primitiveId": "d8aa52e26fa51b94",
+              "sheet": "a3a4570062aae782",
               "name": "R5($1I7)"
             },
             {
-              "primitiveId": "9b1f1cec6f1bd263",
-              "sheet": "bf266c4a64dd4138",
+              "primitiveId": "6b7477205c548377",
+              "sheet": "a3a4570062aae782",
               "name": "C1($1I16)"
             },
             {
-              "primitiveId": "0bac29b1e12873ee",
-              "sheet": "bf266c4a64dd4138",
+              "primitiveId": "4a4465fd161a4c58",
+              "sheet": "a3a4570062aae782",
               "name": "C2($1I17)"
             }
           ]
@@ -2944,12 +2944,12 @@
       ]
     },
     "pcb_create": {
-      "pcbUuid": "3e27e8747d46eada",
+      "pcbUuid": "afb9c9bec0f91b54",
       "boardName": "Board1_1",
-      "tabId": "3e27e8747d46eada@20b00f542a03bca469ab7cbd1382316d5eaa211750c5c50d879fae359b17b841",
+      "tabId": "afb9c9bec0f91b54@c40625242f7081af51964f9f786d8eb2b5bd0a043f1296276b1fd0e37c9b26a4",
       "docReady": true,
       "imported": true,
-      "outline": "84025239ee26e079",
+      "outline": "c3c89d8bfd9b865d",
       "mountingHoles": [],
       "mountingHoleCount": 0,
       "saved": true
@@ -3269,9 +3269,9 @@
       "route": {
         "engine": "ultra-fast",
         "optimization": 2,
-        "jobId": "fe-auto-mxlucpqm-di1pg4",
+        "jobId": "fe-auto-mxmrlgrw-pnhhhq",
         "status": {
-          "jobId": "fe-auto-mxlucpqm-di1pg4",
+          "jobId": "fe-auto-mxmrlgrw-pnhhhq",
           "state": "completed",
           "progress": 100,
           "partial": false
@@ -3284,16 +3284,16 @@
             "板模型就绪：2 层、114 焊盘、17 网络",
             "布线计算 10%",
             "布线计算 20%",
-            "   0.1 grid 1632 x 1123 pitch 1.9685 routing layers 1,2 nets 17 pairs 0 width tiers 5/7.5/10",
-            "   0.1 auto-cal: mm->mil clr 5.9843/5.9843 neck 5 via 24.0158/12.0078 minPadGap 7.8 ",
-            "   0.2 sealed precheck: none (10ms)",
+            "   0.2 grid 1632 x 1123 pitch 1.9685 routing layers 1,2 nets 17 pairs 0 width tiers 5/7.5/10",
+            "   0.2 auto-cal: mm->mil clr 5.9843/5.9843 neck 5 via 24.0158/12.0078 minPadGap 7.8 ",
+            "   0.2 sealed precheck: none (14ms)",
             "   0.2 thermal pad vias 0 reserved pin escapes 29",
             "   0.2 decoupling: bound 0 failed ",
             "   0.2 local nets 2 failed ",
             "   0.2 pairs done, edges 0 failed 0 pair states 0",
-            "   3.5 net round 0 open -",
-            "   3.5 segs 406 vias 45 len 35690 violations 0 open - planeOpen - expanded 5592328 -> routes.json",
-            "布线算法已在 Worker 内完成，耗时 3579ms",
+            "   3.4 net round 0 open -",
+            "   3.4 segs 406 vias 45 len 35690 violations 0 open - planeOpen - expanded 5592328 -> routes.json",
+            "布线算法已在 Worker 内完成，耗时 3497ms",
             "布线完成，共 9 条过程日志",
             "几何清洗 88%",
             "几何清洗：折叠极短段 0，合并共线段 65",
@@ -3318,8 +3318,8 @@
         "length": 35690
       },
       "docReady": true,
-      "tabId": "3e27e8747d46eada@20b00f542a03bca469ab7cbd1382316d5eaa211750c5c50d879fae359b17b841",
-      "jobId": "fe-auto-mxlucpqm-di1pg4",
+      "tabId": "afb9c9bec0f91b54@c40625242f7081af51964f9f786d8eb2b5bd0a043f1296276b1fd0e37c9b26a4",
+      "jobId": "fe-auto-mxmrlgrw-pnhhhq",
       "drcAfterRoute": true,
       "routeAttempts": [
         {
@@ -3335,21 +3335,26 @@
         "gerber": true,
         "pnp": true,
         "pdf": true,
-        "step": false
+        "step": false,
+        "pcb3d": true,
+        "orderUrl": false
       },
       "drc": {
         "state": "passed",
         "totalCount": 0,
         "failedItems": 0,
         "violations": [],
-        "checkedAt": 1797166208941
+        "checkedAt": 1797222044735
       },
       "dfmAvailability": {
         "available": false,
         "reason": "NOT_PRIVATE",
         "buildType": "unknown"
       },
-      "stepSkipped": true
+      "stepSkipped": true,
+      "pcb3dTab": "2d-afb9c9bec0f91b54@c40625242f7081af51964f9f786d8eb2b5bd0a043f1296276b1fd0e37c9b26a4",
+      "orderUrl": null,
+      "orderUrlUnavailable": "getComponentsOrderUrl returned undefined"
     }
   },
   "routes": {
@@ -4895,6 +4900,8 @@
     "pnp": "05_mcu_min_system_pnp.csv",
     "pcb_pdf": "05_mcu_min_system_pcb.pdf",
     "step": null,
+    "pcb3d_png": "05_mcu_min_system_pcb3d.png",
+    "order_url": null,
     "eprj3": "05_mcu_min_system_eprj3.zip",
     "pcb_png": "05_mcu_min_system_pcb.png",
     "placement": "05_mcu_min_system_placement.json"
@@ -5267,5 +5274,5 @@
     }
   ],
   "ok": true,
-  "duration_s": 43.5
+  "duration_s": 55.62
 }

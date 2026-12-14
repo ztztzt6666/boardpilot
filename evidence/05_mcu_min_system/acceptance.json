@@ -70,7 +70,7 @@
       "id": "manifest",
       "title": "产物哈希清单",
       "status": "pass",
-      "detail": "11 个产物字节与 manifest.json 一致"
+      "detail": "12 个产物字节与 manifest.json 一致"
     },
     {
       "id": "netlist_designators",

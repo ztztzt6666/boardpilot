@@ -23,6 +23,7 @@ from .packing import apply_packing_floor
 from .schcheck import CLEARANCE, describe, label_collisions, label_stub_end
 from .speccheck import check_spec_data, has_error
 from .spechash import normalized_spec_hash
+from .txn import Transaction
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -331,6 +332,7 @@ class Pipeline:
             "spec_check": [],
             "steps": {},
         }
+        txn: Transaction | None = None
         try:
             spec_bytes = spec_path.read_bytes()
             raw_spec = json.loads(spec_bytes)
@@ -363,6 +365,10 @@ class Pipeline:
                 "projectDir": "[local LCEDA-Pro project directory]",
             }
             result["steps"]["bootstrap"] = recorded_bootstrap
+            # Snapshot the freshly created folder project before any write, so
+            # a later failure can restore the skeleton byte-for-byte instead of
+            # leaving a half-wired project for the next run to inherit.
+            txn = Transaction(Path(bootstrap["projectDir"])).begin()
 
             resolved = self.cli.invoke(
                 session,
@@ -613,6 +619,9 @@ class Pipeline:
                                 "pdfFile": f"{spec.name}_pcb.pdf",
                                 "stepFile": f"{spec.name}_3d.step",
                                 "skip3d": not spec.export_3d,
+                                "pcbUuid": result["steps"]["pcb_create"]["pcbUuid"],
+                                "pcb3dFile": f"{spec.name}_pcb3d.png",
+                                "orderUrlFile": f"{spec.name}_order_url.txt",
                             },
                             timeout_ms=300_000,
                         )
@@ -635,6 +644,8 @@ class Pipeline:
                     ("pnp", f"{spec.name}_pnp.csv"),
                     ("pcb_pdf", f"{spec.name}_pcb.pdf"),
                     ("step", f"{spec.name}_3d.step"),
+                    ("pcb3d_png", f"{spec.name}_pcb3d.png"),
+                    ("order_url", f"{spec.name}_order_url.txt"),
                 ]
             for key, name in artifact_names:
                 src = project_dir / name
@@ -736,11 +747,21 @@ class Pipeline:
             result["planner_feedback"] = planner_feedback
             result["diagnostics"] = planner_feedback["diagnostics"]
 
+            if txn is not None:
+                txn.notes_from_steps(result["steps"])
+                result["txn"] = txn.commit()
+                txn = None
             result["ok"] = all(result["checks"].values())
         except Exception as exc:
             result["ok"] = False
             result["error"] = str(exc)
             result["error_type"] = type(exc).__name__
+            if txn is not None:
+                # Restore the pre-write snapshot and keep the journal as part of
+                # the failure evidence: a rollback that cannot be verified is a
+                # second failure, so it is reported rather than swallowed.
+                result["txn"] = txn.rollback(error=str(exc))
+                txn = None
             # ``str(exc)`` alone rarely says where it broke.  Keep the last
             # frame as "file:line in func" so a failed run is diagnosable
             # without re-running it under a debugger.

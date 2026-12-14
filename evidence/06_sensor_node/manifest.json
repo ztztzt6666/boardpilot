@@ -1,0 +1,77 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "name": "06_sensor_node.net",
+      "sha256": "8f571b1710c7d40782a5fec7287216a8ba7764ea202997a36324c13e03534be2",
+      "bytes": 39468
+    },
+    {
+      "name": "06_sensor_node_bom.csv",
+      "sha256": "c19756e252173951856d8e4247bddf1877a6081f53a2a747ff92263a69b045e8",
+      "bytes": 1308
+    },
+    {
+      "name": "06_sensor_node_eprj3.zip",
+      "sha256": "37aa4ad1a4a1a5d5e724073275774ce33301672c4d8f43c4b980221b97130e82",
+      "bytes": 193036
+    },
+    {
+      "name": "06_sensor_node_gerber.zip",
+      "sha256": "1d206c35c80b0bea0c741c2c7945898d933724d8a6ced6c34a52dfbe65a02ca1",
+      "bytes": 58550
+    },
+    {
+      "name": "06_sensor_node_pcb.pdf",
+      "sha256": "c461e7cab046c49f8b739c57d8acade9ee7cd41f84ca089563d360b6c13d4580",
+      "bytes": 684804
+    },
+    {
+      "name": "06_sensor_node_pcb.png",
+      "sha256": "beae8b58903d9cb802800faf284c9a09c6d004d3d30ad294122038f7ef067629",
+      "bytes": 31288
+    },
+    {
+      "name": "06_sensor_node_pcb3d.png",
+      "sha256": "2babbd3b344914374bfd157f79a26f3c38e5c4ceb4e29be20b780dbfc7049183",
+      "bytes": 292627
+    },
+    {
+      "name": "06_sensor_node_placement.json",
+      "sha256": "f5edcc825ffaa1a2e8fe9c99af4b3d58549db667d95743b5160b2cab267c5241",
+      "bytes": 4665
+    },
+    {
+      "name": "06_sensor_node_pnp.csv",
+      "sha256": "9057860947ab5c1aad50ac1d789f6c37f0a7f090f61c0aefa6f5ccd640a82cf5",
+      "bytes": 7556
+    },
+    {
+      "name": "06_sensor_node_schematic.png",
+      "sha256": "0ccef239ab84815cbc04981da3017e600dcb2188634f5ed31aa65cc03f9d14fb",
+      "bytes": 446335
+    },
+    {
+      "name": "feedback.json",
+      "sha256": "2bca70c54b50d8620d0d8019326766016ffb54817d878273741041e132d1d0b7",
+      "bytes": 2918
+    },
+    {
+      "name": "result.json",
+      "sha256": "d9dd23b290f2578208d663a2108d99d94bd514d33b4625b883d82c30b63d4fcb",
+      "bytes": 169370
+    }
+  ],
+  "artifacts": {
+    "bom": "06_sensor_node_bom.csv",
+    "eprj3": "06_sensor_node_eprj3.zip",
+    "gerber": "06_sensor_node_gerber.zip",
+    "netlist": "06_sensor_node.net",
+    "pcb3d_png": "06_sensor_node_pcb3d.png",
+    "pcb_pdf": "06_sensor_node_pcb.pdf",
+    "pcb_png": "06_sensor_node_pcb.png",
+    "placement": "06_sensor_node_placement.json",
+    "png": "06_sensor_node_schematic.png",
+    "pnp": "06_sensor_node_pnp.csv"
+  }
+}

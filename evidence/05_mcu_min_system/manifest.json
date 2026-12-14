@@ -13,23 +13,28 @@
     },
     {
       "name": "05_mcu_min_system_eprj3.zip",
-      "sha256": "374b025a5f9abca7201a8e8462ae1cabb95fbe11ff87ec58f8bd4ce0aa7cf057",
-      "bytes": 153590
+      "sha256": "1548d231e3ab48cb5d0d4bed4a9a54bc7ea240e2d2ec7234072ef89f19d90b61",
+      "bytes": 153625
     },
     {
       "name": "05_mcu_min_system_gerber.zip",
-      "sha256": "a74d753f94c16982e54dcb1fbe10ea3d0824cd5f489deaf0313ed10107f17357",
-      "bytes": 51413
+      "sha256": "44bb540d77eb460009b1781f5841dcb95add5d8348fd8d8d009c059f855c0998",
+      "bytes": 51424
     },
     {
       "name": "05_mcu_min_system_pcb.pdf",
-      "sha256": "1a881e9e901151961c6220695d673c474d8f6a5fb0f62fdc73bcc03e378b4323",
+      "sha256": "05e75de57ce46f56bc30137a87dff23d18704e6cea0367a571f387bcfdb4ee00",
       "bytes": 584409
     },
     {
       "name": "05_mcu_min_system_pcb.png",
       "sha256": "d7af59d0dcdd57c15671493cd7c53f66d843aeaf6b8dbfb1e006c5b1645440d0",
       "bytes": 23685
+    },
+    {
+      "name": "05_mcu_min_system_pcb3d.png",
+      "sha256": "6b17116a9c7cd442fc8f37f4df48bb04ebf7a3a1738908f2b8f11e1d77047091",
+      "bytes": 345703
     },
     {
       "name": "05_mcu_min_system_placement.json",
@@ -43,8 +48,8 @@
     },
     {
       "name": "05_mcu_min_system_schematic.png",
-      "sha256": "f8e76bb412d71f910a38985c17ff0abdced3d50fccab676780e83352daf1b413",
-      "bytes": 400011
+      "sha256": "25296e7aa26ab002fd78db2a0b4f9d65b82af9336089d261d4098037306ca314",
+      "bytes": 400642
     },
     {
       "name": "feedback.json",
@@ -53,8 +58,8 @@
     },
     {
       "name": "result.json",
-      "sha256": "e6e930f7e7c62e40f1825c108d2fd20252327603342ecdae64a3f077d41f7977",
-      "bytes": 113024
+      "sha256": "20a2016af9c4194e233950e7252119dedb7fe87887f652d6bcb18c35fb8465a1",
+      "bytes": 113349
     }
   ],
   "artifacts": {
@@ -62,6 +67,7 @@
     "eprj3": "05_mcu_min_system_eprj3.zip",
     "gerber": "05_mcu_min_system_gerber.zip",
     "netlist": "05_mcu_min_system.net",
+    "pcb3d_png": "05_mcu_min_system_pcb3d.png",
     "pcb_pdf": "05_mcu_min_system_pcb.pdf",
     "pcb_png": "05_mcu_min_system_pcb.png",
     "placement": "05_mcu_min_system_placement.json",

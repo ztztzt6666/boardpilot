@@ -20,7 +20,9 @@ python scripts/offline_check.py
 | `*_gerber.zip` | Gerber 制造层文件；离线复核会检查必备层是否齐全。 |
 | `*_eprj3.zip` | 嘉立创EDA Pro `.eprj3` 工程归档；复核会确认归档可打开、不含绝对路径或 `..`，且工程描述 JSON 可解析。 |
 | `*_schematic.png` / `*_pcb.png` / `*_pcb.pdf` | 原理图、PCB 截图和 PDF 快照，便于不打开工程时浏览。`*_pcb.pdf` 是真正的多页 PDF（位号图、BOM、装配图、钻孔图），不是“每层一个 PDF 的压缩包”。 |
-| `*_3d.step` | 整板 3D 装配体导出（`Export_3D=true` 的案例才有）。 |
+| `*_3d.step` | 整板 3D 装配体导出（`Export_3D=true` 的案例才有；06 用 3D 预览 PNG 代替，避免 20 MB STEP 进仓库）。 |
+| `*_pcb3d.png` | 从 EDA 的 PCB 3D 预览页轮询到非空渲染帧后截下的预览图，和 STEP 不是同一份数据。 |
+| `*_order_url.txt` | 元件下单页 URL（`getComponentsOrderUrl`）。半离线模式没有实时 BOM/库存，接口返回空时该文件不存在，`result.json` 记 `orderUrlUnavailable`。 |
 | `manifest.json` | 产物 SHA-256 清单，由 `run` 在 `result.json` 落盘后自动封存；`accept` 会重算并核对。 |
 
 ## 五个主案例
