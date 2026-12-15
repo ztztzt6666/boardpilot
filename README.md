@@ -10,7 +10,7 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 
 **项目定位**：BoardPilot 聚焦约束锁定、增量 ECO 和闭环复验，重点演示改版后如何保留设计意图、分析影响面并留下可复验证据；当前案例覆盖低频小型电路、嘉立创 EDA 工程生成和制造文件导出。
 
-当前仓库已完成 **v0.44.0**：8 个可运行案例（最大一个是 55 器件 / 42 网络的 12 路指示灯 + 4 键控制面板，另有一个 4 层板案例），覆盖原理图、PCB、制造文件、原理图/PCB DRC、**铜层数设置与 4 层叠层导出**、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（本体包围盒、整簇居中，含经过实跑校准、可用脚本二次验证的板框建议，以及不依赖经验系数的器件包围盒物理下界）、同一 spec 连续多次运行并记录通过率/DRC 波动的重复运行审计、机械安装孔实际落板与数量校核、独立验收与 SHA-256 产物清单、打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定，以及 labels 模式下的**标签坐标预检**（器件挨太近时后端会把两个标签并成一个网络，现在在打开 EDA 之后、写工程之前就报出来）、PCB 3D 预览截图与**写入事务日志/失败回滚**（写工程前快照整个 `.eprj3`，失败后按哈希校验回滚）；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。另有一条与流水线并行的**薄 harness**：`boardpilot freehand` 只暴露 18 个工具、不给任何默认参数，由调用方自己写计划（坐标、板框、布线预算、连通方式、导出名），harness 只保留执行、DRC、审计与事务回滚，`freehand compare` 可直接与 `run` 同案对照。已知边界写在 [docs/drc-slots.md](docs/drc-slots.md)：连接器定位槽这一 DRC 类别目前无法自动清零，07 案例如实保留 1 项。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
+当前仓库已完成 **v0.44.0**：8 个可运行案例（最大一个是 55 器件 / 42 网络的 12 路指示灯 + 4 键控制面板，另有一个 4 层板案例），覆盖原理图、PCB、制造文件、原理图/PCB DRC、**铜层数设置与 4 层叠层导出**、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（本体包围盒、整簇居中，含经过实跑校准、可用脚本二次验证的板框建议，以及不依赖经验系数的器件包围盒物理下界）、同一 spec 连续多次运行并记录通过率/DRC 波动的重复运行审计、机械安装孔实际落板与数量校核、独立验收与 SHA-256 产物清单、打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定，以及 labels 模式下的**标签坐标预检**（器件挨太近时后端会把两个标签并成一个网络，现在在打开 EDA 之后、写工程之前就报出来）、PCB 3D 预览截图与**写入事务日志/失败回滚**（写工程前快照整个 `.eprj3`，失败后按哈希校验回滚）；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 **0.99**（07 计入 1 项已声明 DRC 违规，其余 7 例 1.00）。另有一条与流水线并行的**薄 harness**：`boardpilot freehand` 只暴露 18 个工具、不给任何默认参数，由调用方自己写计划（坐标、板框、布线预算、连通方式、导出名），harness 只保留执行、DRC、审计与事务回滚，`freehand compare` 可直接与 `run` 同案对照。已知边界写在 [docs/drc-slots.md](docs/drc-slots.md)：连接器定位槽这一 DRC 类别目前无法自动清零，07 案例如实保留 1 项。演示成片（v0.44.0 剪法，约 70 秒，含配音）随仓库保存：[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)｜[Raw 直链](https://raw.githubusercontent.com/ztztzt6666/boardpilot/main/docs/boardpilot-demo.mp4)；v0.6.0 [Release](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0) 里是较早的剪辑。片尾包含复现命令、适用边界和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -360,7 +360,7 @@ boardpilot/
 ## 参赛材料
 
 - GitHub 仓库：https://github.com/ztztzt6666/boardpilot
-- 演示视频：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)（公开仓库附件；片尾含复现命令与限制说明）
+- 演示视频：[仓库文件](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)｜[Raw 直链](https://raw.githubusercontent.com/ztztzt6666/boardpilot/main/docs/boardpilot-demo.mp4)（约 70 秒；片尾含复现命令与限制说明）；v0.6.0 Release 内为较早剪辑
 - 验收范围与证据边界直接写在 README 的「验收表」和 `evidence/README.md` 里，复现步骤见 `docs/reproduction.md`。
 
 ## 许可
