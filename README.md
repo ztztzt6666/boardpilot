@@ -71,7 +71,7 @@ BoardPilot 用 `constraints.lock.json` 记录设计意图，用确定性引擎�
 python -m pip install -e .
 
 # 2. 离线复验已提交证据：不需要打开嘉立创EDA客户端
-#    包含 spec 校验、ECO 证据、五个案例 review、合规检查、单元测试、BoardBench 和 HTML 报告
+#    包含 spec 校验、ECO 证据、八个案例 review、合规检查、单元测试、BoardBench 和 HTML 报告
 python scripts/offline_check.py
 
 # 3. 如需重新生成工程证据，再确认客户端并跑案例（会打开无头编辑器会话）
@@ -271,7 +271,7 @@ python -m boardpilot review evidence/repair/round2 --matrix evidence/matrix `
 
 ## BoardBench
 
-内部可复现基准：校核通过率、网表逐引脚一致性、原理图/PCB DRC、制造产物完整性。当前五个案例平均分 **1.00**。
+内部可复现基准：校核通过率、网表逐引脚一致性、原理图/PCB DRC、制造产物完整性。当前八个案例平均分 **0.99**（07 的 1 项已声明 DRC 违规计 0.90）。
 
 ```powershell
 python scripts/benchmark.py
