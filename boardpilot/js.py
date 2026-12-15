@@ -175,6 +175,15 @@ if (out.pcbUuid) {
   await eda.dmt_Project.waitForReady(a.projectId, 60000);
   try { out.tabId = await eda.dmt_EditorControl.openDocument(out.pcbUuid); } catch (e) { out.openError = String(e); }
   if (out.tabId) out.docReady = await eda.dmt_EditorControl.waitForDocumentReady(out.tabId, 30000);
+  // Copper-layer count is a board decision, not a default: a four-layer stack
+  // only exists if the caller asked for one. It has to run with the PCB document
+  // open — called straight after createPcb() the editor just answers false.
+  if (a.layers && Number(a.layers) > 2 && out.docReady) {
+    try {
+      out.layersSet = await eda.pcb_Layer.setTheNumberOfCopperLayers(Number(a.layers));
+    } catch (e) { out.layersError = String(e); }
+  }
+  try { out.copperLayers = await eda.pcb_Layer.getTheNumberOfCopperLayers(); } catch (e) { out.layersReadError = String(e); }
   try { out.imported = await eda.pcb_Document.importChanges(a.schematicUuid, true); } catch (e) { out.importError = String(e); }
   try {
     const poly = eda.pcb_MathPolygon.createPolygon([

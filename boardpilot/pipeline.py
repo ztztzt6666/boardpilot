@@ -120,6 +120,7 @@ class DesignSpec:
     pcb_placement: str = "auto"  # auto | shelf | none | autocorrect
     board_width: float = 1000
     board_height: float = 800
+    layers: int = 2
     board_margin: float = 100
     board_gap: float = 150
     mechanical: dict[str, Any] = field(default_factory=dict)
@@ -154,6 +155,7 @@ class DesignSpec:
             pcb_placement=str(data.get("pcb_placement", "auto")),
             board_width=float(data.get("board_width", 1000)),
             board_height=float(data.get("board_height", 800)),
+            layers=int(data.get("layers", 2)),
             board_margin=float(data.get("board_margin", 100)),
             board_gap=float(data.get("board_gap", 150)),
             mechanical=dict(data.get("mechanical") or {}),
@@ -541,6 +543,7 @@ class Pipeline:
                             "schematicUuid": bootstrap["schematicUuid"],
                             "width": spec.board_width,
                             "height": spec.board_height,
+                            "layers": spec.layers,
                             "mountingHoles": mounting_holes_mil(spec.mechanical),
                         },
                         timeout_ms=180_000,
@@ -576,7 +579,7 @@ class Pipeline:
                                 "layoutBudgetMs": min(180, per_attempt) * 1000,
                                 "routeBudgetMs": per_attempt * 1000,
                             },
-                            timeout_ms=min(total_budget + 60, 880) * 1000,
+                            timeout_ms=min(total_budget + 300, 1080) * 1000,
                         )
                     except EdaError as exc:
                         result["steps"]["pcb_auto"] = {"error": str(exc)}

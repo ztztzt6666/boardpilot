@@ -1,7 +1,7 @@
 {
   "status": "pass",
   "summary": {
-    "pass": 26,
+    "pass": 27,
     "fail": 0,
     "not_checked": 0
   },
@@ -119,6 +119,12 @@
       "title": "Gerber",
       "status": "pass",
       "detail": "15 个层文件齐全"
+    },
+    {
+      "id": "copper_layers",
+      "title": "铜层数",
+      "status": "pass",
+      "detail": "声明 2 层，Gerber 里 2 层铜"
     },
     {
       "id": "gerber_outline",

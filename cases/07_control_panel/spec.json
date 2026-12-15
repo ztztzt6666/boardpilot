@@ -1,0 +1,844 @@
+{
+  "name": "07_control_panel",
+  "friendly_name": "BoardPilot 07 控制面板",
+  "description": "Type-C 供电 + AMS1117-3.3 + STM32F103C8T6 的 12 路指示灯 / 4 键控制面板：12 个 LED 通道（每路一颗限流电阻）、4 个带上拉的独立按键、SWD 与 UART 排针。",
+  "connectivity": "labels",
+  "pcb": true,
+  "pcb_auto": true,
+  "board_width": 4400,
+  "board_height": 3000,
+  "board_margin": 200,
+  "board_gap": 180,
+  "no_connect": [
+    "SW1.2",
+    "SW1.4",
+    "SW2.2",
+    "SW2.4",
+    "SW3.2",
+    "SW3.4",
+    "SW4.2",
+    "SW4.4",
+    "SW5.2",
+    "SW5.4",
+    "SW6.2",
+    "SW6.4",
+    "U1.2",
+    "U1.3",
+    "U1.4",
+    "U1.10",
+    "U1.11",
+    "U1.12",
+    "U1.13",
+    "U1.14",
+    "U1.15",
+    "U1.41",
+    "U1.42",
+    "U1.43",
+    "U1.45",
+    "U1.46"
+  ],
+  "exports": {
+    "netlist": "07_control_panel.net",
+    "bom": "07_control_panel_bom.csv",
+    "png": "07_control_panel_schematic.png"
+  },
+  "parts": [
+    {
+      "ref": "Y1",
+      "lcsc": "C115962",
+      "x": 60,
+      "y": 790,
+      "rotation": 90
+    },
+    {
+      "ref": "C1",
+      "lcsc": "C1653",
+      "x": 125,
+      "y": 790,
+      "rotation": 90
+    },
+    {
+      "ref": "C2",
+      "lcsc": "C1653",
+      "x": 190,
+      "y": 790,
+      "rotation": 90
+    },
+    {
+      "ref": "C5",
+      "lcsc": "C1711",
+      "x": 255,
+      "y": 790,
+      "rotation": 90
+    },
+    {
+      "ref": "C6",
+      "lcsc": "C1711",
+      "x": 320,
+      "y": 790,
+      "rotation": 90
+    },
+    {
+      "ref": "C7",
+      "lcsc": "C1711",
+      "x": 385,
+      "y": 790,
+      "rotation": 90
+    },
+    {
+      "ref": "C8",
+      "lcsc": "C1711",
+      "x": 450,
+      "y": 790,
+      "rotation": 90
+    },
+    {
+      "ref": "R1",
+      "lcsc": "C25804",
+      "x": 515,
+      "y": 790,
+      "rotation": 90
+    },
+    {
+      "ref": "R3",
+      "lcsc": "C25804",
+      "x": 580,
+      "y": 790,
+      "rotation": 90
+    },
+    {
+      "ref": "SW1",
+      "lcsc": "C221879",
+      "x": 645,
+      "y": 790,
+      "rotation": 90
+    },
+    {
+      "ref": "SW2",
+      "lcsc": "C221879",
+      "x": 710,
+      "y": 790,
+      "rotation": 90
+    },
+    {
+      "ref": "R5",
+      "lcsc": "C2889536",
+      "x": 775,
+      "y": 790,
+      "rotation": 90
+    },
+    {
+      "ref": "R9",
+      "lcsc": "C17407",
+      "x": 60,
+      "y": 590,
+      "rotation": 90
+    },
+    {
+      "ref": "R10",
+      "lcsc": "C17407",
+      "x": 125,
+      "y": 590,
+      "rotation": 90
+    },
+    {
+      "ref": "R11",
+      "lcsc": "C17407",
+      "x": 190,
+      "y": 590,
+      "rotation": 90
+    },
+    {
+      "ref": "R12",
+      "lcsc": "C17407",
+      "x": 255,
+      "y": 590,
+      "rotation": 90
+    },
+    {
+      "ref": "R13",
+      "lcsc": "C17407",
+      "x": 320,
+      "y": 590,
+      "rotation": 90
+    },
+    {
+      "ref": "R14",
+      "lcsc": "C17407",
+      "x": 385,
+      "y": 590,
+      "rotation": 90
+    },
+    {
+      "ref": "R15",
+      "lcsc": "C17407",
+      "x": 450,
+      "y": 590,
+      "rotation": 90
+    },
+    {
+      "ref": "R16",
+      "lcsc": "C17407",
+      "x": 515,
+      "y": 590,
+      "rotation": 90
+    },
+    {
+      "ref": "R17",
+      "lcsc": "C17407",
+      "x": 580,
+      "y": 590,
+      "rotation": 90
+    },
+    {
+      "ref": "R18",
+      "lcsc": "C17407",
+      "x": 645,
+      "y": 590,
+      "rotation": 90
+    },
+    {
+      "ref": "R19",
+      "lcsc": "C17407",
+      "x": 710,
+      "y": 590,
+      "rotation": 90
+    },
+    {
+      "ref": "R20",
+      "lcsc": "C17407",
+      "x": 775,
+      "y": 590,
+      "rotation": 90
+    },
+    {
+      "ref": "D3",
+      "lcsc": "C9900015665",
+      "x": 60,
+      "y": 390,
+      "rotation": 90
+    },
+    {
+      "ref": "D4",
+      "lcsc": "C9900015665",
+      "x": 125,
+      "y": 390,
+      "rotation": 90
+    },
+    {
+      "ref": "D5",
+      "lcsc": "C9900015665",
+      "x": 190,
+      "y": 390,
+      "rotation": 90
+    },
+    {
+      "ref": "D6",
+      "lcsc": "C9900015665",
+      "x": 255,
+      "y": 390,
+      "rotation": 90
+    },
+    {
+      "ref": "D7",
+      "lcsc": "C9900015665",
+      "x": 320,
+      "y": 390,
+      "rotation": 90
+    },
+    {
+      "ref": "D8",
+      "lcsc": "C9900015665",
+      "x": 385,
+      "y": 390,
+      "rotation": 90
+    },
+    {
+      "ref": "D9",
+      "lcsc": "C9900015665",
+      "x": 450,
+      "y": 390,
+      "rotation": 90
+    },
+    {
+      "ref": "D10",
+      "lcsc": "C9900015665",
+      "x": 515,
+      "y": 390,
+      "rotation": 90
+    },
+    {
+      "ref": "D11",
+      "lcsc": "C9900015665",
+      "x": 580,
+      "y": 390,
+      "rotation": 90
+    },
+    {
+      "ref": "D12",
+      "lcsc": "C9900015665",
+      "x": 645,
+      "y": 390,
+      "rotation": 90
+    },
+    {
+      "ref": "D13",
+      "lcsc": "C9900015665",
+      "x": 710,
+      "y": 390,
+      "rotation": 90
+    },
+    {
+      "ref": "D14",
+      "lcsc": "C9900015665",
+      "x": 775,
+      "y": 390,
+      "rotation": 90
+    },
+    {
+      "ref": "R4",
+      "lcsc": "C2889536",
+      "x": 60,
+      "y": 250,
+      "rotation": 90
+    },
+    {
+      "ref": "R8",
+      "lcsc": "C21190",
+      "x": 125,
+      "y": 250,
+      "rotation": 90
+    },
+    {
+      "ref": "SW3",
+      "lcsc": "C221879",
+      "x": 190,
+      "y": 250,
+      "rotation": 90
+    },
+    {
+      "ref": "SW4",
+      "lcsc": "C221879",
+      "x": 255,
+      "y": 250,
+      "rotation": 90
+    },
+    {
+      "ref": "SW5",
+      "lcsc": "C221879",
+      "x": 320,
+      "y": 250,
+      "rotation": 90
+    },
+    {
+      "ref": "SW6",
+      "lcsc": "C221879",
+      "x": 385,
+      "y": 250,
+      "rotation": 90
+    },
+    {
+      "ref": "R21",
+      "lcsc": "C25804",
+      "x": 450,
+      "y": 250,
+      "rotation": 90
+    },
+    {
+      "ref": "C3",
+      "lcsc": "C15850",
+      "x": 60,
+      "y": 70,
+      "rotation": 90
+    },
+    {
+      "ref": "C4",
+      "lcsc": "C15850",
+      "x": 125,
+      "y": 70,
+      "rotation": 90
+    },
+    {
+      "ref": "C14",
+      "lcsc": "C1711",
+      "x": 190,
+      "y": 70,
+      "rotation": 90
+    },
+    {
+      "ref": "D2",
+      "lcsc": "C9900015665",
+      "x": 255,
+      "y": 70,
+      "rotation": 90
+    },
+    {
+      "ref": "R22",
+      "lcsc": "C25804",
+      "x": 320,
+      "y": 70,
+      "rotation": 90
+    },
+    {
+      "ref": "R23",
+      "lcsc": "C25804",
+      "x": 385,
+      "y": 70,
+      "rotation": 90
+    },
+    {
+      "ref": "R24",
+      "lcsc": "C25804",
+      "x": 450,
+      "y": 70,
+      "rotation": 90
+    },
+    {
+      "ref": "J2",
+      "lcsc": "C2691448",
+      "x": 900,
+      "y": 780
+    },
+    {
+      "ref": "J1",
+      "lcsc": "C9900022254",
+      "x": 1080,
+      "y": 780
+    },
+    {
+      "ref": "J3",
+      "lcsc": "C2691448",
+      "x": 900,
+      "y": 620
+    },
+    {
+      "ref": "U1",
+      "lcsc": "C8734",
+      "x": 1080,
+      "y": 470
+    },
+    {
+      "ref": "U2",
+      "lcsc": "C6186",
+      "x": 880,
+      "y": 300,
+      "rotation": 90
+    }
+  ],
+  "nets": [
+    {
+      "name": "VBUS",
+      "pins": [
+        "J1.A4B9",
+        "J1.B4A9",
+        "U2.3",
+        "C3.1"
+      ],
+      "trunk": "above",
+      "kind": "power"
+    },
+    {
+      "name": "CC1",
+      "pins": [
+        "J1.A5",
+        "R4.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "CC2",
+      "pins": [
+        "J1.B5",
+        "R5.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "NRST",
+      "pins": [
+        "U1.7",
+        "R1.1",
+        "SW1.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "BOOT0",
+      "pins": [
+        "U1.44",
+        "R3.1",
+        "SW2.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "OSC_IN",
+      "pins": [
+        "U1.5",
+        "Y1.1",
+        "C1.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "OSC_OUT",
+      "pins": [
+        "U1.6",
+        "Y1.2",
+        "C2.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "SWDIO",
+      "pins": [
+        "U1.34",
+        "J2.2"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "SWCLK",
+      "pins": [
+        "U1.37",
+        "J2.3"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "UART_TX",
+      "pins": [
+        "U1.30",
+        "J3.2"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "UART_RX",
+      "pins": [
+        "U1.31",
+        "J3.3"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "PWR_LED_K",
+      "pins": [
+        "R8.1",
+        "D2.2"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "LED1",
+      "pins": [
+        "U1.16",
+        "R9.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "LED1K",
+      "pins": [
+        "R9.2",
+        "D3.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "LED2",
+      "pins": [
+        "U1.17",
+        "R10.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "LED2K",
+      "pins": [
+        "R10.2",
+        "D4.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "LED3",
+      "pins": [
+        "U1.18",
+        "R11.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "LED3K",
+      "pins": [
+        "R11.2",
+        "D5.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "LED4",
+      "pins": [
+        "U1.19",
+        "R12.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "LED4K",
+      "pins": [
+        "R12.2",
+        "D6.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "LED5",
+      "pins": [
+        "U1.21",
+        "R13.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "LED5K",
+      "pins": [
+        "R13.2",
+        "D7.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "LED6",
+      "pins": [
+        "U1.22",
+        "R14.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "LED6K",
+      "pins": [
+        "R14.2",
+        "D8.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "LED7",
+      "pins": [
+        "U1.25",
+        "R15.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "LED7K",
+      "pins": [
+        "R15.2",
+        "D9.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "LED8",
+      "pins": [
+        "U1.26",
+        "R16.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "LED8K",
+      "pins": [
+        "R16.2",
+        "D10.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "LED9",
+      "pins": [
+        "U1.27",
+        "R17.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "LED9K",
+      "pins": [
+        "R17.2",
+        "D11.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "LED10",
+      "pins": [
+        "U1.28",
+        "R18.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "LED10K",
+      "pins": [
+        "R18.2",
+        "D12.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "LED11",
+      "pins": [
+        "U1.29",
+        "R19.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "LED11K",
+      "pins": [
+        "R19.2",
+        "D13.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "LED12",
+      "pins": [
+        "U1.32",
+        "R20.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "LED12K",
+      "pins": [
+        "R20.2",
+        "D14.1"
+      ],
+      "trunk": "below"
+    },
+    {
+      "name": "KEY1",
+      "pins": [
+        "U1.33",
+        "SW3.1",
+        "R21.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "KEY2",
+      "pins": [
+        "U1.38",
+        "SW4.1",
+        "R22.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "KEY3",
+      "pins": [
+        "U1.39",
+        "SW5.1",
+        "R23.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "KEY4",
+      "pins": [
+        "U1.40",
+        "SW6.1",
+        "R24.1"
+      ],
+      "trunk": "above"
+    },
+    {
+      "name": "V3V3",
+      "pins": [
+        "U2.2",
+        "U2.4",
+        "C4.1",
+        "C14.1",
+        "U1.1",
+        "U1.9",
+        "U1.24",
+        "U1.36",
+        "U1.48",
+        "C5.1",
+        "C6.1",
+        "C7.1",
+        "C8.1",
+        "R1.2",
+        "D2.1",
+        "J2.1",
+        "J3.1",
+        "R21.2",
+        "R22.2",
+        "R23.2",
+        "R24.2"
+      ],
+      "trunk": "above",
+      "kind": "power"
+    },
+    {
+      "name": "GND",
+      "pins": [
+        "J1.12",
+        "J1.13",
+        "J1.14",
+        "J1.15",
+        "J1.A1B12",
+        "J1.B1A12",
+        "U2.1",
+        "C3.2",
+        "C4.2",
+        "C14.2",
+        "C5.2",
+        "C6.2",
+        "C7.2",
+        "C8.2",
+        "U1.8",
+        "U1.20",
+        "U1.23",
+        "U1.35",
+        "U1.47",
+        "C1.2",
+        "C2.2",
+        "SW1.3",
+        "SW2.3",
+        "SW3.3",
+        "SW4.3",
+        "SW5.3",
+        "SW6.3",
+        "R3.2",
+        "R4.2",
+        "R5.2",
+        "R8.2",
+        "J2.4",
+        "J3.4",
+        "D3.2",
+        "D4.2",
+        "D5.2",
+        "D6.2",
+        "D7.2",
+        "D8.2",
+        "D9.2",
+        "D10.2",
+        "D11.2",
+        "D12.2",
+        "D13.2",
+        "D14.2"
+      ],
+      "trunk": "below",
+      "kind": "ground"
+    }
+  ],
+  "pcb_placement": "shelf",
+  "export_3d": false,
+  "label_stub": 25
+}

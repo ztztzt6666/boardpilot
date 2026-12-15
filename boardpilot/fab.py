@@ -155,6 +155,35 @@ def gerber_outline_size(path: Path) -> dict[str, Any]:
     return result
 
 
+_COPPER_SUFFIX_RE = re.compile(r"\.(gtl|gbl|g\d+|gp\d+|gl\d+)$")
+
+
+def gerber_copper_layers(path: Path) -> dict[str, Any]:
+    """Count the copper layers a Gerber zip actually contains.
+
+    The declared stackup is an intention; the archive is what gets made.  JLCEDA
+    writes ``.gtl``/``.gbl`` for the outer layers and ``.g1``, ``.g2`` … for the
+    inner ones, so counting distinct copper suffixes answers "did the four-layer
+    stack survive export" without trusting the project file.
+    """
+
+    with zipfile.ZipFile(path) as archive:
+        names = archive.namelist()
+    hits: dict[str, str] = {}
+    for name in names:
+        match = _COPPER_SUFFIX_RE.search(name.lower())
+        if match:
+            hits.setdefault(match.group(1), name)
+    inner = sorted(key for key in hits if key not in ("gtl", "gbl"))
+    outer = [key for key in ("gtl", "gbl") if key in hits]
+    return {
+        "count": len(outer) + len(inner),
+        "outer": [hits[key] for key in outer],
+        "inner": [hits[key] for key in inner],
+        "files": sorted(hits.values()),
+    }
+
+
 def inspect_gerber(path: Path) -> dict[str, Any]:
     with zipfile.ZipFile(path) as archive:
         names = archive.namelist()

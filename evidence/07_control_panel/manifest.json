@@ -1,0 +1,71 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "name": "07_control_panel.net",
+      "sha256": "e2bb2e0bda10497223fdfbde6e6999b511ed74ad4f5b08bb8ae0bbb3817134ae",
+      "bytes": 53339
+    },
+    {
+      "name": "07_control_panel_bom.csv",
+      "sha256": "2694a8b301abfc7f9557413b45bf14f887343cd5732f7c8d3408769ea5ed79e2",
+      "bytes": 1403
+    },
+    {
+      "name": "07_control_panel_eprj3.zip",
+      "sha256": "3b7aea422e95c4b12d1cb6858c68a471120d60f5097e8bacaa9091696838eb96",
+      "bytes": 245132
+    },
+    {
+      "name": "07_control_panel_gerber.zip",
+      "sha256": "a1347d1b683bea7d6769b6c8af99447f15eca9ccb934a0d4aa5f6583a03d3a08",
+      "bytes": 77957
+    },
+    {
+      "name": "07_control_panel_pcb.pdf",
+      "sha256": "6d21e9cf0ecf58eb23b1a099b8c32a7b346645b5f40b6239ddbd52a88aabe630",
+      "bytes": 1193732
+    },
+    {
+      "name": "07_control_panel_pcb3d.png",
+      "sha256": "e0b6a2e0762cdcd133481442ff44da3c64581754e77bedb0d1eedbf79c91fcbf",
+      "bytes": 525291
+    },
+    {
+      "name": "07_control_panel_placement.json",
+      "sha256": "c1da20983b78fe04d0256cf7ad0fcafbbd1951168f40a353292ed5e2b9d828d8",
+      "bytes": 7184
+    },
+    {
+      "name": "07_control_panel_pnp.csv",
+      "sha256": "92a286650104637089d8099db29fb5c4650ca7e58454bb2c174c6f469f4c3c2f",
+      "bytes": 11755
+    },
+    {
+      "name": "07_control_panel_schematic.png",
+      "sha256": "edac90a298ad3ec8b2e303ecaa79c96d21d4fc443a5c2ce2c1f80a595e0e10fb",
+      "bytes": 554781
+    },
+    {
+      "name": "feedback.json",
+      "sha256": "da5761223018d27aab121253845e55a21003f5570362e6c2b8aa6697305f8c44",
+      "bytes": 11501
+    },
+    {
+      "name": "result.json",
+      "sha256": "c9d5fd9f9478fc9ca629824f3926157b10ab336c161dfa1109eea59536f1a870",
+      "bytes": 302803
+    }
+  ],
+  "artifacts": {
+    "bom": "07_control_panel_bom.csv",
+    "eprj3": "07_control_panel_eprj3.zip",
+    "gerber": "07_control_panel_gerber.zip",
+    "netlist": "07_control_panel.net",
+    "pcb3d_png": "07_control_panel_pcb3d.png",
+    "pcb_pdf": "07_control_panel_pcb.pdf",
+    "placement": "07_control_panel_placement.json",
+    "png": "07_control_panel_schematic.png",
+    "pnp": "07_control_panel_pnp.csv"
+  }
+}

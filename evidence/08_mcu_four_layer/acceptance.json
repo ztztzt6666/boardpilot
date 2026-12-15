@@ -1,0 +1,172 @@
+{
+  "status": "pass",
+  "summary": {
+    "pass": 27,
+    "fail": 0,
+    "not_checked": 0
+  },
+  "checks": [
+    {
+      "id": "spec",
+      "title": "spec 文件",
+      "status": "pass",
+      "detail": "cases/08_mcu_four_layer/spec.json"
+    },
+    {
+      "id": "spec_hash",
+      "title": "spec 哈希",
+      "status": "pass",
+      "detail": "当前 spec 与生成证据时记录的哈希一致"
+    },
+    {
+      "id": "spec_semantics",
+      "title": "spec 自洽性",
+      "status": "pass",
+      "detail": "无预检错误"
+    },
+    {
+      "id": "artifact:netlist",
+      "title": "产物 netlist",
+      "status": "pass",
+      "detail": "08_mcu_four_layer.net"
+    },
+    {
+      "id": "artifact:bom",
+      "title": "产物 bom",
+      "status": "pass",
+      "detail": "08_mcu_four_layer_bom.csv"
+    },
+    {
+      "id": "artifact:png",
+      "title": "产物 png",
+      "status": "pass",
+      "detail": "08_mcu_four_layer_schematic.png"
+    },
+    {
+      "id": "artifact:eprj3",
+      "title": "产物 eprj3",
+      "status": "pass",
+      "detail": "08_mcu_four_layer_eprj3.zip"
+    },
+    {
+      "id": "artifact:gerber",
+      "title": "产物 gerber",
+      "status": "pass",
+      "detail": "08_mcu_four_layer_gerber.zip"
+    },
+    {
+      "id": "artifact:pnp",
+      "title": "产物 pnp",
+      "status": "pass",
+      "detail": "08_mcu_four_layer_pnp.csv"
+    },
+    {
+      "id": "artifact:pcb_pdf",
+      "title": "产物 pcb_pdf",
+      "status": "pass",
+      "detail": "08_mcu_four_layer_pcb.pdf"
+    },
+    {
+      "id": "manifest",
+      "title": "产物哈希清单",
+      "status": "pass",
+      "detail": "11 个产物字节与 manifest.json 一致"
+    },
+    {
+      "id": "netlist_designators",
+      "title": "网表位号",
+      "status": "pass",
+      "detail": "22 个位号与 spec 一致"
+    },
+    {
+      "id": "netlist_membership",
+      "title": "网表连接",
+      "status": "pass",
+      "detail": "17 条网络与 spec 逐引脚一致"
+    },
+    {
+      "id": "bom_designators",
+      "title": "BOM 位号",
+      "status": "pass",
+      "detail": "22 个位号与 spec 一致"
+    },
+    {
+      "id": "bom_quantity",
+      "title": "BOM 数量",
+      "status": "pass",
+      "detail": "每行数量与位号列表一致"
+    },
+    {
+      "id": "bom_lcsc",
+      "title": "BOM 料号",
+      "status": "pass",
+      "detail": "立创料号与 spec 一致"
+    },
+    {
+      "id": "pnp_designators",
+      "title": "PnP 位号",
+      "status": "pass",
+      "detail": "22 个贴装位号与 spec 一致"
+    },
+    {
+      "id": "pnp_inside_board",
+      "title": "PnP 板框",
+      "status": "pass",
+      "detail": "全部位于 81.28×55.88 mm 板框内"
+    },
+    {
+      "id": "gerber",
+      "title": "Gerber",
+      "status": "pass",
+      "detail": "17 个层文件齐全"
+    },
+    {
+      "id": "copper_layers",
+      "title": "铜层数",
+      "status": "pass",
+      "detail": "声明 4 层，Gerber 里 4 层铜"
+    },
+    {
+      "id": "gerber_outline",
+      "title": "Gerber 板框尺寸",
+      "status": "pass",
+      "detail": "81.28×55.88 mm 与声明板框一致（容差 0.5 mm，弧段按扫过角度计算鼓出）"
+    },
+    {
+      "id": "placement",
+      "title": "布局几何",
+      "status": "pass",
+      "detail": "22 个器件盒独立复算：无重叠、无出界、无零尺寸盒"
+    },
+    {
+      "id": "pnp_placement",
+      "title": "PnP 与本体盒一致",
+      "status": "pass",
+      "detail": "22 个贴装点都落在各自本体盒内（画布单位按 1 mil 换算）"
+    },
+    {
+      "id": "archive",
+      "title": ".eprj3 归档",
+      "status": "pass",
+      "detail": "9 个文件，工程描述可解析"
+    },
+    {
+      "id": "run",
+      "title": "运行状态",
+      "status": "pass",
+      "detail": "无运行错误"
+    },
+    {
+      "id": "sch_drc",
+      "title": "原理图 DRC",
+      "status": "pass",
+      "detail": "原理图 DRC 0 error"
+    },
+    {
+      "id": "pcb_drc",
+      "title": "PCB DRC",
+      "status": "pass",
+      "detail": "PCB DRC 0 violation"
+    }
+  ]
+}

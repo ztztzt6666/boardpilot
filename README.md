@@ -10,7 +10,7 @@ BoardPilot 当前验证的是「受约束设计 spec → 可编辑嘉立创EDA�
 
 **项目定位**：BoardPilot 聚焦约束锁定、增量 ECO 和闭环复验，重点演示改版后如何保留设计意图、分析影响面并留下可复验证据；当前案例覆盖低频小型电路、嘉立创 EDA 工程生成和制造文件导出。
 
-当前仓库已完成 **v0.43.0**：6 个可运行案例（最大一个是 35 器件 / 24 网络的 AHT20 传感器节点），覆盖原理图、PCB、制造文件、原理图/PCB DRC、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（本体包围盒、整簇居中，含经过实跑校准、可用脚本二次验证的板框建议，以及不依赖经验系数的器件包围盒物理下界）、同一 spec 连续多次运行并记录通过率/DRC 波动的重复运行审计、机械安装孔实际落板与数量校核、独立验收与 SHA-256 产物清单、打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定，以及 labels 模式下的**标签坐标预检**（器件挨太近时后端会把两个标签并成一个网络，现在在打开 EDA 之后、写工程之前就报出来）、PCB 3D 预览截图与**写入事务日志/失败回滚**（写工程前快照整个 `.eprj3`，失败后按哈希校验回滚）；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。另有一条与流水线并行的**薄 harness**：`boardpilot freehand` 只暴露 18 个工具、不给任何默认参数，由调用方自己写计划（坐标、板框、布线预算、连通方式、导出名），harness 只保留执行、DRC、审计与事务回滚，`freehand compare` 可直接与 `run` 同案对照。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
+当前仓库已完成 **v0.44.0**：8 个可运行案例（最大一个是 55 器件 / 42 网络的 12 路指示灯 + 4 键控制面板，另有一个 4 层板案例），覆盖原理图、PCB、制造文件、原理图/PCB DRC、**铜层数设置与 4 层叠层导出**、约束锁/增量 ECO、DRC/DFM feedback 回灌、repair 真实第二轮复验闭环、单命令离线复验、作业模型布线 + 布线后 DRC 闸门、几何自愈布局（本体包围盒、整簇居中，含经过实跑校准、可用脚本二次验证的板框建议，以及不依赖经验系数的器件包围盒物理下界）、同一 spec 连续多次运行并记录通过率/DRC 波动的重复运行审计、机械安装孔实际落板与数量校核、独立验收与 SHA-256 产物清单、打开 EDA 前的外壳/安装孔/连接器禁布区机械适配预检和“建议板框 vs 外壳内腔”判定，以及 labels 模式下的**标签坐标预检**（器件挨太近时后端会把两个标签并成一个网络，现在在打开 EDA 之后、写工程之前就报出来）、PCB 3D 预览截图与**写入事务日志/失败回滚**（写工程前快照整个 `.eprj3`，失败后按哈希校验回滚）；板框建议复验报告已纳入离线审计；GLM-4-Flash 已实测通过 3 个案例，BoardBench 平均分 1.00。另有一条与流水线并行的**薄 harness**：`boardpilot freehand` 只暴露 18 个工具、不给任何默认参数，由调用方自己写计划（坐标、板框、布线预算、连通方式、导出名），harness 只保留执行、DRC、审计与事务回滚，`freehand compare` 可直接与 `run` 同案对照。已知边界写在 [docs/drc-slots.md](docs/drc-slots.md)：连接器定位槽这一 DRC 类别目前无法自动清零，07 案例如实保留 1 项。演示成片已随公开仓库和 v0.6.0 Release 保存：[Release 页面](https://github.com/ztztzt6666/boardpilot/releases/tag/v0.6.0)｜[MP4 下载](https://github.com/ztztzt6666/boardpilot/releases/download/v0.6.0/boardpilot-demo.mp4)｜[仓库文件页](https://github.com/ztztzt6666/boardpilot/blob/main/docs/boardpilot-demo.mp4)，片尾包含复现命令、适用边界和隐私说明。
 
 ![BoardPilot 555 PCB](evidence/02_555_astable/02_555_astable_pcb.png)
 
@@ -123,8 +123,10 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | `04_type_c_555` | Type-C + TP4056 + 555 呼吸灯（官方练习题） | 15 个器件；11 个网络；PCB 11/11 布通；57/57 校核 | ✅ 已通过 |
 | `05_mcu_min_system` | STM32F103C8T6 最小系统：Type-C 供 5V、AMS1117-3.3、8MHz 晶振、复位/BOOT、SWD + UART 排针、去耦组 | 22 个器件；17 个网络；PCB 22/22 摆件、17/17 网络布通；DRC 0 error；77/77 校核；单次端到端 45 秒左右 | ✅ 已通过 |
 | `06_sensor_node` | STM32F103C8T6 + AHT20 温湿度传感器（I2C）节点：Type-C 供电、AMS1117-3.3、晶振/复位/BOOT、SWD/UART/I2C/GPIO 排针、电源指示与去耦组 | 35 个器件；24 个网络；PCB 全部摆件、24/24 网络布通；DRC 0 error；104/104 校核；35 个器件里 8 个是电源去耦/上拉 | ✅ 已通过 |
+| `07_control_panel` | Type-C 供电 + AMS1117-3.3 + STM32F103C8T6 的 12 路指示灯 / 4 键控制面板（112×76 mm） | 55 个器件；42 个网络；26 个 NC；55/55 摆件、42/42 网络布通；158/160 校核；PCB DRC **剩 1 项** Type-C 定位槽间距（0.54 mm < 1.18 mm，见 `docs/drc-slots.md`） | ⚠️ 部分通过 |
+| `08_mcu_four_layer` | 与 05 同一套电路的 4 层板版本，验证铜层数设置与内层导出 | 22 个器件；17 个网络；4 铜层（`setTheNumberOfCopperLayers` 实做、`getTheNumberOfCopperLayers` 回读 4）；Gerber 含 `InnerLayer1.G1`/`InnerLayer2.G2`；DRC 0 error；77/77 校核；验收 27 pass | ✅ 已通过 |
 
-> 赛事要求至少 3 个可运行案例，当前 6 个案例均完成「原理图 → PCB → 制造文件」链路，证据在 `evidence/`。`06` 是当前最大的案例（器件数是 `05` 的 1.59 倍），用来说明能力上限不止于小电路。
+> 赛事要求至少 3 个可运行案例，当前 8 个案例均完成「原理图 → PCB → 制造文件」链路，证据在 `evidence/`。`07` 是当前最大的案例（器件数是 `05` 的 2.5 倍、`06` 的 1.57 倍），`08` 是唯一的 4 层板案例。`07` 的残余 DRC 项没有隐藏、也没有调低规则，验收报告里就是 fail。
 
 ## 验收表
 
@@ -138,6 +140,7 @@ python scripts/polish_round.py --label "这一轮修了什么"
 | 网络标签 | 多网络场景用标签连接，避免画面杂乱 | ✅ | 案例 02/04 |
 | 原理图 DRC | 0 error；warning 可解释 | ✅ | `steps.drc` |
 | PCB 创建/导入 | 原理图变更导入 PCB，板框生成 | ✅ | `steps.pcb_create` |
+| 铜层数 | spec 里写 `layers: 4` 就在 PCB 文档打开后真的切到 4 铜层、回读层数，并在 Gerber 里核对内层文件（`.G1`/`.G2`）；声明与实际不一致判 fail | ✅ 08 实跑（`layersSet=true`、`copperLayers=4`、`InnerLayer1.G1`/`InnerLayer2.G2`） | `steps.pcb_create`、`acceptance.json` 的 `copper_layers` |
 | PCB 自动布局布线 | 布局作业 + 极速布线作业 + 布线后 DRC 闸门（失败自动清线重试） | ✅ | 案例 01/02/04 |
 | 制造文件 | Gerber / Pick&Place / PCB PDF | ✅ | `evidence/` |
 | PCB 3D 预览 | 打开真实 PCB 3D 预览页、轮询到非空渲染帧后按会话内截图落盘，和 STEP 同批产出 | ✅ 01/05 实跑 | `*_pcb3d.png`、`steps.pcb_export.pcb3dTab` |

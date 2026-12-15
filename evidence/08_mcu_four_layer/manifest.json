@@ -1,0 +1,71 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "name": "08_mcu_four_layer.net",
+      "sha256": "55ec667fe558b0862eeaf89bda3750472d3801c6a8477071564cfe8ead720bff",
+      "bytes": 24233
+    },
+    {
+      "name": "08_mcu_four_layer_bom.csv",
+      "sha256": "583c5716748ba11e33d9ec96fe3dcbcc4d336ed9409a173254ad8f23d1f71f42",
+      "bytes": 1189
+    },
+    {
+      "name": "08_mcu_four_layer_eprj3.zip",
+      "sha256": "65109b2fa4f93f10747e55332ae03a0d4656ec0db9b1236d1012034b4a43743f",
+      "bytes": 156839
+    },
+    {
+      "name": "08_mcu_four_layer_gerber.zip",
+      "sha256": "46c8ba8045076916c5b8dddc0c21ca40d58a9940557b46c12f76d98f259f4721",
+      "bytes": 52759
+    },
+    {
+      "name": "08_mcu_four_layer_pcb.pdf",
+      "sha256": "bbf6c718cd52c7a33c3ca3e55bdef7c2b327d445861645e22c6157139c876260",
+      "bytes": 528189
+    },
+    {
+      "name": "08_mcu_four_layer_pcb3d.png",
+      "sha256": "9c888439a4ee4635f77b537cb67ef83c91144e8394ef6e70cd8c7baf5037aec8",
+      "bytes": 271311
+    },
+    {
+      "name": "08_mcu_four_layer_placement.json",
+      "sha256": "bd40f386adadfbc7f8e8be06c41e032eb9245c3750289c92ab02f6a2c06e2ec8",
+      "bytes": 2917
+    },
+    {
+      "name": "08_mcu_four_layer_pnp.csv",
+      "sha256": "aff778d7f5bd6b4f42fe292125e50d7216d2925a3642aa6b69077f39951e18de",
+      "bytes": 4808
+    },
+    {
+      "name": "08_mcu_four_layer_schematic.png",
+      "sha256": "21fb544123361c661e25873a4740d512eddaaaa61d2521d2a49f3287e53d9b0f",
+      "bytes": 402819
+    },
+    {
+      "name": "feedback.json",
+      "sha256": "b80cd2be140a62c42146a82417de262056d8277252bf1d16d8de1d496c2f14dc",
+      "bytes": 2662
+    },
+    {
+      "name": "result.json",
+      "sha256": "dabc97f0db0ed249c08310bc65e712ab027f61db5973f53b283ab55be57ec57e",
+      "bytes": 124492
+    }
+  ],
+  "artifacts": {
+    "bom": "08_mcu_four_layer_bom.csv",
+    "eprj3": "08_mcu_four_layer_eprj3.zip",
+    "gerber": "08_mcu_four_layer_gerber.zip",
+    "netlist": "08_mcu_four_layer.net",
+    "pcb3d_png": "08_mcu_four_layer_pcb3d.png",
+    "pcb_pdf": "08_mcu_four_layer_pcb.pdf",
+    "placement": "08_mcu_four_layer_placement.json",
+    "png": "08_mcu_four_layer_schematic.png",
+    "pnp": "08_mcu_four_layer_pnp.csv"
+  }
+}

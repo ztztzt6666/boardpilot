@@ -8,6 +8,7 @@ JLCEDA Pro desktop CLI installed.
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -20,6 +21,30 @@ PYTHON = sys.executable
 def run(label: str, command: list[str], env: dict[str, str]) -> None:
     print(f"\n[offline-check] {label}")
     subprocess.run(command, cwd=ROOT, env=env, check=True)
+
+
+def known_issues(case: str) -> dict:
+    path = ROOT / "cases" / case / "known_issues.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def allow_declared_failures(case: str, label: str, report: Path, failures: list[str], declared: list[str]) -> None:
+    """A case may ship with a failure, but only one it declared in advance.
+
+    The point of the gate is that a red check cannot appear by accident: every
+    failing item has to match `cases/<case>/known_issues.json`. Anything
+    undeclared still stops the run.
+    """
+    undeclared = [item for item in failures if not any(item.startswith(prefix) for prefix in declared)]
+    if undeclared:
+        raise SystemExit(
+            f"[offline-check] ERROR: {case} failed undeclared checks ({label}):\n  "
+            + "\n  ".join(undeclared)
+            + f"\n  (declare it in cases/{case}/known_issues.json only if it is a documented limitation; see {report})"
+        )
+    print(f"[offline-check] {case}: {len(failures)} declared failure(s) recorded in {report.name}, continuing")
 
 
 def ensure_clean_git_path(label: str, path: str, env: dict[str, str], suffix: str | None = None) -> None:
@@ -63,8 +88,10 @@ def main() -> int:
     ensure_clean_git_path("committed ECO evidence", "evidence/eco", env)
 
     for case in cases:
-        run(
-            f"review evidence: {case}",
+        review_path = ROOT / "evidence" / case / "review.json"
+        accepted = known_issues(case).get("review_fail_prefix") or []
+        print(f"\n[offline-check] review evidence: {case}")
+        code = subprocess.run(
             [
                 PYTHON,
                 "-m",
@@ -76,14 +103,23 @@ def main() -> int:
                 "--out",
                 f"evidence/{case}/review.json",
             ],
-            env,
-        )
+            cwd=ROOT,
+            env=env,
+            check=False,
+        ).returncode
+        if code != 0:
+            if not accepted:
+                raise SystemExit(f"[offline-check] ERROR: review failed for {case} (exit {code})")
+            summary = json.loads(review_path.read_text(encoding="utf-8"))["summary"]
+            allow_declared_failures(case, "review", review_path, summary.get("failed") or [], accepted)
 
     ensure_clean_git_path("committed review scorecards", "evidence", env, suffix="review.json")
     ensure_clean_git_path("committed artifact manifests", "evidence", env, suffix="manifest.json")
     for case in cases:
-        run(
-            f"independent acceptance: {case}",
+        acceptance_path = ROOT / "evidence" / case / "acceptance.json"
+        accepted = known_issues(case).get("acceptance_fail") or []
+        print(f"\n[offline-check] independent acceptance: {case}")
+        code = subprocess.run(
             [
                 PYTHON,
                 "-m",
@@ -93,8 +129,21 @@ def main() -> int:
                 "--out",
                 f"evidence/{case}/acceptance.json",
             ],
-            env,
-        )
+            cwd=ROOT,
+            env=env,
+            check=False,
+        ).returncode
+        if code != 0:
+            if not accepted:
+                raise SystemExit(f"[offline-check] ERROR: acceptance failed for {case} (exit {code})")
+            report = json.loads(acceptance_path.read_text(encoding="utf-8"))
+            failing = [item["id"] for item in report.get("checks", []) if item.get("status") == "fail"]
+            undeclared = [item for item in failing if item not in accepted]
+            if undeclared:
+                raise SystemExit(
+                    f"[offline-check] ERROR: {case} failed undeclared acceptance checks: {undeclared}"
+                )
+            print(f"[offline-check] {case}: declared acceptance failure(s) {failing}, continuing")
     ensure_clean_git_path("committed acceptance reports", "evidence", env, suffix="acceptance.json")
     run("repair cycle audit", [PYTHON, "scripts/check_repair_cycle.py"], env)
     run("board advice audit", [PYTHON, "scripts/check_advice_cycle.py"], env)

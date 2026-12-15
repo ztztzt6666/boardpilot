@@ -19,7 +19,7 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-from .fab import gerber_outline_size, inspect_gerber, inspect_pnp
+from .fab import gerber_copper_layers, gerber_outline_size, inspect_gerber, inspect_pnp
 from .geometry import check_placement_file
 from .manifest import verify_manifest
 from .netlist import parse_designator_list, parse_protel, pin_alias
@@ -402,8 +402,23 @@ def _check_gerber(
     if not info.get("ok"):
         return [_item("gerber", "Gerber", STATUS_FAIL, f"缺少层: {info.get('missing')}")]
     items = [_item("gerber", "Gerber", STATUS_PASS, f"{info.get('file_count', 0)} 个层文件齐全")]
+    items.extend(_check_copper_layers(resolved, spec))
     items.extend(_check_gerber_outline(resolved, spec))
     return items
+
+
+def _check_copper_layers(gerber_path: Path, spec: dict[str, Any]) -> list[dict[str, Any]]:
+    """Does the archive carry the stackup the spec asked for?"""
+
+    declared = int(spec.get("layers") or 2)
+    try:
+        found = gerber_copper_layers(gerber_path)
+    except Exception as exc:
+        return [_item("copper_layers", "铜层数", STATUS_FAIL, f"Gerber 无法解析: {exc}")]
+    count = found.get("count", 0)
+    label = f"声明 {declared} 层，Gerber 里 {count} 层铜"
+    status = STATUS_PASS if count == declared else STATUS_FAIL
+    return [_item("copper_layers", "铜层数", status, label)]
 
 
 def _check_gerber_outline(gerber_path: Path, spec: dict[str, Any]) -> list[dict[str, Any]]:
