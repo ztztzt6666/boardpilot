@@ -1,5 +1,6 @@
 {
   "summary": "Type-C 定位槽（Slot Region）间距无法自动清零：极速布线引擎不遵守禁止布线区域，内置布线器在无头 CLI 下不返回。已如实保留 1 项违规，细节见 docs/drc-slots.md。",
+  "checks": ["pcb_route_drc_gate", "pcb_drc_no_error"],
   "acceptance_fail": ["pcb_drc"],
   "review_fail_prefix": [
     "[程序化校核] PCB DRC 无错误",

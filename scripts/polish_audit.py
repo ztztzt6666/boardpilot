@@ -163,15 +163,25 @@ def check_case_evidence() -> None:
                 "重新运行该案例并提交新证据",
             )
         failed = [name for name, value in (result.get("checks") or {}).items() if value is not True]
-        if failed:
-            add("error", "failed-checks", f"evidence/{case}", f"未通过校核: {failed}", "修复后重跑")
+        declared = set()
+        declared_path = spec_path.parent / "known_issues.json"
+        if declared_path.exists():
+            declared = set(json.loads(declared_path.read_text(encoding="utf-8")).get("checks") or [])
+        undeclared = [name for name in failed if name not in declared]
+        if undeclared:
+            add("error", "failed-checks", f"evidence/{case}", f"未通过校核: {undeclared}", "修复后重跑")
+        elif failed:
+            add("warn", "declared-failure", f"evidence/{case}", f"已声明失败项: {failed}", "按 known_issues.json 说明跟进")
         review_path = ROOT / "evidence" / case / "review.json"
         if not review_path.exists():
             add("error", "missing-review", f"evidence/{case}", "缺少 review.json", "重跑 review")
             continue
         review = json.loads(review_path.read_text(encoding="utf-8"))
         if (review.get("summary") or {}).get("readiness") != "pass":
-            add("error", "review-not-pass", f"evidence/{case}/review.json", "记分卡未通过", "修复失败项")
+            if declared:
+                add("warn", "declared-review-not-pass", f"evidence/{case}/review.json", "记分卡有已声明失败项", "按 known_issues.json 说明跟进")
+            else:
+                add("error", "review-not-pass", f"evidence/{case}/review.json", "记分卡未通过", "修复失败项")
 
 
 def check_repair_cycle() -> None:

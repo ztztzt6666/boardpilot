@@ -71,7 +71,31 @@
       "net_membership": "24/24",
       "artifacts": "6/6",
       "score": 1.0
+    },
+    {
+      "case": "07_control_panel",
+      "parts": 55,
+      "nets": 42,
+      "pcb": true,
+      "checks": "158/160",
+      "schematic_drc_errors": 0,
+      "pcb_drc_errors": 1,
+      "net_membership": "42/42",
+      "artifacts": "6/6",
+      "score": 0.895
+    },
+    {
+      "case": "08_mcu_four_layer",
+      "parts": 22,
+      "nets": 17,
+      "pcb": true,
+      "checks": "77/77",
+      "schematic_drc_errors": 0,
+      "pcb_drc_errors": 0,
+      "net_membership": "17/17",
+      "artifacts": "6/6",
+      "score": 1.0
     }
   ],
-  "mean_score": 1.0
+  "mean_score": 0.9869
 }
