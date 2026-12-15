@@ -978,7 +978,53 @@ def _spec_counts(value: Any) -> tuple[int, int] | None:
     return None
 
 
-def compare(baseline: dict[str, Any], freehand: dict[str, Any]) -> list[dict[str, Any]]:
+def placement_usage(evidence_dir: Path) -> dict[str, Any]:
+    """How much of the board a layout report actually occupies.
+
+    Two numbers, because they answer different questions: the span of all body
+    boxes says which part of the frame got used, the summed body area says how
+    much copper-and-package the design needs.  A layout can cover 78% of the
+    frame's span with 10% of its area and still be perfectly sound.
+    """
+
+    for name in sorted(evidence_dir.glob("*placement.json")):
+        try:
+            data = json.loads(name.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        parts = [p for p in data.get("parts") or [] if isinstance(p, dict)]
+        board = data.get("board") or {}
+        width = float(board.get("width") or 0)
+        height = float(board.get("height") or 0)
+        if not parts or width <= 0 or height <= 0:
+            continue
+        min_x = min(float(p["minX"]) for p in parts)
+        max_x = max(float(p["maxX"]) for p in parts)
+        min_y = min(float(p["minY"]) for p in parts)
+        max_y = max(float(p["maxY"]) for p in parts)
+        body = sum(
+            (float(p["maxX"]) - float(p["minX"])) * (float(p["maxY"]) - float(p["minY"]))
+            for p in parts
+        )
+        total = width * height
+        return {
+            "parts": len(parts),
+            "strategy": data.get("strategy"),
+            "span_x": max_x - min_x,
+            "span_y": max_y - min_y,
+            "y_min": min_y,
+            "y_max": max_y,
+            "span_cover": 100.0 * (max_x - min_x) * (max_y - min_y) / total,
+            "body_cover": 100.0 * body / total,
+        }
+    return {}
+
+
+def compare(
+    baseline: dict[str, Any],
+    freehand: dict[str, Any],
+    usage: dict[str, dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
     """Row-per-metric comparison between ``run`` and ``freehand`` evidence."""
 
     base_checks = baseline.get("checks", {})
@@ -1024,4 +1070,22 @@ def compare(baseline: dict[str, Any], freehand: dict[str, Any]) -> list[dict[str
             "freehand": "按计划顺序执行，失败可中止并回滚，也可继续收集错误",
         },
     ]
+    base_usage = (usage or {}).get("baseline") or {}
+    hand_usage = (usage or {}).get("freehand") or {}
+    if base_usage and hand_usage:
+        rows.insert(
+            3,
+            {
+                "metric": "板面利用率",
+                "baseline": (
+                    f"包围 {base_usage['span_cover']:.1f}%｜本体 {base_usage['body_cover']:.1f}%"
+                    f"（y {base_usage['y_min']:.0f}–{base_usage['y_max']:.0f}）"
+                ),
+                "freehand": (
+                    f"包围 {hand_usage['span_cover']:.1f}%｜本体 {hand_usage['body_cover']:.1f}%"
+                    f"（y {hand_usage['y_min']:.0f}–{hand_usage['y_max']:.0f}）"
+                ),
+                "strategy": {"baseline": base_usage.get("strategy"), "freehand": hand_usage.get("strategy")},
+            },
+        )
     return rows

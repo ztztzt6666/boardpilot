@@ -15,7 +15,12 @@ from .manifest import write_manifest
 from .mechanical import mechanical_report
 from .diagnostics import build_planner_feedback
 from .eda import EdaError, LcedaCLI
-from .freehand import compare as compare_freehand, run_plan, tool_catalog
+from .freehand import (
+    compare as compare_freehand,
+    placement_usage,
+    run_plan,
+    tool_catalog,
+)
 from .matrix import run_matrix
 from .pipeline import DesignSpec, Pipeline
 from .repair import build_repair_plan
@@ -310,7 +315,11 @@ def _freehand(args: argparse.Namespace) -> int:
         hand_path = hand_path / "freehand.json"
     baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
     hand = json.loads(hand_path.read_text(encoding="utf-8"))
-    rows = compare_freehand(baseline, hand)
+    usage = {
+        "baseline": placement_usage(baseline_path.parent),
+        "freehand": placement_usage(hand_path.parent),
+    }
+    rows = compare_freehand(baseline, hand, usage)
     if args.json:
         print(json.dumps(rows, ensure_ascii=False, indent=2))
         return 0

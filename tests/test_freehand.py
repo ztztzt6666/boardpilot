@@ -13,6 +13,7 @@ from boardpilot.freehand import (
     FreehandRunner,
     ToolError,
     compare,
+    placement_usage,
     run_plan,
     tool_catalog,
 )
@@ -279,6 +280,42 @@ def test_manual_placement_can_be_exported_without_a_layout_job(self):
             self.assertEqual(out["parts"], 1)
             data = json.loads((Path(tmp) / "p.json").read_text(encoding="utf-8"))
             self.assertEqual(data["strategy"], "manual")
+
+
+class PlacementUsageTests(unittest.TestCase):
+    def test_usage_splits_span_from_body_area(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "x_placement.json").write_text(
+                json.dumps(
+                    {
+                        "schema": "boardpilot-placement-v1",
+                        "strategy": "shelf",
+                        "board": {"width": 1000, "height": 800, "edge": 0},
+                        "parts": [
+                            {"designator": "R1", "minX": 0, "maxX": 100, "minY": 0, "maxY": 100},
+                            {"designator": "R2", "minX": 900, "maxX": 1000, "minY": 700, "maxY": 800},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            usage = placement_usage(root)
+            self.assertEqual(usage["parts"], 2)
+            self.assertAlmostEqual(usage["span_cover"], 100.0, places=3)
+            self.assertAlmostEqual(usage["body_cover"], 2.5, places=3)
+            self.assertEqual((usage["y_min"], usage["y_max"]), (0, 800))
+
+    def test_compare_adds_the_row_only_when_both_sides_have_a_report(self):
+        rows = {row["metric"]: row for row in compare({"checks": {}}, {"meter": {}}, None)}
+        self.assertNotIn("板面利用率", rows)
+        usage = {
+            "baseline": {"span_cover": 59.4, "body_cover": 10.2, "y_min": 808, "y_max": 2502, "strategy": "shelf"},
+            "freehand": {"span_cover": 78.5, "body_cover": 10.2, "y_min": 150, "y_max": 2450, "strategy": "manual"},
+        }
+        rows = {row["metric"]: row for row in compare({"checks": {}}, {"meter": {}}, usage)}
+        self.assertIn("板面利用率", rows)
+        self.assertIn("78.5%", rows["板面利用率"]["freehand"])
 
 
 class CompareTests(unittest.TestCase):
